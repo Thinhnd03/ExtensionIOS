@@ -57,30 +57,25 @@ struct Avatar: View {
 struct ProviderMark: View {
     let provider: Provider
     var size: CGFloat = 18
+    /// On a picture: a ring of the screen's background sets it off.
+    var ring = false
 
     var body: some View {
-        Circle()
-            .fill(color)
+        // the platform's own logo (vector, Assets.xcassets)
+        Image(provider.logo)
+            .resizable()
+            .scaledToFit()
             .frame(width: size, height: size)
-            .overlay { symbol.foregroundStyle(.white) }
-            .overlay { Circle().strokeBorder(Color(.systemBackground), lineWidth: size > 28 ? 0 : 2) } // on a picture: a ring
+            .clipShape(shape)
+            .background {
+                if ring { shape.fill(Color(.systemBackground)).padding(-2) }
+            }
             .accessibilityLabel(provider.title)
     }
 
-    private var color: Color {
-        switch provider {
-        case .facebook: Color(red: 0.03, green: 0.40, blue: 1.0)
-        case .telegram: Color(red: 0.16, green: 0.63, blue: 0.89)
-        case .zalo: Color(red: 0.0, green: 0.41, blue: 0.95)
-        }
-    }
-
-    @ViewBuilder private var symbol: some View {
-        switch provider {
-        case .facebook: Text(verbatim: "f").font(.system(size: size * 0.7, weight: .heavy, design: .rounded))
-        case .telegram: Image(systemName: "paperplane.fill").font(.system(size: size * 0.45, weight: .bold))
-        case .zalo: Text(verbatim: "Z").font(.system(size: size * 0.58, weight: .heavy, design: .rounded))
-        }
+    /// Facebook and Telegram are round; Zalo's logo is a rounded square.
+    private var shape: AnyShape {
+        provider == .zalo ? AnyShape(.rect(cornerRadius: size * 0.3, style: .continuous)) : AnyShape(.circle)
     }
 }
 

@@ -14,6 +14,15 @@ nonisolated enum Provider: String, Codable, Sendable, CaseIterable {
         }
     }
 
+    /// The platform's logo in Assets.xcassets (vector).
+    var logo: String {
+        switch self {
+        case .facebook: "FacebookLogo"
+        case .telegram: "TelegramLogo"
+        case .zalo: "ZaloLogo"
+        }
+    }
+
     /// Replies to a given message ("Trả lời") exist on Telegram and Zalo, not on Facebook Pages.
     var canQuote: Bool { self != .facebook }
 }

@@ -126,7 +126,7 @@ struct ChannelRow: View {
     var body: some View {
         HStack(spacing: Space.m) {
             Avatar(name: channel.name, url: channel.pictureUrl, size: 40)
-                .overlay(alignment: .bottomTrailing) { ProviderMark(provider: channel.provider, size: 16).offset(x: Space.xxs, y: Space.xxs) }
+                .overlay(alignment: .bottomTrailing) { ProviderMark(provider: channel.provider, size: 16, ring: true).offset(x: Space.xxs, y: Space.xxs) }
             VStack(alignment: .leading, spacing: Space.xxs) {
                 Text(channel.name).lineLimit(1)
                 if channel.isActive {

@@ -3,10 +3,16 @@ import SwiftUI
 @main
 struct ExtensionApp: App {
     @State private var app = AppModel.shared
+    @AppStorage(AppTheme.key) private var theme = AppTheme.system
+    @AppStorage(AppLanguage.key) private var language = AppLanguage.system
 
     var body: some Scene {
         WindowGroup {
             RootView()
+                // Cài đặt → Giao diện: light / dark / the iPhone's, and the app's own language
+                .preferredColorScheme(theme.scheme)
+                .environment(\.locale, language.locale)
+                .id(language) // texts made in code (Bundle.app) are made again in the new language
                 .environment(app)
                 .environment(app.auth)
                 .environment(app.chat)
@@ -70,31 +76,38 @@ struct RootView: View {
     }
 }
 
-/// The tab bar: Chat, Tools, Settings, and the search tab (the system's own, on its right).
+/// The tab bar: the items picked in Cài đặt → Menu, in their order, Settings always last.
 struct MainTabs: View {
     @Environment(AppRouter.self) private var router
     @Environment(ChatStore.self) private var chat
+    @AppStorage(MenuLayout.key) private var stored = MenuLayout.standard
 
     var body: some View {
         @Bindable var router = router
+        let layout = MenuLayout(stored)
         TabView(selection: $router.tab) {
-            Tab("Chat", systemImage: "bubble.left.and.bubble.right.fill", value: AppTab.chat) {
-                InboxScreen()
-            }
-            .badge(chat.unreadTotal)
-
-            Tab("Tiện ích", systemImage: "square.grid.2x2.fill", value: AppTab.tools) {
-                ToolsScreen()
-            }
-
-            Tab("Cài đặt", systemImage: "gearshape.fill", value: AppTab.settings) {
-                SettingsScreen()
-            }
-
-            Tab(value: AppTab.search, role: .search) {
-                SearchScreen()
+            ForEach(layout.items) { item in
+                Tab(item.title, systemImage: item.symbol, value: item) {
+                    screen(item)
+                }
+                .badge(item == .chat ? chat.unreadTotal : 0)
             }
         }
         .tabBarMinimizeBehavior(.onScrollDown)
+        .sheet(isPresented: $router.chatSheet) { InboxScreen() }
+        .onChange(of: stored, initial: true) {
+            // the tab on screen was taken off the menu: the first one instead
+            let now = MenuLayout(stored)
+            if !now.shows(router.tab) { router.tab = now.items.first ?? .settings }
+        }
+    }
+
+    @ViewBuilder private func screen(_ item: MenuItem) -> some View {
+        switch item {
+        case .chat: InboxScreen()
+        case .tools: ToolsScreen()
+        case .tiktok: NavigationStack { TikTokScreen(asTab: true) }
+        case .settings: SettingsScreen()
+        }
     }
 }

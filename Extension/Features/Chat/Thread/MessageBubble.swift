@@ -29,6 +29,9 @@ struct MessageBubble: View {
     @Environment(\.openURL) private var openURL
     @State private var saved = 0
 
+    /// The size a picture of a bubble is loaded at (the full-screen viewer shows it first, from memory).
+    static let pictureSize: CGFloat = 260
+
     private var out: Bool { message.isOut }
     /// Where a customer's bubble starts: after the sender's picture in a group.
     private var bubbleStart: CGFloat { showsAvatar ? Size.groupAvatar + Space.s : 0 }
@@ -116,7 +119,7 @@ struct MessageBubble: View {
                 if let data = message.localImage, a.url == nil, let image = UIImage(data: data) {
                     Image(uiImage: image).resizable().scaledToFill()
                 } else {
-                    RemoteImage(url: item.url, size: sticker ? 140 : 260) {
+                    RemoteImage(url: item.url, size: sticker ? 140 : Self.pictureSize) {
                         Rectangle().fill(Color(.tertiarySystemFill))
                             .overlay { Image(systemName: "photo").foregroundStyle(.secondary) }
                     }
@@ -127,7 +130,10 @@ struct MessageBubble: View {
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
-        .matchedTransitionSource(id: item.id, in: media)
+        // the zoom starts from the bubble's own rounded shape
+        .matchedTransitionSource(id: item.id, in: media) { source in
+            source.clipShape(.rect(cornerRadius: Radius.bubble, style: .continuous))
+        }
         .accessibilityLabel(Text(sticker ? "Nhãn dán" : "Ảnh"))
     }
 
@@ -152,7 +158,7 @@ struct MessageBubble: View {
                 if let url = AppConfig.url(a.url) { openURL(url) }
             } label: {
                 Label {
-                    Text(a.name ?? String(localized: "Tệp đính kèm")).lineLimit(2)
+                    Text(a.name ?? String(localized: "Tệp đính kèm", bundle: .app)).lineLimit(2)
                 } icon: {
                     Image(systemName: "doc.fill")
                 }
@@ -167,9 +173,9 @@ struct MessageBubble: View {
         HStack(spacing: Space.s) {
             Capsule().fill(out ? Color.white.opacity(0.7) : Color.accentColor).frame(width: 3)
             VStack(alignment: .leading, spacing: 0) {
-                Text(r.name ?? (r.direction == "out" ? String(localized: "Bạn") : String(localized: "Khách")))
+                Text(r.name ?? (r.direction == "out" ? String(localized: "Bạn", bundle: .app) : String(localized: "Khách", bundle: .app)))
                     .font(.caption.weight(.semibold))
-                Text(r.text.isEmpty ? String(localized: "Tệp đính kèm") : r.text)
+                Text(r.text.isEmpty ? String(localized: "Tệp đính kèm", bundle: .app) : r.text)
                     .font(.caption)
                     .lineLimit(2)
             }

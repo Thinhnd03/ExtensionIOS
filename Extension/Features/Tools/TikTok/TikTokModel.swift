@@ -7,7 +7,8 @@ nonisolated struct TikTokVideo: Sendable, Equatable {
     var title: String
     var author: String
     var video: URL
-    var cover: URL?
+    /// The cover: a small portrait JPEG first (fastest to load), then the larger WebP.
+    var covers: [URL]
     var duration: Int
     var size: Int
     var hd: Bool
@@ -29,6 +30,9 @@ final class TikTokModel {
     var error: String?
 
     private var download: Task<Void, Never>?
+    /// The cover's size on screen, in pixels (300 pt at 3x): the prefetch and the card ask for the same one.
+    static let coverPixels: CGFloat = 900
+
     private nonisolated static let api = URL(string: "https://www.tikwm.com")!
 
     /// The first link in a pasted text ("Xem video này https://vt.tiktok.com/xyz/ ...").
@@ -50,7 +54,7 @@ final class TikTokModel {
         reset()
         guard !clean.isEmpty else { return }
         guard Self.isTikTok(clean) else {
-            error = String(localized: "Đây không phải link TikTok. Hãy dán link video TikTok (Chia sẻ → Sao chép liên kết).")
+            error = String(localized: "Đây không phải link TikTok. Hãy dán link video TikTok (Chia sẻ → Sao chép liên kết).", bundle: .app)
             return
         }
         phase = .finding
@@ -58,12 +62,17 @@ final class TikTokModel {
             var c = URLComponents(url: Self.api.appending(path: "api/"), resolvingAgainstBaseURL: false)!
             c.queryItems = [.init(name: "url", value: clean), .init(name: "hd", value: "1")]
             let (data, _) = try await URLSession.shared.data(from: c.url!)
-            video = try Self.parse(data)
+            let found = try Self.parse(data)
+            // the cover starts loading now, while the card appears (the card's image joins this download)
+            if let cover = found.covers.first {
+                Task { _ = await ImagePipeline.shared.image(cover, pixels: Self.coverPixels) }
+            }
+            video = found
             phase = .found
         } catch {
             phase = .idle
             if !error.isCancellation {
-                self.error = String(localized: "Không lấy được video: \(error.localizedDescription)")
+                self.error = String(localized: "Không lấy được video: \(error.localizedDescription)", bundle: .app)
             }
         }
     }
@@ -92,13 +101,13 @@ final class TikTokModel {
         guard a.code == 0, let d = a.data else { throw TikTokError(message: a.msg ?? "") }
         guard let link = d.hdplay ?? d.play, let url = absolute(link) else {
             throw TikTokError(message: d.images != nil
-                ? String(localized: "Đây là bài đăng ảnh, không phải video.")
-                : String(localized: "Không tìm thấy video."))
+                ? String(localized: "Đây là bài đăng ảnh, không phải video.", bundle: .app)
+                : String(localized: "Không tìm thấy video.", bundle: .app))
         }
         let hd = d.hdplay != nil
         return TikTokVideo(
             id: d.id, title: d.title ?? "", author: d.author?.unique_id ?? d.author?.nickname ?? "",
-            video: url, cover: absolute(d.origin_cover ?? d.cover ?? ""), duration: d.duration ?? 0,
+            video: url, covers: [d.cover, d.origin_cover].compactMap { $0.flatMap(absolute) }, duration: d.duration ?? 0,
             size: (hd ? d.hd_size : d.size) ?? 0, hd: hd)
     }
 
@@ -127,7 +136,7 @@ final class TikTokModel {
             } catch {
                 phase = .found
                 if !error.isCancellation {
-                    self.error = String(localized: "Tải không thành công: \(error.localizedDescription)")
+                    self.error = String(localized: "Tải không thành công: \(error.localizedDescription)", bundle: .app)
                 }
             }
         }

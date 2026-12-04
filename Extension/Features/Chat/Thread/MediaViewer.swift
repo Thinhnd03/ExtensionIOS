@@ -39,7 +39,8 @@ struct MediaViewer: View {
                 }
             }
         }
-        .preferredColorScheme(.dark)
+        // dark only inside the viewer (preferredColorScheme would switch the whole app for a moment: a flash)
+        .environment(\.colorScheme, .dark)
         .sensoryFeedback(.success, trigger: saved)
         .sensoryFeedback(.error, trigger: failed)
     }
@@ -57,7 +58,12 @@ private struct ZoomableImage: View {
             if let data = item.localImage, item.url == nil, let image = UIImage(data: data) {
                 Image(uiImage: image).resizable().scaledToFit()
             } else {
-                RemoteImage(url: item.url, size: 2400, contentMode: .fit) { ProgressView().tint(.white) }
+                // the bubble's picture (in memory) at once, then the full size over it: no blank frame while zooming
+                RemoteImage(url: item.url, size: 2400, contentMode: .fit) {
+                    RemoteImage(url: item.url, size: MessageBubble.pictureSize, contentMode: .fit) {
+                        ProgressView().tint(.white)
+                    }
+                }
             }
         }
         .scaleEffect(scale)

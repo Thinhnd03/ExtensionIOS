@@ -26,6 +26,8 @@ struct Composer: View {
                         do { try await chat.setLocked(c, false) } catch { self.error = error.shownText }
                     }
                 }
+            } else if let c = model.conversation, c.isReadOnly {
+                notice("Chỉ trưởng nhóm và phó nhóm được gửi tin nhắn trong nhóm này.", symbol: "person.2.badge.key.fill")
             } else if model.replyClosed {
                 notice("Đã hết thời gian Facebook cho phép trả lời khách này. Khách nhắn lại thì trả lời được tiếp.")
             } else {
@@ -73,23 +75,24 @@ struct Composer: View {
                         .focused($focused)
                         .padding(.vertical, Space.m - Space.xxs) // one line: 44 pt with the body font
                         .frame(minHeight: Size.control)
-                    if canSend {
-                        Button(action: submit) {
-                            Image(systemName: "arrow.up")
-                                .font(.system(size: 15, weight: .bold))
-                                .foregroundStyle(.white)
-                                .frame(width: Size.inner, height: Size.inner)
-                                .contentShape(.circle)
-                        }
-                        .buttonStyle(.plain)
-                        .glassEffect(.regular.tint(.accentColor).interactive(), in: .circle)
-                        .padding(.bottom, sendInset)
-                        .transition(.scale.combined(with: .opacity))
-                        .accessibilityLabel(Text("Gửi"))
+                    // always there; faded and not tappable while there is nothing to send
+                    Button(action: submit) {
+                        Image(systemName: "arrow.up")
+                            .font(.system(size: 15, weight: .bold))
+                            .foregroundStyle(.white)
+                            .frame(width: Size.inner, height: Size.inner)
+                            .contentShape(.circle)
                     }
+                    .buttonStyle(.plain)
+                    .glassEffect(.regular.tint(canSend ? .accentColor : .gray).interactive(), in: .circle)
+                    .opacity(canSend ? 1 : 0.4)
+                    .scaleEffect(canSend ? 1 : 0.92)
+                    .disabled(!canSend)
+                    .padding(.bottom, sendInset)
+                    .accessibilityLabel(Text("Gửi"))
                 }
                 .padding(.leading, Space.l)
-                .padding(.trailing, canSend ? sendInset : Space.l)
+                .padding(.trailing, sendInset)
                 .glassEffect(.regular.interactive(), in: .rect(cornerRadius: Radius.control, style: .continuous))
                 .animation(.snappy(duration: 0.2), value: canSend)
             }
@@ -126,13 +129,15 @@ struct Composer: View {
     /// Who wrote the message being answered.
     private func replyName(_ m: Message) -> String {
         if let name = m.sender?.name { return name }
-        if m.isOut { return String(localized: "bạn") }
+        if m.isOut { return String(localized: "bạn", bundle: .app) }
         return model.conversation?.customer.name ?? ""
     }
 
-    private func notice(_ text: LocalizedStringKey, button: LocalizedStringKey? = nil, action: (() -> Void)? = nil) -> some View {
+    private func notice(
+        _ text: LocalizedStringKey, symbol: String = "lock.fill", button: LocalizedStringKey? = nil, action: (() -> Void)? = nil
+    ) -> some View {
         HStack(spacing: Space.s) {
-            Image(systemName: "lock.fill").foregroundStyle(.secondary)
+            Image(systemName: symbol).foregroundStyle(.secondary)
             Text(text).font(.footnote).foregroundStyle(.secondary)
             Spacer(minLength: 0)
             if let button, let action {

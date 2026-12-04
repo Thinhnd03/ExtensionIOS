@@ -8,7 +8,8 @@ actor ImagePipeline {
     static let shared = ImagePipeline()
 
     private let session: URLSession
-    private let memory = NSCache<NSString, UIImage>()
+    /// NSCache is thread-safe: `cached` reads it at once from the main thread (no await, no empty first frame).
+    private nonisolated(unsafe) let memory = NSCache<NSString, UIImage>()
     private var running: [String: Task<UIImage?, Never>] = [:]
 
     init() {
@@ -20,9 +21,17 @@ actor ImagePipeline {
         memory.totalCostLimit = 80 << 20
     }
 
+    private nonisolated static func key(_ url: URL, _ pixels: CGFloat) -> String { "\(url.absoluteString)#\(Int(pixels))" }
+
+    /// The picture if it is already in memory, right now.
+    nonisolated func cached(_ url: URL?, pixels: CGFloat) -> UIImage? {
+        guard let url else { return nil }
+        return memory.object(forKey: Self.key(url, pixels) as NSString)
+    }
+
     /// The picture at *url*, at most *pixels* on its longest side.
     func image(_ url: URL, pixels: CGFloat) async -> UIImage? {
-        let key = "\(url.absoluteString)#\(Int(pixels))"
+        let key = Self.key(url, pixels)
         if let hit = memory.object(forKey: key as NSString) { return hit }
         if let task = running[key] { return await task.value }
         // downloads and decodes run in parallel, off this actor
@@ -50,14 +59,16 @@ actor ImagePipeline {
             kCGImageSourceCreateThumbnailWithTransform: true,
             kCGImageSourceThumbnailMaxPixelSize: max(1, pixels),
         ]
-        guard let cg = CGImageSourceCreateThumbnailAtIndex(source, 0, thumb as CFDictionary) else { return nil }
-        return UIImage(cgImage: cg)
+        if let cg = CGImageSourceCreateThumbnailAtIndex(source, 0, thumb as CFDictionary) { return UIImage(cgImage: cg) }
+        return UIImage(data: data) // a format ImageIO cannot make a thumbnail of: as it is
     }
 }
 
 /// A picture from the network, filling its frame; *placeholder* until it arrives (or when it cannot).
 struct RemoteImage<Placeholder: View>: View {
     let url: URL?
+    /// Tried in order when *url* gives nothing (another size or format of the same picture).
+    var fallbacks: [URL] = []
     /// The longest side it is shown at, in points.
     var size: CGFloat = 400
     var contentMode: ContentMode = .fill
@@ -67,9 +78,11 @@ struct RemoteImage<Placeholder: View>: View {
     @State private var image: UIImage?
 
     var body: some View {
+        // already in memory: shown in this very frame (no placeholder flash when a screen opens)
+        let shown = image ?? ImagePipeline.shared.cached(url, pixels: size * scale)
         ZStack {
-            if let image {
-                Image(uiImage: image)
+            if let shown {
+                Image(uiImage: shown)
                     .resizable()
                     .aspectRatio(contentMode: contentMode)
                     .transition(.opacity)
@@ -78,11 +91,15 @@ struct RemoteImage<Placeholder: View>: View {
             }
         }
         .task(id: url) {
-            guard let url else {
-                image = nil
+            if image == nil, let hit = ImagePipeline.shared.cached(url, pixels: size * scale) {
+                image = hit
                 return
             }
-            let loaded = await ImagePipeline.shared.image(url, pixels: size * scale)
+            var loaded: UIImage?
+            for link in [url].compactMap({ $0 }) + fallbacks {
+                loaded = await ImagePipeline.shared.image(link, pixels: size * scale)
+                if loaded != nil || Task.isCancelled { break }
+            }
             withAnimation(.easeOut(duration: 0.15)) { image = loaded }
         }
     }

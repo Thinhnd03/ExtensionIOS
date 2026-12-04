@@ -71,6 +71,41 @@ TEXTS = {
     "Email": ("Email", "邮箱"),
     "Extension trên web": ("Extension on the Web", "网页版 Extension"),
     "Ghim": ("Pin", "置顶"),
+    "Giao diện": ("Appearance", "外观"),
+    "Menu": ("Menu", "菜单"),
+    "Chỉ trưởng nhóm và phó nhóm được gửi tin nhắn trong nhóm này.": (
+        "Only the group's owner and deputies can send messages in this group.", "此群组仅群主和副群主可以发送消息。"),
+    "Đoạn chat đã ẩn": ("Hidden Chats", "已隐藏的聊天"),
+    "Mở các đoạn chat đã ẩn": ("Open your hidden chats", "打开已隐藏的聊天"),
+    "Cần Face ID hoặc mật khẩu máy để mở": ("Needs Face ID or the passcode to open", "需要面容 ID 或设备密码才能打开"),
+    "Không còn đoạn chat nào bị ẩn": ("No Hidden Chats", "没有已隐藏的聊天"),
+    "Bỏ khỏi menu": ("Remove from Menu", "从菜单移除"),
+    "Thêm vào menu": ("Add to Menu", "添加到菜单"),
+    "Có thể thêm": ("More Items", "可添加"),
+    "Trên menu": ("On the Menu", "菜单中"),
+    "Luôn hiện": ("Always Shown", "始终显示"),
+    "Khôi phục mặc định": ("Reset to Default", "恢复默认"),
+    "Xem trước menu": ("Menu preview", "菜单预览"),
+    "Kéo để đổi thứ tự. Tối đa \\(MenuLayout.limit) mục; Cài đặt luôn hiện và nằm cuối.": (
+        "Kéo để đổi thứ tự. Tối đa %lld mục; Cài đặt luôn hiện và nằm cuối.",
+        "Drag to reorder. Up to %lld items; Settings is always shown, last.",
+        "拖动以调整顺序。最多 %lld 项；“设置”始终显示在最后。"),
+    "Menu đã đủ \\(MenuLayout.limit) mục: bỏ bớt một mục để thêm.": (
+        "Menu đã đủ %lld mục: bỏ bớt một mục để thêm.",
+        "The menu has %lld items: remove one to add another.",
+        "菜单已满 %lld 项：请先移除一项再添加。"),
+    "Ngôn ngữ": ("Language", "语言"),
+    "Quyền gửi thông báo và lưu vào Ảnh nằm trong Cài đặt của iPhone.": (
+        "Permissions for notifications and saving to Photos are in the iPhone's Settings.", "通知和存储到照片的权限在 iPhone 的设置中。"),
+    "Sáng": ("Light", "浅色"),
+    "Tối": ("Dark", "深色"),
+    "Theo hệ thống": ("Automatic", "跟随系统"),
+    "Theo hệ thống: tự đổi sáng / tối cùng iPhone.": (
+        "Automatic: switches between light and dark with the iPhone.", "跟随系统：随 iPhone 自动切换浅色或深色。"),
+    "Theo ngôn ngữ của iPhone": ("iPhone Language", "跟随 iPhone 语言"),
+    "Thông báo, ảnh": ("Notifications, Photos", "通知、照片"),
+    # a language's own name (never translated)
+    "Tiếng Việt": ("Tiếng Việt", "Tiếng Việt"),
     "Ghim lên đầu": ("Pin to Top", "置顶"),
     "Gói Chat": ("Chat Plan", "聊天套餐"),
     "Gói Chat gộp tin nhắn Facebook Page, Telegram và Zalo vào một hộp thư. Chuyển khoản, admin duyệt là dùng được.": (
@@ -319,6 +354,10 @@ TEXTS = {
 
 # the app's own wording of a few errors (the web's mention its own pages)
 APP_ERRORS = {
+    "GROUP_READ_ONLY": (
+        "Chỉ trưởng nhóm và phó nhóm được gửi tin nhắn trong nhóm này.",
+        "Only the group's owner and deputies can send messages in this group.",
+        "此群组仅群主和副群主可以发送消息。"),
     "REPLY_LOCKED": (
         "Hội thoại đang tạm chặn trả lời. Bấm Cho phép ở dưới để trả lời tiếp.",
         "Replies are blocked in this conversation. Tap Allow below to answer again.",
@@ -330,6 +369,7 @@ APP_ERRORS = {
 }
 
 INFO_PLIST = {
+    "NSFaceIDUsageDescription": ("Mở các đoạn chat đã ẩn.", "Opens your hidden chats.", "打开已隐藏的聊天。"),
     "NSPhotoLibraryAddUsageDescription": (
         "Lưu video đã tải và ảnh trong tin nhắn vào Ảnh.",
         "Saves downloaded videos and pictures from messages to Photos.",

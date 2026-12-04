@@ -12,10 +12,28 @@ S = N / 64  # the logo is drawn on a 64 x 64 grid (public/extension/logo.svg of 
 TOP = (0x1F, 0xA8, 0x1F)  # a lighter green at the top, the logo's green (#008000) lower down
 BOTTOM = (0x00, 0x75, 0x00)
 
-# axis-aligned white tiles: x, y, w, h on the 64 grid (slightly larger and centered for the icon)
-TILES = [(13, 14, 14, 14), (13, 35, 14, 14), (34, 35, 14, 14)]
-# the turned tile: a square of side 14 rotated 45 degrees around (43, 18) = a diamond
-DIAMOND = (43 * S, 18 * S, 14 / math.sqrt(2) * S)
+# The logo on its 64 grid: three square tiles of 14 with gaps of 7, and a fourth turned 45 degrees (a diamond)
+# lifted above the right column.
+LOGO_TILES = [(13, 14, 14, 14), (13, 35, 14, 14), (34, 35, 14, 14)]
+LOGO_DIAMOND = (43, 18, 14 / math.sqrt(2))  # center x, center y, half diagonal
+
+# Balanced for the icon: the whole drawing is centered on the canvas (the logo's own drawing sits up and to the right),
+# and scaled so its larger side is 5/8 of the icon, Apple's grid for the main shape: equal room on every side.
+_left = min([x for x, _, _, _ in LOGO_TILES] + [LOGO_DIAMOND[0] - LOGO_DIAMOND[2]])
+_right = max([x + w for x, _, w, _ in LOGO_TILES] + [LOGO_DIAMOND[0] + LOGO_DIAMOND[2]])
+_top = min([y for _, y, _, _ in LOGO_TILES] + [LOGO_DIAMOND[1] - LOGO_DIAMOND[2]])
+_bottom = max([y + h for _, y, _, h in LOGO_TILES] + [LOGO_DIAMOND[1] + LOGO_DIAMOND[2]])
+SCALE = 64 * 5 / 8 / max(_right - _left, _bottom - _top)
+CX, CY = (_left + _right) / 2, (_top + _bottom) / 2
+
+
+def place(x, y):
+    """A point of the logo grid -> the same point on the icon grid (centered, scaled)."""
+    return 32 + (x - CX) * SCALE, 32 + (y - CY) * SCALE
+
+
+TILES = [(*place(x, y), w * SCALE, h * SCALE) for x, y, w, h in LOGO_TILES]
+DIAMOND = (*(v * S for v in place(LOGO_DIAMOND[0], LOGO_DIAMOND[1])), LOGO_DIAMOND[2] * SCALE * S)
 
 
 def overlap(a0, a1, b0, b1):

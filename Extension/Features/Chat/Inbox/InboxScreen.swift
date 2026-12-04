@@ -7,12 +7,19 @@ struct InboxScreen: View {
     @State private var error: String?
     @State private var tagging: Conversation?
     @State private var readAll = 0
+    @State private var query = ""
 
     var body: some View {
         @Bindable var router = router
         NavigationStack(path: $router.chatPath) {
-            content
+            Group {
+                if query.trimmingCharacters(in: .whitespaces).isEmpty { content } else { SearchResults(text: query) }
+            }
                 .navigationTitle("Chat")
+                // the search field under the title, as in Messages / Telegram: shown at the top of the list,
+                // it slides away when scrolling and comes back when the list is pulled down (system Liquid Glass)
+                .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .automatic),
+                            prompt: Text("Tìm kiếm"))
                 .toolbar { toolbar }
                 .chatDestinations()
                 .refreshable { await chat.refresh() }
@@ -30,17 +37,17 @@ struct InboxScreen: View {
                 ProgressView()
             } else if let error = chat.error {
                 EmptyState(title: "Không tải được", symbol: "wifi.exclamationmark", text: error,
-                           action: ("Thử lại", { Task { await chat.refresh() } }))
+                           action: EmptyAction(title: "Thử lại", symbol: "arrow.clockwise") { Task { await chat.refresh() } })
             } else if chat.channels.isEmpty {
                 EmptyState(title: "Chưa kết nối kênh nào", symbol: "bubble.left.and.bubble.right",
-                           text: String(localized: "Kết nối Facebook Page, Telegram hoặc Zalo để nhận tin nhắn ở đây."),
-                           action: ("Kết nối kênh", { router.chatPath.append(.connections) }))
+                           text: String(localized: "Kết nối Facebook Page, Telegram hoặc Zalo để nhận tin nhắn ở đây.", bundle: .app),
+                           action: EmptyAction(title: "Kết nối kênh", symbol: "link.badge.plus") { router.chatPath.append(.connections) })
             } else if chat.filter.isNarrowed {
                 EmptyState(title: "Không có hội thoại phù hợp", symbol: "line.3.horizontal.decrease.circle",
-                           action: ("Bỏ lọc", { chat.filter = InboxFilter() }))
+                           action: EmptyAction(title: "Bỏ lọc", symbol: "xmark.circle") { chat.filter = InboxFilter() })
             } else {
                 EmptyState(title: "Chưa có tin nhắn", symbol: "tray",
-                           text: String(localized: "Tin nhắn mới của khách sẽ hiện ở đây."))
+                           text: String(localized: "Tin nhắn mới của khách sẽ hiện ở đây.", bundle: .app))
             }
         } else {
             list
@@ -55,10 +62,11 @@ struct InboxScreen: View {
                     .foregroundStyle(.secondary)
                     .listRowSeparator(.hidden)
             }
+            if !chat.hidden.isEmpty, !chat.filter.isNarrowed {
+                HiddenChatsRow()
+            }
             ForEach(chat.conversations) { c in
-                NavigationLink(value: ChatRoute.conversation(c.id)) {
-                    ConversationRow(conversation: c)
-                }
+                ConversationLink(conversation: c)
                 .swipeActions(edge: .leading, allowsFullSwipe: true) {
                     if c.unread > 0 {
                         Button { Task { await chat.markRead(c.id) } } label: {
@@ -88,7 +96,7 @@ struct InboxScreen: View {
                 }
             }
             if chat.loadingMore {
-                ProgressView().frame(maxWidth: .infinity).listRowSeparator(.hidden)
+                ProgressView().frame(maxWidth: .infinity).listRowSeparator(.hidden).padding(.vertical, Space.s)
             }
         }
         .listStyle(.plain)
@@ -110,7 +118,6 @@ struct InboxScreen: View {
                 Divider()
                 NavigationLink(value: ChatRoute.connections) { Label("Kết nối kênh", systemImage: "link") }
                 NavigationLink(value: ChatRoute.tags) { Label("Quản lý tag", systemImage: "tag") }
-                NavigationLink(value: ChatRoute.plan) { Label("Gói Chat", systemImage: "creditcard") }
             } label: {
                 Label("Thêm", systemImage: "ellipsis")
             }
@@ -135,7 +142,6 @@ struct FilterMenu: View {
                 Label("Tất cả", systemImage: "tray").tag(InboxFilter.Show.all)
                 Label("Chưa đọc", systemImage: "envelope.badge").tag(InboxFilter.Show.unread)
                 Label("Chờ trả lời", systemImage: "clock").tag(InboxFilter.Show.waiting)
-                Label("Đã ẩn", systemImage: "eye.slash").tag(InboxFilter.Show.hidden)
             }
             let shown = chat.channels.filter(\.isShown)
             if shown.count > 1 {
@@ -208,7 +214,26 @@ struct ConversationActions: View {
     }
 }
 
-/// One conversation in the list.
+/// A conversation of a list, opening it: no separator lines and no chevron (like Messenger), the same room above
+/// and below it (8 pt) and the screen's 16 pt gutter on both sides.
+struct ConversationLink: View {
+    let conversation: Conversation
+    @Environment(AppRouter.self) private var router
+
+    var body: some View {
+        Button {
+            router.chatPath.append(.conversation(conversation.id))
+        } label: {
+            ConversationRow(conversation: conversation)
+                .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .listRowInsets(EdgeInsets(top: Space.s, leading: Space.l, bottom: Space.s, trailing: Space.l))
+        .listRowSeparator(.hidden)
+    }
+}
+
+/// One conversation in the list: the picture centered on the text beside it.
 struct ConversationRow: View {
     let conversation: Conversation
     @Environment(ChatStore.self) private var chat
@@ -216,10 +241,13 @@ struct ConversationRow: View {
     var body: some View {
         let c = conversation
         let unread = c.unread > 0
-        HStack(alignment: .top, spacing: Space.m) {
-            Avatar(name: c.customer.name, url: c.customer.pictureUrl, size: 52)
-                .overlay(alignment: .bottomTrailing) {
-                    if let p = chat.channel(c.channelId)?.provider { ProviderMark(provider: p).offset(x: Space.xxs, y: Space.xxs) }
+        HStack(alignment: .center, spacing: Space.m) {
+            Avatar(name: c.customer.name, url: c.customer.pictureUrl, size: 56)
+                // the platform on the picture's top left corner, ringed with the background so it stands off it
+                .overlay(alignment: .topLeading) {
+                    if let p = chat.channel(c.channelId)?.provider {
+                        ProviderMark(provider: p, size: 24).offset(x: -Space.xxs, y: -Space.xxs)
+                    }
                 }
             VStack(alignment: .leading, spacing: Space.xxs) {
                 HStack(alignment: .firstTextBaseline, spacing: Space.xs) {
@@ -260,7 +288,6 @@ struct ConversationRow: View {
                 }
             }
         }
-        .padding(.vertical, Space.xs)
         .accessibilityElement(children: .combine)
     }
 
@@ -285,6 +312,7 @@ extension View {
             case .connections: ConnectionsScreen()
             case .tags: TagsScreen()
             case .plan: PlanScreen()
+            case .hidden: HiddenChatsScreen()
             }
         }
     }

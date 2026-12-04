@@ -84,7 +84,7 @@ struct TikTokTests {
         #expect(v.hd)
         #expect(v.size == 2000)
         #expect(v.video.absoluteString == "https://cdn.example.test/hd.mp4")
-        #expect(v.cover?.absoluteString == "https://www.tikwm.com/video/cover/7300.webp")
+        #expect(v.covers.first?.absoluteString == "https://www.tikwm.com/video/cover/7300.webp")
         #expect(TikTokModel.fileName(v) == "Một video hay quá-7300.mp4")
     }
 

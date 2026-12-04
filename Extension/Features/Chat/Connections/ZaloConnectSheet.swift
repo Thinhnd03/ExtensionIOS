@@ -104,6 +104,7 @@ struct ZaloConnectSheet: View {
             .padding(.horizontal, Space.l)
             .padding(.vertical, Space.xl)
         }
+        .scrollBounceBehavior(.basedOnSize)
     }
 
     @ViewBuilder private var stateLine: some View {

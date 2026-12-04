@@ -7,8 +7,8 @@ struct LockedView: View {
     var body: some View {
         EmptyState(
             title: "Chưa đăng ký gói Chat", symbol: "bubble.left.and.exclamationmark.bubble.right",
-            text: String(localized: "Gói Chat gộp tin nhắn Facebook Page, Telegram và Zalo vào một hộp thư. Chuyển khoản, admin duyệt là dùng được."),
-            action: ("Xem gói Chat", { router.chatPath.append(.plan) }))
+            text: String(localized: "Gói Chat gộp tin nhắn Facebook Page, Telegram và Zalo vào một hộp thư. Chuyển khoản, admin duyệt là dùng được.", bundle: .app),
+            action: EmptyAction(title: "Xem gói Chat", symbol: "creditcard") { router.chatPath.append(.plan) })
     }
 }
 

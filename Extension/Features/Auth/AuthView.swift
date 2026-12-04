@@ -63,6 +63,7 @@ struct AuthView: View {
                 .frame(maxWidth: .infinity)
             }
             .scrollDismissesKeyboard(.interactively)
+            .scrollBounceBehavior(.basedOnSize)
             .background(Color(.systemGroupedBackground))
             .sensoryFeedback(.error, trigger: error) { _, new in new != nil }
             .sensoryFeedback(.success, trigger: done)

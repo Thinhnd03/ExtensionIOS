@@ -2,6 +2,8 @@ import SwiftUI
 
 /// Paste a TikTok link, see the video, download it (progress), save to Photos or share (Files, AirDrop...).
 struct TikTokScreen: View {
+    /// On the menu by itself (Cài đặt → Menu): a large title and the tab bar stays.
+    var asTab = false
     @State private var model = TikTokModel()
     @State private var savedFeedback = 0
     @FocusState private var focused: Bool
@@ -27,10 +29,12 @@ struct TikTokScreen: View {
             .frame(maxWidth: .infinity)
         }
         .scrollDismissesKeyboard(.interactively)
+        .scrollBounceBehavior(.basedOnSize) // no pulling when everything fits on the screen
         .background(Color(.systemGroupedBackground))
+        .animation(.bouncy(duration: 0.35), value: model.link.isEmpty)
         .navigationTitle("Tải video TikTok")
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar(.hidden, for: .tabBar)
+        .navigationBarTitleDisplayMode(asTab ? .large : .inline)
+        .toolbar(asTab ? .visible : .hidden, for: .tabBar)
         .animation(.smooth, value: model.phase)
         .sensoryFeedback(.success, trigger: savedFeedback)
         .sensoryFeedback(.selection, trigger: model.video?.id)
@@ -61,6 +65,7 @@ struct TikTokScreen: View {
                 .glassEffect(.regular.interactive(), in: .capsule)
 
                 if model.link.isEmpty {
+                    // empty field: the button pastes (the system's paste button: no "Allow Paste" question)
                     PasteButton(payloadType: String.self) { strings in
                         guard let text = strings.first else { return }
                         Task { @MainActor in
@@ -70,7 +75,9 @@ struct TikTokScreen: View {
                     }
                     .labelStyle(.iconOnly)
                     .buttonBorderShape(.circle)
+                    .controlSize(.large)
                     .tint(.accentColor)
+                    .transition(.scale(scale: 0.6).combined(with: .opacity))
                 } else {
                     Button {
                         focused = false
@@ -84,6 +91,7 @@ struct TikTokScreen: View {
                     }
                     .buttonStyle(.plain)
                     .glassEffect(.regular.tint(.accentColor).interactive(), in: .circle)
+                    .transition(.scale(scale: 0.6).combined(with: .opacity))
                     .accessibilityLabel(Text("Tìm video"))
                 }
             }
@@ -105,12 +113,10 @@ struct TikTokScreen: View {
 
     private func card(_ v: TikTokVideo) -> some View {
         VStack(alignment: .leading, spacing: Space.m) {
-            RemoteImage(url: v.cover, size: 520) {
-                Rectangle().fill(Color(.tertiarySystemFill))
-                    .overlay { Image(systemName: "play.rectangle").font(.largeTitle).foregroundStyle(.secondary) }
+            RemoteImage(url: v.covers.first, fallbacks: Array(v.covers.dropFirst()), size: TikTokModel.coverPixels / 3) {
+                Rectangle().fill(Color(.tertiarySystemFill)).overlay { ProgressView() }
             }
             .aspectRatio(9 / 16, contentMode: .fit)
-            .frame(maxWidth: 280)
             .clipShape(.rect(cornerRadius: Radius.inner(Radius.card, padding: Space.l), style: .continuous))
             .overlay(alignment: .bottomLeading) {
                 HStack(spacing: Space.xs) {
@@ -124,6 +130,8 @@ struct TikTokScreen: View {
                 .glassEffect(.regular, in: .capsule)
                 .padding(Space.s)
             }
+            // 4/10 of the screen's height: the whole card (cover, name, text, button) fits without scrolling
+            .containerRelativeFrame(.vertical) { height, _ in height * 0.4 }
             .frame(maxWidth: .infinity)
 
             if !v.author.isEmpty {
@@ -162,7 +170,7 @@ struct TikTokScreen: View {
                                 model.markSaved()
                                 savedFeedback += 1
                             } else {
-                                model.error = String(localized: "Không lưu được vào Ảnh. Hãy cho phép ứng dụng thêm ảnh trong Cài đặt.")
+                                model.error = String(localized: "Không lưu được vào Ảnh. Hãy cho phép ứng dụng thêm ảnh trong Cài đặt.", bundle: .app)
                             }
                         }
                     } label: {

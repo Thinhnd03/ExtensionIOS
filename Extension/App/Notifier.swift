@@ -39,12 +39,12 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
     static func preview(of m: Message) -> String {
         if !m.text.isEmpty { return m.text }
         switch m.attachments.first?.type {
-        case "image": return String(localized: "Ảnh")
-        case "video": return String(localized: "Video")
-        case "audio": return String(localized: "Tin nhắn thoại")
-        case "sticker": return String(localized: "Nhãn dán")
+        case "image": return String(localized: "Ảnh", bundle: .app)
+        case "video": return String(localized: "Video", bundle: .app)
+        case "audio": return String(localized: "Tin nhắn thoại", bundle: .app)
+        case "sticker": return String(localized: "Nhãn dán", bundle: .app)
         case nil: return ""
-        default: return String(localized: "Tệp đính kèm")
+        default: return String(localized: "Tệp đính kèm", bundle: .app)
         }
     }
 

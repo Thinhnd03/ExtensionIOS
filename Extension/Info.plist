@@ -41,6 +41,8 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Mở các đoạn chat đã ẩn.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Lưu video đã tải và ảnh trong tin nhắn vào Ảnh.</string>
 	<key>UIApplicationSceneManifest</key>

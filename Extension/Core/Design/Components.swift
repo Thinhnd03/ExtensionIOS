@@ -10,6 +10,20 @@ extension Color {
             green: Double((value >> 8) & 0xFF) / 255,
             blue: Double(value & 0xFF) / 255)
     }
+
+    /// White or black, whichever reads better on "#RRGGBB" (the higher WCAG contrast).
+    static func readable(onHex hex: String) -> Color {
+        let digits = hex.trimmingCharacters(in: CharacterSet(charactersIn: "#"))
+        let value = UInt64(digits, radix: 16) ?? 0x8E8E93
+        func linear(_ c: UInt64) -> Double {
+            let v = Double(c & 0xFF) / 255
+            return v <= 0.03928 ? v / 12.92 : pow((v + 0.055) / 1.055, 2.4)
+        }
+        let luminance = 0.2126 * linear(value >> 16) + 0.7152 * linear(value >> 8) + 0.0722 * linear(value)
+        let onWhite = 1.05 / (luminance + 0.05)
+        let onBlack = (luminance + 0.05) / 0.05
+        return onBlack > onWhite ? .black : .white
+    }
 }
 
 /// A person's picture, or their initials on a color of their own while there is none.
@@ -49,7 +63,7 @@ struct ProviderMark: View {
             .fill(color)
             .frame(width: size, height: size)
             .overlay { symbol.foregroundStyle(.white) }
-            .overlay { Circle().strokeBorder(Color(.systemBackground), lineWidth: size > 20 ? 0 : 1.5) }
+            .overlay { Circle().strokeBorder(Color(.systemBackground), lineWidth: size > 28 ? 0 : 2) } // on a picture: a ring
             .accessibilityLabel(provider.title)
     }
 
@@ -70,7 +84,7 @@ struct ProviderMark: View {
     }
 }
 
-/// A tag as a small colored capsule.
+/// A tag as a small capsule filled with its color, its name in white or black (whichever reads better).
 struct TagChip: View {
     let tag: Tag
 
@@ -80,8 +94,8 @@ struct TagChip: View {
             .lineLimit(1)
             .padding(.horizontal, Space.s)
             .padding(.vertical, Space.xxs)
-            .foregroundStyle(Color(hex: tag.color))
-            .background(Color(hex: tag.color).opacity(0.15), in: .capsule)
+            .foregroundStyle(Color.readable(onHex: tag.color))
+            .background(Color(hex: tag.color), in: .capsule)
     }
 }
 
@@ -90,7 +104,7 @@ enum When {
     static func short(_ date: Date, now: Date = .now) -> String {
         let cal = Calendar.current
         if cal.isDateInToday(date) { return date.formatted(date: .omitted, time: .shortened) }
-        if cal.isDateInYesterday(date) { return String(localized: "Hôm qua") }
+        if cal.isDateInYesterday(date) { return String(localized: "Hôm qua", bundle: .app) }
         if let days = cal.dateComponents([.day], from: date, to: now).day, days < 7 {
             return date.formatted(.dateTime.weekday(.wide))
         }
@@ -100,30 +114,57 @@ enum When {
     /// The line above a day's first message ("Hôm nay", "Thứ Hai, 1 thg 12"...).
     static func day(_ date: Date) -> String {
         let cal = Calendar.current
-        if cal.isDateInToday(date) { return String(localized: "Hôm nay") }
-        if cal.isDateInYesterday(date) { return String(localized: "Hôm qua") }
+        if cal.isDateInToday(date) { return String(localized: "Hôm nay", bundle: .app) }
+        if cal.isDateInYesterday(date) { return String(localized: "Hôm qua", bundle: .app) }
         return date.formatted(.dateTime.weekday(.wide).day().month(.abbreviated))
     }
 }
 
-/// A full-screen message (empty list, error, locked) in the system's own style.
+/// The button of an empty screen: its text, its symbol, what it does.
+struct EmptyAction {
+    let title: LocalizedStringKey
+    let symbol: String
+    let run: () -> Void
+}
+
+/// A full-screen message (empty list, error, locked): a large symbol, the title, the text, then the button, each
+/// with room around it (24 pt between the blocks, 8 pt between title and text).
 struct EmptyState: View {
     let title: LocalizedStringKey
     let symbol: String
     var text: String?
-    var action: (title: LocalizedStringKey, run: () -> Void)?
+    var action: EmptyAction?
 
     var body: some View {
-        ContentUnavailableView {
-            Label(title, systemImage: symbol)
-        } description: {
-            if let text { Text(text) }
-        } actions: {
+        VStack(spacing: Space.xl) {
+            Image(systemName: symbol)
+                .font(.system(size: 64, weight: .light))
+                .symbolRenderingMode(.hierarchical)
+                .foregroundStyle(.secondary)
+                .accessibilityHidden(true)
+            VStack(spacing: Space.s) {
+                Text(title)
+                    .font(.title2.bold())
+                if let text {
+                    Text(text)
+                        .font(.body)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .multilineTextAlignment(.center)
             if let action {
-                Button(action.title, action: action.run)
-                    .buttonStyle(.glassProminent)
+                Button(action: action.run) {
+                    Label(action.title, systemImage: action.symbol)
+                        .font(.body.weight(.semibold))
+                        .padding(.horizontal, Space.s)
+                }
+                .buttonStyle(.glassProminent)
+                .controlSize(.large)
             }
         }
+        .padding(.horizontal, Space.xl)
+        .frame(maxWidth: 420)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 

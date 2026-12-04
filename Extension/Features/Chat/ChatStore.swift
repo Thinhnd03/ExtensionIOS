@@ -63,6 +63,11 @@ final class ChatStore {
     /// A message of a customer arrived (the app posts an alert when it should).
     var onIncoming: ((Conversation, Message) -> Void)?
 
+    /// The newest hidden conversations ("Đoạn chat đã ẩn" at the top of the inbox; opened with Face ID).
+    private(set) var hidden: [Conversation] = []
+    /// More hidden conversations than those read.
+    private(set) var hiddenMore = false
+
     private var listeners: [UUID: (ChatEvent) -> Void] = [:]
     private var started = false
 
@@ -72,6 +77,7 @@ final class ChatStore {
            let saved = try? JSON.decoder().decode(InboxFilter.self, from: data) {
             filter = saved
         }
+        if filter.show == .hidden { filter.show = .all } // hidden ones are behind Face ID now, not a filter
     }
 
     var unreadTotal: Int { conversations.reduce(0) { $0 + ($1.isMuted ? 0 : $1.unread) } }
@@ -117,6 +123,8 @@ final class ChatStore {
         tags = []
         conversations = []
         next = nil
+        hidden = []
+        hiddenMore = false
         locked = false
         error = nil
         updatedAt = nil
@@ -126,7 +134,19 @@ final class ChatStore {
         async let c: Void = loadChannels()
         async let t: Void = loadTags()
         async let l: Void = loadConversations()
-        _ = await (c, t, l)
+        async let h: Void = loadHidden()
+        _ = await (c, t, l, h)
+    }
+
+    /// The first page of hidden conversations (their names for the row, how many).
+    func loadHidden() async {
+        struct Answer: Decodable { var conversations: [Conversation]; var next: String? }
+        var query = InboxFilter()
+        query.show = .hidden
+        if let a: Answer = try? await api.send("GET", "chat/conversations", query: query.query()) {
+            hidden = a.conversations
+            hiddenMore = a.next != nil
+        }
     }
 
     /// Chat was paid meanwhile: try again.
@@ -172,6 +192,7 @@ final class ChatStore {
     func removeChannel(_ id: String) {
         channels.removeAll { $0.id == id }
         conversations.removeAll { $0.channelId == id }
+        hidden.removeAll { $0.channelId == id }
         filter.channels.remove(id)
         Cache.write(channels, "channels")
     }
@@ -283,7 +304,9 @@ final class ChatStore {
             if m.direction == "in", !c.isMuted, c.id != openConversationId { onIncoming?(c, m) }
         case .messageChanged: break
         case .conversation(let c): place(c)
-        case .conversationDeleted(let id): conversations.removeAll { $0.id == id }
+        case .conversationDeleted(let id):
+            conversations.removeAll { $0.id == id }
+            hidden.removeAll { $0.id == id }
         case .channel(let ch): upsert(ch)
         case .channelDeleted(let id): removeChannel(id)
         case .tags(let list): setTags(list)
@@ -295,6 +318,7 @@ final class ChatStore {
     /// A conversation as the server now has it: replaced in the list, placed by its time (pinned ones first), or
     /// left out when the filter would not list it.
     func place(_ c: Conversation, moved: Bool = false) {
+        placeHidden(c)
         let index = conversations.firstIndex { $0.id == c.id }
         guard fits(c) else {
             if let index { conversations.remove(at: index) }
@@ -312,6 +336,14 @@ final class ChatStore {
         // past the last loaded one: it belongs to a page not read yet
         if at == conversations.endIndex, next != nil, index == nil { return }
         conversations.insert(c, at: at)
+    }
+
+    /// Keeps the hidden list in step: in it (newest first) while hidden, out of it once shown again.
+    private func placeHidden(_ c: Conversation) {
+        hidden.removeAll { $0.id == c.id }
+        guard c.isHidden else { return }
+        let at = hidden.firstIndex { $0.lastMessageAt < c.lastMessageAt } ?? hidden.endIndex
+        hidden.insert(c, at: at)
     }
 
     private func fits(_ c: Conversation) -> Bool {

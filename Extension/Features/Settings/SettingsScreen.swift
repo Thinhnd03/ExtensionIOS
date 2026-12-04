@@ -43,14 +43,29 @@ struct SettingsScreen: View {
                 }
 
                 Section {
+                    NavigationLink {
+                        AppearanceScreen()
+                    } label: {
+                        HStack {
+                            SettingRow(symbol: "paintbrush.fill", color: .indigo, title: "Giao diện")
+                            Spacer()
+                            Text(verbatim: AppLanguage(rawValue: AppLanguage.current.resolved)?.nativeName ?? "")
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    NavigationLink {
+                        MenuSettingsScreen()
+                    } label: {
+                        SettingRow(symbol: "dock.rectangle", color: .blue, title: "Menu")
+                    }
                     Button {
                         if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                     } label: {
-                        SettingRow(symbol: "globe", color: .indigo, title: "Ngôn ngữ, thông báo, ảnh")
+                        SettingRow(symbol: "bell.badge.fill", color: .red, title: "Thông báo, ảnh")
                     }
                     .tint(.primary)
                 } footer: {
-                    Text("Ngôn ngữ của app (Tiếng Việt, English, 中文) và quyền thông báo nằm trong Cài đặt của iPhone.")
+                    Text("Quyền gửi thông báo và lưu vào Ảnh nằm trong Cài đặt của iPhone.")
                 }
 
                 Section {

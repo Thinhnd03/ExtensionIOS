@@ -1,12 +1,11 @@
 import Foundation
 import Observation
 
-/// The app's tabs.
-enum AppTab: Hashable { case chat, tools, settings, search }
-
 /// Screens pushed in the Chat tab.
 enum ChatRoute: Hashable {
     case conversation(String)
+    /// The hidden conversations (after Face ID / the passcode).
+    case hidden
     case connections
     case tags
     case plan
@@ -15,11 +14,13 @@ enum ChatRoute: Hashable {
 /// Where the app is: the tab, and what is open in the Chat tab (an alert opens its conversation).
 @Observable
 final class AppRouter {
-    var tab: AppTab = .chat
+    var tab: MenuItem = MenuLayout.current.items.first ?? .settings
     var chatPath: [ChatRoute] = []
+    /// Chat is not on the menu: an alert opens it over the app instead.
+    var chatSheet = false
 
     func open(conversation id: String) {
-        tab = .chat
+        if MenuLayout.current.shows(.chat) { tab = .chat } else { chatSheet = true }
         if case .conversation(id)? = chatPath.last { return }
         chatPath = [.conversation(id)]
     }
@@ -68,7 +69,7 @@ final class AppModel {
     func signedOut() {
         chat.reset()
         router.chatPath = []
-        router.tab = .chat
+        router.tab = MenuLayout.current.items.first ?? .settings
         notifier.setBadge(0)
     }
 }

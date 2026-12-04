@@ -25,6 +25,7 @@ struct TagsScreen: View {
                         Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
                     }
                 }
+                .tint(.primary)
                 .swipeActions {
                     Button(role: .destructive) { delete(t) } label: { Label("Xoá", systemImage: "trash") }
                 }
@@ -92,7 +93,7 @@ struct TagEditor: View {
                     HStack {
                         Text("Xem trước")
                         Spacer()
-                        TagChip(tag: Tag(id: "", name: name.isEmpty ? String(localized: "Tag") : name, color: color))
+                        TagChip(tag: Tag(id: "", name: name.isEmpty ? String(localized: "Tag", bundle: .app) : name, color: color))
                     }
                 }
             }

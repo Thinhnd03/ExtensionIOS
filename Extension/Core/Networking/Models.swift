@@ -84,12 +84,15 @@ nonisolated struct Conversation: Codable, Sendable, Identifiable, Hashable {
     var kind: String?
     /// A search found this message text (the part around what was searched).
     var match: String?
+    /// A Zalo group where only its owner and deputies may send (and this account is neither): no composer.
+    var readOnly: Bool?
 
     var isPinned: Bool { pinnedAt != nil }
     var isHidden: Bool { hiddenAt != nil }
     var isMuted: Bool { mutedAt != nil }
     var isLocked: Bool { lockedAt != nil }
     var isGroup: Bool { kind == "group" }
+    var isReadOnly: Bool { readOnly ?? false }
     var waiting: Bool { lastDirection == "in" }
 }
 

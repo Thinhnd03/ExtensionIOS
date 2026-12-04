@@ -277,6 +277,29 @@
         }
       }
     },
+    "Bỏ khỏi menu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove from Menu"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bỏ khỏi menu"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从菜单移除"
+          }
+        }
+      }
+    },
     "Bỏ lọc": {
       "extractionState": "manual",
       "localizations": {
@@ -783,6 +806,29 @@
         }
       }
     },
+    "Chỉ trưởng nhóm và phó nhóm được gửi tin nhắn trong nhóm này.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only the group's owner and deputies can send messages in this group."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chỉ trưởng nhóm và phó nhóm được gửi tin nhắn trong nhóm này."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此群组仅群主和副群主可以发送消息。"
+          }
+        }
+      }
+    },
     "Chọn gói": {
       "extractionState": "manual",
       "localizations": {
@@ -921,6 +967,52 @@
         }
       }
     },
+    "Có thể thêm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More Items"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Có thể thêm"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可添加"
+          }
+        }
+      }
+    },
+    "Cần Face ID hoặc mật khẩu máy để mở": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Needs Face ID or the passcode to open"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cần Face ID hoặc mật khẩu máy để mở"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要面容 ID 或设备密码才能打开"
+          }
+        }
+      }
+    },
     "Dán link video TikTok": {
       "extractionState": "manual",
       "localizations": {
@@ -1032,6 +1124,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "置顶"
+          }
+        }
+      }
+    },
+    "Giao diện": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appearance"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giao diện"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外观"
           }
         }
       }
@@ -1427,6 +1542,52 @@
         }
       }
     },
+    "Khôi phục mặc định": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset to Default"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khôi phục mặc định"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复默认"
+          }
+        }
+      }
+    },
+    "Không còn đoạn chat nào bị ẩn": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Hidden Chats"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không còn đoạn chat nào bị ẩn"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有已隐藏的聊天"
+          }
+        }
+      }
+    },
     "Không có hội thoại phù hợp": {
       "extractionState": "manual",
       "localizations": {
@@ -1584,6 +1745,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "无法加载"
+          }
+        }
+      }
+    },
+    "Kéo để đổi thứ tự. Tối đa %lld mục; Cài đặt luôn hiện và nằm cuối.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag to reorder. Up to %lld items; Settings is always shown, last."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kéo để đổi thứ tự. Tối đa %lld mục; Cài đặt luôn hiện và nằm cuối."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拖动以调整顺序。最多 %lld 项；“设置”始终显示在最后。"
           }
         }
       }
@@ -1818,6 +2002,29 @@
         }
       }
     },
+    "Luôn hiện": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Always Shown"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luôn hiện"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "始终显示"
+          }
+        }
+      }
+    },
     "Lưu tên": {
       "extractionState": "manual",
       "localizations": {
@@ -1906,6 +2113,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "筛选"
+          }
+        }
+      }
+    },
+    "Menu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menu"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menu"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "菜单"
+          }
+        }
+      }
+    },
+    "Menu đã đủ %lld mục: bỏ bớt một mục để thêm.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The menu has %lld items: remove one to add another."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menu đã đủ %lld mục: bỏ bớt một mục để thêm."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "菜单已满 %lld 项：请先移除一项再添加。"
           }
         }
       }
@@ -2255,6 +2508,29 @@
         }
       }
     },
+    "Mở các đoạn chat đã ẩn": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open your hidden chats"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở các đoạn chat đã ẩn"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开已隐藏的聊天"
+          }
+        }
+      }
+    },
     "Mở lại kết nối": {
       "extractionState": "manual",
       "localizations": {
@@ -2324,48 +2600,25 @@
         }
       }
     },
-    "Ngôn ngữ của app (Tiếng Việt, English, 中文) và quyền thông báo nằm trong Cài đặt của iPhone.": {
+    "Ngôn ngữ": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The app's language (Tiếng Việt, English, 中文) and its notification permission are in the iPhone's Settings."
+            "value": "Language"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ngôn ngữ của app (Tiếng Việt, English, 中文) và quyền thông báo nằm trong Cài đặt của iPhone."
+            "value": "Ngôn ngữ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "应用语言（Tiếng Việt、English、中文）和通知权限在 iPhone 的设置中。"
-          }
-        }
-      }
-    },
-    "Ngôn ngữ, thông báo, ảnh": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Language, Notifications, Photos"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ngôn ngữ, thông báo, ảnh"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "语言、通知、照片"
+            "value": "语言"
           }
         }
       }
@@ -2623,6 +2876,29 @@
         }
       }
     },
+    "Quyền gửi thông báo và lưu vào Ảnh nằm trong Cài đặt của iPhone.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permissions for notifications and saving to Photos are in the iPhone's Settings."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quyền gửi thông báo và lưu vào Ảnh nằm trong Cài đặt của iPhone."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通知和存储到照片的权限在 iPhone 的设置中。"
+          }
+        }
+      }
+    },
     "Quản lý tag": {
       "extractionState": "manual",
       "localizations": {
@@ -2688,6 +2964,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "拷贝备注"
+          }
+        }
+      }
+    },
+    "Sáng": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sáng"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "浅色"
           }
         }
       }
@@ -2830,6 +3129,75 @@
         }
       }
     },
+    "Theo hệ thống": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Theo hệ thống"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "跟随系统"
+          }
+        }
+      }
+    },
+    "Theo hệ thống: tự đổi sáng / tối cùng iPhone.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic: switches between light and dark with the iPhone."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Theo hệ thống: tự đổi sáng / tối cùng iPhone."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "跟随系统：随 iPhone 自动切换浅色或深色。"
+          }
+        }
+      }
+    },
+    "Theo ngôn ngữ của iPhone": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone Language"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Theo ngôn ngữ của iPhone"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "跟随 iPhone 语言"
+          }
+        }
+      }
+    },
     "Thêm": {
       "extractionState": "manual",
       "localizations": {
@@ -2895,6 +3263,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "添加标签"
+          }
+        }
+      }
+    },
+    "Thêm vào menu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add to Menu"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thêm vào menu"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加到菜单"
+          }
+        }
+      }
+    },
+    "Thông báo, ảnh": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications, Photos"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thông báo, ảnh"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通知、照片"
           }
         }
       }
@@ -3106,6 +3520,29 @@
         }
       }
     },
+    "Tiếng Việt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiếng Việt"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiếng Việt"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiếng Việt"
+          }
+        }
+      }
+    },
     "Tiếp": {
       "extractionState": "manual",
       "localizations": {
@@ -3194,6 +3631,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "在 TikTok 中点击 分享 → 复制链接。"
+          }
+        }
+      }
+    },
+    "Trên menu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On the Menu"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trên menu"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "菜单中"
           }
         }
       }
@@ -3401,29 +3861,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "显示名称"
-          }
-        }
-      }
-    },
-    "Tên khách, nội dung tin nhắn": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Customer name, message text"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tên khách, nội dung tin nhắn"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "客户名称、消息内容"
           }
         }
       }
@@ -3819,6 +4256,29 @@
         }
       }
     },
+    "Tối": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dark"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tối"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "深色"
+          }
+        }
+      }
+    },
     "Video": {
       "extractionState": "manual",
       "localizations": {
@@ -3953,6 +4413,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "预览"
+          }
+        }
+      }
+    },
+    "Xem trước menu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menu preview"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xem trước menu"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "菜单预览"
           }
         }
       }
@@ -4436,6 +4919,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "出现问题，请几分钟后再试。"
+          }
+        }
+      }
+    },
+    "error.GROUP_READ_ONLY": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only the group's owner and deputies can send messages in this group."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chỉ trưởng nhóm và phó nhóm được gửi tin nhắn trong nhóm này."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此群组仅群主和副群主可以发送消息。"
           }
         }
       }
@@ -5567,6 +6073,29 @@
         }
       }
     },
+    "Đoạn chat đã ẩn": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hidden Chats"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đoạn chat đã ẩn"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已隐藏的聊天"
+          }
+        }
+      }
+    },
     "Đánh dấu đã đọc tất cả": {
       "extractionState": "manual",
       "localizations": {
@@ -5862,29 +6391,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "已读取 %2$lld 个会话的 %1$lld 条消息。"
-          }
-        }
-      }
-    },
-    "Đã ẩn": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hidden"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Đã ẩn"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已隐藏"
           }
         }
       }

@@ -87,9 +87,9 @@ struct ConnectionsScreen: View {
                     "POST", "chat/facebook/finish", json: ["code": code, "state": state])
                 await chat.loadChannels()
                 done += 1
-                var lines = [String(localized: "Đã kết nối \(r.connected) Page.")]
-                if r.taken > 0 { lines.append(String(localized: "\(r.taken) Page đang được kết nối với tài khoản Extension khác.")) }
-                if r.over > 0 { lines.append(String(localized: "\(r.over) Page vượt quá giới hạn \(r.max) kênh của gói.")) }
+                var lines = [String(localized: "Đã kết nối \(r.connected) Page.", bundle: .app)]
+                if r.taken > 0 { lines.append(String(localized: "\(r.taken) Page đang được kết nối với tài khoản Extension khác.", bundle: .app)) }
+                if r.over > 0 { lines.append(String(localized: "\(r.over) Page vượt quá giới hạn \(r.max) kênh của gói.", bundle: .app)) }
                 info = lines.joined(separator: "\n")
             } catch let e as ASWebAuthenticationSessionError where e.code == .canceledLogin {
                 // closed by the person

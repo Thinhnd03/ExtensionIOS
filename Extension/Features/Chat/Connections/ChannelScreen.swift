@@ -123,7 +123,7 @@ struct ChannelScreen: View {
                 chat.upsert(r.channel)
                 await chat.loadConversations()
                 done += 1
-                info = String(localized: "Đã đọc \(r.messages) tin nhắn của \(r.conversations) hội thoại.")
+                info = String(localized: "Đã đọc \(r.messages) tin nhắn của \(r.conversations) hội thoại.", bundle: .app)
             } catch {
                 self.error = error.shownText
             }
@@ -179,7 +179,7 @@ struct ChannelScreen: View {
         var ids = Set(chat.channels.filter(\.isShown).map(\.id))
         if on { ids.insert(ch.id) } else { ids.remove(ch.id) }
         guard !ids.isEmpty else {
-            error = String(localized: "Hộp thư cần hiện ít nhất một kênh.")
+            error = String(localized: "Hộp thư cần hiện ít nhất một kênh.", bundle: .app)
             return
         }
         Task {

@@ -105,7 +105,7 @@ private struct ThreadContent: View {
                             first: first,
                             last: last,
                             seen: m.id == seenId,
-                            canQuote: model.provider.canQuote,
+                            canQuote: model.provider.canQuote && !(model.conversation?.isReadOnly ?? false),
                             media: media,
                             viewing: $viewing,
                             onReply: { model.replyTo = m },

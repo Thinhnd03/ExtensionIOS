@@ -1,0 +1,45 @@
+import SwiftUI
+
+/// The small tools that come with the app (more will be added here, like on the web's /extension page).
+struct ToolsScreen: View {
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    NavigationLink {
+                        TikTokScreen()
+                    } label: {
+                        ToolRow(symbol: "arrow.down.to.line", color: .pink, title: "Tải video TikTok",
+                                text: "Video gốc không logo, lưu vào Ảnh hoặc Tệp.")
+                    }
+                } footer: {
+                    Text("Các tiện ích mới sẽ được thêm vào đây.")
+                }
+            }
+            .navigationTitle("Tiện ích")
+        }
+    }
+}
+
+/// A tool in the list, with its icon tile like Settings.
+struct ToolRow: View {
+    let symbol: String
+    let color: Color
+    let title: LocalizedStringKey
+    let text: LocalizedStringKey
+
+    var body: some View {
+        HStack(spacing: Space.m) {
+            Image(systemName: symbol)
+                .font(.system(size: 17, weight: .semibold))
+                .foregroundStyle(.white)
+                .frame(width: 34, height: 34)
+                .background(color.gradient, in: .rect(cornerRadius: Radius.tile(34), style: .continuous))
+            VStack(alignment: .leading, spacing: Space.xxs) {
+                Text(title).font(.body.weight(.semibold))
+                Text(text).font(.footnote).foregroundStyle(.secondary)
+            }
+        }
+        .padding(.vertical, Space.xs)
+    }
+}

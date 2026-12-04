@@ -1,0 +1,54 @@
+import CoreGraphics
+
+/// The app's spacing scale (a 4 pt grid): every padding, stack spacing and margin uses one of these, never a number
+/// of its own, so screens line up and breathe the same way.
+///
+/// - `l` (16) is the screen gutter and the padding of a card, like the system's lists.
+/// - `xl` (24) separates blocks of a screen; `s` / `m` separate items inside a block.
+enum Space {
+    /// 2: lines of one item (name and text of a row), bubbles of one run.
+    static let xxs: CGFloat = 2
+    /// 4: an icon and its text, tags in a row.
+    static let xs: CGFloat = 4
+    /// 8: items of a group (buttons of a bar, lines of a card).
+    static let s: CGFloat = 8
+    /// 12: a picture and the text beside it, controls of a form.
+    static let m: CGFloat = 12
+    /// 16: the screen gutter, the inside of cards and floating bars.
+    static let l: CGFloat = 16
+    /// 24: between blocks of a screen.
+    static let xl: CGFloat = 24
+    /// 32: around a screen's hero (sign-in header).
+    static let xxl: CGFloat = 32
+}
+
+/// Heights of controls (Apple's minimum touch target is 44 pt).
+enum Size {
+    /// Buttons, the composer, floating bars.
+    static let control: CGFloat = 44
+    /// Text fields of forms and the link field.
+    static let field: CGFloat = 48
+    /// The send button inside the composer: concentric with it (44 - 2 x 6).
+    static let inner: CGFloat = 32
+    /// The picture beside group messages.
+    static let groupAvatar: CGFloat = 28
+    /// The color dot of a tag.
+    static let dot: CGFloat = 12
+}
+
+/// Corner radii. Nested shapes are concentric: inner radius = outer radius - the padding between them.
+enum Radius {
+    /// Panels and cards (grouped content, the sign-in form, the TikTok card).
+    static let card: CGFloat = 28
+    /// A 44 pt control is a capsule.
+    static let control: CGFloat = Size.control / 2
+    /// Message bubbles and the pictures in them; `joined` is the corner between two bubbles of a run.
+    static let bubble: CGFloat = 20
+    static let joined: CGFloat = 6
+
+    /// A shape inside another, *padding* in from its edge.
+    static func inner(_ outer: CGFloat, padding: CGFloat) -> CGFloat { max(outer - padding, Space.xs) }
+
+    /// An icon tile (Settings-style): the system's app icon proportion.
+    static func tile(_ size: CGFloat) -> CGFloat { (size * 0.225).rounded() }
+}

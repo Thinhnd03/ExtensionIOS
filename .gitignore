@@ -1,0 +1,14 @@
+# made by XcodeGen from project.yml
+*.xcodeproj/
+*.xcworkspace/
+# build output
+build/
+dist/
+DerivedData/
+Payload/
+*.ipa
+*.xcresult
+.DS_Store
+xcuserdata/
+__pycache__/
+.env

@@ -1,0 +1,81 @@
+# Builds the app on GitHub's Mac (Xcode 27, Apple Silicon): runs the tests on the simulator, then makes an UNSIGNED
+# IPA (arm64) to install with SideStore or another sideloading app, which signs it with the person's own Apple ID.
+# Runs when a tag v<version> is pushed, or by hand (Actions → Build IPA → Run workflow). macOS minutes count 10 x on
+# a private repo: it does not run on every push.
+name: Build IPA
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 40
+    env:
+      XCODE: /Applications/Xcode_27.2.app
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Xcode
+        run: |
+          ls /Applications | grep Xcode
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+          swift --version
+
+      - name: Project (XcodeGen)
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Version
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then VERSION="${GITHUB_REF#refs/tags/v}"; else VERSION="0.0.${GITHUB_RUN_NUMBER}"; fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "Version $VERSION ($GITHUB_RUN_NUMBER)"
+
+      - name: Tests (simulator)
+        run: |
+          set -o pipefail
+          # the first available iPhone simulator of this image (the names change with each Xcode)
+          UDID=$(xcrun simctl list devices available | grep -m1 -E '^[[:space:]]+iPhone' | grep -oE '[0-9A-F-]{36}')
+          echo "Simulator $UDID"
+          xcodebuild test \
+            -project Extension.xcodeproj -scheme Extension \
+            -destination "id=$UDID" \
+            -derivedDataPath build/test \
+            CODE_SIGNING_ALLOWED=NO | xcbeautify
+
+      - name: Build (iphoneos, arm64, unsigned)
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project Extension.xcodeproj -scheme Extension -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath build/device \
+            ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
+            MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" | xcbeautify
+
+      - name: IPA
+        run: |
+          APP=build/device/Build/Products/Release-iphoneos/Extension.app
+          test -d "$APP"
+          lipo -info "$APP/Extension"
+          mkdir -p dist/Payload
+          cp -R "$APP" dist/Payload/
+          cd dist && zip -qry "Extension-$VERSION-unsigned.ipa" Payload && rm -rf Payload
+          ls -lh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Extension-${{ env.VERSION }}-unsigned-ipa
+          path: dist/*.ipa
+          retention-days: 30
+          if-no-files-found: error

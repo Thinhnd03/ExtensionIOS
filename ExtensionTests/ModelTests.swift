@@ -1,0 +1,104 @@
+import Foundation
+import Testing
+@testable import Extension
+
+/// The app reads the API's answers as the server writes them (D:\Tool\ExtensionApi\src\chat\service.ts).
+struct ModelTests {
+    @Test func conversationPageDecodes() throws {
+        let json = """
+        {"conversations":[{"id":"c1","channelId":"ch1","externalId":"psid","customer":{"name":"Khách Một","pictureUrl":null},
+        "tagIds":["t1"],"unread":2,"lastMessageAt":"2026-12-05T01:02:03.456Z","lastText":"Còn hàng không?",
+        "lastDirection":"in","replyUntil":"2026-12-06T01:02:03.456Z","readAt":null,"pinnedAt":null,"kind":"group"}],
+        "next":"2026-12-05T01:02:03.456Z_0123456789abcdef01234567"}
+        """
+        struct Page: Decodable { var conversations: [Conversation]; var next: String? }
+        let page = try JSON.decoder().decode(Page.self, from: Data(json.utf8))
+        let c = try #require(page.conversations.first)
+        #expect(c.customer.name == "Khách Một")
+        #expect(c.unread == 2)
+        #expect(c.waiting)
+        #expect(c.isGroup)
+        #expect(!c.isPinned)
+        #expect(c.lastMessageAt == JSON.parseDate("2026-12-05T01:02:03.456Z"))
+        #expect(page.next != nil)
+    }
+
+    @Test func messageWithAttachmentsAndReply() throws {
+        let json = """
+        {"id":"m1","conversationId":"c1","direction":"out","text":"","attachments":[{"type":"image","url":"/api/v1/chat/tg/m/m1/0?e=1&s=x"}],
+        "sentAt":"2026-12-05T01:02:03.000Z","clientId":"abc","reaction":"❤️","replyTo":{"id":"m0","direction":"in","text":"Hi"}}
+        """
+        let m = try JSON.decoder().decode(Message.self, from: Data(json.utf8))
+        #expect(m.isOut)
+        #expect(m.pending == nil)
+        #expect(m.replyTo?.id == "m0")
+        #expect(AppConfig.url(m.attachments.first?.url)?.absoluteString == "https://thinhnd.id.vn/api/v1/chat/tg/m/m1/0?e=1&s=x")
+        #expect(Notifier.preview(of: m).isEmpty == false)
+    }
+
+    @Test func eventsDecode() throws {
+        let decoder = JSON.decoder()
+        let deleted = try decoder.decode(ChatEvent.self, from: Data(#"{"type":"conversation-deleted","id":"c9"}"#.utf8))
+        guard case .conversationDeleted("c9") = deleted else { Issue.record("wrong event \(deleted)"); return }
+        let unknown = try decoder.decode(ChatEvent.self, from: Data(#"{"type":"something-new"}"#.utf8))
+        guard case .reload = unknown else { Issue.record("an unknown event should reload"); return }
+    }
+
+    @Test func userPlan() throws {
+        let json = #"{"id":"u1","email":"khach@example.test","displayName":"Khách","createdAt":"2026-01-01T00:00:00.000Z","admin":false,"chatUntil":"2020-01-01T00:00:00.000Z"}"#
+        let u = try JSON.decoder().decode(User.self, from: Data(json.utf8))
+        #expect(!u.hasChat) // ended
+        var admin = u
+        admin.admin = true
+        #expect(admin.hasChat)
+    }
+
+    @Test func filterQuery() {
+        var f = InboxFilter()
+        #expect(f.query().isEmpty)
+        #expect(!f.isNarrowed)
+        f.show = .unread
+        f.channels = ["b", "a"]
+        f.tag = "t1"
+        let q = Dictionary(uniqueKeysWithValues: f.query(search: " cam on ").map { ($0.name, $0.value ?? "") })
+        #expect(q == ["channel": "a,b", "tag": "t1", "unread": "1", "q": "cam on"])
+    }
+}
+
+struct TikTokTests {
+    @Test func linkInSharedText() {
+        #expect(TikTokModel.linkOf("Xem video này https://vt.tiktok.com/ZSabc123/ nhé") == "https://vt.tiktok.com/ZSabc123/")
+        #expect(TikTokModel.isTikTok("https://www.tiktok.com/@a/video/1"))
+        #expect(TikTokModel.isTikTok("vt.tiktok.com/x"))
+        #expect(!TikTokModel.isTikTok("https://www.facebook.com/watch?v=1"))
+        #expect(!TikTokModel.isTikTok("https://nottiktok.com/x"))
+    }
+
+    @Test func answerOfTikwm() throws {
+        let json = """
+        {"code":0,"msg":"success","data":{"id":"7300","title":"Một video: hay/quá","author":{"unique_id":"shop"},
+        "play":"/video/media/play/7300.mp4","hdplay":"https://cdn.example.test/hd.mp4","cover":"/video/cover/7300.webp",
+        "duration":15,"size":1000,"hd_size":2000}}
+        """
+        let v = try TikTokModel.parse(Data(json.utf8))
+        #expect(v.hd)
+        #expect(v.size == 2000)
+        #expect(v.video.absoluteString == "https://cdn.example.test/hd.mp4")
+        #expect(v.cover?.absoluteString == "https://www.tikwm.com/video/cover/7300.webp")
+        #expect(TikTokModel.fileName(v) == "Một video hay quá-7300.mp4")
+    }
+
+    @Test func photoPostIsNotAVideo() {
+        let json = #"{"code":0,"data":{"id":"1","images":["a.jpg"]}}"#
+        #expect(throws: TikTokError.self) { try TikTokModel.parse(Data(json.utf8)) }
+    }
+}
+
+struct ZaloTests {
+    @Test func qrFromDataURL() {
+        // a 1 x 1 PNG
+        let png = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+        #expect(ZaloConnectSheet.image(fromDataURL: "data:image/png;base64,\(png)") != nil)
+        #expect(ZaloConnectSheet.image(fromDataURL: "not a data url") == nil)
+    }
+}

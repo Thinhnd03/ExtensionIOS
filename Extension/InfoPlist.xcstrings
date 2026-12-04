@@ -1,0 +1,29 @@
+{
+  "sourceLanguage": "vi",
+  "strings": {
+    "NSPhotoLibraryAddUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saves downloaded videos and pictures from messages to Photos."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lưu video đã tải và ảnh trong tin nhắn vào Ảnh."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将下载的视频和消息中的图片存储到照片。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

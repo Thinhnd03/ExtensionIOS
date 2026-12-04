@@ -106,7 +106,8 @@ struct MainTabs: View {
         switch item {
         case .chat: InboxScreen()
         case .tools: ToolsScreen()
-        case .tiktok: NavigationStack { TikTokScreen(asTab: true) }
+        case .tiktok: NavigationStack { DownloadScreen(platform: .tiktok, asTab: true) }
+        case .facebook: NavigationStack { DownloadScreen(platform: .facebook, asTab: true) }
         case .settings: SettingsScreen()
         }
     }

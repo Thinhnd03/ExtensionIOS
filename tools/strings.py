@@ -73,6 +73,17 @@ TEXTS = {
     "Ghim": ("Pin", "置顶"),
     "Giao diện": ("Appearance", "外观"),
     "Menu": ("Menu", "菜单"),
+    "Tải video Facebook": ("Facebook Video Download", "下载 Facebook 视频"),
+    "Dán link video Facebook": ("Paste a Facebook video link", "粘贴 Facebook 视频链接"),
+    "Video, reel công khai từ link chia sẻ, lưu vào Ảnh hoặc Tệp.": (
+        "Public videos and reels from a shared link, saved to Photos or Files.", "通过分享链接下载公开视频和短视频，存到照片或文件。"),
+    "Trong Facebook, bấm Chia sẻ → Sao chép liên kết của video hoặc reel (video công khai).": (
+        "In Facebook, tap Share → Copy link on a video or reel (public videos).", "在 Facebook 中，点击视频或短视频的 分享 → 复制链接（公开视频）。"),
+    "Đây không phải link Facebook. Hãy dán link video Facebook (Chia sẻ → Sao chép liên kết).": (
+        "This is not a Facebook link. Paste a Facebook video link (Share → Copy link).", "这不是 Facebook 链接。请粘贴 Facebook 视频链接（分享 → 复制链接）。"),
+    "Không tìm thấy video. Video phải để chế độ công khai (không cần đăng nhập Facebook mới xem được).": (
+        "No video found. The video must be public (viewable without signing in to Facebook).", "未找到视频。视频必须是公开的（无需登录 Facebook 即可观看）。"),
+    "Link không hợp lệ.": ("The link is not valid.", "链接无效。"),
     "Chỉ trưởng nhóm và phó nhóm được gửi tin nhắn trong nhóm này.": (
         "Only the group's owner and deputies can send messages in this group.", "此群组仅群主和副群主可以发送消息。"),
     "Đoạn chat đã ẩn": ("Hidden Chats", "已隐藏的聊天"),

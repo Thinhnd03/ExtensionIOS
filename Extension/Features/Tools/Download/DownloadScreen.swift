@@ -1,10 +1,19 @@
+import AVFoundation
 import SwiftUI
 
-/// Paste a TikTok link, see the video, download it (progress), save to Photos or share (Files, AirDrop...).
-struct TikTokScreen: View {
+/// Paste a TikTok or Facebook link, see the video, download it (progress), save to Photos or share (Files,
+/// AirDrop...).
+struct DownloadScreen: View {
+    let platform: VideoPlatform
     /// On the menu by itself (Cài đặt → Menu): a large title and the tab bar stays.
     var asTab = false
-    @State private var model = TikTokModel()
+    @State private var model: DownloadModel
+
+    init(platform: VideoPlatform = .tiktok, asTab: Bool = false) {
+        self.platform = platform
+        self.asTab = asTab
+        _model = State(initialValue: DownloadModel(platform: platform))
+    }
     @State private var savedFeedback = 0
     @FocusState private var focused: Bool
 
@@ -32,7 +41,7 @@ struct TikTokScreen: View {
         .scrollBounceBehavior(.basedOnSize) // no pulling when everything fits on the screen
         .background(Color(.systemGroupedBackground))
         .animation(.bouncy(duration: 0.35), value: model.link.isEmpty)
-        .navigationTitle("Tải video TikTok")
+        .navigationTitle(platform == .tiktok ? LocalizedStringKey("Tải video TikTok") : LocalizedStringKey("Tải video Facebook"))
         .navigationBarTitleDisplayMode(asTab ? .large : .inline)
         .toolbar(asTab ? .visible : .hidden, for: .tabBar)
         .animation(.smooth, value: model.phase)
@@ -45,7 +54,8 @@ struct TikTokScreen: View {
             HStack(spacing: Space.s) {
                 HStack {
                     Image(systemName: "link").foregroundStyle(.secondary)
-                    TextField("Dán link video TikTok", text: $model.link)
+                    TextField(platform == .tiktok ? LocalizedStringKey("Dán link video TikTok") : LocalizedStringKey("Dán link video Facebook"),
+                              text: $model.link)
                         .keyboardType(.URL)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
@@ -69,7 +79,7 @@ struct TikTokScreen: View {
                     PasteButton(payloadType: String.self) { strings in
                         guard let text = strings.first else { return }
                         Task { @MainActor in
-                            model.link = TikTokModel.linkOf(text)
+                            model.link = DownloadModel.linkOf(text)
                             await model.find()
                         }
                     }
@@ -100,7 +110,11 @@ struct TikTokScreen: View {
 
     private var howTo: some View {
         VStack(alignment: .leading, spacing: Space.m) {
-            Label("Trong TikTok, bấm Chia sẻ → Sao chép liên kết.", systemImage: "1.circle.fill")
+            if platform == .tiktok {
+                Label("Trong TikTok, bấm Chia sẻ → Sao chép liên kết.", systemImage: "1.circle.fill")
+            } else {
+                Label("Trong Facebook, bấm Chia sẻ → Sao chép liên kết của video hoặc reel (video công khai).", systemImage: "1.circle.fill")
+            }
             Label("Quay lại đây, bấm nút Dán.", systemImage: "2.circle.fill")
             Label("Bấm Tải video rồi Lưu vào Ảnh.", systemImage: "3.circle.fill")
         }
@@ -111,12 +125,18 @@ struct TikTokScreen: View {
         .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: Radius.card, style: .continuous))
     }
 
-    private func card(_ v: TikTokVideo) -> some View {
+    private func card(_ v: FoundVideo) -> some View {
         VStack(alignment: .leading, spacing: Space.m) {
-            RemoteImage(url: v.covers.first, fallbacks: Array(v.covers.dropFirst()), size: TikTokModel.coverPixels / 3) {
-                Rectangle().fill(Color(.tertiarySystemFill)).overlay { ProgressView() }
+            Group {
+                if v.covers.isEmpty {
+                    VideoFrame(url: v.video) // Facebook gives no cover: a frame of the video itself
+                } else {
+                    RemoteImage(url: v.covers.first, fallbacks: Array(v.covers.dropFirst()), size: DownloadModel.coverPixels / 3) {
+                        Rectangle().fill(Color(.tertiarySystemFill)).overlay { ProgressView() }
+                    }
+                }
             }
-            .aspectRatio(9 / 16, contentMode: .fit)
+            .aspectRatio(v.aspect, contentMode: .fit)
             .clipShape(.rect(cornerRadius: Radius.inner(Radius.card, padding: Space.l), style: .continuous))
             .overlay(alignment: .bottomLeading) {
                 HStack(spacing: Space.xs) {
@@ -148,7 +168,7 @@ struct TikTokScreen: View {
         .transition(.opacity.combined(with: .scale(scale: 0.97)))
     }
 
-    @ViewBuilder private func actions(_ v: TikTokVideo) -> some View {
+    @ViewBuilder private func actions(_ v: FoundVideo) -> some View {
         switch model.phase {
         case .downloading(let part):
             VStack(alignment: .leading, spacing: Space.s) {
@@ -202,5 +222,29 @@ struct TikTokScreen: View {
         let got = model.received.formatted(.byteCount(style: .file))
         guard model.expected > 0 else { return got }
         return "\(got) / \(model.expected.formatted(.byteCount(style: .file)))"
+    }
+}
+
+/// A frame of a video at its first second, made on the phone (AVFoundation reads only the start of the file).
+private struct VideoFrame: View {
+    let url: URL
+    @State private var image: UIImage?
+
+    var body: some View {
+        ZStack {
+            if let image {
+                Image(uiImage: image).resizable().scaledToFill().transition(.opacity)
+            } else {
+                Rectangle().fill(Color(.tertiarySystemFill)).overlay { ProgressView() }
+            }
+        }
+        .task(id: url) {
+            let generator = AVAssetImageGenerator(asset: AVURLAsset(url: url))
+            generator.appliesPreferredTrackTransform = true
+            generator.maximumSize = CGSize(width: DownloadModel.coverPixels, height: DownloadModel.coverPixels)
+            if let frame = try? await generator.image(at: CMTime(seconds: 1, preferredTimescale: 600)).image {
+                withAnimation(.easeOut(duration: 0.2)) { image = UIImage(cgImage: frame) }
+            }
+        }
     }
 }

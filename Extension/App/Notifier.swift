@@ -43,6 +43,7 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
         case "video": return String(localized: "Video", bundle: .app)
         case "audio": return String(localized: "Tin nhắn thoại", bundle: .app)
         case "sticker": return String(localized: "Nhãn dán", bundle: .app)
+        case "animation": return "GIF"
         case nil: return ""
         default: return String(localized: "Tệp đính kèm", bundle: .app)
         }

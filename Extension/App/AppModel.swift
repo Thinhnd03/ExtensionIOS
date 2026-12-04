@@ -38,6 +38,7 @@ final class AppModel {
     let notifier = Notifier()
 
     private init() {
+        AppAudio.ambient() // silent GIFs in chats never stop another app's music
         api = APIClient()
         auth = AuthStore(api: api)
         chat = ChatStore(api: api)

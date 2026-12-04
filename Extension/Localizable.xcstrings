@@ -1013,6 +1013,29 @@
         }
       }
     },
+    "Dán link video Facebook": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste a Facebook video link"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dán link video Facebook"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "粘贴 Facebook 视频链接"
+          }
+        }
+      }
+    },
     "Dán link video TikTok": {
       "extractionState": "manual",
       "localizations": {
@@ -1703,6 +1726,29 @@
         }
       }
     },
+    "Không tìm thấy video. Video phải để chế độ công khai (không cần đăng nhập Facebook mới xem được).": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No video found. The video must be public (viewable without signing in to Facebook)."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không tìm thấy video. Video phải để chế độ công khai (không cần đăng nhập Facebook mới xem được)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未找到视频。视频必须是公开的（无需登录 Facebook 即可观看）。"
+          }
+        }
+      }
+    },
     "Không tìm được": {
       "extractionState": "manual",
       "localizations": {
@@ -1975,6 +2021,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "连接时间"
+          }
+        }
+      }
+    },
+    "Link không hợp lệ.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The link is not valid."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link không hợp lệ."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "链接无效。"
           }
         }
       }
@@ -3612,6 +3681,29 @@
         }
       }
     },
+    "Trong Facebook, bấm Chia sẻ → Sao chép liên kết của video hoặc reel (video công khai).": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Facebook, tap Share → Copy link on a video or reel (public videos)."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trong Facebook, bấm Chia sẻ → Sao chép liên kết của video hoặc reel (video công khai)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Facebook 中，点击视频或短视频的 分享 → 复制链接（公开视频）。"
+          }
+        }
+      }
+    },
     "Trong TikTok, bấm Chia sẻ → Sao chép liên kết.": {
       "extractionState": "manual",
       "localizations": {
@@ -4141,6 +4233,29 @@
         }
       }
     },
+    "Tải video Facebook": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facebook Video Download"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tải video Facebook"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下载 Facebook 视频"
+          }
+        }
+      }
+    },
     "Tải video TikTok": {
       "extractionState": "manual",
       "localizations": {
@@ -4321,6 +4436,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "无水印原视频，可存到照片或文件。"
+          }
+        }
+      }
+    },
+    "Video, reel công khai từ link chia sẻ, lưu vào Ảnh hoặc Tệp.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Public videos and reels from a shared link, saved to Photos or Files."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video, reel công khai từ link chia sẻ, lưu vào Ảnh hoặc Tệp."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通过分享链接下载公开视频和短视频，存到照片或文件。"
           }
         }
       }
@@ -6115,6 +6253,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "全部标为已读"
+          }
+        }
+      }
+    },
+    "Đây không phải link Facebook. Hãy dán link video Facebook (Chia sẻ → Sao chép liên kết).": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is not a Facebook link. Paste a Facebook video link (Share → Copy link)."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đây không phải link Facebook. Hãy dán link video Facebook (Chia sẻ → Sao chép liên kết)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这不是 Facebook 链接。请粘贴 Facebook 视频链接（分享 → 复制链接）。"
           }
         }
       }

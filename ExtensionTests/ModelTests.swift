@@ -67,11 +67,11 @@ struct ModelTests {
 
 struct TikTokTests {
     @Test func linkInSharedText() {
-        #expect(TikTokModel.linkOf("Xem video này https://vt.tiktok.com/ZSabc123/ nhé") == "https://vt.tiktok.com/ZSabc123/")
-        #expect(TikTokModel.isTikTok("https://www.tiktok.com/@a/video/1"))
-        #expect(TikTokModel.isTikTok("vt.tiktok.com/x"))
-        #expect(!TikTokModel.isTikTok("https://www.facebook.com/watch?v=1"))
-        #expect(!TikTokModel.isTikTok("https://nottiktok.com/x"))
+        #expect(DownloadModel.linkOf("Xem video này https://vt.tiktok.com/ZSabc123/ nhé") == "https://vt.tiktok.com/ZSabc123/")
+        #expect(DownloadModel.isTikTok("https://www.tiktok.com/@a/video/1"))
+        #expect(DownloadModel.isTikTok("vt.tiktok.com/x"))
+        #expect(!DownloadModel.isTikTok("https://www.facebook.com/watch?v=1"))
+        #expect(!DownloadModel.isTikTok("https://nottiktok.com/x"))
     }
 
     @Test func answerOfTikwm() throws {
@@ -80,17 +80,50 @@ struct TikTokTests {
         "play":"/video/media/play/7300.mp4","hdplay":"https://cdn.example.test/hd.mp4","cover":"/video/cover/7300.webp",
         "duration":15,"size":1000,"hd_size":2000}}
         """
-        let v = try TikTokModel.parse(Data(json.utf8))
+        let v = try DownloadModel.parse(Data(json.utf8))
         #expect(v.hd)
         #expect(v.size == 2000)
         #expect(v.video.absoluteString == "https://cdn.example.test/hd.mp4")
         #expect(v.covers.first?.absoluteString == "https://www.tikwm.com/video/cover/7300.webp")
-        #expect(TikTokModel.fileName(v) == "Một video hay quá-7300.mp4")
+        #expect(DownloadModel.fileName(v) == "Một video hay quá-7300.mp4")
     }
 
     @Test func photoPostIsNotAVideo() {
         let json = #"{"code":0,"data":{"id":"1","images":["a.jpg"]}}"#
-        #expect(throws: TikTokError.self) { try TikTokModel.parse(Data(json.utf8)) }
+        #expect(throws: DownloadError.self) { try DownloadModel.parse(Data(json.utf8)) }
+    }
+}
+
+struct FacebookTests {
+    @Test func linksOfFacebook() {
+        #expect(VideoPlatform.facebook.accepts("https://www.facebook.com/reel/123"))
+        #expect(VideoPlatform.facebook.accepts("https://fb.watch/abcd/"))
+        #expect(VideoPlatform.facebook.accepts("m.facebook.com/watch/?v=1"))
+        #expect(!VideoPlatform.facebook.accepts("https://www.tiktok.com/@a/video/1"))
+        #expect(!VideoPlatform.tiktok.accepts("https://www.facebook.com/reel/123"))
+    }
+
+    @Test func videoOfAPage() throws {
+        let html = #"""
+        <meta property="og:title" content="2,8M lượt xem &#xb7; 1,3K cảm xúc | Video thử &amp; mẫu | Shop Mẫu" />
+        "video_id":"123","browser_native_hd_url":null,"browser_native_sd_url":"https:\/\/video.example.test\/v.mp4?a=1\u00262",
+        "playable_duration_in_ms":15000,"id":"123","is_live":false,"width":720,"height":1280
+        """#
+        let v = try FacebookVideo.parse(html, pageURL: URL(string: "https://www.facebook.com/reel/123")!)
+        #expect(v.id == "123")
+        #expect(v.video.absoluteString == "https://video.example.test/v.mp4?a=1&2")
+        #expect(!v.hd)
+        #expect(v.title == "Video thử & mẫu")
+        #expect(v.author == "Shop Mẫu")
+        #expect(v.duration == 15)
+        #expect(abs(v.aspect - 720.0 / 1280.0) < 0.001)
+        #expect(v.covers.isEmpty)
+    }
+
+    @Test func privateVideoHasNoLinks() {
+        #expect(throws: DownloadError.self) {
+            try FacebookVideo.parse("<html>Đăng nhập Facebook</html>", pageURL: URL(string: "https://www.facebook.com/x")!)
+        }
     }
 }
 

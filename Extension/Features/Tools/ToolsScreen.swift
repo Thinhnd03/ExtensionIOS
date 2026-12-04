@@ -7,10 +7,16 @@ struct ToolsScreen: View {
             List {
                 Section {
                     NavigationLink {
-                        TikTokScreen()
+                        DownloadScreen(platform: .tiktok)
                     } label: {
                         ToolRow(symbol: "arrow.down.to.line", color: .pink, title: "Tải video TikTok",
                                 text: "Video gốc không logo, lưu vào Ảnh hoặc Tệp.")
+                    }
+                    NavigationLink {
+                        DownloadScreen(platform: .facebook)
+                    } label: {
+                        ToolRow(symbol: "arrow.down.circle", color: .blue, title: "Tải video Facebook",
+                                text: "Video, reel công khai từ link chia sẻ, lưu vào Ảnh hoặc Tệp.")
                     }
                 } footer: {
                     Text("Các tiện ích mới sẽ được thêm vào đây.")

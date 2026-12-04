@@ -6,6 +6,7 @@ nonisolated enum MenuItem: String, CaseIterable, Identifiable, Hashable, Sendabl
     case chat
     case tools
     case tiktok
+    case facebook
     case settings
 
     var id: String { rawValue }
@@ -15,6 +16,7 @@ nonisolated enum MenuItem: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .chat: "bubble.left.and.bubble.right.fill"
         case .tools: "square.grid.2x2.fill"
         case .tiktok: "arrow.down.to.line"
+        case .facebook: "arrow.down.circle"
         case .settings: "gearshape.fill"
         }
     }
@@ -25,12 +27,13 @@ nonisolated enum MenuItem: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .chat: .green
         case .tools: .blue
         case .tiktok: .pink
+        case .facebook: .blue
         case .settings: .gray
         }
     }
 
     /// A tool of the Tiện ích list (it can also be put on the menu by itself).
-    var isTool: Bool { self == .tiktok }
+    var isTool: Bool { self == .tiktok || self == .facebook }
 }
 
 extension MenuItem {
@@ -39,6 +42,7 @@ extension MenuItem {
         case .chat: "Chat"
         case .tools: "Tiện ích"
         case .tiktok: "TikTok"
+        case .facebook: "Facebook"
         case .settings: "Cài đặt"
         }
     }

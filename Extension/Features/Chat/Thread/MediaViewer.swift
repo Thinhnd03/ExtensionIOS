@@ -101,11 +101,15 @@ private struct Player: View {
     var body: some View {
         VideoPlayer(player: player)
             .onAppear {
+                AppAudio.playback() // its sound plays (a silent switch too), other apps pause
                 guard player == nil, let url else { return }
                 let p = AVPlayer(url: url)
                 player = p
                 p.play()
             }
-            .onDisappear { player?.pause() }
+            .onDisappear {
+                player?.pause()
+                AppAudio.ambient()
+            }
     }
 }

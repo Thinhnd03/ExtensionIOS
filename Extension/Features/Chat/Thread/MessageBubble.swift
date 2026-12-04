@@ -73,10 +73,14 @@ struct MessageBubble: View {
 
     @ViewBuilder private var content: some View {
         let pictures = message.attachments.filter { $0.type == "image" || $0.type == "sticker" }
-        let others = message.attachments.filter { $0.type != "image" && $0.type != "sticker" }
+        let gifs = message.attachments.filter { $0.type == "animation" }
+        let others = message.attachments.filter { !["image", "sticker", "animation"].contains($0.type) }
         VStack(alignment: out ? .trailing : .leading, spacing: Space.xs) {
             ForEach(Array(pictures.enumerated()), id: \.offset) { i, a in
                 picture(a, index: i)
+            }
+            ForEach(Array(gifs.enumerated()), id: \.offset) { _, a in
+                gif(a)
             }
             if !message.text.isEmpty || !others.isEmpty || message.replyTo != nil {
                 VStack(alignment: .leading, spacing: Space.s) {
@@ -135,6 +139,16 @@ struct MessageBubble: View {
             source.clipShape(.rect(cornerRadius: Radius.bubble, style: .continuous))
         }
         .accessibilityLabel(Text(sticker ? "Nhãn dán" : "Ảnh"))
+    }
+
+    /// A GIF (a short silent video): plays by itself in a loop, no bubble, no controls, like a sticker.
+    @ViewBuilder private func gif(_ a: Attachment) -> some View {
+        if let url = AppConfig.url(a.url) {
+            LoopingVideo(url: url)
+                .frame(width: 200, height: 200)
+                .clipShape(.rect(cornerRadius: Radius.bubble, style: .continuous))
+                .accessibilityLabel(Text(verbatim: "GIF"))
+        }
     }
 
     @ViewBuilder private func attachment(_ a: Attachment) -> some View {

@@ -1,35 +1,56 @@
 import Foundation
 import Observation
 
-/// A TikTok video as tikwm.com gives it.
-nonisolated struct TikTokVideo: Sendable, Equatable {
+/// Where a video comes from: each has its own tool (Tiện ích, and on the menu by itself).
+nonisolated enum VideoPlatform: String, Sendable {
+    case tiktok, facebook
+
+    /// The link is one of this platform's.
+    func accepts(_ link: String) -> Bool {
+        guard let host = URL(string: link.hasPrefix("http") ? link : "https://\(link)")?.host()?.lowercased() else { return false }
+        let domains = self == .tiktok ? ["tiktok.com"] : ["facebook.com", "fb.watch", "fb.com"]
+        return domains.contains { host == $0 || host.hasSuffix(".\($0)") }
+    }
+}
+
+/// A video found from its link: TikTok's as tikwm.com gives it, Facebook's as its page holds it.
+nonisolated struct FoundVideo: Sendable, Equatable {
     var id: String
     var title: String
     var author: String
     var video: URL
-    /// The cover: a small portrait JPEG first (fastest to load), then the larger WebP.
+    /// The cover: a small portrait JPEG first (fastest to load), then the larger WebP. Empty (Facebook): a frame
+    /// of the video itself is shown.
     var covers: [URL]
     var duration: Int
     var size: Int
     var hd: Bool
+    /// Width / height (TikTok: 9:16).
+    var aspect: Double = 9.0 / 16.0
 }
 
-/// A TikTok link → the original video (no TikTok logo) through the free tikwm.com API, as the web tool does;
-/// downloaded with its progress, then saved to Photos or shared. Nothing goes through a VideoToolkit server.
+/// A video link → the original video file, downloaded with its progress, then saved to Photos or shared.
+/// TikTok: the free tikwm.com API (no TikTok logo), as the web tool does. Facebook: the video's own page, read on
+/// the phone (VideoToolkit's servers are not used).
 @Observable
-final class TikTokModel {
+final class DownloadModel {
     enum Phase: Equatable { case idle, finding, found, downloading(Double), ready(URL), saved }
 
     var link = ""
     private(set) var phase = Phase.idle
-    private(set) var video: TikTokVideo?
+    private(set) var video: FoundVideo?
     private(set) var received: Int64 = 0
     private(set) var expected: Int64 = 0
     /// The downloaded file (kept after it is saved, for sharing).
     private(set) var file: URL?
     var error: String?
 
+    let platform: VideoPlatform
     private var download: Task<Void, Never>?
+
+    init(platform: VideoPlatform = .tiktok) {
+        self.platform = platform
+    }
     /// The cover's size on screen, in pixels (300 pt at 3x): the prefetch and the card ask for the same one.
     static let coverPixels: CGFloat = 900
 
@@ -43,26 +64,30 @@ final class TikTokModel {
         return text.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
-    static func isTikTok(_ link: String) -> Bool {
-        guard let host = URL(string: link.hasPrefix("http") ? link : "https://\(link)")?.host()?.lowercased() else { return false }
-        return host == "tiktok.com" || host.hasSuffix(".tiktok.com")
-    }
+    static func isTikTok(_ link: String) -> Bool { VideoPlatform.tiktok.accepts(link) }
 
     func find() async {
         let clean = Self.linkOf(link)
         link = clean
         reset()
         guard !clean.isEmpty else { return }
-        guard Self.isTikTok(clean) else {
-            error = String(localized: "Đây không phải link TikTok. Hãy dán link video TikTok (Chia sẻ → Sao chép liên kết).", bundle: .app)
+        guard platform.accepts(clean) else {
+            error = platform == .tiktok
+                ? String(localized: "Đây không phải link TikTok. Hãy dán link video TikTok (Chia sẻ → Sao chép liên kết).", bundle: .app)
+                : String(localized: "Đây không phải link Facebook. Hãy dán link video Facebook (Chia sẻ → Sao chép liên kết).", bundle: .app)
             return
         }
         phase = .finding
         do {
-            var c = URLComponents(url: Self.api.appending(path: "api/"), resolvingAgainstBaseURL: false)!
-            c.queryItems = [.init(name: "url", value: clean), .init(name: "hd", value: "1")]
-            let (data, _) = try await URLSession.shared.data(from: c.url!)
-            let found = try Self.parse(data)
+            let found: FoundVideo
+            if platform == .facebook {
+                found = try await FacebookVideo.find(clean)
+            } else {
+                var c = URLComponents(url: Self.api.appending(path: "api/"), resolvingAgainstBaseURL: false)!
+                c.queryItems = [.init(name: "url", value: clean), .init(name: "hd", value: "1")]
+                let (data, _) = try await URLSession.shared.data(from: c.url!)
+                found = try Self.parse(data)
+            }
             // the cover starts loading now, while the card appears (the card's image joins this download)
             if let cover = found.covers.first {
                 Task { _ = await ImagePipeline.shared.image(cover, pixels: Self.coverPixels) }
@@ -77,7 +102,7 @@ final class TikTokModel {
         }
     }
 
-    nonisolated static func parse(_ data: Data) throws -> TikTokVideo {
+    nonisolated static func parse(_ data: Data) throws -> FoundVideo {
         nonisolated struct Answer: Decodable {
             nonisolated struct Author: Decodable { var unique_id: String?; var nickname: String? }
             nonisolated struct Info: Decodable {
@@ -98,14 +123,14 @@ final class TikTokModel {
             var data: Info?
         }
         let a = try JSONDecoder().decode(Answer.self, from: data)
-        guard a.code == 0, let d = a.data else { throw TikTokError(message: a.msg ?? "") }
+        guard a.code == 0, let d = a.data else { throw DownloadError(message: a.msg ?? "") }
         guard let link = d.hdplay ?? d.play, let url = absolute(link) else {
-            throw TikTokError(message: d.images != nil
+            throw DownloadError(message: d.images != nil
                 ? String(localized: "Đây là bài đăng ảnh, không phải video.", bundle: .app)
                 : String(localized: "Không tìm thấy video.", bundle: .app))
         }
         let hd = d.hdplay != nil
-        return TikTokVideo(
+        return FoundVideo(
             id: d.id, title: d.title ?? "", author: d.author?.unique_id ?? d.author?.nickname ?? "",
             video: url, covers: [d.cover, d.origin_cover].compactMap { $0.flatMap(absolute) }, duration: d.duration ?? 0,
             size: (hd ? d.hd_size : d.size) ?? 0, hd: hd)
@@ -128,7 +153,7 @@ final class TikTokModel {
                 let temporary = try await Downloader.download(video.video) { [weak self] got, total in
                     Task { @MainActor in self?.progress(got, total) }
                 }
-                let target = FileManager.default.temporaryDirectory.appending(path: Self.fileName(video))
+                let target = FileManager.default.temporaryDirectory.appending(path: Self.fileName(video, platform: platform))
                 try? FileManager.default.removeItem(at: target)
                 try FileManager.default.moveItem(at: temporary, to: target)
                 file = target
@@ -165,17 +190,17 @@ final class TikTokModel {
         phase = .downloading(expected > 0 ? min(1, Double(got) / Double(expected)) : 0)
     }
 
-    static func fileName(_ v: TikTokVideo) -> String {
+    static func fileName(_ v: FoundVideo, platform: VideoPlatform = .tiktok) -> String {
         let base = v.title
             .components(separatedBy: CharacterSet(charactersIn: "\\/:*?\"<>|#\n\r\t"))
             .joined(separator: " ")
             .split(separator: " ").joined(separator: " ")
         let short = String(base.prefix(60)).trimmingCharacters(in: .whitespaces)
-        return "\(short.isEmpty ? "tiktok" : short)-\(v.id).mp4"
+        return "\(short.isEmpty ? platform.rawValue : short)-\(v.id).mp4"
     }
 }
 
-nonisolated struct TikTokError: LocalizedError {
+nonisolated struct DownloadError: LocalizedError {
     var message: String
     var errorDescription: String? { message.isEmpty ? nil : message }
 }
@@ -211,7 +236,7 @@ nonisolated final class Downloader: NSObject, URLSessionDownloadDelegate, @unche
 
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
         if let http = downloadTask.response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
-            finish(.failure(TikTokError(message: "HTTP \(http.statusCode)")))
+            finish(.failure(DownloadError(message: "HTTP \(http.statusCode)")))
             return
         }
         // the file is deleted when this returns: keep it under another name

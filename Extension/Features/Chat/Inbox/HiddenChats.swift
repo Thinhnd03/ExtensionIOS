@@ -11,9 +11,9 @@ struct HiddenChatsRow: View {
         Button(action: open) {
             HStack(alignment: .center, spacing: Space.m) {
                 Image(systemName: "eye.slash.fill")
-                    .font(.system(size: 22, weight: .semibold))
+                    .font(.system(size: 18, weight: .semibold))
                     .foregroundStyle(.white)
-                    .frame(width: 56, height: 56)
+                    .frame(width: Size.rowAvatar, height: Size.rowAvatar)
                     .background(Color.gray.gradient, in: .circle)
                 VStack(alignment: .leading, spacing: Space.xxs) {
                     HStack(spacing: Space.xs) {
@@ -38,7 +38,8 @@ struct HiddenChatsRow: View {
         }
         .buttonStyle(.plain)
         .listRowInsets(EdgeInsets(top: Space.s + Space.xxs, leading: Space.l, bottom: Space.s + Space.xxs, trailing: Space.l))
-        .listRowSeparator(.hidden)
+        // a line between conversations, like Messages: from under the name to the edge, not under the picture
+        .alignmentGuide(.listRowSeparatorLeading) { d in d[.leading] + Size.rowAvatar + Space.m }
         .sensoryFeedback(.error, trigger: refused)
         .accessibilityHint(Text("Cần Face ID hoặc mật khẩu máy để mở"))
     }

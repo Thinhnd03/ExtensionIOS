@@ -30,6 +30,8 @@ enum Size {
     static let field: CGFloat = 48
     /// The send button inside the composer: concentric with it (44 - 2 x 6).
     static let inner: CGFloat = 32
+    /// The picture of a conversation in the list, as in Messages (rows of about 80 pt).
+    static let rowAvatar: CGFloat = 44
     /// The picture beside group messages.
     static let groupAvatar: CGFloat = 28
     /// The color dot of a tag.

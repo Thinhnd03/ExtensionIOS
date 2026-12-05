@@ -216,7 +216,7 @@ struct ConversationActions: View {
     }
 }
 
-/// A conversation of a list, opening it: no separator lines and no chevron (like Messenger), the same room above
+/// A conversation of a list, opening it: a line under it from the name on and no chevron (like Messages), the same room above
 /// and below it (8 pt) and the screen's 16 pt gutter on both sides.
 struct ConversationLink: View {
     let conversation: Conversation
@@ -231,7 +231,8 @@ struct ConversationLink: View {
         }
         .buttonStyle(.plain)
         .listRowInsets(EdgeInsets(top: Space.s + Space.xxs, leading: Space.l, bottom: Space.s + Space.xxs, trailing: Space.l))
-        .listRowSeparator(.hidden)
+        // a line between conversations, like Messages: from under the name to the edge, not under the picture
+        .alignmentGuide(.listRowSeparatorLeading) { d in d[.leading] + Size.rowAvatar + Space.m }
     }
 }
 
@@ -244,11 +245,11 @@ struct ConversationRow: View {
         let c = conversation
         let unread = c.unread > 0
         HStack(alignment: .center, spacing: Space.m) {
-            Avatar(name: c.customer.name, url: c.customer.pictureUrl, size: 56)
+            Avatar(name: c.customer.name, url: c.customer.pictureUrl, size: Size.rowAvatar)
                 // the platform on the picture's top left corner, ringed with the background so it stands off it
                 .overlay(alignment: .topLeading) {
                     if let p = chat.channel(c.channelId)?.provider {
-                        ProviderMark(provider: p, size: 18, ring: true).offset(x: -Space.xxs, y: -Space.xxs)
+                        ProviderMark(provider: p, size: Space.l, ring: true).offset(x: -Space.xxs, y: -Space.xxs)
                     }
                 }
             VStack(alignment: .leading, spacing: Space.xxs) {
@@ -331,7 +332,7 @@ private struct InboxSkeleton: View {
             HStack(spacing: Space.m) {
                 Circle()
                     .fill(Color(.systemFill))
-                    .frame(width: 56, height: 56)
+                    .frame(width: Size.rowAvatar, height: Size.rowAvatar)
                 VStack(alignment: .leading, spacing: Space.xxs) {
                     HStack {
                         Text(verbatim: String(repeating: "a", count: rows[i].0)).font(.headline)

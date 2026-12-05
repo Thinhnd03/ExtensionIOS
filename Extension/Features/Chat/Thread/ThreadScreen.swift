@@ -13,8 +13,6 @@ struct ThreadScreen: View {
     @State private var showInfo = false
     @State private var viewing: MediaItem?
     @Namespace private var media
-    /// The screen's width: the name's capsule never grows past what the two round buttons leave.
-    @State private var width: CGFloat = 0
 
     var body: some View {
         Group {
@@ -24,29 +22,26 @@ struct ThreadScreen: View {
                 ProgressView()
             }
         }
-        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
-        // the system's bar, so going back and forth animates as everywhere in iOS (its buttons morph, the swipe back
-        // works from anywhere). Like Telegram: the name in a glass capsule in the middle, as wide as the name, and the
-        // picture in the bar's own round glass, the same size and margin as the back button.
+        // the system's own bar, nothing drawn by the app: the back button, the name with a line under it (a tap on
+        // it: what can be done with the conversation) and the picture as a button in the bar's own glass
+        .navigationTitle(Text(verbatim: model?.conversation?.customer.name ?? ""))
+        .navigationSubtitle(subtitle)
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .principal) {
-                Button { showInfo = true } label: { titleView }
-                    .buttonStyle(.plain)
-                    .glassEffect(.regular.interactive(), in: .capsule)
+        .toolbarTitleMenu {
+            Button("Xem thông tin hội thoại", systemImage: "info.circle") { showInfo = true }
+            if let c = model?.conversation {
+                ConversationActions(conversation: c, tagging: $tagging, error: $actionError)
             }
-            .sharedBackgroundVisibility(.hidden)
+        }
+        .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Menu {
-                    Button("Xem thông tin hội thoại", systemImage: "info.circle") { showInfo = true }
-                    if let c = model?.conversation {
-                        ConversationActions(conversation: c, tagging: $tagging, error: $actionError)
-                    }
-                } label: {
+                Button { showInfo = true } label: {
                     Avatar(name: model?.conversation?.customer.name ?? "",
                            url: model?.conversation?.customer.pictureUrl, size: Size.control - 2 * Space.xs)
                 }
-                .accessibilityLabel(Text("Tuỳ chọn"))
+                // a round button like the back one: the bar's glass is a circle around the picture, not a capsule
+                .buttonBorderShape(.circle)
+                .accessibilityLabel(Text("Xem thông tin hội thoại"))
             }
         }
         .toolbarVisibility(.hidden, for: .tabBar) // no menu in a conversation
@@ -68,53 +63,17 @@ struct ThreadScreen: View {
         .onDisappear { model?.stop() }
     }
 
-    /// The name (a group's number of members after it, when the platform says it) and, under it, the platform and
-    /// the account answering ("Zalo · Shop Mẫu").
-    private var titleView: some View {
+    /// Under the name: the platform and the account answering, a group's number of members, a muted conversation's
+    /// bell ("Telegram · Shop Mẫu · 12 thành viên").
+    private var subtitle: Text {
         let c = model?.conversation
-        return VStack(spacing: 0) {
-            HStack(spacing: Space.xxs) {
-                Text(verbatim: c?.customer.name ?? "")
-                    .font(.headline)
-                    .foregroundStyle(.primary)
-                    .lineLimit(1)
-                if let c, c.isGroup, let n = c.members, n > 0 {
-                    Label { Text(verbatim: String(n)) } icon: { Image(systemName: "person.2.fill") }
-                        .labelStyle(.titleAndIcon)
-                        .font(.caption.weight(.medium))
-                        .foregroundStyle(.secondary)
-                        .fixedSize()
-                        .accessibilityLabel(Text("\(n) thành viên"))
-                }
-                if c?.isMuted == true {
-                    Image(systemName: "speaker.slash.fill")
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
-                }
-            }
-            subtitle
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .lineLimit(1)
+        var parts: [String] = []
+        if let ch = model?.channel { parts += [ch.provider.title, ch.name] }
+        if let c, c.isGroup, let n = c.members, n > 0 {
+            parts.append(String(localized: "\(n) thành viên", bundle: .app))
         }
-        .padding(.horizontal, Space.l)
-        .frame(minHeight: Size.control)
-        // at most the room between the two buttons: after a swipe back that was let go, the bar lays its middle out
-        // again with the whole width, and the capsule ran under the picture
-        .frame(maxWidth: width > 0 ? max(0, width - 2 * (Space.l + Size.control + Space.s)) : nil)
-        .contentShape(.capsule)
-        .accessibilityElement(children: .combine)
-        .accessibilityHint(Text("Xem thông tin hội thoại"))
-    }
-
-    @ViewBuilder
-    private var subtitle: some View {
-        if let ch = model?.channel {
-            HStack(spacing: Space.xxs) {
-                ProviderMark(provider: ch.provider, size: Space.m)
-                Text(verbatim: "\(ch.provider.title) · \(ch.name)")
-            }
-        }
+        let line = Text(verbatim: parts.joined(separator: " · "))
+        return c?.isMuted == true ? Text("\(Image(systemName: "speaker.slash.fill")) \(line)") : line
     }
 }
 

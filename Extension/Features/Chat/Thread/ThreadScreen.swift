@@ -13,6 +13,8 @@ struct ThreadScreen: View {
     @State private var showInfo = false
     @State private var viewing: MediaItem?
     @Namespace private var media
+    /// The screen's width: the name never runs under the buttons on its sides.
+    @State private var width: CGFloat = 0
 
     var body: some View {
         Group {
@@ -22,26 +24,27 @@ struct ThreadScreen: View {
                 ProgressView()
             }
         }
-        // the system's own bar, nothing drawn by the app: the back button, the name with a line under it (a tap on
-        // it: what can be done with the conversation) and the picture as a button in the bar's own glass
-        .navigationTitle(Text(verbatim: model?.conversation?.customer.name ?? ""))
-        .navigationSubtitle(subtitle)
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
+        // the system's bar: the back button; the name and the line under it set as the system sets a title (a tap:
+        // the conversation's details); the picture in the bar's own glass (a tap: what can be done with it)
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarTitleMenu {
-            Button("Xem thông tin hội thoại", systemImage: "info.circle") { showInfo = true }
-            if let c = model?.conversation {
-                ConversationActions(conversation: c, tagging: $tagging, error: $actionError)
-            }
-        }
         .toolbar {
+            ToolbarItem(placement: .principal) {
+                Button { showInfo = true } label: { titleView }
+                    .buttonStyle(.plain)
+                    .accessibilityHint(Text("Xem thông tin hội thoại"))
+            }
             ToolbarItem(placement: .topBarTrailing) {
-                Button { showInfo = true } label: {
+                Menu {
+                    Button("Xem thông tin hội thoại", systemImage: "info.circle") { showInfo = true }
+                    if let c = model?.conversation {
+                        ConversationActions(conversation: c, tagging: $tagging, error: $actionError)
+                    }
+                } label: {
                     Avatar(name: model?.conversation?.customer.name ?? "",
                            url: model?.conversation?.customer.pictureUrl, size: Size.control - 2 * Space.xs)
                 }
-                // a round button like the back one: the bar's glass is a circle around the picture, not a capsule
-                .buttonBorderShape(.circle)
-                .accessibilityLabel(Text("Xem thông tin hội thoại"))
+                .accessibilityLabel(Text("Tuỳ chọn"))
             }
         }
         .toolbarVisibility(.hidden, for: .tabBar) // no menu in a conversation
@@ -63,16 +66,29 @@ struct ThreadScreen: View {
         .onDisappear { model?.stop() }
     }
 
-    /// Under the name: the platform and the account answering, a group's number of members, a muted conversation's
-    /// bell ("Telegram · Shop Mẫu · 12 thành viên").
+    /// The name, as the system writes a title, and under it the platform and the account answering, a group's
+    /// number of members, a muted conversation's bell ("Telegram · Shop Mẫu · 👥 12").
+    private var titleView: some View {
+        VStack(spacing: 0) {
+            Text(verbatim: model?.conversation?.customer.name ?? "")
+                .font(.headline)
+                .foregroundStyle(.primary)
+            subtitle
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .lineLimit(1)
+        // at most the room between the two buttons (after a swipe back let go, the bar offers the whole width)
+        .frame(maxWidth: width > 0 ? max(0, width - 2 * (Space.l + Size.control + Space.m)) : nil)
+        .contentShape(.rect)
+    }
+
     private var subtitle: Text {
         let c = model?.conversation
-        var parts: [String] = []
-        if let ch = model?.channel { parts += [ch.provider.title, ch.name] }
+        var line = Text(verbatim: model?.channel.map { "\($0.provider.title) · \($0.name)" } ?? "")
         if let c, c.isGroup, let n = c.members, n > 0 {
-            parts.append(String(localized: "\(n) thành viên", bundle: .app))
+            line = Text("\(line) · \(Image(systemName: "person.2.fill")) \(n)")
         }
-        let line = Text(verbatim: parts.joined(separator: " · "))
         return c?.isMuted == true ? Text("\(Image(systemName: "speaker.slash.fill")) \(line)") : line
     }
 }

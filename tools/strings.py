@@ -302,7 +302,6 @@ TEXTS = {
     "Dán link": ("Paste Link", "粘贴链接"),
     "Bộ nhớ tạm trống: hãy sao chép link video trước.": (
         "The clipboard is empty: copy the video link first.", "剪贴板为空：请先复制视频链接。"),
-    "\\(n) thành viên": ("%lld thành viên", "%lld members", "%lld 位成员"),
     "Xuống tin nhắn mới nhất": ("Jump to the Newest Message", "跳到最新消息"),
     "Xoá tài khoản": ("Delete Account", "删除账户"),
     "Xoá tài khoản sẽ ngắt mọi kênh và xoá toàn bộ hội thoại, tin nhắn, tag. Không thể hoàn tác.": (

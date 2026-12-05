@@ -64,11 +64,16 @@ struct InboxScreen: View {
                     .foregroundStyle(.secondary)
                     .listRowSeparator(.hidden)
             }
-            if !chat.hidden.isEmpty, !chat.filter.isNarrowed {
+            let showsHidden = !chat.hidden.isEmpty && !chat.filter.isNarrowed
+            if showsHidden {
                 HiddenChatsRow()
+                    .listRowSeparator(.hidden, edges: .top) // the list starts without a line, as in Messages
             }
             ForEach(chat.conversations) { c in
                 ConversationLink(conversation: c)
+                // lines only between rows (as in Messages): none above the first, none below the last
+                .listRowSeparator(!showsHidden && c.id == chat.conversations.first?.id ? .hidden : .automatic, edges: .top)
+                .listRowSeparator(c.id == chat.conversations.last?.id ? .hidden : .automatic, edges: .bottom)
                 .swipeActions(edge: .leading, allowsFullSwipe: true) {
                     if c.unread > 0 {
                         Button { Task { await chat.markRead(c.id) } } label: {
@@ -325,7 +330,9 @@ extension View {
 /// (`redacted(reason: .placeholder)`, as Apple's apps and widgets do), not a spinner on an empty screen.
 private struct InboxSkeleton: View {
     /// Lengths (in letters) of each row's name and last message: different, so it looks like a real list.
-    private let rows = [(14, 26), (19, 40), (9, 14), (15, 30), (10, 28), (13, 17), (12, 44), (8, 6)]
+    /// Enough rows for the tallest screen (iPad included): the list below them is cut, never an empty bottom.
+    private let rows = Array(repeating: [(14, 26), (19, 40), (9, 14), (15, 30), (10, 28), (13, 17), (12, 44), (8, 6)],
+                             count: 3).flatMap { $0 }
 
     var body: some View {
         List(rows.indices, id: \.self) { i in

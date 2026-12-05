@@ -93,29 +93,6 @@
         }
       }
     },
-    "%lld thành viên": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld members"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld thành viên"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld 位成员"
-          }
-        }
-      }
-    },
     "%lld tháng · %@": {
       "extractionState": "manual",
       "localizations": {
@@ -4068,6 +4045,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "回复 %@"
+          }
+        }
+      }
+    },
+    "Tuỳ chọn": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Options"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tuỳ chọn"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选项"
           }
         }
       }

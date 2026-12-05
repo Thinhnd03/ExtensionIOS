@@ -35,13 +35,14 @@ struct ThreadScreen: View {
         }
         .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { screen = $0; center() }
         // Like Telegram, on the system's bar: its back button; the name in a glass capsule in the middle, as wide as the
-        // name (a tap: the conversation's details); the picture in the bar's own glass (a tap: the options).
+        // name (a tap: the conversation's details); the picture in a round glass of the back button's size (a tap:
+        // the options). The bar's own glass made it an oval of about 57 x 44 pt (it pads any drawn content on both
+        // sides), wider than the back button: the name, in the screen's middle, then touched it.
         // The bar offers its middle a different width before and after a swipe back that is let go (a little more
         // after): the name showed a letter or two more, or ran under the picture. So the capsule takes no width
         // from the bar at all: its own size (the name's, at most the room between the two buttons), always the same.
         // And after such a swipe the bar may also leave it a little to the right: so, once the screen is at rest (not
-        // sliding), the capsule is moved back to the screen's middle. The back button and the picture stay the
-        // system's own, untouched.
+        // sliding), the capsule is moved back to the screen's middle. The back button stays the system's own.
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .principal) {
@@ -62,9 +63,15 @@ struct ThreadScreen: View {
                 } label: {
                     Avatar(name: model?.conversation?.customer.name ?? "",
                            url: model?.conversation?.customer.pictureUrl, size: Size.control - 2 * Space.xs)
+                        .frame(width: Size.control, height: Size.control) // a circle as big as the back button
+                        .contentShape(.circle)
                 }
+                .menuStyle(.button)
+                .buttonStyle(.plain)
+                .glassEffect(.regular.interactive(), in: .circle)
                 .accessibilityLabel(Text("Tuỳ chọn"))
             }
+            .sharedBackgroundVisibility(.hidden) // its own round glass, not the bar's oval
         }
         .toolbarVisibility(.hidden, for: .tabBar) // no menu in a conversation
         .sheet(item: $tagging) { c in TagPickerSheet(conversation: c) }

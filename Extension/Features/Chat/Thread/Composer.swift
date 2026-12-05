@@ -2,7 +2,7 @@ import PhotosUI
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// The answer bar, floating on Liquid Glass over the messages: attach (photos, videos, files), the text, send.
+/// The answer bar, floating on Liquid Glass over the messages: photos and videos (the library), the text, send.
 struct Composer: View {
     @Bindable var model: ThreadModel
     @Binding var sent: Int
@@ -11,7 +11,6 @@ struct Composer: View {
 
     @Environment(ChatStore.self) private var chat
     @State private var text = ""
-    @State private var showFiles = false
     @State private var error: String?
     @FocusState private var focused: Bool
 
@@ -38,9 +37,6 @@ struct Composer: View {
         .padding(.horizontal, Space.l)
         .padding(.bottom, Space.s)
         .animation(.smooth(duration: 0.25), value: model.replyTo?.id)
-        .fileImporter(isPresented: $showFiles, allowedContentTypes: [.item]) { result in
-            if case .success(let url) = result { Task { await sendFile(at: url) } }
-        }
         .onChange(of: picked) { _, items in
             guard !items.isEmpty else { return }
             picked = []
@@ -54,22 +50,16 @@ struct Composer: View {
     private var bar: some View {
         GlassEffectContainer(spacing: Space.s) {
             HStack(alignment: .bottom, spacing: Space.s) {
-                Menu {
-                    // the system's own photo picker item: it opens the picker itself once the menu has closed (a
-                    // button that asked for it while the menu was closing opened it only now and then)
-                    PhotosPicker(selection: $picked, maxSelectionCount: 5, matching: .any(of: [.images, .videos])) {
-                        Label("Ảnh hoặc video", systemImage: "photo.on.rectangle")
-                    }
-                    Button { showFiles = true } label: { Label("Tệp", systemImage: "doc") }
-                } label: {
+                // one tap: the system's photo library, to send photos and videos (no menu in between)
+                PhotosPicker(selection: $picked, maxSelectionCount: 5, matching: .any(of: [.images, .videos])) {
                     Image(systemName: "plus")
                         .font(.system(size: 19, weight: .semibold))
                         .frame(width: Size.control, height: Size.control)
                         .contentShape(.circle)
                 }
-                .tint(.primary)
+                .buttonStyle(.plain)
                 .glassEffect(.regular.interactive(), in: .circle)
-                .accessibilityLabel(Text("Đính kèm"))
+                .accessibilityLabel(Text("Gửi ảnh hoặc video"))
 
                 HStack(alignment: .bottom, spacing: Space.s) {
                     TextField("Tin nhắn", text: $text, axis: .vertical)
@@ -178,16 +168,6 @@ struct Composer: View {
             }
             sent += 1
         }
-    }
-
-    private func sendFile(at url: URL) async {
-        let scoped = url.startAccessingSecurityScopedResource()
-        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-        guard let data = try? Data(contentsOf: url), fits(data) else { return }
-        let type = UTType(filenameExtension: url.pathExtension)?.preferredMIMEType ?? "application/octet-stream"
-        let preview = type.hasPrefix("image/") ? data : nil
-        await model.sendFile(data, name: url.lastPathComponent, type: type, preview: preview)
-        sent += 1
     }
 
     private func fits(_ data: Data) -> Bool {

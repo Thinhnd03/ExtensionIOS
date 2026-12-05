@@ -43,7 +43,6 @@ struct DownloadScreen: View {
         .animation(.bouncy(duration: 0.35), value: model.link.isEmpty)
         .navigationTitle(platform == .tiktok ? LocalizedStringKey("Tải video TikTok") : LocalizedStringKey("Tải video Facebook"))
         .navigationBarTitleDisplayMode(asTab ? .large : .inline)
-        .toolbar(asTab ? .visible : .hidden, for: .tabBar)
         .animation(.smooth, value: model.phase)
         .sensoryFeedback(.success, trigger: savedFeedback)
         .sensoryFeedback(.selection, trigger: model.video?.id)

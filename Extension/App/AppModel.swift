@@ -41,6 +41,7 @@ final class AppModel {
 
     private init() {
         AppAudio.ambient() // silent GIFs in chats never stop another app's music
+        ChatWallpaper.removeOldPhoto()
         api = APIClient()
         auth = AuthStore(api: api)
         chat = ChatStore(api: api)

@@ -990,29 +990,6 @@
         }
       }
     },
-    "Chọn ảnh khác": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose Another Photo"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chọn ảnh khác"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "选择其他照片"
-          }
-        }
-      }
-    },
     "Chờ trả lời": {
       "extractionState": "manual",
       "localizations": {
@@ -1496,6 +1473,29 @@
         }
       }
     },
+    "Gửi ảnh hoặc video": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send Photos or Videos"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gửi ảnh hoặc video"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "发送照片或视频"
+          }
+        }
+      }
+    },
     "Hiển thị": {
       "extractionState": "manual",
       "localizations": {
@@ -1929,29 +1929,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "没有符合条件的会话"
-          }
-        }
-      }
-    },
-    "Không dùng được ảnh này. Hãy chọn ảnh khác.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This photo can't be used. Please choose another one."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Không dùng được ảnh này. Hãy chọn ảnh khác."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "无法使用这张照片，请选择其他照片。"
           }
         }
       }
@@ -4785,29 +4762,6 @@
         }
       }
     },
-    "Tệp": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "File"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tệp"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "文件"
-          }
-        }
-      }
-    },
     "Tệp đính kèm": {
       "extractionState": "manual",
       "localizations": {
@@ -7131,29 +7085,6 @@
         }
       }
     },
-    "Đính kèm": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Attach"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Đính kèm"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "附件"
-          }
-        }
-      }
-    },
     "Đăng nhập": {
       "extractionState": "manual",
       "localizations": {
@@ -7518,52 +7449,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "照片"
-          }
-        }
-      }
-    },
-    "Ảnh của bạn": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your Photo"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ảnh của bạn"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "你的照片"
-          }
-        }
-      }
-    },
-    "Ảnh hoặc video": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Photo or Video"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ảnh hoặc video"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "照片或视频"
           }
         }
       }

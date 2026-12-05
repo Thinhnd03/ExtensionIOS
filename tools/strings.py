@@ -265,7 +265,6 @@ TEXTS = {
     "Tải video TikTok": ("TikTok Video Download", "下载 TikTok 视频"),
     "Tất cả": ("All", "全部"),
     "Tắt thông báo": ("Turn Off Alerts", "关闭通知"),
-    "Tệp": ("File", "文件"),
     "Tệp đính kèm": ("Attachment", "附件"),
     "Video": ("Video", "视频"),
     "Video gốc không logo, lưu vào Ảnh hoặc Tệp.": (
@@ -278,6 +277,7 @@ TEXTS = {
     "Xem trước": ("Preview", "预览"),
     "Xoá": ("Delete", "删除"),
     "Xoá link": ("Clear Link", "清除链接"),
+    "Gửi ảnh hoặc video": ("Send Photos or Videos", "发送照片或视频"),
     "Messenger": ("Messenger", "Messenger"),
     "Chưa mở được Messenger": ("Messenger Couldn't Open", "无法打开 Messenger"),
     "Kiểm tra kết nối mạng rồi thử lại.": ("Check your connection and try again.", "请检查网络连接后重试。"),
@@ -289,10 +289,6 @@ TEXTS = {
     "Tài khoản Extension vẫn đăng nhập; chỉ Facebook / Messenger bị đăng xuất.": (
         "Your Extension account stays signed in; only Facebook / Messenger is signed out.",
         "Extension 账户保持登录，只会退出 Facebook / Messenger。"),
-    "Ảnh của bạn": ("Your Photo", "你的照片"),
-    "Chọn ảnh khác": ("Choose Another Photo", "选择其他照片"),
-    "Không dùng được ảnh này. Hãy chọn ảnh khác.": (
-        "This photo can't be used. Please choose another one.", "无法使用这张照片，请选择其他照片。"),
     "Biển": ("Ocean", "海洋"),
     "Biểu tượng": ("Icons", "图标"),
     "Chọn từ 1 đến \\(ChatWallpaper.maxSymbols) biểu tượng. Vị trí, cỡ, góc xoay và hướng do app tự xếp ngẫu nhiên.": (
@@ -379,7 +375,6 @@ TEXTS = {
         "Read %lld messages in %lld conversations.",
         "已读取 %2$lld 个会话的 %1$lld 条消息。"),
     "Đã ẩn": ("Hidden", "已隐藏"),
-    "Đính kèm": ("Attach", "附件"),
     "Đăng nhập": ("Sign In", "登录"),
     "Đăng xuất": ("Sign Out", "退出登录"),
     "Đăng xuất khỏi thiết bị này?": ("Sign out of this device?", "在此设备上退出登录？"),
@@ -395,7 +390,6 @@ TEXTS = {
         "同步会重新读取已有群组和会话的消息。“从手机获取旧消息”会请求手机发送最近 14 天的消息：请在手机上打开 Zalo 并点击同意。"),
     "Đổi mật khẩu": ("Change Password", "修改密码"),
     "Ảnh": ("Photo", "照片"),
-    "Ảnh hoặc video": ("Photo or Video", "照片或视频"),
     "Ẩn": ("Hide", "隐藏"),
     "Ẩn khỏi hộp thư": ("Hide from Inbox", "从收件箱隐藏"),
     "Ứng dụng Facebook đang chờ Meta duyệt: trước khi kết nối Page, hãy nhắn cho admin để được thêm vào danh sách thử nghiệm.": (

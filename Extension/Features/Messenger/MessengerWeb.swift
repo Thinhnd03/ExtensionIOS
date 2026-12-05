@@ -124,12 +124,18 @@ final class MessengerWeb: NSObject {
             .contains { h == $0 || h.hasSuffix("." + $0) }
     }
 
-    /// Facebook's own pages stay here; any other link opens in Safari.
+    /// What Facebook's sign-in needs besides its own sites: the "I'm not a robot" check (Google's reCAPTCHA).
+    static func isSignInHelper(_ host: String) -> Bool {
+        let h = host.lowercased()
+        return ["google.com", "gstatic.com", "recaptcha.net"].contains { h == $0 || h.hasSuffix("." + $0) }
+    }
+
+    /// Facebook's own pages (and its sign-in checks) stay here; only other links open in Safari.
     fileprivate func keepsInside(_ url: URL) -> Bool {
         guard let scheme = url.scheme?.lowercased() else { return true }
         if scheme == "about" || scheme == "blob" || scheme == "data" { return true }
         guard scheme == "https" || scheme == "http", let host = url.host() else { return false }
-        return Self.isFacebook(host)
+        return Self.isFacebook(host) || Self.isSignInHelper(host)
     }
 
     /// Safari on a Mac: messenger.com serves its full web app to it.
@@ -147,8 +153,14 @@ final class MessengerWeb: NSObject {
 }
 
 extension MessengerWeb: WKNavigationDelegate, WKUIDelegate {
+    /// Everything Facebook loads by itself stays in the app (frames inside the page such as the sign-in's robot
+    /// check, redirects, scripts); only a link the person taps to another site opens in Safari.
     func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction) async -> WKNavigationActionPolicy {
-        guard let url = action.request.url, !keepsInside(url) else { return .allow }
+        guard let url = action.request.url,
+              action.targetFrame?.isMainFrame != false, // a frame inside the page: always here
+              action.navigationType == .linkActivated,
+              !keepsInside(url)
+        else { return .allow }
         _ = await UIApplication.shared.open(url)
         return .cancel
     }

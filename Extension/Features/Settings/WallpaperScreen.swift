@@ -1,15 +1,11 @@
-import PhotosUI
 import SwiftUI
 
 /// Cài đặt → Giao diện → Hình nền khung chat: none, six ready-made ones, or the user's own (icons they pick, a color,
-/// an arrangement made at random and shuffled again on demand), or a photo of theirs. Each is shown as a small
-/// conversation. Kept on this iPhone only (nothing goes to the server).
+/// an arrangement made at random and shuffled again on demand). Each is shown as a small conversation. Kept on this
+/// iPhone only (nothing goes to the server).
 struct WallpaperScreen: View {
     @AppStorage(ChatWallpaper.key) private var raw = ""
     private var wallpaper: ChatWallpaper { ChatWallpaper.decode(raw) }
-    @State private var choosingPhoto = false
-    @State private var photo: PhotosPickerItem?
-    @State private var error: String?
 
     private let grid = [GridItem(.adaptive(minimum: 96), spacing: Space.m)]
 
@@ -20,7 +16,6 @@ struct WallpaperScreen: View {
                     choice("none")
                     ForEach(ChatWallpaper.presets) { p in choice(p.id) }
                     choice("custom")
-                    choice("photo")
                 }
                 .padding(.vertical, Space.s)
             } footer: {
@@ -30,19 +25,7 @@ struct WallpaperScreen: View {
             if wallpaper.isCustom {
                 custom
             }
-            if wallpaper.isPhoto {
-                Section {
-                    Button("Chọn ảnh khác", systemImage: "photo.on.rectangle") { choosingPhoto = true }
-                }
-            }
         }
-        .photosPicker(isPresented: $choosingPhoto, selection: $photo, matching: .images)
-        .onChange(of: photo) { _, item in
-            guard let item else { return }
-            photo = nil
-            Task { await use(item) }
-        }
-        .errorAlert($error)
         .navigationTitle("Hình nền khung chat")
         .navigationBarTitleDisplayMode(.inline)
         .sensoryFeedback(.selection, trigger: raw)
@@ -60,12 +43,7 @@ struct WallpaperScreen: View {
         shown.kind = kind
         let picked = wallpaper.kind == kind
         return Button {
-            // the photo: picked first when there is none yet (or tapped again to change it)
-            if kind == "photo", !WallpaperPhoto.exists || picked {
-                choosingPhoto = true
-            } else {
-                update { $0.kind = kind }
-            }
+            update { $0.kind = kind }
         } label: {
             VStack(spacing: Space.s) {
                 WallpaperPreview(wallpaper: shown)
@@ -76,8 +54,8 @@ struct WallpaperScreen: View {
                             .strokeBorder(picked ? Color.accentColor : Color(.separator), lineWidth: picked ? 2.5 : 1)
                     }
                     .overlay {
-                        if (kind == "custom" || kind == "photo") && !picked {
-                            Image(systemName: kind == "photo" ? "photo.badge.plus" : "paintbrush.pointed.fill")
+                        if kind == "custom" && !picked {
+                            Image(systemName: "paintbrush.pointed.fill")
                                 .font(.title2)
                                 .foregroundStyle(.white)
                                 .padding(Space.m)
@@ -95,18 +73,6 @@ struct WallpaperScreen: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(shown.title))
         .accessibilityAddTraits(picked ? [.isButton, .isSelected] : .isButton)
-    }
-
-    /// A picked photo saved on this iPhone, then shown.
-    private func use(_ item: PhotosPickerItem) async {
-        guard let data = try? await item.loadTransferable(type: Data.self), WallpaperPhoto.save(data) else {
-            error = String(localized: "Không dùng được ảnh này. Hãy chọn ảnh khác.", bundle: .app)
-            return
-        }
-        update {
-            $0.kind = "photo"
-            $0.photoVersion = UInt32.random(in: 1...UInt32.max)
-        }
     }
 
     // ---- the user's own ----

@@ -13,6 +13,8 @@ struct ThreadScreen: View {
     @State private var showInfo = false
     @State private var viewing: MediaItem?
     @Namespace private var media
+    @Environment(\.dismiss) private var dismiss
+    @State private var leaving = false
 
     var body: some View {
         Group {
@@ -22,28 +24,14 @@ struct ThreadScreen: View {
                 ProgressView()
             }
         }
-        // the system's own bar, as it lays it out: back button, the name with a line under it (tap: a menu of
-        // what can be done with the conversation), the picture on the right in the bar's own glass
-        .navigationTitle(Text(verbatim: model?.conversation?.customer.name ?? ""))
-        .navigationSubtitle(subtitle)
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbarTitleMenu {
-            if let c = model?.conversation {
-                Button("Xem thông tin hội thoại", systemImage: "info.circle") { showInfo = true }
-                ConversationActions(conversation: c, tagging: $tagging, error: $actionError)
-            }
-        }
-        .toolbar {
-            if let c = model?.conversation {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button { showInfo = true } label: {
-                        Avatar(name: c.customer.name, url: c.customer.pictureUrl, size: Size.inner)
-                    }
-                    .accessibilityLabel(Text("Xem thông tin hội thoại"))
-                }
-            }
-        }
-        .toolbar(.hidden, for: .tabBar)
+        // like Telegram, a bar drawn by the app (Telegram draws its own too): the back button and the picture, both
+        // 44 pt and 16 pt from the edges, and the name's glass capsule between them, 8 pt from each. The system bar
+        // places its middle item by itself and never keeps it even.
+        .toolbarVisibility(.hidden, for: .navigationBar)
+        .safeAreaBar(edge: .top) { topBar }
+        // no menu in a conversation; going back, it shows again at once, while the conversation slides away (left to
+        // the system, it came back only after the slide had ended)
+        .toolbarVisibility(leaving ? .visible : .hidden, for: .tabBar)
         .sheet(item: $tagging) { c in TagPickerSheet(conversation: c) }
         .sheet(isPresented: $showInfo) {
             if let model { ConversationInfoSheet(model: model, tagging: $tagging) }
@@ -60,20 +48,85 @@ struct ThreadScreen: View {
         .onDisappear { model?.stop() }
     }
 
-    /// Under the name: a group's number of members when the platform says it, else the platform and the account
-    /// answering ("Zalo · Shop Mẫu"); muted conversations say so.
-    private var subtitle: Text {
-        let c = model?.conversation
-        var line: Text
-        if let c, c.isGroup, let n = c.members, n > 0 {
-            line = Text("\(n) thành viên")
-        } else if let ch = model?.channel {
-            line = Text(verbatim: "\(ch.provider.title) · \(ch.name)")
-        } else {
-            line = Text(verbatim: "")
+    private var topBar: some View {
+        GlassEffectContainer(spacing: Space.s) {
+            HStack(spacing: Space.s) {
+                Button {
+                    withAnimation(.smooth(duration: 0.25)) { leaving = true }
+                    dismiss()
+                } label: {
+                    Image(systemName: "chevron.backward")
+                        .font(.system(size: 19, weight: .semibold))
+                        .frame(width: Size.control, height: Size.control)
+                        .contentShape(.circle)
+                }
+                .buttonStyle(.plain)
+                .glassEffect(.regular.interactive(), in: .circle)
+                .accessibilityLabel(Text("Quay lại"))
+
+                Button { showInfo = true } label: { titleView }
+                    .buttonStyle(.plain)
+                    .glassEffect(.regular.interactive(), in: .capsule)
+
+                Menu {
+                    Button("Xem thông tin hội thoại", systemImage: "info.circle") { showInfo = true }
+                    if let c = model?.conversation {
+                        ConversationActions(conversation: c, tagging: $tagging, error: $actionError)
+                    }
+                } label: {
+                    // the picture in a thin glass ring, as big as the back button
+                    Avatar(name: model?.conversation?.customer.name ?? "",
+                           url: model?.conversation?.customer.pictureUrl, size: Size.control - 2 * Space.xxs)
+                        .padding(Space.xxs)
+                        .contentShape(.circle)
+                }
+                .buttonStyle(.plain)
+                .glassEffect(.regular.interactive(), in: .circle)
+                .accessibilityLabel(Text("Tuỳ chọn"))
+            }
+            .padding(.horizontal, Space.l)
+            .padding(.vertical, Space.xs)
         }
-        if c?.isMuted == true { line = Text("\(Image(systemName: "speaker.slash.fill")) \(line)") }
-        return line
+    }
+
+    /// The name, and under it: a group's number of members when the platform says it, else the platform and the
+    /// account answering ("Zalo · Shop Mẫu").
+    private var titleView: some View {
+        let c = model?.conversation
+        return VStack(spacing: 0) {
+            HStack(spacing: Space.xxs) {
+                Text(verbatim: c?.customer.name ?? "")
+                    .font(.headline)
+                    .foregroundStyle(.primary)
+                    .lineLimit(1)
+                if c?.isMuted == true {
+                    Image(systemName: "speaker.slash.fill")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            subtitle(c)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+        }
+        .padding(.horizontal, Space.l)
+        .frame(maxWidth: .infinity, minHeight: Size.control)
+        .contentShape(.capsule)
+        .accessibilityElement(children: .combine)
+        .accessibilityHint(Text("Xem thông tin hội thoại"))
+    }
+
+    @ViewBuilder
+    private func subtitle(_ c: Conversation?) -> some View {
+        if let c, c.isGroup, let n = c.members, n > 0 {
+            Text("\(n) thành viên")
+        } else if let ch = model?.channel {
+            HStack(spacing: Space.xxs) {
+                ProviderMark(provider: ch.provider, size: Space.m)
+                Text(verbatim: "\(ch.provider.title) · \(ch.name)")
+            }
+        }
     }
 }
 

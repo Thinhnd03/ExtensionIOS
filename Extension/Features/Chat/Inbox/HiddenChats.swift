@@ -75,6 +75,8 @@ struct HiddenChatsScreen: View {
                 List {
                     ForEach(list) { c in
                         ConversationLink(conversation: c)
+                            .listRowSeparator(c.id == list.first?.id ? .hidden : .automatic, edges: .top)
+                            .listRowSeparator(c.id == list.last?.id ? .hidden : .automatic, edges: .bottom)
                             .swipeActions(edge: .trailing, allowsFullSwipe: true) {
                                 Button { show(c) } label: { Label("Hiện lại", systemImage: "eye.fill") }
                                     .tint(.blue)

@@ -16,9 +16,9 @@ struct InboxScreen: View {
                 if query.trimmingCharacters(in: .whitespaces).isEmpty { content } else { SearchResults(text: query) }
             }
                 .navigationTitle("Chat")
-                // the screens opened from here (a conversation) get a back button without "Chat" beside it: just the
-                // arrow, as before. Set here, on the list: on the conversation itself it moved its name off the middle
-                .toolbarRole(.editor)
+                // the screens opened from here (a conversation) get the system's back button without "Chat" beside it:
+                // just the arrow. Set on the list's own bar item (the editor role did it too, but moved "Chat" off the middle)
+                .background(MinimalBackButton())
                 // the search field under the title, as in Messages / Telegram: shown at the top of the list,
                 // it slides away when scrolling and comes back when the list is pulled down (system Liquid Glass)
                 .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .automatic),
@@ -361,5 +361,32 @@ private struct InboxSkeleton: View {
         .allowsHitTesting(false)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("Đang tải"))
+    }
+}
+
+/// Makes the back button of the screens opened from the one it is placed in the system's arrow alone, without that
+/// screen's title beside it (`UINavigationItem.backButtonDisplayMode = .minimal`, which SwiftUI has no modifier for;
+/// the editor role sets it too, but also moves the title to the left).
+private struct MinimalBackButton: UIViewControllerRepresentable {
+    func makeUIViewController(context: Context) -> Controller { Controller() }
+    func updateUIViewController(_ controller: Controller, context: Context) { controller.apply() }
+
+    final class Controller: UIViewController {
+        override func didMove(toParent parent: UIViewController?) {
+            super.didMove(toParent: parent)
+            apply()
+        }
+
+        override func viewWillAppear(_ animated: Bool) {
+            super.viewWillAppear(animated)
+            apply()
+        }
+
+        /// The screen's own controller in the navigation stack: the ancestor whose parent is the navigation controller.
+        func apply() {
+            var vc: UIViewController? = self
+            while let current = vc, !(current.parent is UINavigationController) { vc = current.parent }
+            vc?.navigationItem.backButtonDisplayMode = .minimal
+        }
     }
 }

@@ -17,8 +17,13 @@ struct ThreadScreen: View {
     @State private var preview: URL?
     @State private var previewFiles: [URL] = []
     @State private var opening = false
-    /// The screen's width, for the most the name's capsule may take.
-    @State private var width: CGFloat = 0
+    /// The screen's place in the window (its width: the most the name's capsule may take; its middle: where the
+    /// capsule belongs).
+    @State private var screen: CGRect = .zero
+    /// How far the capsule is moved to sit in the screen's middle, when the bar has put it off the middle.
+    @State private var titleShift: CGFloat = 0
+    /// The capsule's middle in the window as the bar placed it (without the shift).
+    @State private var titleMidX: CGFloat = 0
 
     var body: some View {
         Group {
@@ -28,12 +33,15 @@ struct ThreadScreen: View {
                 ProgressView()
             }
         }
-        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
+        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { screen = $0; center() }
         // Like Telegram, on the system's bar: its back button; the name in a glass capsule in the middle, as wide as the
         // name (a tap: the conversation's details); the picture in the bar's own glass (a tap: the options).
         // The bar offers its middle a different width before and after a swipe back that is let go (a little more
         // after): the name showed a letter or two more, or ran under the picture. So the capsule takes no width
         // from the bar at all: its own size (the name's, at most the room between the two buttons), always the same.
+        // And after such a swipe the bar may also leave it a little to the right: so, once the screen is at rest (not
+        // sliding), the capsule is moved back to the screen's middle. The back button and the picture stay the
+        // system's own, untouched.
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .principal) {
@@ -41,6 +49,8 @@ struct ThreadScreen: View {
                     .buttonStyle(.plain)
                     .glassEffect(.regular.interactive(), in: .capsule)
                     .fixedSize() // its own size, whatever width the bar offers
+                    .offset(x: titleShift)
+                    .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).midX } action: { titleMidX = $0; center() }
             }
             .sharedBackgroundVisibility(.hidden)
             ToolbarItem(placement: .topBarTrailing) {
@@ -104,7 +114,15 @@ struct ThreadScreen: View {
 
     /// The widest the name's capsule may be (infinite until the screen's width is known).
     private var maxTitle: CGFloat {
-        width > 0 ? max(0, width - 2 * (Space.l + Size.control + Space.m)) : .infinity
+        screen.width > 0 ? max(0, screen.width - 2 * (Space.l + Size.control + Space.m)) : .infinity
+    }
+
+    /// The capsule, from where the bar put it, moved to the screen's middle. Only while the screen is at rest: while
+    /// it slides (a swipe back, a push) the bar moves its items itself, and the shift is kept as it was.
+    private func center() {
+        guard screen.width > 0, titleMidX > 0, abs(screen.minX) < 0.5 else { return }
+        let shift = (screen.midX - titleMidX).rounded()
+        if abs(shift - titleShift) >= 0.5 { titleShift = shift }
     }
 
     /// The name (a group's mark before it, a muted conversation's bell after it) and, under it, the

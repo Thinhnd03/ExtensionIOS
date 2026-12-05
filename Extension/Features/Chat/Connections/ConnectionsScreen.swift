@@ -17,7 +17,9 @@ struct ConnectionsScreen: View {
 
     var body: some View {
         List {
-            if !chat.channels.isEmpty {
+            if chat.channels.isEmpty, !chat.channelsLoaded {
+                HStack { Spacer(); ProgressView(); Spacer() }.listRowBackground(Color.clear)
+            } else if !chat.channels.isEmpty {
                 Section("Đã kết nối") {
                     ForEach(chat.channels) { ch in
                         NavigationLink {

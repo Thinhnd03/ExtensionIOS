@@ -49,6 +49,10 @@ final class ChatStore {
     private(set) var live: EventStream.State = .offline
     /// The last time the list came from the server.
     private(set) var updatedAt: Date?
+    /// The server has given the channels / the tags since sign-in: until then an empty list means "not known yet"
+    /// (screens show a spinner), not "none".
+    private(set) var channelsLoaded = false
+    private(set) var tagsLoaded = false
 
     var filter = InboxFilter() {
         didSet {
@@ -128,6 +132,8 @@ final class ChatStore {
         locked = false
         error = nil
         updatedAt = nil
+        channelsLoaded = false
+        tagsLoaded = false
     }
 
     func refresh() async {
@@ -166,6 +172,7 @@ final class ChatStore {
             telegramReady = a.telegram ?? false
             zaloReady = a.zalo ?? false
             Cache.write(a.channels, "channels")
+            channelsLoaded = true
         } catch {
             handle(error)
         }
@@ -176,6 +183,7 @@ final class ChatStore {
         if let a: Answer = try? await api.send("GET", "chat/tags") {
             tags = a.tags
             Cache.write(a.tags, "tags")
+            tagsLoaded = true
         }
     }
 

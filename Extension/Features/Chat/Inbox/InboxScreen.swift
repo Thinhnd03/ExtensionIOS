@@ -33,8 +33,10 @@ struct InboxScreen: View {
         if chat.locked {
             LockedView()
         } else if chat.conversations.isEmpty {
-            if chat.loading {
-                ProgressView()
+            // still loading, or not asked yet (the app has just opened and is still signing in): never "no channel"
+            // before the server has answered
+            if chat.loading || chat.error == nil && (chat.updatedAt == nil || !chat.channelsLoaded) {
+                InboxSkeleton()
             } else if let error = chat.error {
                 EmptyState(title: "Không tải được", symbol: "wifi.exclamationmark", text: error,
                            action: EmptyAction(title: "Thử lại", symbol: "arrow.clockwise") { Task { await chat.refresh() } })
@@ -90,12 +92,7 @@ struct InboxScreen: View {
                     }
                     .tint(.indigo)
                 }
-                // a long press, as in Messages: the last messages above the menu
-                .contextMenu {
-                    ConversationActions(conversation: c, tagging: $tagging, error: $error)
-                } preview: {
-                    ConversationPeek(conversation: c)
-                }
+                .contextMenu { ConversationActions(conversation: c, tagging: $tagging, error: $error) }
                 .onAppear {
                     if c.id == chat.conversations.last?.id { Task { await chat.loadMore() } }
                 }
@@ -320,5 +317,38 @@ extension View {
             case .hidden: HiddenChatsScreen()
             }
         }
+    }
+}
+
+/// The list while it loads for the first time: rows shaped like conversations, drawn by the system as placeholders
+/// (`redacted(reason: .placeholder)`, as Apple's apps and widgets do), not a spinner on an empty screen.
+private struct InboxSkeleton: View {
+    /// Lengths (in letters) of each row's name and last message: different, so it looks like a real list.
+    private let rows = [(14, 26), (19, 40), (9, 14), (15, 30), (10, 28), (13, 17), (12, 44), (8, 6)]
+
+    var body: some View {
+        List(rows.indices, id: \.self) { i in
+            HStack(spacing: Space.m) {
+                Circle()
+                    .fill(Color(.systemFill))
+                    .frame(width: 56, height: 56)
+                VStack(alignment: .leading, spacing: Space.xxs) {
+                    HStack {
+                        Text(verbatim: String(repeating: "a", count: rows[i].0)).font(.headline)
+                        Spacer()
+                        Text(verbatim: "12:00").font(.subheadline)
+                    }
+                    Text(verbatim: String(repeating: "a", count: rows[i].1)).font(.subheadline).lineLimit(1)
+                }
+            }
+            .listRowInsets(EdgeInsets(top: Space.s + Space.xxs, leading: Space.l, bottom: Space.s + Space.xxs, trailing: Space.l))
+            .listRowSeparator(.hidden)
+        }
+        .listStyle(.plain)
+        .redacted(reason: .placeholder)
+        .scrollDisabled(true)
+        .allowsHitTesting(false)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("Đang tải"))
     }
 }

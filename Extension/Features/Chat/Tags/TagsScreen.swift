@@ -12,7 +12,9 @@ struct TagsScreen: View {
 
     var body: some View {
         List {
-            if chat.tags.isEmpty {
+            if chat.tags.isEmpty, !chat.tagsLoaded {
+                HStack { Spacer(); ProgressView(); Spacer() }.listRowBackground(Color.clear)
+            } else if chat.tags.isEmpty {
                 Text("Chưa có tag nào. Tag giúp phân loại khách: đã chốt đơn, cần gọi lại…")
                     .foregroundStyle(.secondary)
             }
@@ -151,7 +153,9 @@ struct TagPickerSheet: View {
     var body: some View {
         NavigationStack {
             List {
-                if chat.tags.isEmpty {
+                if chat.tags.isEmpty, !chat.tagsLoaded {
+                    HStack { Spacer(); ProgressView(); Spacer() }.listRowBackground(Color.clear)
+                } else if chat.tags.isEmpty {
                     Text("Chưa có tag nào.").foregroundStyle(.secondary)
                 }
                 ForEach(chat.tags) { t in

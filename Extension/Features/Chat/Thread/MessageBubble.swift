@@ -1,5 +1,14 @@
 import SwiftUI
 
+/// A picture, video or sound opened full screen.
+struct MediaItem: Identifiable, Hashable {
+    enum Kind: Hashable { case image, video }
+    let id: String
+    let url: URL?
+    let kind: Kind
+    var localImage: Data?
+}
+
 /// One message: a bubble (answers on the right in the accent color, the customer's on the left), its attachments,
 /// the message it answers, the customer's reaction; long press for Reply / Copy / Save.
 struct MessageBubble: View {
@@ -10,6 +19,7 @@ struct MessageBubble: View {
     let last: Bool
     let seen: Bool
     let canQuote: Bool
+    let media: Namespace.ID
     @Binding var viewing: MediaItem?
     var onReply: () -> Void
     var onRetry: () -> Void
@@ -66,8 +76,8 @@ struct MessageBubble: View {
         let gifs = message.attachments.filter { $0.type == "animation" }
         let others = message.attachments.filter { !["image", "sticker", "animation"].contains($0.type) }
         VStack(alignment: out ? .trailing : .leading, spacing: Space.xs) {
-            ForEach(Array(pictures.enumerated()), id: \.offset) { _, a in
-                picture(a)
+            ForEach(Array(pictures.enumerated()), id: \.offset) { i, a in
+                picture(a, index: i)
             }
             ForEach(Array(gifs.enumerated()), id: \.offset) { _, a in
                 gif(a)
@@ -102,9 +112,9 @@ struct MessageBubble: View {
             style: .continuous)
     }
 
-    @ViewBuilder private func picture(_ a: Attachment) -> some View {
+    @ViewBuilder private func picture(_ a: Attachment, index: Int) -> some View {
         let sticker = a.type == "sticker"
-        let item = MediaItem(id: MediaItem.id(message: message.id, url: a.url), url: AppConfig.url(a.url), kind: .image,
+        let item = MediaItem(id: "\(message.id)-\(index)", url: AppConfig.url(a.url), kind: .image,
                              localImage: message.localImage)
         Button {
             if !sticker { viewing = item }
@@ -124,6 +134,10 @@ struct MessageBubble: View {
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
+        // the zoom starts from the bubble's own rounded shape
+        .matchedTransitionSource(id: item.id, in: media) { source in
+            source.clipShape(.rect(cornerRadius: Radius.bubble, style: .continuous))
+        }
         .accessibilityLabel(Text(sticker ? "Nhãn dán" : "Ảnh"))
     }
 
@@ -141,7 +155,7 @@ struct MessageBubble: View {
         switch a.type {
         case "video", "audio":
             Button {
-                viewing = MediaItem(id: MediaItem.id(message: message.id, url: a.url), url: AppConfig.url(a.url), kind: .video)
+                viewing = MediaItem(id: "\(message.id)-\(a.url ?? "")", url: AppConfig.url(a.url), kind: .video)
             } label: {
                 Label(a.type == "video" ? "Video" : "Tin nhắn thoại",
                       systemImage: a.type == "video" ? "play.rectangle.fill" : "waveform")

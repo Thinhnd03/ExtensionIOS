@@ -17,6 +17,10 @@ struct ThreadScreen: View {
     @State private var preview: URL?
     @State private var previewFiles: [URL] = []
     @State private var opening = false
+    /// The screen's width, for the most the name's capsule may take.
+    @State private var width: CGFloat = 0
+    /// Changed each time the screen shows again (a swipe back let go): the bar's middle is laid out anew.
+    @State private var shown = 0
 
     var body: some View {
         Group {
@@ -26,17 +30,24 @@ struct ThreadScreen: View {
                 ProgressView()
             }
         }
-        // the system's own bar, nothing drawn by the app: the name and the line under it on the left, as the system
-        // writes a title there; a tap on it (the system's arrow beside it) opens the conversation's details; the
-        // picture on the right: what can be done with the conversation
-        // a muted conversation: a bell after its name (the system's title takes text only: the bell is the emoji)
-        .navigationTitle(Text(verbatim: (model?.conversation?.customer.name ?? "") + (model?.conversation?.isMuted == true ? " 🔕" : "")))
-        .navigationSubtitle(subtitle)
-        .toolbarTitleDisplayMode(.inlineLarge)
-        .toolbarTitleMenu {
-            Button("Xem thông tin hội thoại", systemImage: "info.circle") { showInfo = true }
-        }
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
+        // Like Telegram, on the system's bar: its back button; the name in a glass capsule in the middle, as wide as the
+        // name (a tap: the conversation's details); the picture in the bar's own glass (a tap: the options).
+        // A swipe back that is let go makes the bar lay its middle out again, and it did so with the whole width and
+        // room for the previous screen's name: the capsule grew under the picture. So the back button keeps no name
+        // (editor role), the capsule never grows past the room between the buttons, and it is made anew each time
+        // the screen shows again.
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbarRole(.editor)
+        .onAppear { shown += 1 }
         .toolbar {
+            ToolbarItem(placement: .principal) {
+                Button { showInfo = true } label: { titleView }
+                    .buttonStyle(.plain)
+                    .glassEffect(.regular.interactive(), in: .capsule)
+                    .id(shown)
+            }
+            .sharedBackgroundVisibility(.hidden)
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
                     Button("Xem thông tin hội thoại", systemImage: "info.circle") { showInfo = true }
@@ -96,13 +107,46 @@ struct ThreadScreen: View {
         }
     }
 
-    /// Under the name: the platform and the account answering, and a group's number of members
-    /// ("Telegram · Shop Mẫu · 👥 12").
-    private var subtitle: Text {
-        var parts = model?.channel.map { [$0.provider.title, $0.name] } ?? []
-        // emoji, not symbols: the system's subtitle takes text only
-        if let c = model?.conversation, c.isGroup, let n = c.members, n > 0 { parts.append("👥 \(n)") }
-        return Text(verbatim: parts.joined(separator: " · "))
+    /// The name (a group's number of members and a muted conversation's bell after it) and, under it, the
+    /// platform's logo and the account answering.
+    private var titleView: some View {
+        let c = model?.conversation
+        return VStack(spacing: 0) {
+            HStack(spacing: Space.xs) {
+                Text(verbatim: c?.customer.name ?? "")
+                    .font(.headline)
+                    .foregroundStyle(.primary)
+                    .lineLimit(1)
+                if let c, c.isGroup, let n = c.members, n > 0 {
+                    Label { Text(verbatim: String(n)) } icon: { Image(systemName: "person.2.fill") }
+                        .labelStyle(.titleAndIcon)
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(.secondary)
+                        .fixedSize()
+                }
+                if c?.isMuted == true {
+                    Image(systemName: "bell.slash.fill")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            if let ch = model?.channel {
+                HStack(spacing: Space.xxs) {
+                    ProviderMark(provider: ch.provider, size: Space.m)
+                    Text(verbatim: ch.name) // the logo says the platform
+                }
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+            }
+        }
+        .padding(.horizontal, Space.l)
+        .frame(minHeight: Size.control)
+        // at most the room between the back button and the picture (44 pt each, the bar's 16 pt margins, 12 pt gaps)
+        .frame(maxWidth: width > 0 ? max(0, width - 2 * (Space.l + Size.control + Space.m)) : nil)
+        .contentShape(.capsule)
+        .accessibilityElement(children: .combine)
+        .accessibilityHint(Text("Xem thông tin hội thoại"))
     }
 }
 

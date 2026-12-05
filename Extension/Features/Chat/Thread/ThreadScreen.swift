@@ -14,7 +14,6 @@ struct ThreadScreen: View {
     @State private var viewing: MediaItem?
     @Namespace private var media
     @Environment(\.dismiss) private var dismiss
-    @State private var leaving = false
 
     var body: some View {
         Group {
@@ -25,13 +24,11 @@ struct ThreadScreen: View {
             }
         }
         // like Telegram, a bar drawn by the app (Telegram draws its own too): the back button and the picture, both
-        // 44 pt and 16 pt from the edges, and the name's glass capsule between them, 8 pt from each. The system bar
-        // places its middle item by itself and never keeps it even.
+        // 44 pt and 16 pt from the edges; the name's glass capsule in the middle, as wide as the name, at most up to
+        // 8 pt from each button. The system bar places its middle item by itself and never keeps it even.
         .toolbarVisibility(.hidden, for: .navigationBar)
         .safeAreaBar(edge: .top) { topBar }
-        // no menu in a conversation; going back, it shows again at once, while the conversation slides away (left to
-        // the system, it came back only after the slide had ended)
-        .toolbarVisibility(leaving ? .visible : .hidden, for: .tabBar)
+        .toolbarVisibility(.hidden, for: .tabBar) // no menu in a conversation
         .sheet(item: $tagging) { c in TagPickerSheet(conversation: c) }
         .sheet(isPresented: $showInfo) {
             if let model { ConversationInfoSheet(model: model, tagging: $tagging) }
@@ -50,11 +47,8 @@ struct ThreadScreen: View {
 
     private var topBar: some View {
         GlassEffectContainer(spacing: Space.s) {
-            HStack(spacing: Space.s) {
-                Button {
-                    withAnimation(.smooth(duration: 0.25)) { leaving = true }
-                    dismiss()
-                } label: {
+            HStack(spacing: 0) {
+                Button { dismiss() } label: {
                     Image(systemName: "chevron.backward")
                         .font(.system(size: 19, weight: .semibold))
                         .frame(width: Size.control, height: Size.control)
@@ -64,9 +58,13 @@ struct ThreadScreen: View {
                 .glassEffect(.regular.interactive(), in: .circle)
                 .accessibilityLabel(Text("Quay lại"))
 
+                // the same room on each side (both buttons are 44 pt): the capsule stays in the middle
+                Spacer(minLength: Space.s)
                 Button { showInfo = true } label: { titleView }
                     .buttonStyle(.plain)
                     .glassEffect(.regular.interactive(), in: .capsule)
+                    .layoutPriority(1) // a long name takes the room first, then is cut with "…"
+                Spacer(minLength: Space.s)
 
                 Menu {
                     Button("Xem thông tin hội thoại", systemImage: "info.circle") { showInfo = true }
@@ -111,7 +109,7 @@ struct ThreadScreen: View {
                 .lineLimit(1)
         }
         .padding(.horizontal, Space.l)
-        .frame(maxWidth: .infinity, minHeight: Size.control)
+        .frame(minHeight: Size.control)
         .contentShape(.capsule)
         .accessibilityElement(children: .combine)
         .accessibilityHint(Text("Xem thông tin hội thoại"))

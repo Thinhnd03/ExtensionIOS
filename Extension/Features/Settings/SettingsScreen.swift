@@ -122,10 +122,9 @@ struct SettingRow: View {
 }
 
 extension Bundle {
+    /// The version people see ("1.0.3"), without the build number.
     var version: String {
-        let v = infoDictionary?["CFBundleShortVersionString"] as? String ?? "?"
-        let b = infoDictionary?["CFBundleVersion"] as? String ?? "?"
-        return "\(v) (\(b))"
+        infoDictionary?["CFBundleShortVersionString"] as? String ?? "?"
     }
 }
 

@@ -17,6 +17,7 @@ struct ExtensionApp: App {
                 .environment(app.auth)
                 .environment(app.chat)
                 .environment(app.router)
+                .environment(app.messenger)
         }
         .backgroundTask(.appRefresh(BackgroundRefresh.id)) {
             await BackgroundRefresh.run()
@@ -44,6 +45,8 @@ struct RootView: View {
             }
         }
         .animation(.smooth, value: auth.phase)
+        // every screen, like Telegram: what scrolls under the top bar blurs and fades little by little, with no band
+        .scrollEdgeEffectStyle(.soft, for: .top)
         .task { await app.enterForeground() }
         .onChange(of: auth.phase) { old, new in
             if new == .signedOut { app.signedOut() }
@@ -80,6 +83,7 @@ struct RootView: View {
 struct MainTabs: View {
     @Environment(AppRouter.self) private var router
     @Environment(ChatStore.self) private var chat
+    @Environment(MessengerWeb.self) private var messenger
     @AppStorage(MenuLayout.key) private var stored = MenuLayout.standard
 
     var body: some View {
@@ -90,11 +94,16 @@ struct MainTabs: View {
                 Tab(item.title, systemImage: item.symbol, value: item) {
                     screen(item)
                 }
-                .badge(item == .chat ? chat.unreadTotal : 0)
+                .badge(badge(item))
             }
         }
         .tabBarMinimizeBehavior(.onScrollDown)
-        .sheet(isPresented: $router.chatSheet) { InboxScreen() }
+        .task {
+            MenuLayout.addMessengerOnce()
+            // Messenger used before: its page loads now, for the number of unread chats on the menu
+            if MenuLayout.current.shows(.messenger) { messenger.warmUp() }
+        }
+        .sheet(isPresented: $router.chatSheet) { InboxScreen().scrollEdgeEffectStyle(.soft, for: .top) }
         .onChange(of: stored, initial: true) {
             // the tab on screen was taken off the menu: the first one instead
             let now = MenuLayout(stored)
@@ -102,9 +111,18 @@ struct MainTabs: View {
         }
     }
 
+    private func badge(_ item: MenuItem) -> Int {
+        switch item {
+        case .chat: chat.unreadTotal
+        case .messenger: messenger.unread
+        default: 0
+        }
+    }
+
     @ViewBuilder private func screen(_ item: MenuItem) -> some View {
         switch item {
         case .chat: InboxScreen()
+        case .messenger: MessengerScreen()
         case .tools: ToolsScreen()
         case .tiktok: NavigationStack { DownloadScreen(platform: .tiktok, asTab: true) }
         case .facebook: NavigationStack { DownloadScreen(platform: .facebook, asTab: true) }

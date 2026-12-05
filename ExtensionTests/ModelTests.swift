@@ -134,4 +134,24 @@ struct ZaloTests {
         #expect(ZaloConnectSheet.image(fromDataURL: "data:image/png;base64,\(png)") != nil)
         #expect(ZaloConnectSheet.image(fromDataURL: "not a data url") == nil)
     }
+
+    @Test func initialsSkipMarksBeforeTheName() {
+        #expect(Avatar.initials(of: "- IT - Nhanh.vn thangcv") == "NT")
+        #expect(Avatar.initials(of: "-Dev Hải") == "DH")
+        #expect(Avatar.initials(of: "Đỗ Đức Độ") == "ĐĐ")
+        #expect(Avatar.initials(of: "🌸 Lan") == "L")
+        #expect(Avatar.initials(of: "- | -") == "")
+    }
+
+    @Test func wallpaperRoundTrips() {
+        var w = ChatWallpaper.none
+        #expect(w.look == nil)
+        w.kind = "ocean"
+        #expect(ChatWallpaper.decode(w.encoded) == w)
+        #expect(w.look?.symbols.contains("fish") == true)
+        w.kind = "custom"
+        w.symbols = ["cat"]
+        #expect(w.look?.symbols == ["cat"])
+        #expect(ChatWallpaper.decode("not json") == .none)
+    }
 }

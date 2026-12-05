@@ -162,6 +162,52 @@
         }
       }
     },
+    "Biển": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocean"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biển"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "海洋"
+          }
+        }
+      }
+    },
+    "Biểu tượng": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Icons"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biểu tượng"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图标"
+          }
+        }
+      }
+    },
     "Bạn": {
       "extractionState": "manual",
       "localizations": {
@@ -388,6 +434,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "取消回复"
+          }
+        }
+      }
+    },
+    "Bộ nhớ tạm trống: hãy sao chép link video trước.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The clipboard is empty: copy the video link first."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bộ nhớ tạm trống: hãy sao chép link video trước."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "剪贴板为空：请先复制视频链接。"
           }
         }
       }
@@ -691,6 +760,29 @@
         }
       }
     },
+    "Chưa mở được Messenger": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Messenger Couldn't Open"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa mở được Messenger"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法打开 Messenger"
+          }
+        }
+      }
+    },
     "Chưa đăng ký": {
       "extractionState": "manual",
       "localizations": {
@@ -875,6 +967,52 @@
         }
       }
     },
+    "Chọn từ 1 đến %lld biểu tượng. Vị trí, cỡ, góc xoay và hướng do app tự xếp ngẫu nhiên.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick 1 to %lld icons. The app places, sizes, turns and flips them at random."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn từ 1 đến %lld biểu tượng. Vị trí, cỡ, góc xoay và hướng do app tự xếp ngẫu nhiên."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择 1 到 %lld 个图标。位置、大小、旋转角度和方向由应用随机排列。"
+          }
+        }
+      }
+    },
+    "Chọn ảnh khác": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose Another Photo"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn ảnh khác"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择其他照片"
+          }
+        }
+      }
+    },
     "Chờ trả lời": {
       "extractionState": "manual",
       "localizations": {
@@ -1013,6 +1151,29 @@
         }
       }
     },
+    "Công nghệ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tech"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Công nghệ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "科技"
+          }
+        }
+      }
+    },
     "Cần Face ID hoặc mật khẩu máy để mở": {
       "extractionState": "manual",
       "localizations": {
@@ -1032,6 +1193,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "需要面容 ID 或设备密码才能打开"
+          }
+        }
+      }
+    },
+    "Dán link": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste Link"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dán link"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "粘贴链接"
           }
         }
       }
@@ -1404,6 +1588,29 @@
         }
       }
     },
+    "Hoàng hôn": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunset"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoàng hôn"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日落"
+          }
+        }
+      }
+    },
     "Huỷ": {
       "extractionState": "manual",
       "localizations": {
@@ -1423,6 +1630,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "取消"
+          }
+        }
+      }
+    },
+    "Hình nền hiện sau tin nhắn trong mọi hội thoại, tự đổi màu theo chế độ sáng / tối. Chỉ lưu trên iPhone này.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The wallpaper shows behind the messages of every conversation and follows light / dark mode. Kept on this iPhone only."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hình nền hiện sau tin nhắn trong mọi hội thoại, tự đổi màu theo chế độ sáng / tối. Chỉ lưu trên iPhone này."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "壁纸显示在所有会话的消息后面，并随浅色 / 深色模式变化。仅保存在这台 iPhone 上。"
+          }
+        }
+      }
+    },
+    "Hình nền khung chat": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chat Wallpaper"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hình nền khung chat"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "聊天壁纸"
           }
         }
       }
@@ -1634,6 +1887,29 @@
         }
       }
     },
+    "Không có": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không có"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无"
+          }
+        }
+      }
+    },
     "Không có hội thoại phù hợp": {
       "extractionState": "manual",
       "localizations": {
@@ -1653,6 +1929,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "没有符合条件的会话"
+          }
+        }
+      }
+    },
+    "Không dùng được ảnh này. Hãy chọn ảnh khác.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This photo can't be used. Please choose another one."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không dùng được ảnh này. Hãy chọn ảnh khác."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法使用这张照片，请选择其他照片。"
           }
         }
       }
@@ -1814,6 +2113,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "无法加载"
+          }
+        }
+      }
+    },
+    "Kiểm tra kết nối mạng rồi thử lại.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check your connection and try again."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểm tra kết nối mạng rồi thử lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请检查网络连接后重试。"
           }
         }
       }
@@ -2268,6 +2590,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "Màu"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "颜色"
+          }
+        }
+      }
+    },
+    "Màu %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Color %lld"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Màu %lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "颜色 %lld"
+          }
+        }
+      }
+    },
+    "Màu nền": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Color"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Màu nền"
           }
         },
         "zh-Hans": {
@@ -2941,6 +3309,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "版本"
+          }
+        }
+      }
+    },
+    "Quay lại": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quay lại"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "返回"
           }
         }
       }
@@ -3865,6 +4256,29 @@
         }
       }
     },
+    "Tài khoản Extension vẫn đăng nhập; chỉ Facebook / Messenger bị đăng xuất.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Extension account stays signed in; only Facebook / Messenger is signed out."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tài khoản Extension vẫn đăng nhập; chỉ Facebook / Messenger bị đăng xuất."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extension 账户保持登录，只会退出 Facebook / Messenger。"
+          }
+        }
+      }
+    },
     "Tài khoản Telegram cá nhân, đăng nhập bằng số điện thoại.": {
       "extractionState": "manual",
       "localizations": {
@@ -4210,6 +4624,29 @@
         }
       }
     },
+    "Tải lại": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reload"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tải lại"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新加载"
+          }
+        }
+      }
+    },
     "Tải lại tệp": {
       "extractionState": "manual",
       "localizations": {
@@ -4417,6 +4854,29 @@
         }
       }
     },
+    "Tự chọn": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tự chọn"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自定义"
+          }
+        }
+      }
+    },
     "Video": {
       "extractionState": "manual",
       "localizations": {
@@ -4505,6 +4965,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "例如 0912 345 678 或 +84 912 345 678。Telegram 会把验证码发送到此账户的 Telegram 应用。"
+          }
+        }
+      }
+    },
+    "Về danh sách chat": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to Chats"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Về danh sách chat"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "返回聊天列表"
           }
         }
       }
@@ -4758,6 +5241,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "跳到最新消息"
+          }
+        }
+      }
+    },
+    "Xếp lại ngẫu nhiên": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shuffle"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xếp lại ngẫu nhiên"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "随机重排"
           }
         }
       }
@@ -6602,6 +7108,29 @@
         }
       }
     },
+    "Đêm sao": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starry Night"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đêm sao"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "星夜"
+          }
+        }
+      }
+    },
     "Đính kèm": {
       "extractionState": "manual",
       "localizations": {
@@ -6667,6 +7196,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "退出登录"
+          }
+        }
+      }
+    },
+    "Đăng xuất Messenger": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign Out of Messenger"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đăng xuất Messenger"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退出 Messenger"
+          }
+        }
+      }
+    },
+    "Đăng xuất Messenger khỏi iPhone này?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign out of Messenger on this iPhone?"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đăng xuất Messenger khỏi iPhone này?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要在这台 iPhone 上退出 Messenger 吗？"
           }
         }
       }
@@ -6878,6 +7453,29 @@
         }
       }
     },
+    "Đồng cỏ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meadow"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đồng cỏ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "草地"
+          }
+        }
+      }
+    },
     "Đổi mật khẩu": {
       "extractionState": "manual",
       "localizations": {
@@ -6924,6 +7522,29 @@
         }
       }
     },
+    "Ảnh của bạn": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Photo"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ảnh của bạn"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的照片"
+          }
+        }
+      }
+    },
     "Ảnh hoặc video": {
       "extractionState": "manual",
       "localizations": {
@@ -6943,6 +7564,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "照片或视频"
+          }
+        }
+      }
+    },
+    "Ẩm thực": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Food"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ẩm thực"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "美食"
           }
         }
       }

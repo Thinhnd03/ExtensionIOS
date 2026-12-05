@@ -6,12 +6,13 @@ import UniformTypeIdentifiers
 struct Composer: View {
     @Bindable var model: ThreadModel
     @Binding var sent: Int
+    /// The photo picker is shown by the screen, not by this bar (see ThreadContent): its state lives there.
+    @Binding var showPhotos: Bool
+    @Binding var picked: [PhotosPickerItem]
 
     @Environment(ChatStore.self) private var chat
     @State private var text = ""
-    @State private var showPhotos = false
     @State private var showFiles = false
-    @State private var picked: [PhotosPickerItem] = []
     @State private var error: String?
     @FocusState private var focused: Bool
 
@@ -38,8 +39,6 @@ struct Composer: View {
         .padding(.horizontal, Space.l)
         .padding(.bottom, Space.s)
         .animation(.smooth(duration: 0.25), value: model.replyTo?.id)
-        .photosPicker(isPresented: $showPhotos, selection: $picked, maxSelectionCount: 5,
-                      matching: .any(of: [.images, .videos]))
         .fileImporter(isPresented: $showFiles, allowedContentTypes: [.item]) { result in
             if case .success(let url) = result { Task { await sendFile(at: url) } }
         }
@@ -57,7 +56,10 @@ struct Composer: View {
         GlassEffectContainer(spacing: Space.s) {
             HStack(alignment: .bottom, spacing: Space.s) {
                 Menu {
-                    Button { showPhotos = true } label: { Label("Ảnh hoặc video", systemImage: "photo.on.rectangle") }
+                    Button {
+                        // once the menu has closed: shown while it is still closing, the picker is often dropped
+                        Task { @MainActor in showPhotos = true }
+                    } label: { Label("Ảnh hoặc video", systemImage: "photo.on.rectangle") }
                     Button { showFiles = true } label: { Label("Tệp", systemImage: "doc") }
                 } label: {
                     Image(systemName: "plus")

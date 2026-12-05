@@ -1,3 +1,4 @@
+import PhotosUI
 import SwiftUI
 
 /// One conversation, like Messages: bubbles grouped by sender and day, the composer floating on Liquid Glass at
@@ -12,6 +13,8 @@ struct ThreadScreen: View {
     @State private var showInfo = false
     @State private var viewing: MediaItem?
     @Namespace private var media
+    /// The screen's width: the name's capsule fills what the two round buttons leave, the same gap on each side.
+    @State private var width: CGFloat = 0
 
     var body: some View {
         Group {
@@ -21,6 +24,7 @@ struct ThreadScreen: View {
                 ProgressView()
             }
         }
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             // like Telegram: the back button, the name in a glass capsule in the middle, the picture on the right
@@ -36,7 +40,10 @@ struct ThreadScreen: View {
                         Button("Xem thông tin hội thoại", systemImage: "info.circle") { showInfo = true }
                         ConversationActions(conversation: c, tagging: $tagging, error: $actionError)
                     } label: {
-                        Avatar(name: c.customer.name, url: c.customer.pictureUrl, size: Size.control)
+                        // like Telegram: the picture in a thin glass ring, as tall as the back button
+                        Avatar(name: c.customer.name, url: c.customer.pictureUrl, size: Size.control - 2 * Space.xxs)
+                            .padding(Space.xxs)
+                            .glassEffect(.regular.interactive(), in: .circle)
                             .contentShape(.circle)
                     }
                     .accessibilityLabel(Text("Tuỳ chọn"))
@@ -83,6 +90,8 @@ struct ThreadScreen: View {
         }
         .padding(.horizontal, Space.xl)
         .frame(minHeight: Size.control)
+        // the bar's margin, a 44 pt round button and a gap on each side; the capsule takes the rest
+        .frame(width: width > 0 ? max(0, width - 2 * (Space.l + Size.control + Space.s)) : nil)
         .contentShape(.capsule)
         .accessibilityElement(children: .combine)
         .accessibilityHint(Text("Xem thông tin hội thoại"))
@@ -109,11 +118,16 @@ private struct ThreadContent: View {
 
     @Environment(ChatStore.self) private var chat
     @State private var sent = 0
+    @AppStorage(ChatWallpaper.key) private var wallpaperRaw = ""
+    @State private var showPhotos = false
+    @State private var picked: [PhotosPickerItem] = []
     @State private var position = ScrollPosition(edge: .bottom)
     /// Scrolled up, away from the newest message: the button that goes back down shows.
     @State private var awayFromBottom = false
     /// Messages from the customer that came while scrolled up (the count on that button).
     @State private var newBelow = 0
+    /// How far up from the newest message the view may be before the button back down shows.
+    private static let nearBottom: CGFloat = 160
 
     var body: some View {
         ScrollView {
@@ -129,6 +143,9 @@ private struct ThreadContent: View {
                         Text(When.day(date))
                             .font(.caption.weight(.medium))
                             .foregroundStyle(.secondary)
+                            .padding(.horizontal, Space.s)
+                            .padding(.vertical, Space.xxs)
+                            .glassEffect(.regular, in: .capsule) // reads on any wallpaper
                             .padding(.top, Space.l)
                             .padding(.bottom, Space.s)
                     case .message(let m, let first, let last):
@@ -152,21 +169,29 @@ private struct ThreadContent: View {
             }
             .padding(.horizontal, Space.l)
             .padding(.bottom, Space.s)
+            // the last stretch of the conversation: while any of it shows, this is "at the newest message". Seen by
+            // the scroll view itself, so the keyboard (which shrinks the view) or the composer do not fool it.
+            .overlay(alignment: .bottom) {
+                Color.clear
+                    .frame(height: Self.nearBottom)
+                    .allowsHitTesting(false)
+                    .onScrollVisibilityChange(threshold: 0.01) { shown in
+                        withAnimation(.smooth(duration: 0.25)) { awayFromBottom = !shown }
+                        if shown { newBelow = 0 }
+                    }
+            }
         }
         // opens at the newest message and stays there: pictures and videos that load later, and new messages,
         // grow the content from the bottom instead of pushing the view up
+        // the wallpaper (Cài đặt → Giao diện), still while the messages scroll
+        .background {
+            WallpaperView(wallpaper: ChatWallpaper.decode(wallpaperRaw))
+                .ignoresSafeArea()
+        }
         .defaultScrollAnchor(.bottom, for: .initialOffset)
         .defaultScrollAnchor(.bottom, for: .sizeChanges)
         .scrollDismissesKeyboard(.interactively)
         .scrollPosition($position)
-        .onScrollGeometryChange(for: Bool.self) { geo in
-            // more than a screen's third below what is shown
-            geo.contentSize.height - (geo.contentOffset.y + geo.containerSize.height - geo.contentInsets.bottom)
-                > geo.containerSize.height / 3
-        } action: { _, away in
-            withAnimation(.smooth(duration: 0.25)) { awayFromBottom = away }
-            if !away { newBelow = 0 }
-        }
         .onChange(of: model.messages.last?.id) { _, _ in
             if awayFromBottom, model.messages.last?.direction == "in" { newBelow += 1 }
         }
@@ -183,8 +208,12 @@ private struct ThreadContent: View {
             }
         }
         .safeAreaBar(edge: .bottom) {
-            Composer(model: model, sent: $sent)
+            Composer(model: model, sent: $sent, showPhotos: $showPhotos, picked: $picked)
         }
+        // on the screen rather than inside the floating bar, which the keyboard and the menu keep laying out again:
+        // from there the picker opened only now and then
+        .photosPicker(isPresented: $showPhotos, selection: $picked, maxSelectionCount: 5,
+                      matching: .any(of: [.images, .videos]))
         .sensoryFeedback(.impact(weight: .light), trigger: sent)
         .errorAlert($model.error)
     }

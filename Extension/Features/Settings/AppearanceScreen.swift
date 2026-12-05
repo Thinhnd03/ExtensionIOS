@@ -4,6 +4,7 @@ import SwiftUI
 struct AppearanceScreen: View {
     @AppStorage(AppTheme.key) private var theme = AppTheme.system
     @AppStorage(AppLanguage.key) private var language = AppLanguage.system
+    @AppStorage(ChatWallpaper.key) private var wallpaper = ""
 
     var body: some View {
         List {
@@ -20,6 +21,14 @@ struct AppearanceScreen: View {
                 Text("Chế độ")
             } footer: {
                 Text("Theo hệ thống: tự đổi sáng / tối cùng iPhone.")
+            }
+
+            Section {
+                NavigationLink {
+                    WallpaperScreen()
+                } label: {
+                    LabeledContent("Hình nền khung chat") { Text(ChatWallpaper.decode(wallpaper).title) }
+                }
             }
 
             Section {

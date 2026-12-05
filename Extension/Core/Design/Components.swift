@@ -40,16 +40,27 @@ struct Avatar: View {
     }
 
     private var initials: some View {
-        let letters = name.split(separator: " ").suffix(2).compactMap(\.first).map(String.init).joined().uppercased()
+        let letters = Self.initials(of: name)
         // the same color for a name on every launch (hashValue changes per launch)
         let hue = Double(name.unicodeScalars.reduce(0) { ($0 &* 31 &+ Int($1.value)) % 360 }) / 360
         return Circle()
             .fill(Color(hue: hue, saturation: 0.45, brightness: 0.85).gradient)
             .overlay {
-                Text(letters.isEmpty ? "?" : letters)
+                Text(verbatim: letters.isEmpty ? "?" : letters)
                     .font(.system(size: size * 0.38, weight: .semibold, design: .rounded))
                     .foregroundStyle(.white)
             }
+    }
+
+    /// The first letter (or digit) of the name's last two words, skipping dashes, dots, emoji and the like before
+    /// it ("- IT - Nhanh.vn Hải" → "NH"); words without any letter ("-", "|") do not count.
+    nonisolated static func initials(of name: String) -> String {
+        name.split(whereSeparator: \.isWhitespace)
+            .compactMap { word in word.first(where: { $0.isLetter || $0.isNumber }) }
+            .suffix(2)
+            .map(String.init)
+            .joined()
+            .uppercased()
     }
 }
 

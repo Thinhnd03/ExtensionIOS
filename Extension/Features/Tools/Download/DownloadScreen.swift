@@ -49,6 +49,17 @@ struct DownloadScreen: View {
         .sensoryFeedback(.selection, trigger: model.video?.id)
     }
 
+    /// The copied link into the field, then looks for the video at once.
+    private func paste() {
+        guard let text = UIPasteboard.general.string, !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            model.error = String(localized: "Bộ nhớ tạm trống: hãy sao chép link video trước.", bundle: .app)
+            return
+        }
+        focused = false
+        model.link = DownloadModel.linkOf(text)
+        Task { await model.find() }
+    }
+
     private var input: some View {
         GlassEffectContainer(spacing: Space.s) {
             HStack(spacing: Space.s) {
@@ -75,22 +86,20 @@ struct DownloadScreen: View {
                 .glassEffect(.regular.interactive(), in: .capsule)
 
                 if model.link.isEmpty {
-                    // empty field: the button pastes (the system's paste button: no "Allow Paste" question)
-                    PasteButton(payloadType: String.self) { strings in
-                        guard let text = strings.first else { return }
-                        Task { @MainActor in
-                            model.link = DownloadModel.linkOf(text)
-                            await model.find()
-                        }
+                    // empty field: the button pastes. Our own button, as big as the search button that replaces it
+                    // (the system's paste button cannot be sized); iOS asks "Allow Paste" unless the app is allowed in
+                    // Settings → Apps → Extension → Paste from Other Apps.
+                    Button(action: paste) {
+                        Image(systemName: "doc.on.clipboard")
+                            .font(.headline)
+                            .foregroundStyle(.white)
+                            .frame(width: Size.field, height: Size.field)
+                            .contentShape(.circle)
                     }
-                    .labelStyle(.iconOnly)
-                    .buttonBorderShape(.circle)
-                    .controlSize(.extraLarge)
-                    .font(.title3.weight(.semibold))
-                    .tint(.accentColor)
-                    // as tall as the link field, like the search button that replaces it
-                    .frame(width: Size.field, height: Size.field)
+                    .buttonStyle(.plain)
+                    .glassEffect(.regular.tint(.accentColor).interactive(), in: .circle)
                     .transition(.scale(scale: 0.6).combined(with: .opacity))
+                    .accessibilityLabel(Text("Dán link"))
                 } else {
                     Button {
                         focused = false

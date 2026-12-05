@@ -278,6 +278,44 @@ TEXTS = {
     "Xem trước": ("Preview", "预览"),
     "Xoá": ("Delete", "删除"),
     "Xoá link": ("Clear Link", "清除链接"),
+    "Messenger": ("Messenger", "Messenger"),
+    "Chưa mở được Messenger": ("Messenger Couldn't Open", "无法打开 Messenger"),
+    "Kiểm tra kết nối mạng rồi thử lại.": ("Check your connection and try again.", "请检查网络连接后重试。"),
+    "Quay lại": ("Back", "返回"),
+    "Tải lại": ("Reload", "重新加载"),
+    "Về danh sách chat": ("Back to Chats", "返回聊天列表"),
+    "Đăng xuất Messenger": ("Sign Out of Messenger", "退出 Messenger"),
+    "Đăng xuất Messenger khỏi iPhone này?": ("Sign out of Messenger on this iPhone?", "要在这台 iPhone 上退出 Messenger 吗？"),
+    "Tài khoản Extension vẫn đăng nhập; chỉ Facebook / Messenger bị đăng xuất.": (
+        "Your Extension account stays signed in; only Facebook / Messenger is signed out.",
+        "Extension 账户保持登录，只会退出 Facebook / Messenger。"),
+    "Ảnh của bạn": ("Your Photo", "你的照片"),
+    "Chọn ảnh khác": ("Choose Another Photo", "选择其他照片"),
+    "Không dùng được ảnh này. Hãy chọn ảnh khác.": (
+        "This photo can't be used. Please choose another one.", "无法使用这张照片，请选择其他照片。"),
+    "Biển": ("Ocean", "海洋"),
+    "Biểu tượng": ("Icons", "图标"),
+    "Chọn từ 1 đến \\(ChatWallpaper.maxSymbols) biểu tượng. Vị trí, cỡ, góc xoay và hướng do app tự xếp ngẫu nhiên.": (
+        "Chọn từ 1 đến %lld biểu tượng. Vị trí, cỡ, góc xoay và hướng do app tự xếp ngẫu nhiên.",
+        "Pick 1 to %lld icons. The app places, sizes, turns and flips them at random.",
+        "选择 1 到 %lld 个图标。位置、大小、旋转角度和方向由应用随机排列。"),
+    "Công nghệ": ("Tech", "科技"),
+    "Hoàng hôn": ("Sunset", "日落"),
+    "Hình nền hiện sau tin nhắn trong mọi hội thoại, tự đổi màu theo chế độ sáng / tối. Chỉ lưu trên iPhone này.": (
+        "The wallpaper shows behind the messages of every conversation and follows light / dark mode. Kept on this iPhone only.",
+        "壁纸显示在所有会话的消息后面，并随浅色 / 深色模式变化。仅保存在这台 iPhone 上。"),
+    "Hình nền khung chat": ("Chat Wallpaper", "聊天壁纸"),
+    "Không có": ("None", "无"),
+    "Màu \\(i + 1)": ("Màu %lld", "Color %lld", "颜色 %lld"),
+    "Màu nền": ("Color", "颜色"),
+    "Tự chọn": ("Custom", "自定义"),
+    "Xếp lại ngẫu nhiên": ("Shuffle", "随机重排"),
+    "Đêm sao": ("Starry Night", "星夜"),
+    "Đồng cỏ": ("Meadow", "草地"),
+    "Ẩm thực": ("Food", "美食"),
+    "Dán link": ("Paste Link", "粘贴链接"),
+    "Bộ nhớ tạm trống: hãy sao chép link video trước.": (
+        "The clipboard is empty: copy the video link first.", "剪贴板为空：请先复制视频链接。"),
     "\\(n) thành viên": ("%lld thành viên", "%lld members", "%lld 位成员"),
     "Xuống tin nhắn mới nhất": ("Jump to the Newest Message", "跳到最新消息"),
     "Xoá tài khoản": ("Delete Account", "删除账户"),
@@ -382,6 +420,12 @@ APP_ERRORS = {
 }
 
 INFO_PLIST = {
+    "NSCameraUsageDescription": (
+        "Gọi video và gửi ảnh chụp trong Messenger.", "Video calls and photos you take in Messenger.",
+        "在 Messenger 中进行视频通话和发送拍摄的照片。"),
+    "NSMicrophoneUsageDescription": (
+        "Gọi điện và gửi tin nhắn thoại trong Messenger.", "Calls and voice messages in Messenger.",
+        "在 Messenger 中通话和发送语音消息。"),
     "NSFaceIDUsageDescription": ("Mở các đoạn chat đã ẩn.", "Opens your hidden chats.", "打开已隐藏的聊天。"),
     "NSPhotoLibraryAddUsageDescription": (
         "Lưu video đã tải và ảnh trong tin nhắn vào Ảnh.",

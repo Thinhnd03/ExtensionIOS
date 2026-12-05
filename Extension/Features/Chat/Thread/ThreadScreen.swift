@@ -24,6 +24,8 @@ struct ThreadScreen: View {
     @State private var titleShift: CGFloat = 0
     /// The capsule's middle in the window as the bar placed it (without the shift).
     @State private var titleMidX: CGFloat = 0
+    /// The wait before the capsule is moved to the middle (started again at each move of the bar's).
+    @State private var centering: Task<Void, Never>?
 
     var body: some View {
         Group {
@@ -41,8 +43,10 @@ struct ThreadScreen: View {
         // The bar offers its middle a different width before and after a swipe back that is let go (a little more
         // after): the name showed a letter or two more, or ran under the picture. So the capsule takes no width
         // from the bar at all: its own size (the name's, at most the room between the two buttons), always the same.
-        // And after such a swipe the bar may also leave it a little to the right: so, once the screen is at rest (not
-        // sliding), the capsule is moved back to the screen's middle. The back button stays the system's own.
+        // And after such a swipe the bar may also leave it a little to the right: so, once the bar has stopped moving
+        // it for a moment, a capsule a little off the middle slides back there. Not while a swipe moves it (it moves
+        // all the time, and far): moving it then fought the swipe (it went left first, then followed late).
+        // The back button stays the system's own.
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .principal) {
@@ -101,7 +105,7 @@ struct ThreadScreen: View {
             if model == nil { model = ThreadModel(conversationId: conversationId, store: chat) }
             await model?.start()
         }
-        .onDisappear { model?.stop() }
+        .onDisappear { model?.stop(); centering?.cancel() }
     }
 
     private func open(_ item: MediaItem) async {
@@ -124,12 +128,18 @@ struct ThreadScreen: View {
         screen.width > 0 ? max(0, screen.width - 2 * (Space.l + Size.control + Space.m)) : .infinity
     }
 
-    /// The capsule, from where the bar put it, moved to the screen's middle. Only while the screen is at rest: while
-    /// it slides (a swipe back, a push) the bar moves its items itself, and the shift is kept as it was.
+    /// The capsule, from where the bar put it, slid to the screen's middle: once the bar has left it in the same
+    /// place for 0.3 s, and only when it is a little off (a swipe back let go), never while a swipe moves it.
     private func center() {
-        guard screen.width > 0, titleMidX > 0, abs(screen.minX) < 0.5 else { return }
-        let shift = (screen.midX - titleMidX).rounded()
-        if abs(shift - titleShift) >= 0.5 { titleShift = shift }
+        centering?.cancel()
+        guard screen.width > 0, titleMidX > 0 else { return }
+        centering = Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(300))
+            guard !Task.isCancelled, abs(screen.minX) < 0.5 else { return }
+            let shift = (screen.midX - titleMidX).rounded()
+            guard abs(shift - titleShift) >= 0.5, abs(shift) <= Space.xl else { return }
+            withAnimation(.smooth) { titleShift = shift }
+        }
     }
 
     /// The name (a group's mark before it, a muted conversation's bell after it) and, under it, the

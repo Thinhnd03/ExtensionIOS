@@ -13,8 +13,6 @@ struct ThreadScreen: View {
     @State private var showInfo = false
     @State private var viewing: MediaItem?
     @Namespace private var media
-    /// The screen's width: the name never runs under the buttons on its sides.
-    @State private var width: CGFloat = 0
 
     var body: some View {
         Group {
@@ -24,16 +22,16 @@ struct ThreadScreen: View {
                 ProgressView()
             }
         }
-        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
-        // the system's bar: the back button; the name and the line under it set as the system sets a title (a tap:
-        // the conversation's details); the picture in the bar's own glass (a tap: what can be done with it)
-        .navigationBarTitleDisplayMode(.inline)
+        // the system's own bar, nothing drawn by the app: the name and the line under it on the left, as the system
+        // writes a title there; a tap on it (the system's arrow beside it) opens the conversation's details; the
+        // picture on the right: what can be done with the conversation
+        .navigationTitle(Text(verbatim: model?.conversation?.customer.name ?? ""))
+        .navigationSubtitle(subtitle)
+        .toolbarTitleDisplayMode(.inlineLarge)
+        .toolbarTitleMenu {
+            Button("Xem thông tin hội thoại", systemImage: "info.circle") { showInfo = true }
+        }
         .toolbar {
-            ToolbarItem(placement: .principal) {
-                Button { showInfo = true } label: { titleView }
-                    .buttonStyle(.plain)
-                    .accessibilityHint(Text("Xem thông tin hội thoại"))
-            }
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
                     Button("Xem thông tin hội thoại", systemImage: "info.circle") { showInfo = true }
@@ -66,30 +64,15 @@ struct ThreadScreen: View {
         .onDisappear { model?.stop() }
     }
 
-    /// The name, as the system writes a title, and under it the platform and the account answering, a group's
-    /// number of members, a muted conversation's bell ("Telegram · Shop Mẫu · 👥 12").
-    private var titleView: some View {
-        VStack(spacing: 0) {
-            Text(verbatim: model?.conversation?.customer.name ?? "")
-                .font(.headline)
-                .foregroundStyle(.primary)
-            subtitle
-                .font(.caption)
-                .foregroundStyle(.secondary)
-        }
-        .lineLimit(1)
-        // at most the room between the two buttons (after a swipe back let go, the bar offers the whole width)
-        .frame(maxWidth: width > 0 ? max(0, width - 2 * (Space.l + Size.control + Space.m)) : nil)
-        .contentShape(.rect)
-    }
-
+    /// Under the name: the platform and the account answering, a group's number of members, and last a muted
+    /// conversation's bell ("Telegram · Shop Mẫu · 👥 12 🔇").
     private var subtitle: Text {
         let c = model?.conversation
         var line = Text(verbatim: model?.channel.map { "\($0.provider.title) · \($0.name)" } ?? "")
         if let c, c.isGroup, let n = c.members, n > 0 {
             line = Text("\(line) · \(Image(systemName: "person.2.fill")) \(n)")
         }
-        return c?.isMuted == true ? Text("\(Image(systemName: "speaker.slash.fill")) \(line)") : line
+        return c?.isMuted == true ? Text("\(line) \(Image(systemName: "speaker.slash.fill"))") : line
     }
 }
 

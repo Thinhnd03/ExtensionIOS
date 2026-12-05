@@ -150,8 +150,9 @@ final class DownloadModel {
         phase = .downloading(0)
         download = Task {
             do {
-                let temporary = try await Downloader.download(video.video) { [weak self] got, total in
-                    Task { @MainActor in self?.progress(got, total) }
+                // the download task holds the model until it ends (or is cancelled) anyway
+                let temporary = try await Downloader.download(video.video) { got, total in
+                    Task { @MainActor in self.progress(got, total) }
                 }
                 let target = FileManager.default.temporaryDirectory.appending(path: Self.fileName(video, platform: platform))
                 try? FileManager.default.removeItem(at: target)

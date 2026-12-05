@@ -45,18 +45,16 @@ final class MessengerWeb: NSObject {
         refresh.addTarget(self, action: #selector(pulled(_:)), for: .valueChanged)
         view.scrollView.refreshControl = refresh
 
+        // WebKit tells these on the main thread: read and kept there
         observers = [
             view.observe(\.title, options: [.initial, .new]) { [weak self] view, _ in
-                let title = view.title
-                MainActor.assumeIsolated { self?.readUnread(title) }
+                MainActor.assumeIsolated { self?.readUnread(view.title) }
             },
             view.observe(\.isLoading, options: [.new]) { [weak self] view, _ in
-                let busy = view.isLoading
-                MainActor.assumeIsolated { self?.loading = busy }
+                MainActor.assumeIsolated { self?.loading = view.isLoading }
             },
             view.observe(\.canGoBack, options: [.new]) { [weak self] view, _ in
-                let back = view.canGoBack
-                MainActor.assumeIsolated { self?.canGoBack = back }
+                MainActor.assumeIsolated { self?.canGoBack = view.canGoBack }
             },
         ]
         return view
@@ -176,8 +174,8 @@ extension MessengerWeb: WKNavigationDelegate, WKUIDelegate {
 
     /// The page's camera and microphone (video calls, voice messages): asked the iPhone's way, as Safari does.
     func webView(
-        _ webView: WKWebView, requestMediaCapturePermissionFor origin: WKSecurityOrigin,
-        initiatedByFrame frame: WKFrameInfo, type: WKMediaCaptureType
+        _ webView: WKWebView, decideMediaCapturePermissionsFor origin: WKSecurityOrigin,
+        initiatedBy frame: WKFrameInfo, type: WKMediaCaptureType
     ) async -> WKPermissionDecision {
         Self.isFacebook(origin.host) ? .prompt : .deny
     }

@@ -1,4 +1,5 @@
 import PhotosUI
+import QuickLook
 import SwiftUI
 
 /// One conversation, like Messages: bubbles grouped by sender and day, the composer floating on Liquid Glass at
@@ -12,12 +13,15 @@ struct ThreadScreen: View {
     @State private var actionError: String?
     @State private var showInfo = false
     @State private var viewing: MediaItem?
-    @Namespace private var media
+    /// Quick Look (the system's viewer): the file shown, and the conversation's other pictures and videos to swipe to.
+    @State private var preview: URL?
+    @State private var previewFiles: [URL] = []
+    @State private var opening = false
 
     var body: some View {
         Group {
             if let model {
-                ThreadContent(model: model, viewing: $viewing, media: media)
+                ThreadContent(model: model, viewing: $viewing)
             } else {
                 ProgressView()
             }
@@ -25,7 +29,8 @@ struct ThreadScreen: View {
         // the system's own bar, nothing drawn by the app: the name and the line under it on the left, as the system
         // writes a title there; a tap on it (the system's arrow beside it) opens the conversation's details; the
         // picture on the right: what can be done with the conversation
-        .navigationTitle(Text(verbatim: model?.conversation?.customer.name ?? ""))
+        // a muted conversation: a bell after its name (the system's title takes text only: the bell is the emoji)
+        .navigationTitle(Text(verbatim: (model?.conversation?.customer.name ?? "") + (model?.conversation?.isMuted == true ? " 🔕" : "")))
         .navigationSubtitle(subtitle)
         .toolbarTitleDisplayMode(.inlineLarge)
         .toolbarTitleMenu {
@@ -50,11 +55,23 @@ struct ThreadScreen: View {
         .sheet(isPresented: $showInfo) {
             if let model { ConversationInfoSheet(model: model, tagging: $tagging) }
         }
-        .fullScreenCover(item: $viewing) { item in
-            MediaViewer(item: item)
-                .navigationTransition(.zoom(sourceID: item.id, in: media))
-                // black to the very corners (the cover's own background showed white in the rounded corners)
-                .presentationBackground(.black)
+        // a picture or video tapped: downloaded once, then shown in Quick Look, the system's viewer
+        .onChange(of: viewing) { _, item in
+            guard let item else { return }
+            viewing = nil
+            Task { await open(item) }
+        }
+        .quickLookPreview($preview, in: previewFiles)
+        .onChange(of: preview) { _, shown in
+            if shown == nil { AppAudio.ambient() } // back to GIFs that never stop another app's music
+        }
+        .overlay {
+            if opening {
+                ProgressView()
+                    .controlSize(.large)
+                    .padding(Space.xl)
+                    .glassEffect(.regular, in: .rect(cornerRadius: Radius.card, style: .continuous))
+            }
         }
         .errorAlert($actionError)
         .task {
@@ -64,15 +81,28 @@ struct ThreadScreen: View {
         .onDisappear { model?.stop() }
     }
 
-    /// Under the name: the platform and the account answering, a group's number of members, and last a muted
-    /// conversation's bell ("Telegram · Shop Mẫu · 👥 12 🔇").
-    private var subtitle: Text {
-        let c = model?.conversation
-        var line = Text(verbatim: model?.channel.map { "\($0.provider.title) · \($0.name)" } ?? "")
-        if let c, c.isGroup, let n = c.members, n > 0 {
-            line = Text("\(line) · \(Image(systemName: "person.2.fill")) \(n)")
+    private func open(_ item: MediaItem) async {
+        opening = true
+        defer { opening = false }
+        do {
+            let file = try await MediaCache.file(for: item)
+            var files = MediaCache.downloaded(in: model?.messages ?? [])
+            if !files.contains(file) { files.append(file) }
+            previewFiles = files
+            AppAudio.playback() // a video's sound plays, even with the silent switch on
+            preview = file
+        } catch {
+            if !error.isCancellation { actionError = String(localized: "Không mở được ảnh hoặc video này.", bundle: .app) }
         }
-        return c?.isMuted == true ? Text("\(line) \(Image(systemName: "speaker.slash.fill"))") : line
+    }
+
+    /// Under the name: the platform and the account answering, and a group's number of members
+    /// ("Telegram · Shop Mẫu · 👥 12").
+    private var subtitle: Text {
+        var parts = model?.channel.map { [$0.provider.title, $0.name] } ?? []
+        // emoji, not symbols: the system's subtitle takes text only
+        if let c = model?.conversation, c.isGroup, let n = c.members, n > 0 { parts.append("👥 \(n)") }
+        return Text(verbatim: parts.joined(separator: " · "))
     }
 }
 
@@ -80,7 +110,6 @@ struct ThreadScreen: View {
 private struct ThreadContent: View {
     @Bindable var model: ThreadModel
     @Binding var viewing: MediaItem?
-    let media: Namespace.ID
 
     @Environment(ChatStore.self) private var chat
     @State private var sent = 0
@@ -121,7 +150,6 @@ private struct ThreadContent: View {
                             last: last,
                             seen: m.id == seenId,
                             canQuote: model.provider.canQuote && !(model.conversation?.isReadOnly ?? false),
-                            media: media,
                             viewing: $viewing,
                             onReply: { model.replyTo = m },
                             onRetry: { Task { await model.retry(m) } },

@@ -277,6 +277,7 @@ TEXTS = {
     "Xem trước": ("Preview", "预览"),
     "Xoá": ("Delete", "删除"),
     "Xoá link": ("Clear Link", "清除链接"),
+    "Không mở được ảnh hoặc video này.": ("This photo or video couldn't be opened.", "无法打开此照片或视频。"),
     "Đang tải": ("Loading", "正在加载"),
     "Gửi ảnh hoặc video": ("Send Photos or Videos", "发送照片或视频"),
     "Biển": ("Ocean", "海洋"),

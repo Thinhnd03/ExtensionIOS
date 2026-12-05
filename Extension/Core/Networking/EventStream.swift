@@ -16,6 +16,9 @@ final class EventStream {
     }()
 
     var isRunning: Bool { task != nil }
+    /// Connected once already (this sign-in): every later connection, after a cut or the app's return to the
+    /// foreground, asks for a .reload of what may have been missed.
+    private var connectedBefore = false
 
     func start(
         api: APIClient,
@@ -24,9 +27,9 @@ final class EventStream {
         onEvent: @escaping (ChatEvent) -> Void
     ) {
         guard task == nil else { return }
-        task = Task { [session] in
+        task = Task { [session, weak self] in
+            guard let self else { return }
             var failures = 0
-            var first = true
             while !Task.isCancelled {
                 onState(.connecting)
                 do {
@@ -41,8 +44,8 @@ final class EventStream {
                     guard status == 200 else { throw APIError(code: "SERVER", status: status) }
                     onState(.live)
                     failures = 0
-                    if !first { onEvent(.reload) }
-                    first = false
+                    if self.connectedBefore { onEvent(.reload) }
+                    self.connectedBefore = true
                     let decoder = JSON.decoder()
                     for try await line in bytes.lines {
                         guard line.hasPrefix("data:") else { continue }

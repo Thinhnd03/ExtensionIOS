@@ -181,6 +181,9 @@ final class ThreadModel {
             replace(m)
         case .conversation(let c) where c.id == conversationId:
             conversation = c
+        case .reload:
+            // the stream was cut (background, network, the server's 10 minutes): read what came meanwhile
+            Task { await load() }
         default:
             break
         }

@@ -23,18 +23,25 @@ struct ThreadScreen: View {
         }
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            // like Telegram: the back button, the name in a glass capsule in the middle, the picture on the right
             ToolbarItem(placement: .principal) {
                 Button { showInfo = true } label: { titleView }
                     .buttonStyle(.plain)
+                    .glassEffect(.regular.interactive(), in: .capsule)
             }
+            .sharedBackgroundVisibility(.hidden)
             if let c = model?.conversation {
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu {
+                        Button("Xem thông tin hội thoại", systemImage: "info.circle") { showInfo = true }
                         ConversationActions(conversation: c, tagging: $tagging, error: $actionError)
                     } label: {
-                        Label("Tuỳ chọn", systemImage: "ellipsis")
+                        Avatar(name: c.customer.name, url: c.customer.pictureUrl, size: Size.control)
+                            .contentShape(.circle)
                     }
+                    .accessibilityLabel(Text("Tuỳ chọn"))
                 }
+                .sharedBackgroundVisibility(.hidden)
             }
         }
         .toolbar(.hidden, for: .tabBar)
@@ -54,22 +61,43 @@ struct ThreadScreen: View {
         .onDisappear { model?.stop() }
     }
 
+    /// The name, and under it: a group's number of members when the platform says it, else the platform and the
+    /// account answering ("Zalo · Shop Mẫu").
     private var titleView: some View {
         let c = model?.conversation
-        return VStack(spacing: Space.xxs) {
-            Avatar(name: c?.customer.name ?? "", url: c?.customer.pictureUrl, size: 30)
+        return VStack(spacing: 0) {
             HStack(spacing: Space.xxs) {
-                Text(c?.customer.name ?? "")
-                    .font(.caption.weight(.semibold))
+                Text(verbatim: c?.customer.name ?? "")
+                    .font(.headline)
                     .lineLimit(1)
-                Image(systemName: "chevron.right")
-                    .font(.system(size: 8, weight: .bold))
-                    .foregroundStyle(.tertiary)
+                if c?.isMuted == true {
+                    Image(systemName: "speaker.slash.fill")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            subtitle(c)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+        }
+        .padding(.horizontal, Space.xl)
+        .frame(minHeight: Size.control)
+        .contentShape(.capsule)
+        .accessibilityElement(children: .combine)
+        .accessibilityHint(Text("Xem thông tin hội thoại"))
+    }
+
+    @ViewBuilder
+    private func subtitle(_ c: Conversation?) -> some View {
+        if let c, c.isGroup, let n = c.members, n > 0 {
+            Text("\(n) thành viên")
+        } else if let ch = model?.channel {
+            HStack(spacing: Space.xxs) {
+                ProviderMark(provider: ch.provider, size: Space.m)
+                Text(verbatim: "\(ch.provider.title) · \(ch.name)")
             }
         }
-        .padding(.vertical, Space.xxs)
-        .accessibilityLabel(Text(c?.customer.name ?? ""))
-        .accessibilityHint(Text("Xem thông tin hội thoại"))
     }
 }
 
@@ -81,6 +109,11 @@ private struct ThreadContent: View {
 
     @Environment(ChatStore.self) private var chat
     @State private var sent = 0
+    @State private var position = ScrollPosition(edge: .bottom)
+    /// Scrolled up, away from the newest message: the button that goes back down shows.
+    @State private var awayFromBottom = false
+    /// Messages from the customer that came while scrolled up (the count on that button).
+    @State private var newBelow = 0
 
     var body: some View {
         ScrollView {
@@ -120,16 +153,44 @@ private struct ThreadContent: View {
             .padding(.horizontal, Space.l)
             .padding(.bottom, Space.s)
         }
-        .defaultScrollAnchor(.bottom)
+        // opens at the newest message and stays there: pictures and videos that load later, and new messages,
+        // grow the content from the bottom instead of pushing the view up
+        .defaultScrollAnchor(.bottom, for: .initialOffset)
+        .defaultScrollAnchor(.bottom, for: .sizeChanges)
         .scrollDismissesKeyboard(.interactively)
+        .scrollPosition($position)
+        .onScrollGeometryChange(for: Bool.self) { geo in
+            // more than a screen's third below what is shown
+            geo.contentSize.height - (geo.contentOffset.y + geo.containerSize.height - geo.contentInsets.bottom)
+                > geo.containerSize.height / 3
+        } action: { _, away in
+            withAnimation(.smooth(duration: 0.25)) { awayFromBottom = away }
+            if !away { newBelow = 0 }
+        }
+        .onChange(of: model.messages.last?.id) { _, _ in
+            if awayFromBottom, model.messages.last?.direction == "in" { newBelow += 1 }
+        }
+        .onChange(of: sent) { _, _ in toBottom() }
         .overlay {
             if model.loading, model.messages.isEmpty { ProgressView() }
+        }
+        .overlay(alignment: .bottomTrailing) {
+            if awayFromBottom {
+                ToBottomButton(count: newBelow, action: toBottom)
+                    .padding(.trailing, Space.l)
+                    .padding(.bottom, Space.s)
+                    .transition(.scale(scale: 0.6).combined(with: .opacity))
+            }
         }
         .safeAreaBar(edge: .bottom) {
             Composer(model: model, sent: $sent)
         }
         .sensoryFeedback(.impact(weight: .light), trigger: sent)
         .errorAlert($model.error)
+    }
+
+    private func toBottom() {
+        withAnimation(.smooth) { position.scrollTo(edge: .bottom) }
     }
 
     /// The last answer the customer has seen ("Đã xem").
@@ -243,5 +304,36 @@ private struct ConversationInfoSheet: View {
                 do { try await set(on) } catch { self.error = error.shownText }
             }
         })
+    }
+}
+
+/// Back to the newest message (shown while scrolled up), like Telegram: a round glass button with a chevron, the
+/// number of the customer's new messages above it.
+private struct ToBottomButton: View {
+    let count: Int
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: "chevron.down")
+                .font(.headline)
+                .frame(width: Size.control, height: Size.control)
+                .contentShape(.circle)
+        }
+        .buttonStyle(.plain)
+        .glassEffect(.regular.interactive(), in: .circle)
+        .overlay(alignment: .top) {
+            if count > 0 {
+                Text(verbatim: count > 99 ? "99+" : String(count))
+                    .font(.caption2.weight(.semibold))
+                    .monospacedDigit()
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, Space.xs)
+                    .frame(minWidth: Size.dot * 1.5, minHeight: Size.dot * 1.5)
+                    .background(Color.accentColor, in: .capsule)
+                    .offset(y: -Space.s)
+            }
+        }
+        .accessibilityLabel(Text("Xuống tin nhắn mới nhất"))
     }
 }

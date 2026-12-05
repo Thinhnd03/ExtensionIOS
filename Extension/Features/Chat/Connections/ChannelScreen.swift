@@ -74,8 +74,9 @@ struct ChannelScreen: View {
             }
             .navigationTitle(ch.provider.title)
             .navigationBarTitleDisplayMode(.inline)
-            .confirmationDialog("Ngắt kết nối \(ch.name)?", isPresented: $confirmDisconnect, titleVisibility: .visible) {
+            .alert("Ngắt kết nối \(ch.name)?", isPresented: $confirmDisconnect) {
                 Button("Ngắt kết nối", role: .destructive) { disconnect(ch) }
+                Button("Huỷ", role: .cancel) {}
             } message: {
                 Text("Mọi hội thoại và tin nhắn của kênh này trong Extension sẽ bị xoá.")
             }

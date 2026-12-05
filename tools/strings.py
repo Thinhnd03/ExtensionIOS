@@ -278,6 +278,8 @@ TEXTS = {
     "Xem trước": ("Preview", "预览"),
     "Xoá": ("Delete", "删除"),
     "Xoá link": ("Clear Link", "清除链接"),
+    "\\(n) thành viên": ("%lld thành viên", "%lld members", "%lld 位成员"),
+    "Xuống tin nhắn mới nhất": ("Jump to the Newest Message", "跳到最新消息"),
     "Xoá tài khoản": ("Delete Account", "删除账户"),
     "Xoá tài khoản sẽ ngắt mọi kênh và xoá toàn bộ hội thoại, tin nhắn, tag. Không thể hoàn tác.": (
         "Deleting the account disconnects every channel and deletes all conversations, messages and tags. This cannot be undone.",

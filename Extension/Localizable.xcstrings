@@ -93,6 +93,29 @@
         }
       }
     },
+    "%lld thành viên": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld members"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld thành viên"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 位成员"
+          }
+        }
+      }
+    },
     "%lld tháng · %@": {
       "extractionState": "manual",
       "localizations": {
@@ -4712,6 +4735,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "永久删除"
+          }
+        }
+      }
+    },
+    "Xuống tin nhắn mới nhất": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jump to the Newest Message"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xuống tin nhắn mới nhất"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "跳到最新消息"
           }
         }
       }

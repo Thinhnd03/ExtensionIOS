@@ -87,8 +87,10 @@ struct SettingsScreen: View {
             }
             .navigationTitle("Cài đặt")
             .chatDestinations()
-            .confirmationDialog("Đăng xuất khỏi thiết bị này?", isPresented: $confirmSignOut, titleVisibility: .visible) {
+            // an alert in the middle of the screen (a confirmation dialog would point at the whole list, at the top)
+            .alert("Đăng xuất khỏi thiết bị này?", isPresented: $confirmSignOut) {
                 Button("Đăng xuất", role: .destructive) { Task { await auth.signOut() } }
+                Button("Huỷ", role: .cancel) {}
             }
         }
     }
@@ -173,8 +175,9 @@ struct AccountScreen: View {
         .navigationTitle("Tài khoản")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear { name = auth.user?.displayName ?? "" }
-        .confirmationDialog("Đăng xuất mọi thiết bị?", isPresented: $confirmEverywhere, titleVisibility: .visible) {
+        .alert("Đăng xuất mọi thiết bị?", isPresented: $confirmEverywhere) {
             Button("Đăng xuất mọi thiết bị", role: .destructive) { run { try await auth.signOutEverywhere() } }
+            Button("Huỷ", role: .cancel) {}
         }
         .alert("Xoá tài khoản?", isPresented: $askDelete) {
             SecureField("Mật khẩu", text: $deletePassword)

@@ -85,8 +85,11 @@ struct DownloadScreen: View {
                     }
                     .labelStyle(.iconOnly)
                     .buttonBorderShape(.circle)
-                    .controlSize(.large)
+                    .controlSize(.extraLarge)
+                    .font(.title3.weight(.semibold))
                     .tint(.accentColor)
+                    // as tall as the link field, like the search button that replaces it
+                    .frame(width: Size.field, height: Size.field)
                     .transition(.scale(scale: 0.6).combined(with: .opacity))
                 } else {
                     Button {

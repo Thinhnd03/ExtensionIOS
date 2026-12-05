@@ -246,7 +246,7 @@ struct ConversationRow: View {
                 // the platform on the picture's top left corner, ringed with the background so it stands off it
                 .overlay(alignment: .topLeading) {
                     if let p = chat.channel(c.channelId)?.provider {
-                        ProviderMark(provider: p, size: 24, ring: true).offset(x: -Space.xxs, y: -Space.xxs)
+                        ProviderMark(provider: p, size: 18, ring: true).offset(x: -Space.xxs, y: -Space.xxs)
                     }
                 }
             VStack(alignment: .leading, spacing: Space.xxs) {

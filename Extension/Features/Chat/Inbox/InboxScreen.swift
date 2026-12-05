@@ -90,7 +90,12 @@ struct InboxScreen: View {
                     }
                     .tint(.indigo)
                 }
-                .contextMenu { ConversationActions(conversation: c, tagging: $tagging, error: $error) }
+                // a long press, as in Messages: the last messages above the menu
+                .contextMenu {
+                    ConversationActions(conversation: c, tagging: $tagging, error: $error)
+                } preview: {
+                    ConversationPeek(conversation: c)
+                }
                 .onAppear {
                     if c.id == chat.conversations.last?.id { Task { await chat.loadMore() } }
                 }

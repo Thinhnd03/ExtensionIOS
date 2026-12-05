@@ -1979,6 +1979,29 @@
         }
       }
     },
+    "Không mở được ảnh hoặc video này.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This photo or video couldn't be opened."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không mở được ảnh hoặc video này."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法打开此照片或视频。"
+          }
+        }
+      }
+    },
     "Không thực hiện được": {
       "extractionState": "manual",
       "localizations": {

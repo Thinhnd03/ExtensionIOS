@@ -1,4 +1,5 @@
 import PhotosUI
+import QuickLook
 import SwiftUI
 
 /// One conversation, like Messages: bubbles grouped by sender and day, the composer floating on Liquid Glass at
@@ -12,12 +13,15 @@ struct ThreadScreen: View {
     @State private var actionError: String?
     @State private var showInfo = false
     @State private var viewing: MediaItem?
-    @Namespace private var media
+    /// Quick Look: the file shown, and the conversation's other pictures and videos to swipe to.
+    @State private var preview: URL?
+    @State private var previewFiles: [URL] = []
+    @State private var opening = false
 
     var body: some View {
         Group {
             if let model {
-                ThreadContent(model: model, viewing: $viewing, media: media)
+                ThreadContent(model: model, viewing: $viewing)
             } else {
                 ProgressView()
             }
@@ -51,9 +55,23 @@ struct ThreadScreen: View {
         .sheet(isPresented: $showInfo) {
             if let model { ConversationInfoSheet(model: model, tagging: $tagging) }
         }
-        .fullScreenCover(item: $viewing) { item in
-            MediaViewer(item: item)
-                .navigationTransition(.zoom(sourceID: item.id, in: media))
+        // a picture or video tapped: downloaded once, then shown in Quick Look
+        .onChange(of: viewing) { _, item in
+            guard let item else { return }
+            viewing = nil
+            Task { await open(item) }
+        }
+        .quickLookPreview($preview, in: previewFiles)
+        .onChange(of: preview) { _, shown in
+            if shown == nil { AppAudio.ambient() } // back to GIFs that never stop another app's music
+        }
+        .overlay {
+            if opening {
+                ProgressView()
+                    .controlSize(.large)
+                    .padding(Space.xl)
+                    .glassEffect(.regular, in: .rect(cornerRadius: Radius.card, style: .continuous))
+            }
         }
         .errorAlert($actionError)
         .task {
@@ -61,6 +79,21 @@ struct ThreadScreen: View {
             await model?.start()
         }
         .onDisappear { model?.stop() }
+    }
+
+    private func open(_ item: MediaItem) async {
+        opening = true
+        defer { opening = false }
+        do {
+            let file = try await MediaCache.file(for: item)
+            var files = MediaCache.downloaded(in: model?.messages ?? [])
+            if !files.contains(file) { files.append(file) }
+            previewFiles = files
+            AppAudio.playback() // a video's sound plays, even with the silent switch on
+            preview = file
+        } catch {
+            if !error.isCancellation { actionError = String(localized: "Không mở được ảnh hoặc video này.", bundle: .app) }
+        }
     }
 
     /// The name (a group's number of members after it, when the platform says it) and, under it, the platform and
@@ -114,7 +147,6 @@ struct ThreadScreen: View {
 private struct ThreadContent: View {
     @Bindable var model: ThreadModel
     @Binding var viewing: MediaItem?
-    let media: Namespace.ID
 
     @Environment(ChatStore.self) private var chat
     @State private var sent = 0
@@ -155,7 +187,6 @@ private struct ThreadContent: View {
                             last: last,
                             seen: m.id == seenId,
                             canQuote: model.provider.canQuote && !(model.conversation?.isReadOnly ?? false),
-                            media: media,
                             viewing: $viewing,
                             onReply: { model.replyTo = m },
                             onRetry: { Task { await model.retry(m) } },

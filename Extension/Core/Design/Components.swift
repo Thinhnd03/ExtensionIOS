@@ -133,8 +133,8 @@ struct EmptyAction {
     let run: () -> Void
 }
 
-/// A full-screen message (empty list, error, locked): a large symbol, the title, the text, then the button, each
-/// with room around it (24 pt between the blocks, 8 pt between title and text).
+/// A full-screen message (empty list, error, locked): the system's own (ContentUnavailableView, as in Apple's apps),
+/// with its symbol, title, text and the button.
 struct EmptyState: View {
     let title: LocalizedStringKey
     let symbol: String
@@ -142,35 +142,19 @@ struct EmptyState: View {
     var action: EmptyAction?
 
     var body: some View {
-        VStack(spacing: Space.xl) {
-            Image(systemName: symbol)
-                .font(.system(size: 64, weight: .light))
-                .symbolRenderingMode(.hierarchical)
-                .foregroundStyle(.secondary)
-                .accessibilityHidden(true)
-            VStack(spacing: Space.s) {
-                Text(title)
-                    .font(.title2.bold())
-                if let text {
-                    Text(text)
-                        .font(.body)
-                        .foregroundStyle(.secondary)
-                }
-            }
-            .multilineTextAlignment(.center)
+        ContentUnavailableView {
+            Label(title, systemImage: symbol)
+        } description: {
+            if let text { Text(verbatim: text) }
+        } actions: {
             if let action {
                 Button(action: action.run) {
                     Label(action.title, systemImage: action.symbol)
-                        .font(.body.weight(.semibold))
-                        .padding(.horizontal, Space.s)
                 }
                 .buttonStyle(.glassProminent)
                 .controlSize(.large)
             }
         }
-        .padding(.horizontal, Space.xl)
-        .frame(maxWidth: 420)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 

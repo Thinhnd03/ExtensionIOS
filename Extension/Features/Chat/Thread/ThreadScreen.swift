@@ -19,8 +19,6 @@ struct ThreadScreen: View {
     @State private var opening = false
     /// The screen's width, for the most the name's capsule may take.
     @State private var width: CGFloat = 0
-    /// Changed each time the screen shows again (a swipe back let go): the bar's middle is laid out anew.
-    @State private var shown = 0
 
     var body: some View {
         Group {
@@ -33,19 +31,16 @@ struct ThreadScreen: View {
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
         // Like Telegram, on the system's bar: its back button; the name in a glass capsule in the middle, as wide as the
         // name (a tap: the conversation's details); the picture in the bar's own glass (a tap: the options).
-        // A swipe back that is let go makes the bar lay its middle out again, and it did so with the whole width and
-        // room for the previous screen's name: the capsule grew under the picture. So the back button keeps no name
-        // (editor role), the capsule never grows past the room between the buttons, and it is made anew each time
-        // the screen shows again.
+        // The bar offers its middle a different width before and after a swipe back that is let go (a little more
+        // after): the name showed a letter or two more, or ran under the picture. So the capsule takes no width
+        // from the bar at all: its own size (the name's, at most the room between the two buttons), always the same.
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarRole(.editor)
-        .onAppear { shown += 1 }
         .toolbar {
             ToolbarItem(placement: .principal) {
                 Button { showInfo = true } label: { titleView }
                     .buttonStyle(.plain)
                     .glassEffect(.regular.interactive(), in: .capsule)
-                    .id(shown)
+                    .fixedSize() // its own size, whatever width the bar offers
             }
             .sharedBackgroundVisibility(.hidden)
             ToolbarItem(placement: .topBarTrailing) {
@@ -107,23 +102,28 @@ struct ThreadScreen: View {
         }
     }
 
-    /// The name (a group's number of members and a muted conversation's bell after it) and, under it, the
+    /// The widest the name's capsule may be (infinite until the screen's width is known).
+    private var maxTitle: CGFloat {
+        width > 0 ? max(0, width - 2 * (Space.l + Size.control + Space.m)) : .infinity
+    }
+
+    /// The name (a group's mark before it, a muted conversation's bell after it) and, under it, the
     /// platform's logo and the account answering.
     private var titleView: some View {
         let c = model?.conversation
         return VStack(spacing: 0) {
             HStack(spacing: Space.xs) {
+                // a group: its mark before the name (as in the list)
+                if c?.isGroup == true {
+                    Image(systemName: "person.2.fill")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .accessibilityLabel(Text("Nhóm"))
+                }
                 Text(verbatim: c?.customer.name ?? "")
                     .font(.headline)
                     .foregroundStyle(.primary)
                     .lineLimit(1)
-                if let c, c.isGroup, let n = c.members, n > 0 {
-                    Label { Text(verbatim: String(n)) } icon: { Image(systemName: "person.2.fill") }
-                        .labelStyle(.titleAndIcon)
-                        .font(.caption.weight(.medium))
-                        .foregroundStyle(.secondary)
-                        .fixedSize()
-                }
                 if c?.isMuted == true {
                     Image(systemName: "bell.slash.fill")
                         .font(.caption)
@@ -140,10 +140,11 @@ struct ThreadScreen: View {
                 .lineLimit(1)
             }
         }
-        .padding(.horizontal, Space.l)
+        .padding(.horizontal, Space.xl) // room on both sides of the text, never tight against the glass
         .frame(minHeight: Size.control)
-        // at most the room between the back button and the picture (44 pt each, the bar's 16 pt margins, 12 pt gaps)
-        .frame(maxWidth: width > 0 ? max(0, width - 2 * (Space.l + Size.control + Space.m)) : nil)
+        // a short name still gets a capsule of some width (4 buttons' worth, centred text); at most the room between
+        // the back button and the picture (44 pt each, the bar's 16 pt margins, 12 pt gaps)
+        .frame(minWidth: min(4 * Size.control, maxTitle), maxWidth: maxTitle)
         .contentShape(.capsule)
         .accessibilityElement(children: .combine)
         .accessibilityHint(Text("Xem thông tin hội thoại"))

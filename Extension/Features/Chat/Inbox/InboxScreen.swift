@@ -16,6 +16,9 @@ struct InboxScreen: View {
                 if query.trimmingCharacters(in: .whitespaces).isEmpty { content } else { SearchResults(text: query) }
             }
                 .navigationTitle("Chat")
+                // the screens opened from here (a conversation) get a back button without "Chat" beside it: just the
+                // arrow, as before. Set here, on the list: on the conversation itself it moved its name off the middle
+                .toolbarRole(.editor)
                 // the search field under the title, as in Messages / Telegram: shown at the top of the list,
                 // it slides away when scrolling and comes back when the list is pulled down (system Liquid Glass)
                 .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .automatic),

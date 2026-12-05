@@ -95,8 +95,6 @@ nonisolated struct Conversation: Codable, Sendable, Identifiable, Hashable {
     var match: String?
     /// A Zalo group where only its owner and deputies may send (and this account is neither): no composer.
     var readOnly: Bool?
-    /// A group's number of members (Telegram, Zalo); nil: the platform did not say.
-    var members: Int?
 
     var isPinned: Bool { pinnedAt != nil }
     var isHidden: Bool { hiddenAt != nil }

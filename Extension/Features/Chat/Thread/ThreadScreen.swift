@@ -13,8 +13,6 @@ struct ThreadScreen: View {
     @State private var showInfo = false
     @State private var viewing: MediaItem?
     @Namespace private var media
-    /// The screen's width: the name's capsule fills what the two round buttons leave, the same gap on each side.
-    @State private var width: CGFloat = 0
 
     var body: some View {
         Group {
@@ -24,31 +22,25 @@ struct ThreadScreen: View {
                 ProgressView()
             }
         }
-        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
+        // the system's own bar, as it lays it out: back button, the name with a line under it (tap: a menu of
+        // what can be done with the conversation), the picture on the right in the bar's own glass
+        .navigationTitle(Text(verbatim: model?.conversation?.customer.name ?? ""))
+        .navigationSubtitle(subtitle)
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            // like Telegram: the back button, the name in a glass capsule in the middle, the picture on the right
-            ToolbarItem(placement: .principal) {
-                Button { showInfo = true } label: { titleView }
-                    .buttonStyle(.plain)
-                    .glassEffect(.regular.interactive(), in: .capsule)
+        .toolbarTitleMenu {
+            if let c = model?.conversation {
+                Button("Xem thông tin hội thoại", systemImage: "info.circle") { showInfo = true }
+                ConversationActions(conversation: c, tagging: $tagging, error: $actionError)
             }
-            .sharedBackgroundVisibility(.hidden)
+        }
+        .toolbar {
             if let c = model?.conversation {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Menu {
-                        Button("Xem thông tin hội thoại", systemImage: "info.circle") { showInfo = true }
-                        ConversationActions(conversation: c, tagging: $tagging, error: $actionError)
-                    } label: {
-                        // like Telegram: the picture in a thin glass ring, as tall as the back button
-                        Avatar(name: c.customer.name, url: c.customer.pictureUrl, size: Size.control - 2 * Space.xxs)
-                            .padding(Space.xxs)
-                            .glassEffect(.regular.interactive(), in: .circle)
-                            .contentShape(.circle)
+                    Button { showInfo = true } label: {
+                        Avatar(name: c.customer.name, url: c.customer.pictureUrl, size: Size.inner)
                     }
-                    .accessibilityLabel(Text("Tuỳ chọn"))
+                    .accessibilityLabel(Text("Xem thông tin hội thoại"))
                 }
-                .sharedBackgroundVisibility(.hidden)
             }
         }
         .toolbar(.hidden, for: .tabBar)
@@ -68,45 +60,20 @@ struct ThreadScreen: View {
         .onDisappear { model?.stop() }
     }
 
-    /// The name, and under it: a group's number of members when the platform says it, else the platform and the
-    /// account answering ("Zalo · Shop Mẫu").
-    private var titleView: some View {
+    /// Under the name: a group's number of members when the platform says it, else the platform and the account
+    /// answering ("Zalo · Shop Mẫu"); muted conversations say so.
+    private var subtitle: Text {
         let c = model?.conversation
-        return VStack(spacing: 0) {
-            HStack(spacing: Space.xxs) {
-                Text(verbatim: c?.customer.name ?? "")
-                    .font(.headline)
-                    .lineLimit(1)
-                if c?.isMuted == true {
-                    Image(systemName: "speaker.slash.fill")
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
-                }
-            }
-            subtitle(c)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .lineLimit(1)
-        }
-        .padding(.horizontal, Space.xl)
-        .frame(minHeight: Size.control)
-        // the bar's margin, a 44 pt round button and a gap on each side; the capsule takes the rest
-        .frame(width: width > 0 ? max(0, width - 2 * (Space.l + Size.control + Space.s)) : nil)
-        .contentShape(.capsule)
-        .accessibilityElement(children: .combine)
-        .accessibilityHint(Text("Xem thông tin hội thoại"))
-    }
-
-    @ViewBuilder
-    private func subtitle(_ c: Conversation?) -> some View {
+        var line: Text
         if let c, c.isGroup, let n = c.members, n > 0 {
-            Text("\(n) thành viên")
+            line = Text("\(n) thành viên")
         } else if let ch = model?.channel {
-            HStack(spacing: Space.xxs) {
-                ProviderMark(provider: ch.provider, size: Space.m)
-                Text(verbatim: "\(ch.provider.title) · \(ch.name)")
-            }
+            line = Text(verbatim: "\(ch.provider.title) · \(ch.name)")
+        } else {
+            line = Text(verbatim: "")
         }
+        if c?.isMuted == true { line = Text("\(Image(systemName: "speaker.slash.fill")) \(line)") }
+        return line
     }
 }
 
@@ -119,7 +86,6 @@ private struct ThreadContent: View {
     @Environment(ChatStore.self) private var chat
     @State private var sent = 0
     @AppStorage(ChatWallpaper.key) private var wallpaperRaw = ""
-    @State private var showPhotos = false
     @State private var picked: [PhotosPickerItem] = []
     @State private var position = ScrollPosition(edge: .bottom)
     /// Scrolled up, away from the newest message: the button that goes back down shows.
@@ -208,12 +174,8 @@ private struct ThreadContent: View {
             }
         }
         .safeAreaBar(edge: .bottom) {
-            Composer(model: model, sent: $sent, showPhotos: $showPhotos, picked: $picked)
+            Composer(model: model, sent: $sent, picked: $picked)
         }
-        // on the screen rather than inside the floating bar, which the keyboard and the menu keep laying out again:
-        // from there the picker opened only now and then
-        .photosPicker(isPresented: $showPhotos, selection: $picked, maxSelectionCount: 5,
-                      matching: .any(of: [.images, .videos]))
         .sensoryFeedback(.impact(weight: .light), trigger: sent)
         .errorAlert($model.error)
     }

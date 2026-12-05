@@ -6,8 +6,7 @@ import UniformTypeIdentifiers
 struct Composer: View {
     @Bindable var model: ThreadModel
     @Binding var sent: Int
-    /// The photo picker is shown by the screen, not by this bar (see ThreadContent): its state lives there.
-    @Binding var showPhotos: Bool
+    /// The photos and videos picked (kept by the screen, so a new bar does not lose them).
     @Binding var picked: [PhotosPickerItem]
 
     @Environment(ChatStore.self) private var chat
@@ -56,10 +55,11 @@ struct Composer: View {
         GlassEffectContainer(spacing: Space.s) {
             HStack(alignment: .bottom, spacing: Space.s) {
                 Menu {
-                    Button {
-                        // once the menu has closed: shown while it is still closing, the picker is often dropped
-                        Task { @MainActor in showPhotos = true }
-                    } label: { Label("Ảnh hoặc video", systemImage: "photo.on.rectangle") }
+                    // the system's own photo picker item: it opens the picker itself once the menu has closed (a
+                    // button that asked for it while the menu was closing opened it only now and then)
+                    PhotosPicker(selection: $picked, maxSelectionCount: 5, matching: .any(of: [.images, .videos])) {
+                        Label("Ảnh hoặc video", systemImage: "photo.on.rectangle")
+                    }
                     Button { showFiles = true } label: { Label("Tệp", systemImage: "doc") }
                 } label: {
                     Image(systemName: "plus")

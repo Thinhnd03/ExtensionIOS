@@ -1,4 +1,4 @@
-"""Draws the app icon (Extension's logo: three white tiles and a fourth lifted and turned, on green) at 1024 x 1024,
+"""Draws the app icon (Extension's logo: a 2 x 2 grid of white tiles, the top-right one turned a little, on green) at 1024 x 1024,
 full bleed and opaque as iOS wants it (the system rounds the corners). Pure Python, no packages:
     python tools/make_icon.py
 writes Extension/Assets.xcassets/AppIcon.appiconset/AppIcon.png."""
@@ -12,19 +12,16 @@ S = N / 64  # the logo is drawn on a 64 x 64 grid (public/extension/logo.svg of 
 TOP = (0x1F, 0xA8, 0x1F)  # a lighter green at the top, the logo's green (#008000) lower down
 BOTTOM = (0x00, 0x75, 0x00)
 
-# The logo on its 64 grid: three square tiles of 14 with gaps of 7, and a fourth turned 45 degrees (a diamond)
-# lifted above the right column.
+# The logo on its 64 grid: a 2 x 2 grid of square tiles of 14 with gaps of 7 (x 13..48, y 14..49); the top-right
+# tile is the add-on: the same tile in the same cell, only turned a little.
 LOGO_TILES = [(13, 14, 14, 14), (13, 35, 14, 14), (34, 35, 14, 14)]
-LOGO_DIAMOND = (43, 18, 14 / math.sqrt(2))  # center x, center y, half diagonal
+TURNED = (41, 21, 7, math.radians(15))  # center x, center y (the top-right cell's center), half side, angle
 
-# Balanced for the icon: the whole drawing is centered on the canvas (the logo's own drawing sits up and to the right),
-# and scaled so its larger side is 5/8 of the icon, Apple's grid for the main shape: equal room on every side.
-_left = min([x for x, _, _, _ in LOGO_TILES] + [LOGO_DIAMOND[0] - LOGO_DIAMOND[2]])
-_right = max([x + w for x, _, w, _ in LOGO_TILES] + [LOGO_DIAMOND[0] + LOGO_DIAMOND[2]])
-_top = min([y for _, y, _, _ in LOGO_TILES] + [LOGO_DIAMOND[1] - LOGO_DIAMOND[2]])
-_bottom = max([y + h for _, y, _, h in LOGO_TILES] + [LOGO_DIAMOND[1] + LOGO_DIAMOND[2]])
-SCALE = 64 * 5 / 8 / max(_right - _left, _bottom - _top)
-CX, CY = (_left + _right) / 2, (_top + _bottom) / 2
+# Balanced for the icon: the 2 x 2 grid itself is centered on the canvas (the turned tile stays in its cell, so the
+# grid never shifts), and scaled so the grid is 5/8 of the icon, Apple's grid for the main shape.
+GRID = (13, 14, 48, 49)  # left, top, right, bottom
+SCALE = 64 * 5 / 8 / (GRID[2] - GRID[0])
+CX, CY = (GRID[0] + GRID[2]) / 2, (GRID[1] + GRID[3]) / 2
 
 
 def place(x, y):
@@ -33,7 +30,14 @@ def place(x, y):
 
 
 TILES = [(*place(x, y), w * SCALE, h * SCALE) for x, y, w, h in LOGO_TILES]
-DIAMOND = (*(v * S for v in place(LOGO_DIAMOND[0], LOGO_DIAMOND[1])), LOGO_DIAMOND[2] * SCALE * S)
+_tx, _ty = place(TURNED[0], TURNED[1])
+TURN = (_tx * S, _ty * S, TURNED[2] * SCALE * S, math.cos(TURNED[3]), math.sin(TURNED[3]))
+
+
+def in_turned(x, y):
+    cx, cy, h, c, s = TURN
+    dx, dy = x - cx, y - cy
+    return abs(dx * c + dy * s) <= h and abs(-dx * s + dy * c) <= h
 
 
 def overlap(a0, a1, b0, b1):
@@ -45,12 +49,12 @@ def coverage(px, py):
     c = 0.0
     for x, y, w, h in TILES:
         c += overlap(px, px + 1, x * S, (x + w) * S) * overlap(py, py + 1, y * S, (y + h) * S)
-    cx, cy, r = DIAMOND
-    if abs(px + 0.5 - cx) + abs(py + 0.5 - cy) < r + 1.5:
+    cx, cy, h = TURN[0], TURN[1], TURN[2] * 1.42
+    if abs(px + 0.5 - cx) < h + 1 and abs(py + 0.5 - cy) < h + 1:
         hits = 0
         for i in range(4):
             for j in range(4):
-                if abs(px + (i + 0.5) / 4 - cx) + abs(py + (j + 0.5) / 4 - cy) <= r:
+                if in_turned(px + (i + 0.5) / 4, py + (j + 0.5) / 4):
                     hits += 1
         c += hits / 16
     return min(1.0, c)

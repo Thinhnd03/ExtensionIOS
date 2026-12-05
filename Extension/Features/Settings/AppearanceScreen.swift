@@ -9,7 +9,7 @@ struct AppearanceScreen: View {
     var body: some View {
         List {
             Section {
-                HStack(spacing: Space.m) {
+                HStack(alignment: .top, spacing: Space.m) {
                     ForEach(AppTheme.allCases) { t in
                         ThemeChoice(theme: t, picked: theme == t) {
                             withAnimation(.smooth) { theme = t }
@@ -20,7 +20,7 @@ struct AppearanceScreen: View {
             } header: {
                 Text("Chế độ")
             } footer: {
-                Text("Theo hệ thống: tự đổi sáng / tối cùng iPhone.")
+                Text("Tự động: đổi sáng / tối cùng iPhone.")
             }
 
             Section {
@@ -78,10 +78,13 @@ private struct ThemeChoice: View {
                         RoundedRectangle(cornerRadius: Space.m, style: .continuous)
                             .strokeBorder(picked ? Color.accentColor : Color(.separator), lineWidth: picked ? 2.5 : 1)
                     }
+                // one line for all three (a name on two lines pushed its circle lower than the others')
                 Label(title, systemImage: theme.symbol)
                     .labelStyle(.titleAndIcon)
                     .font(.footnote.weight(picked ? .semibold : .regular))
                     .foregroundStyle(picked ? Color.accentColor : .primary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
                 Image(systemName: picked ? "checkmark.circle.fill" : "circle")
                     .font(.title3)
                     .foregroundStyle(picked ? Color.accentColor : Color(.tertiaryLabel))
@@ -97,7 +100,7 @@ private struct ThemeChoice: View {
 
     private var title: LocalizedStringKey {
         switch theme {
-        case .system: "Theo hệ thống"
+        case .system: "Tự động"
         case .light: "Sáng"
         case .dark: "Tối"
         }

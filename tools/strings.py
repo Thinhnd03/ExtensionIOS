@@ -110,9 +110,9 @@ TEXTS = {
         "Permissions for notifications and saving to Photos are in the iPhone's Settings.", "通知和存储到照片的权限在 iPhone 的设置中。"),
     "Sáng": ("Light", "浅色"),
     "Tối": ("Dark", "深色"),
-    "Theo hệ thống": ("Automatic", "跟随系统"),
-    "Theo hệ thống: tự đổi sáng / tối cùng iPhone.": (
-        "Automatic: switches between light and dark with the iPhone.", "跟随系统：随 iPhone 自动切换浅色或深色。"),
+    "Tự động": ("Automatic", "自动"),
+    "Tự động: đổi sáng / tối cùng iPhone.": (
+        "Automatic: switches between light and dark with the iPhone.", "自动：随 iPhone 切换浅色或深色。"),
     "Theo ngôn ngữ của iPhone": ("iPhone Language", "跟随 iPhone 语言"),
     "Thông báo, ảnh": ("Notifications, Photos", "通知、照片"),
     # a language's own name (never translated)
@@ -279,17 +279,6 @@ TEXTS = {
     "Xoá link": ("Clear Link", "清除链接"),
     "Đang tải": ("Loading", "正在加载"),
     "Gửi ảnh hoặc video": ("Send Photos or Videos", "发送照片或视频"),
-    "Messenger": ("Messenger", "Messenger"),
-    "Chưa mở được Messenger": ("Messenger Couldn't Open", "无法打开 Messenger"),
-    "Kiểm tra kết nối mạng rồi thử lại.": ("Check your connection and try again.", "请检查网络连接后重试。"),
-    "Quay lại": ("Back", "返回"),
-    "Tải lại": ("Reload", "重新加载"),
-    "Về danh sách chat": ("Back to Chats", "返回聊天列表"),
-    "Đăng xuất Messenger": ("Sign Out of Messenger", "退出 Messenger"),
-    "Đăng xuất Messenger khỏi iPhone này?": ("Sign out of Messenger on this iPhone?", "要在这台 iPhone 上退出 Messenger 吗？"),
-    "Tài khoản Extension vẫn đăng nhập; chỉ Facebook / Messenger bị đăng xuất.": (
-        "Your Extension account stays signed in; only Facebook / Messenger is signed out.",
-        "Extension 账户保持登录，只会退出 Facebook / Messenger。"),
     "Biển": ("Ocean", "海洋"),
     "Biểu tượng": ("Icons", "图标"),
     "Chọn từ 1 đến \\(ChatWallpaper.maxSymbols) biểu tượng. Vị trí, cỡ, góc xoay và hướng do app tự xếp ngẫu nhiên.": (
@@ -415,12 +404,6 @@ APP_ERRORS = {
 }
 
 INFO_PLIST = {
-    "NSCameraUsageDescription": (
-        "Gọi video và gửi ảnh chụp trong Messenger.", "Video calls and photos you take in Messenger.",
-        "在 Messenger 中进行视频通话和发送拍摄的照片。"),
-    "NSMicrophoneUsageDescription": (
-        "Gọi điện và gửi tin nhắn thoại trong Messenger.", "Calls and voice messages in Messenger.",
-        "在 Messenger 中通话和发送语音消息。"),
     "NSFaceIDUsageDescription": ("Mở các đoạn chat đã ẩn.", "Opens your hidden chats.", "打开已隐藏的聊天。"),
     "NSPhotoLibraryAddUsageDescription": (
         "Lưu video đã tải và ảnh trong tin nhắn vào Ảnh.",

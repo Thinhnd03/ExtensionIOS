@@ -13,6 +13,8 @@ struct ThreadScreen: View {
     @State private var showInfo = false
     @State private var viewing: MediaItem?
     @Namespace private var media
+    /// The screen's width: the name's capsule never grows past what the two round buttons leave.
+    @State private var width: CGFloat = 0
 
     var body: some View {
         Group {
@@ -22,6 +24,7 @@ struct ThreadScreen: View {
                 ProgressView()
             }
         }
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
         // the system's bar, so going back and forth animates as everywhere in iOS (its buttons morph, the swipe back
         // works from anywhere). Like Telegram: the name in a glass capsule in the middle, as wide as the name, and the
         // picture in the bar's own round glass, the same size and margin as the back button.
@@ -54,6 +57,8 @@ struct ThreadScreen: View {
         .fullScreenCover(item: $viewing) { item in
             MediaViewer(item: item)
                 .navigationTransition(.zoom(sourceID: item.id, in: media))
+                // black to the very corners (the cover's own background showed white in the rounded corners)
+                .presentationBackground(.black)
         }
         .errorAlert($actionError)
         .task {
@@ -94,6 +99,9 @@ struct ThreadScreen: View {
         }
         .padding(.horizontal, Space.l)
         .frame(minHeight: Size.control)
+        // at most the room between the two buttons: after a swipe back that was let go, the bar lays its middle out
+        // again with the whole width, and the capsule ran under the picture
+        .frame(maxWidth: width > 0 ? max(0, width - 2 * (Space.l + Size.control + Space.s)) : nil)
         .contentShape(.capsule)
         .accessibilityElement(children: .combine)
         .accessibilityHint(Text("Xem thông tin hội thoại"))

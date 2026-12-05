@@ -36,8 +36,6 @@ final class AppModel {
     let chat: ChatStore
     let router = AppRouter()
     let notifier = Notifier()
-    /// Messenger (personal accounts), Facebook's web app kept for the whole app.
-    let messenger = MessengerWeb()
 
     private init() {
         AppAudio.ambient() // silent GIFs in chats never stop another app's music
@@ -72,8 +70,6 @@ final class AppModel {
 
     func signedOut() {
         chat.reset()
-        // whoever signs in next does not find this person's Messenger signed in
-        Task { await messenger.signOut() }
         router.chatPath = []
         router.tab = MenuLayout.current.items.first ?? .settings
         notifier.setBadge(0)

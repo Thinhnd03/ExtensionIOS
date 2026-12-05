@@ -41,12 +41,8 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
-	<key>NSCameraUsageDescription</key>
-	<string>Gọi video và gửi ảnh chụp trong Messenger.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Mở các đoạn chat đã ẩn.</string>
-	<key>NSMicrophoneUsageDescription</key>
-	<string>Gọi điện và gửi tin nhắn thoại trong Messenger.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Lưu video đã tải và ảnh trong tin nhắn vào Ảnh.</string>
 	<key>UIApplicationSceneManifest</key>

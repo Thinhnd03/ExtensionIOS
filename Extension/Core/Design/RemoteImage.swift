@@ -36,9 +36,21 @@ actor ImagePipeline {
         if let task = running[key] { return await task.value }
         // downloads and decodes run in parallel, off this actor
         let task = Task.detached(priority: .userInitiated) { [session] () -> UIImage? in
-            guard let loaded = try? await session.data(from: url) else { return nil }
-            if let http = loaded.1 as? HTTPURLResponse, !(200..<300).contains(http.statusCode) { return nil }
-            return Self.decode(loaded.0, pixels: pixels)
+            // a failure for a moment (no network, a timeout, the server or Telegram busy: 5xx, 429) is tried again,
+            // twice, 1 s then 3 s later; a picture that is not there (404, 403) is not
+            for attempt in 0..<3 {
+                if attempt > 0 {
+                    try? await Task.sleep(for: .seconds(attempt == 1 ? 1 : 3))
+                    if Task.isCancelled { return nil }
+                }
+                guard let loaded = try? await session.data(from: url) else { continue }
+                if let http = loaded.1 as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
+                    if http.statusCode >= 500 || http.statusCode == 429 { continue }
+                    return nil
+                }
+                return Self.decode(loaded.0, pixels: pixels)
+            }
+            return nil
         }
         running[key] = task
         let image = await task.value

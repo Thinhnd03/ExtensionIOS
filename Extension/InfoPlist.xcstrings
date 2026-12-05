@@ -1,29 +1,6 @@
 {
   "sourceLanguage": "vi",
   "strings": {
-    "NSCameraUsageDescription": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Video calls and photos you take in Messenger."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gọi video và gửi ảnh chụp trong Messenger."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在 Messenger 中进行视频通话和发送拍摄的照片。"
-          }
-        }
-      }
-    },
     "NSFaceIDUsageDescription": {
       "extractionState": "manual",
       "localizations": {
@@ -43,29 +20,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "打开已隐藏的聊天。"
-          }
-        }
-      }
-    },
-    "NSMicrophoneUsageDescription": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Calls and voice messages in Messenger."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gọi điện và gửi tin nhắn thoại trong Messenger."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在 Messenger 中通话和发送语音消息。"
           }
         }
       }

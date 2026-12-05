@@ -760,29 +760,6 @@
         }
       }
     },
-    "Chưa mở được Messenger": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Messenger Couldn't Open"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chưa mở được Messenger"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "无法打开 Messenger"
-          }
-        }
-      }
-    },
     "Chưa đăng ký": {
       "extractionState": "manual",
       "localizations": {
@@ -2094,29 +2071,6 @@
         }
       }
     },
-    "Kiểm tra kết nối mạng rồi thử lại.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Check your connection and try again."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kiểm tra kết nối mạng rồi thử lại."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "请检查网络连接后重试。"
-          }
-        }
-      }
-    },
     "Kéo để đổi thứ tự. Tối đa %lld mục; Cài đặt luôn hiện và nằm cuối.": {
       "extractionState": "manual",
       "localizations": {
@@ -3290,29 +3244,6 @@
         }
       }
     },
-    "Quay lại": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Back"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quay lại"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "返回"
-          }
-        }
-      }
-    },
     "Quay lại đây, bấm nút Dán.": {
       "extractionState": "manual",
       "localizations": {
@@ -3585,52 +3516,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "新标签"
-          }
-        }
-      }
-    },
-    "Theo hệ thống": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Automatic"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Theo hệ thống"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "跟随系统"
-          }
-        }
-      }
-    },
-    "Theo hệ thống: tự đổi sáng / tối cùng iPhone.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Automatic: switches between light and dark with the iPhone."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Theo hệ thống: tự đổi sáng / tối cùng iPhone."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "跟随系统：随 iPhone 自动切换浅色或深色。"
           }
         }
       }
@@ -4233,29 +4118,6 @@
         }
       }
     },
-    "Tài khoản Extension vẫn đăng nhập; chỉ Facebook / Messenger bị đăng xuất.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your Extension account stays signed in; only Facebook / Messenger is signed out."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tài khoản Extension vẫn đăng nhập; chỉ Facebook / Messenger bị đăng xuất."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Extension 账户保持登录，只会退出 Facebook / Messenger。"
-          }
-        }
-      }
-    },
     "Tài khoản Telegram cá nhân, đăng nhập bằng số điện thoại.": {
       "extractionState": "manual",
       "localizations": {
@@ -4601,29 +4463,6 @@
         }
       }
     },
-    "Tải lại": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reload"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tải lại"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "重新加载"
-          }
-        }
-      }
-    },
     "Tải lại tệp": {
       "extractionState": "manual",
       "localizations": {
@@ -4831,6 +4670,52 @@
         }
       }
     },
+    "Tự động": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tự động"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动"
+          }
+        }
+      }
+    },
+    "Tự động: đổi sáng / tối cùng iPhone.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic: switches between light and dark with the iPhone."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tự động: đổi sáng / tối cùng iPhone."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动：随 iPhone 切换浅色或深色。"
+          }
+        }
+      }
+    },
     "Video": {
       "extractionState": "manual",
       "localizations": {
@@ -4919,29 +4804,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "例如 0912 345 678 或 +84 912 345 678。Telegram 会把验证码发送到此账户的 Telegram 应用。"
-          }
-        }
-      }
-    },
-    "Về danh sách chat": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Back to Chats"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Về danh sách chat"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "返回聊天列表"
           }
         }
       }
@@ -7150,52 +7012,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "退出登录"
-          }
-        }
-      }
-    },
-    "Đăng xuất Messenger": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sign Out of Messenger"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Đăng xuất Messenger"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "退出 Messenger"
-          }
-        }
-      }
-    },
-    "Đăng xuất Messenger khỏi iPhone này?": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sign out of Messenger on this iPhone?"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Đăng xuất Messenger khỏi iPhone này?"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "要在这台 iPhone 上退出 Messenger 吗？"
           }
         }
       }

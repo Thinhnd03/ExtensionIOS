@@ -18,13 +18,19 @@ jobs:
     runs-on: xcode-27
     timeout-minutes: 40
     env:
-      XCODE: /Applications/Xcode_27.2.app
+      XCODE: /Applications/Xcode_27.2.1.app
     steps:
       - uses: actions/checkout@v5
 
       - name: Xcode
         run: |
           ls /Applications | grep Xcode
+          # 27.2.1 when this Mac has it, else its newest Xcode 27
+          if [ ! -d "$XCODE" ]; then
+            XCODE=$(ls -d /Applications/Xcode_27*.app 2>/dev/null | sort -V | tail -1)
+            echo "Xcode 27.2.1 is not on this Mac: $XCODE instead"
+            echo "XCODE=$XCODE" >> "$GITHUB_ENV"
+          fi
           sudo xcode-select -s "$XCODE"
           xcodebuild -version
           swift --version

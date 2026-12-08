@@ -129,6 +129,7 @@ struct NewCycleSheet: View {
             Form {
                 Section("Tên chu kỳ") {
                     TextField("Ví dụ: Tháng 12", text: $name)
+                        .submitLabel(.done)
                 }
                 Section {
                     AmountField(prompt: "0", amount: $amount, autofocus: true)
@@ -140,6 +141,7 @@ struct NewCycleSheet: View {
             }
             .navigationTitle("Chu kỳ mới")
             .navigationBarTitleDisplayMode(.inline)
+            .scrollDismissesKeyboard(.interactively)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Huỷ", role: .cancel) { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {

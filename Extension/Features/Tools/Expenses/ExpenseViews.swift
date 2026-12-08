@@ -44,6 +44,15 @@ struct AmountField: View {
             if shown != new { text = shown }
             if amount != value { amount = value }
         }
+        // the number pad has no return key: a button above it puts it away
+        .toolbar {
+            if focused {
+                ToolbarItemGroup(placement: .keyboard) {
+                    Spacer()
+                    Button("Ẩn bàn phím", systemImage: "keyboard.chevron.compact.down") { focused = false }
+                }
+            }
+        }
         // the amount changed from outside (emptied after a save): the field follows
         .onChange(of: amount) { _, new in
             let typed = Int(String(text.filter { $0.isASCII && $0.isNumber }.prefix(13)))
@@ -53,6 +62,14 @@ struct AmountField: View {
             text = amount.map { $0.formatted(.number.locale(locale)) } ?? ""
             if autofocus { focused = true }
         }
+    }
+}
+
+extension View {
+    /// A drawn block in a list's card (the balance, a chart, a grid): the same room on every side, lined up with the
+    /// system's rows (`Space.row`).
+    func cardInsets() -> some View {
+        listRowInsets(EdgeInsets(top: Space.row, leading: Space.row, bottom: Space.row, trailing: Space.row))
     }
 }
 

@@ -159,10 +159,12 @@ struct QuickEntryScreen: View {
                     }
                     .buttonStyle(.borderless)
                     .foregroundStyle(.secondary)
+                    .padding(.vertical, -Space.m) // a 44 pt target that does not make the card taller
                     .accessibilityLabel(Text(hidden ? LocalizedStringKey("Hiện số dư") : LocalizedStringKey("Ẩn số dư")))
                     PiggyBank(fraction: cycle.remaining)
                         .frame(width: Size.control)
                 }
+                .cardInsets()
             } header: {
                 Text("Số dư hiện tại")
             }
@@ -182,7 +184,7 @@ struct QuickEntryScreen: View {
                             .buttonStyle(.plain)
                         }
                     }
-                    .padding(.vertical, Space.xs)
+                    .cardInsets()
                 }
                 Button("Danh mục mới", systemImage: "plus") { newCategory = true }
             }
@@ -190,7 +192,8 @@ struct QuickEntryScreen: View {
                 DatePicker("Ngày", selection: $day, in: ...Date.now, displayedComponents: .date)
             }
             Section("Ghi chú") {
-                TextField("Không bắt buộc", text: $note, axis: .vertical)
+                TextField("Không bắt buộc", text: $note)
+                    .submitLabel(.done)
             }
             Section {
                 Button(action: save) {
@@ -205,6 +208,7 @@ struct QuickEntryScreen: View {
                 .listRowBackground(Color.clear)
             }
         }
+        .scrollDismissesKeyboard(.interactively)
     }
 
     private var cleanNote: String { note.trimmingCharacters(in: .whitespacesAndNewlines) }
@@ -286,7 +290,7 @@ struct ExpenseReportScreen: View {
                 List {
                     Section {
                         BalanceCard(cycle: cycle, hidden: $hidden)
-                            .listRowInsets(EdgeInsets(top: Space.l, leading: Space.l, bottom: Space.l, trailing: Space.l))
+                            .cardInsets()
                     }
                     CycleCharts(spending: (store.entries(of: cycle.id) ?? []).filter { $0.kind == .spending }, store: store)
                 }

@@ -19,6 +19,9 @@ nonisolated enum Space {
     static let m: CGFloat = 12
     /// 16: the screen gutter, the inside of cards and floating bars.
     static let l: CGFloat = 16
+    /// 20: the inside of a list's rounded card, on every side: the room the system's rows leave from its edge, so a
+    /// drawn block (a chart, the balance) lines up with the rows and headers around it.
+    static let row: CGFloat = 20
     /// 24: between blocks of a screen.
     static let xl: CGFloat = 24
     /// 32: around a screen's hero (sign-in header).

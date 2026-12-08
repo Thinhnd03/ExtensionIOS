@@ -115,7 +115,7 @@ struct CategoryEditor: View {
                                 .buttonStyle(.plain)
                             }
                         }
-                        .padding(.vertical, Space.xs)
+                        .cardInsets()
                     }
                 }
                 Section("Màu") {
@@ -135,11 +135,12 @@ struct CategoryEditor: View {
                             .accessibilityAddTraits(c == color ? .isSelected : [])
                         }
                     }
-                    .padding(.vertical, Space.s)
+                    .cardInsets()
                 }
             }
             .navigationTitle(category == nil ? LocalizedStringKey("Danh mục mới") : LocalizedStringKey("Sửa danh mục"))
             .navigationBarTitleDisplayMode(.inline)
+            .scrollDismissesKeyboard(.interactively)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Huỷ", role: .cancel) { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {

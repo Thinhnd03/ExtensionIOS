@@ -97,7 +97,7 @@ struct CycleScreen: View {
         let spending = entries.filter { $0.kind == .spending }
         return List {
             Section {
-                // one block with the same room on every side (16 pt), the buttons 24 pt under the amounts
+                // one block with the same room on every side (20 pt), the buttons 24 pt under the amounts
                 VStack(spacing: Space.xl) {
                     BalanceCard(cycle: cycle, hidden: $hidden)
                     if cycle.active {
@@ -126,7 +126,7 @@ struct CycleScreen: View {
                         .font(.body.weight(.semibold))
                     }
                 }
-                .listRowInsets(EdgeInsets(top: Space.l, leading: Space.l, bottom: Space.l, trailing: Space.l))
+                .cardInsets()
             } footer: {
                 if !cycle.active, let end = cycle.endAmount {
                     Text("Đã dừng với số tiền thực tế \(Money.text(end, locale)), là tiền đầu kỳ của chu kỳ sau.")
@@ -153,13 +153,13 @@ struct CycleCharts: View {
                     .foregroundStyle(.secondary)
             } else {
                 DailyChart(entries: spending, store: store)
-                    .padding(.vertical, Space.s)
+                    .cardInsets()
             }
         }
         if !spending.isEmpty {
             Section("Tỷ trọng danh mục") {
                 CategoryShare(entries: spending, store: store)
-                    .padding(.vertical, Space.s)
+                    .cardInsets()
             }
         }
     }
@@ -203,7 +203,8 @@ struct BalanceCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.l) {
-            HStack(alignment: .center, spacing: Space.l) {
+            // the amount and the piggy bank start on the same line, 20 pt under the card's edge
+            HStack(alignment: .top, spacing: Space.l) {
                 VStack(alignment: .leading, spacing: Space.xs) {
                     HStack(spacing: Space.s) {
                         Text(cycle.active ? LocalizedStringKey("Số dư hiện tại") : LocalizedStringKey("Số dư cuối kỳ"))

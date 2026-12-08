@@ -66,7 +66,7 @@ struct EntryEditor: View {
                                     .buttonStyle(.plain)
                                 }
                             }
-                            .padding(.vertical, Space.xs)
+                            .cardInsets()
                         }
                         Button("Danh mục mới", systemImage: "plus") { newCategory = true }
                     }
@@ -74,11 +74,13 @@ struct EntryEditor: View {
                         DatePicker("Ngày", selection: $day, in: ...Date.now, displayedComponents: .date)
                     }
                     Section("Ghi chú") {
-                        TextField("Không bắt buộc", text: $note, axis: .vertical)
+                        TextField("Không bắt buộc", text: $note)
+                            .submitLabel(.done)
                     }
                 } else {
                     Section {
-                        TextField("Ví dụ: Lương tháng 12", text: $note, axis: .vertical)
+                        TextField("Ví dụ: Lương tháng 12", text: $note)
+                            .submitLabel(.done)
                     } header: {
                         Text("Nguồn tiền")
                     } footer: {
@@ -88,6 +90,7 @@ struct EntryEditor: View {
             }
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
+            .scrollDismissesKeyboard(.interactively)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Huỷ", role: .cancel) { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
@@ -179,10 +182,12 @@ struct CloseCycleSheet: View {
                 }
                 Section("Tên chu kỳ mới") {
                     TextField("Ví dụ: Tháng 12", text: $name)
+                        .submitLabel(.done)
                 }
             }
             .navigationTitle("Dừng chu kỳ")
             .navigationBarTitleDisplayMode(.inline)
+            .scrollDismissesKeyboard(.interactively)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Huỷ", role: .cancel) { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {

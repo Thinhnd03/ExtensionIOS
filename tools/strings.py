@@ -474,6 +474,7 @@ TEXTS = {
     "Đổi tên chu kỳ": ("Rename Period", "重命名周期"),
     "Ẩn số dư": ("Hide Balance", "隐藏余额"),
     "Báo cáo": ("Report", "报表"),
+    "Ẩn bàn phím": ("Hide Keyboard", "隐藏键盘"),
     "Ghi chi": ("Add Spending", "记支出"),
     "Chu kỳ": ("Periods", "周期"),
     "Chưa có chu kỳ đang chạy": ("No Current Period", "没有进行中的周期"),

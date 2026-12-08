@@ -50,7 +50,7 @@ struct AmountField: View {
             if typed != new { text = new.map { $0.formatted(.number.locale(locale)) } ?? "" }
         }
         .onAppear {
-            text = amount.map { $0.formatted(.number.locale(locale)) } ?? "
+            text = amount.map { $0.formatted(.number.locale(locale)) } ?? ""
             if autofocus { focused = true }
         }
     }

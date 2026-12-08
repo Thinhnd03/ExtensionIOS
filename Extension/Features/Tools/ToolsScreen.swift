@@ -2,15 +2,24 @@ import SwiftUI
 
 /// The small tools that come with the app (more will be added here, like on the web's /extension page).
 struct ToolsScreen: View {
+    @Environment(AppRouter.self) private var router
+
     var body: some View {
         NavigationStack {
             List {
                 Section {
-                    NavigationLink {
-                        ExpensesScreen()
-                    } label: {
-                        ToolRow(symbol: "chart.pie.fill", color: .orange, title: "Chi tiêu cá nhân",
-                                text: "Ghi tiền vào, tiền chi theo chu kỳ; xem chi mỗi ngày và theo danh mục.")
+                    // its own menu (Ghi chi, Khoản chi, Báo cáo, Chu kỳ, Trang chủ), not a page of this one
+                    Button { router.openExpenses() } label: {
+                        HStack {
+                            ToolRow(symbol: "chart.pie.fill", color: .orange, title: "Chi tiêu cá nhân",
+                                    text: "Ghi tiền vào, tiền chi theo chu kỳ; xem chi mỗi ngày và theo danh mục.")
+                            Spacer(minLength: Space.s)
+                            Image(systemName: "chevron.forward")
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(.tertiary)
+                        }
+                        .foregroundStyle(.primary)
+                        .contentShape(.rect)
                     }
                     NavigationLink {
                         DownloadScreen(platform: .tiktok)

@@ -97,67 +97,98 @@ struct CycleScreen: View {
         let spending = entries.filter { $0.kind == .spending }
         return List {
             Section {
-                BalanceCard(cycle: cycle, hidden: $hidden)
-                if cycle.active {
-                    HStack(spacing: Space.m) {
-                        Button {
-                            editing = .new(cycle.id, .spending)
-                        } label: {
-                            Label("Ghi khoản chi", systemImage: "minus.circle.fill")
-                                .frame(maxWidth: .infinity)
+                // one block with the same room on every side (16 pt), the buttons 24 pt under the amounts
+                VStack(spacing: Space.xl) {
+                    BalanceCard(cycle: cycle, hidden: $hidden)
+                    if cycle.active {
+                        HStack(spacing: Space.m) {
+                            Button {
+                                editing = .new(cycle.id, .spending)
+                            } label: {
+                                Label("Ghi khoản chi", systemImage: "minus")
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.8)
+                                    .frame(maxWidth: .infinity)
+                            }
+                            .buttonStyle(.glassProminent)
+                            Button {
+                                editing = .new(cycle.id, .income)
+                            } label: {
+                                Label("Thêm tiền", systemImage: "plus")
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.8)
+                                    .frame(maxWidth: .infinity)
+                            }
+                            .buttonStyle(.glass)
                         }
-                        .buttonStyle(.glassProminent)
-                        Button {
-                            editing = .new(cycle.id, .income)
-                        } label: {
-                            Label("Thêm tiền", systemImage: "plus.circle.fill")
-                                .frame(maxWidth: .infinity)
-                        }
-                        .buttonStyle(.glass)
+                        .labelStyle(.titleAndIcon) // the icon beside the text, never dropped
+                        .controlSize(.large)
+                        .font(.body.weight(.semibold))
                     }
-                    .controlSize(.large)
-                    .font(.body.weight(.semibold))
-                    .listRowSeparator(.hidden)
                 }
+                .listRowInsets(EdgeInsets(top: Space.l, leading: Space.l, bottom: Space.l, trailing: Space.l))
             } footer: {
                 if !cycle.active, let end = cycle.endAmount {
                     Text("Đã dừng với số tiền thực tế \(Money.text(end, locale)), là tiền đầu kỳ của chu kỳ sau.")
                 }
             }
 
-            Section("Chi mỗi ngày") {
-                if spending.isEmpty {
-                    Text("Chưa có khoản chi nào.")
-                        .foregroundStyle(.secondary)
+            CycleCharts(spending: spending, store: store)
+            HistorySection(
+                entries: entries, editable: cycle.active, store: store,
+                edit: { editing = .edit($0) }, delete: delete)
+        }
+    }
+}
+
+/// The report of a cycle's spending: per day (stacked by category), then each category's share (same colors).
+struct CycleCharts: View {
+    let spending: [ExpenseEntry]
+    let store: ExpenseStore
+
+    var body: some View {
+        Section("Chi mỗi ngày") {
+            if spending.isEmpty {
+                Text("Chưa có khoản chi nào.")
+                    .foregroundStyle(.secondary)
+            } else {
+                DailyChart(entries: spending, store: store)
+                    .padding(.vertical, Space.s)
+            }
+        }
+        if !spending.isEmpty {
+            Section("Tỷ trọng danh mục") {
+                CategoryShare(entries: spending, store: store)
+                    .padding(.vertical, Space.s)
+            }
+        }
+    }
+}
+
+/// A cycle's money added and spent, newest first; while it runs, a tap changes one, a swipe deletes it.
+struct HistorySection: View {
+    let entries: [ExpenseEntry]
+    let editable: Bool
+    let store: ExpenseStore
+    let edit: (ExpenseEntry) -> Void
+    let delete: (ExpenseEntry) -> Void
+
+    var body: some View {
+        Section("Lịch sử") {
+            if entries.isEmpty {
+                Text("Chưa có giao dịch nào.")
+                    .foregroundStyle(.secondary)
+            }
+            ForEach(entries) { e in
+                let row = EntryRow(entry: e, category: store.category(e.categoryId))
+                if editable {
+                    Button { edit(e) } label: { row }
+                        .buttonStyle(.plain)
+                        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                            Button("Xoá", systemImage: "trash", role: .destructive) { delete(e) }
+                        }
                 } else {
-                    DailyChart(entries: spending, store: store)
-                        .padding(.vertical, Space.s)
-                }
-            }
-
-            if !spending.isEmpty {
-                Section("Tỷ trọng danh mục") {
-                    CategoryShare(entries: spending, store: store)
-                        .padding(.vertical, Space.s)
-                }
-            }
-
-            Section("Lịch sử") {
-                if entries.isEmpty {
-                    Text("Chưa có giao dịch nào.")
-                        .foregroundStyle(.secondary)
-                }
-                ForEach(entries) { e in
-                    let row = EntryRow(entry: e, category: store.category(e.categoryId))
-                    if cycle.active {
-                        Button { editing = .edit(e) } label: { row }
-                            .buttonStyle(.plain)
-                            .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-                                Button("Xoá", systemImage: "trash", role: .destructive) { delete(e) }
-                            }
-                    } else {
-                        row
-                    }
+                    row
                 }
             }
         }
@@ -165,7 +196,7 @@ struct CycleScreen: View {
 }
 
 /// The balance (*** until the eye is tapped), the piggy bank with the part left, and how it adds up.
-private struct BalanceCard: View {
+struct BalanceCard: View {
     let cycle: ExpenseCycle
     @Binding var hidden: Bool
     @Environment(\.locale) private var locale
@@ -220,7 +251,6 @@ private struct BalanceCard: View {
             }
             .font(.subheadline)
         }
-        .padding(.vertical, Space.s)
         .animation(.smooth, value: cycle)
     }
 
@@ -238,7 +268,7 @@ private struct BalanceCard: View {
 }
 
 /// A line of the history: money added (+, where it came from) or spent (−, its category, its note), with its day.
-private struct EntryRow: View {
+struct EntryRow: View {
     let entry: ExpenseEntry
     let category: ExpenseCategory?
     @Environment(\.locale) private var locale

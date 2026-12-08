@@ -24,7 +24,8 @@ Extension/
   Features/Auth/             màn đăng nhập / tạo tài khoản
   Features/Chat/             hộp thư, tìm kiếm, hội thoại, kết nối kênh, tag, gói Chat
   Features/Tools/            danh sách tiện ích, tải video TikTok / Facebook
-  Features/Tools/Expenses/   Chi tiêu cá nhân: chu kỳ, thêm tiền, ghi chi, danh mục, biểu đồ (lưu trên server theo
+  Features/Tools/Expenses/   Chi tiêu cá nhân: menu riêng (Ghi chi, Khoản chi, Báo cáo, Chu kỳ, Trang chủ), mở bằng
+                             Face ID / mật mã; chu kỳ, thêm tiền, ghi chi, danh mục, biểu đồ (lưu trên server theo
                              tài khoản: API /expenses của ExtensionApi)
   Features/Settings/         cài đặt, tài khoản
   Localizable.xcstrings      chữ 3 thứ tiếng (sinh bằng tools/strings.py, đừng sửa tay)

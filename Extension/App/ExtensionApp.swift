@@ -40,11 +40,15 @@ struct RootView: View {
                 AuthView()
                     .transition(.opacity)
             case .signedIn:
-                MainTabs()
-                    .transition(.opacity)
+                // the app's menu, or Chi tiêu's own (its "Trang chủ" comes back here)
+                Group {
+                    if app.router.expensesOpen { ExpenseTabs() } else { MainTabs() }
+                }
+                .transition(.opacity)
             }
         }
         .animation(.smooth, value: auth.phase)
+        .animation(.smooth, value: app.router.expensesOpen)
         // every screen, like Telegram: what scrolls under the top bar blurs and fades little by little, with no band
         .scrollEdgeEffectStyle(.soft, for: .top)
         .task { await app.enterForeground() }
@@ -65,6 +69,7 @@ struct RootView: View {
             case .background:
                 BackgroundRefresh.markSeen()
                 app.enterBackground()
+                app.router.lockExpenses() // Chi tiêu asks Face ID again when the app comes back
             default:
                 break
             }
@@ -98,10 +103,18 @@ struct MainTabs: View {
         }
         .tabBarMinimizeBehavior(.onScrollDown)
         .sheet(isPresented: $router.chatSheet) { InboxScreen().scrollEdgeEffectStyle(.soft, for: .top) }
+        // "Chi tiêu" opens its own menu instead of a tab here (the tab before stays selected)
+        .onChange(of: router.tab) { old, new in
+            guard new == .expenses else { return }
+            router.tab = old == .expenses ? (layout.items.first { $0 != .expenses } ?? .settings) : old
+            router.openExpenses()
+        }
         .onChange(of: stored, initial: true) {
             // the tab on screen was taken off the menu: the first one instead
             let now = MenuLayout(stored)
-            if !now.shows(router.tab) { router.tab = now.items.first ?? .settings }
+            if !now.shows(router.tab) || router.tab == .expenses {
+                router.tab = now.items.first { $0 != .expenses } ?? .settings
+            }
         }
     }
 
@@ -109,7 +122,7 @@ struct MainTabs: View {
         switch item {
         case .chat: InboxScreen()
         case .tools: ToolsScreen()
-        case .expenses: NavigationStack { ExpensesScreen() }
+        case .expenses: Color.clear // never shown: the item opens Chi tiêu's own menu
         case .tiktok: NavigationStack { DownloadScreen(platform: .tiktok, asTab: true) }
         case .facebook: NavigationStack { DownloadScreen(platform: .facebook, asTab: true) }
         case .settings: SettingsScreen()

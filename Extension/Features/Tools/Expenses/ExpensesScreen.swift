@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Chi tiêu cá nhân: the cycles (the running one first, then those stopped); a tap opens one. Saved on the server for
+/// "Chu kỳ" of Chi tiêu cá nhân: the cycles (the running one first, then those stopped); a tap opens one. Saved on the server for
 /// the signed-in account.
 struct ExpensesScreen: View {
     @Environment(ExpenseStore.self) private var store
@@ -10,7 +10,7 @@ struct ExpensesScreen: View {
 
     var body: some View {
         content
-            .navigationTitle("Chi tiêu cá nhân")
+            .navigationTitle("Chu kỳ")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {

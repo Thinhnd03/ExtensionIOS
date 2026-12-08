@@ -473,6 +473,19 @@ TEXTS = {
     "Đổi tên": ("Rename", "重命名"),
     "Đổi tên chu kỳ": ("Rename Period", "重命名周期"),
     "Ẩn số dư": ("Hide Balance", "隐藏余额"),
+    "Báo cáo": ("Report", "报表"),
+    "Ghi chi": ("Add Spending", "记支出"),
+    "Chu kỳ": ("Periods", "周期"),
+    "Chưa có chu kỳ đang chạy": ("No Current Period", "没有进行中的周期"),
+    "Khoản chi": ("Transactions", "收支记录"),
+    "Lưu khoản chi": ("Save Spending", "保存支出"),
+    "Mở Chi tiêu cá nhân": ("Open Personal Spending", "打开个人支出"),
+    "Mở khoá": ("Unlock", "解锁"),
+    "Trang chủ": ("Home", "首页"),
+    "Tạo chu kỳ với số tiền đang có để bắt đầu ghi chi tiêu.": (
+        "Create a period with the money you have now to start recording your spending.", "用你现在手上的钱创建一个周期，开始记录支出。"),
+    "Về trang chủ": ("Back to Home", "返回首页"),
+    "Xác thực bằng Face ID hoặc mật mã để mở.": ("Use Face ID or your passcode to open it.", "使用面容 ID 或密码打开。"),
 }
 
 # the app's own wording of a few errors (the web's mention its own pages)
@@ -512,7 +525,9 @@ APP_ERRORS = {
 }
 
 INFO_PLIST = {
-    "NSFaceIDUsageDescription": ("Mở các đoạn chat đã ẩn.", "Opens your hidden chats.", "打开已隐藏的聊天。"),
+    "NSFaceIDUsageDescription": (
+        "Mở các đoạn chat đã ẩn và Chi tiêu cá nhân.", "Opens your hidden chats and Personal Spending.",
+        "打开已隐藏的聊天和个人支出。"),
     "NSPhotoLibraryAddUsageDescription": (
         "Lưu video đã tải và ảnh trong tin nhắn vào Ảnh.",
         "Saves downloaded videos and pictures from messages to Photos.",

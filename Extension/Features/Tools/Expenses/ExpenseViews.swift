@@ -44,8 +44,13 @@ struct AmountField: View {
             if shown != new { text = shown }
             if amount != value { amount = value }
         }
+        // the amount changed from outside (emptied after a save): the field follows
+        .onChange(of: amount) { _, new in
+            let typed = Int(String(text.filter { $0.isASCII && $0.isNumber }.prefix(13)))
+            if typed != new { text = new.map { $0.formatted(.number.locale(locale)) } ?? "" }
+        }
         .onAppear {
-            text = amount.map { $0.formatted(.number.locale(locale)) } ?? ""
+            text = amount.map { $0.formatted(.number.locale(locale)) } ?? "
             if autofocus { focused = true }
         }
     }
@@ -71,8 +76,8 @@ struct PiggyBank: View {
                 }
             PiggyShape()
                 .stroke(color, lineWidth: 2)
-            PiggyDetails()
-                .stroke(color, style: StrokeStyle(lineWidth: 2, lineCap: .round))
+            PiggyDetails() // dark on any fill, so the eye and the slot always show
+                .stroke(.black.opacity(0.45), style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
         }
         .aspectRatio(100 / 80, contentMode: .fit)
         .animation(.smooth, value: fraction)

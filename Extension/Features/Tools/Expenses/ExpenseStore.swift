@@ -132,6 +132,12 @@ final class ExpenseStore {
         setCategories(a.categories)
     }
 
+    /// The cycles and categories, then the running cycle's money added and spent (the tabs of Chi tiêu's menu).
+    func loadRunning() async throws {
+        try await load()
+        if let running { try await loadCycle(running.id) }
+    }
+
     /// One cycle with its money added and spent.
     func loadCycle(_ id: String) async throws {
         let a: DetailAnswer = try await api.send("GET", "expenses/cycles/\(id)")

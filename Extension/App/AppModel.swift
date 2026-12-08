@@ -18,8 +18,71 @@ final class AppRouter {
     var chatPath: [ChatRoute] = []
     /// Chat is not on the menu: an alert opens it over the app instead.
     var chatSheet = false
+    /// Chi tiêu cá nhân is open: the app shows its own menu (ExpenseTabs) until "Trang chủ" is tapped. Kept, so the app
+    /// opens again where it was left.
+    private(set) var expensesOpen = UserDefaults.standard.bool(forKey: AppRouter.expensesKey)
+    /// The tab of Chi tiêu's own menu.
+    var expensesTab: ExpenseTab = .entry
+
+    private static let expensesKey = "expenses.open"
+
+    /// Chi tiêu shows its money only after Face ID / the passcode: since then, until it is left or the app goes to the
+    /// background.
+    private(set) var expensesUnlocked = false
+    /// Face ID was already asked by itself since the last lock (a cancelled one is not asked again by itself).
+    private(set) var expensesAsked = false
+    private var unlocking = false
+
+    /// Chi tiêu's own menu, on "Ghi chi", after Face ID / the passcode.
+    func openExpenses() {
+        Task {
+            guard await unlockExpenses() else { return }
+            expensesTab = .entry
+            setExpensesOpen(true)
+        }
+    }
+
+    /// Face ID / the passcode (once at a time); true when Chi tiêu may show.
+    @discardableResult
+    func unlockExpenses() async -> Bool {
+        if expensesUnlocked { return true }
+        guard !unlocking else { return false }
+        unlocking = true
+        defer { unlocking = false }
+        expensesAsked = true
+        let ok = await DeviceLock.unlock(reason: String(localized: "Mở Chi tiêu cá nhân", bundle: .app))
+        if ok { expensesUnlocked = true }
+        return ok
+    }
+
+    /// Locked again (the app went to the background, or Chi tiêu was left).
+    func lockExpenses() {
+        expensesUnlocked = false
+        expensesAsked = false
+    }
+
+    /// Back to the app's menu, on Chat (or its first item when Chat is not on it).
+    func closeExpenses() {
+        let layout = MenuLayout.current
+        tab = layout.shows(.chat) ? .chat : (layout.items.first { $0 != .expenses } ?? .settings)
+        setExpensesOpen(false)
+        lockExpenses()
+    }
+
+    /// Signed out: the next sign-in starts on the app's menu.
+    func leaveExpenses() {
+        setExpensesOpen(false)
+        lockExpenses()
+    }
+
+    private func setExpensesOpen(_ open: Bool) {
+        expensesOpen = open
+        UserDefaults.standard.set(open, forKey: Self.expensesKey)
+    }
 
     func open(conversation id: String) {
+        setExpensesOpen(false) // an alert tapped while in Chi tiêu: back to the app's menu (locked again)
+        lockExpenses()
         if MenuLayout.current.shows(.chat) { tab = .chat } else { chatSheet = true }
         if case .conversation(id)? = chatPath.last { return }
         chatPath = [.conversation(id)]
@@ -74,6 +137,7 @@ final class AppModel {
         chat.reset()
         expenses.reset()
         router.chatPath = []
+        router.leaveExpenses()
         router.tab = MenuLayout.current.items.first ?? .settings
         notifier.setBadge(0)
     }

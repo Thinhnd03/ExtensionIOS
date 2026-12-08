@@ -185,6 +185,29 @@
         }
       }
     },
+    "Báo cáo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Report"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Báo cáo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "报表"
+          }
+        }
+      }
+    },
     "Bạn": {
       "extractionState": "manual",
       "localizations": {
@@ -622,6 +645,29 @@
         }
       }
     },
+    "Chu kỳ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periods"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chu kỳ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "周期"
+          }
+        }
+      }
+    },
     "Chu kỳ mới": {
       "extractionState": "manual",
       "localizations": {
@@ -756,6 +802,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "还没有周期"
+          }
+        }
+      }
+    },
+    "Chưa có chu kỳ đang chạy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Current Period"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa có chu kỳ đang chạy"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有进行中的周期"
           }
         }
       }
@@ -1703,6 +1772,29 @@
         }
       }
     },
+    "Ghi chi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Spending"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ghi chi"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "记支出"
+          }
+        }
+      }
+    },
     "Ghi chú": {
       "extractionState": "manual",
       "localizations": {
@@ -2389,6 +2481,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "在浏览器中打开 chat.zalo.me 会暂停这里的连接；点击“重新连接”继续接收消息。手机上的 Zalo 应用不受影响。"
+          }
+        }
+      }
+    },
+    "Khoản chi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transactions"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khoản chi"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收支记录"
           }
         }
       }
@@ -3106,6 +3221,29 @@
         }
       }
     },
+    "Lưu khoản chi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save Spending"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lưu khoản chi"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存支出"
+          }
+        }
+      }
+    },
     "Lưu tên": {
       "extractionState": "manual",
       "localizations": {
@@ -3635,6 +3773,29 @@
         }
       }
     },
+    "Mở Chi tiêu cá nhân": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Personal Spending"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở Chi tiêu cá nhân"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开个人支出"
+          }
+        }
+      }
+    },
     "Mở Telegram trên máy đang đăng nhập tài khoản này để xem mã (tin từ Telegram).": {
       "extractionState": "manual",
       "localizations": {
@@ -3700,6 +3861,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "打开已隐藏的聊天"
+          }
+        }
+      }
+    },
+    "Mở khoá": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlock"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở khoá"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解锁"
           }
         }
       }
@@ -5130,6 +5314,29 @@
         }
       }
     },
+    "Trang chủ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trang chủ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "首页"
+          }
+        }
+      }
+    },
     "Trong Facebook, bấm Chia sẻ → Sao chép liên kết của video hoặc reel (video công khai).": {
       "extractionState": "manual",
       "localizations": {
@@ -5655,6 +5862,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "创建周期"
+          }
+        }
+      }
+    },
+    "Tạo chu kỳ với số tiền đang có để bắt đầu ghi chi tiêu.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create a period with the money you have now to start recording your spending."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tạo chu kỳ với số tiền đang có để bắt đầu ghi chi tiêu."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用你现在手上的钱创建一个周期，开始记录支出。"
           }
         }
       }
@@ -6211,6 +6441,29 @@
         }
       }
     },
+    "Về trang chủ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to Home"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Về trang chủ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "返回首页"
+          }
+        }
+      }
+    },
     "Xem gói Chat": {
       "extractionState": "manual",
       "localizations": {
@@ -6460,6 +6713,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "跳到最新消息"
+          }
+        }
+      }
+    },
+    "Xác thực bằng Face ID hoặc mật mã để mở.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use Face ID or your passcode to open it."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xác thực bằng Face ID hoặc mật mã để mở."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用面容 ID 或密码打开。"
           }
         }
       }

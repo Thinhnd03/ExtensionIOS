@@ -32,7 +32,7 @@ struct InboxScreen: View {
                 .sheet(item: $tagging) { c in TagPickerSheet(conversation: c) }
                 .sensoryFeedback(.success, trigger: readAll)
                 // the unread count under the title (Chat has no menu bar to carry it)
-                .navigationSubtitle(chat.unreadTotal > 0 ? String(localized: "\(chat.unreadTotal) chưa đọc", bundle: .app) : "")
+                .navigationSubtitle(chat.unreadTotal > 0 ? Text("\(chat.unreadTotal) chưa đọc") : Text(verbatim: ""))
                 // "Trang chủ": a tap asks, held it leaves at once; the list's end stays clear of it
                 .safeAreaInset(edge: .bottom, alignment: .trailing, spacing: 0) {
                     ChatHomeButton(ask: { confirmHome = true }, leave: { router.goHome() })

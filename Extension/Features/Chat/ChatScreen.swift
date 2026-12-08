@@ -38,6 +38,6 @@ struct ChatHomeButton: View {
             .accessibilityElement()
             .accessibilityLabel(Text("Trang chủ"))
             .accessibilityAddTraits(.isButton)
-            .accessibilityAction(perform: ask)
+            .accessibilityAction { ask() }
     }
 }

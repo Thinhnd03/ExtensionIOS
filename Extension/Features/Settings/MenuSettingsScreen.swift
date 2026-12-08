@@ -28,6 +28,9 @@ struct MenuSettingsScreen: View {
                     }
                 }
                 .onMove(perform: move)
+                // an item just put on the menu came without its drag handle (the list in edit mode does not give one to
+                // a row added later): the rows are made again when the items on it change, not when they are only moved
+                .id(layout.movable.map(\.rawValue).sorted().joined(separator: ","))
                 row(.settings) {
                     Image(systemName: "lock.fill").font(.body).foregroundStyle(.tertiary)
                         .frame(width: 28)

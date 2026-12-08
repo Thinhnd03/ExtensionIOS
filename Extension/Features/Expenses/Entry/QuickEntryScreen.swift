@@ -1,8 +1,8 @@
 import SwiftUI
 
-/// "Ghi chi", the tab Chi tiêu opens on: the amount (keyboard up at once), the category, the day, a note, and
-/// "Lưu khoản chi" always on screen, just above the menu (above the keyboard while it is up); the form is emptied for
-/// the next one. The balance (*** until shown) at the top.
+/// "Ghi chi", the tab Chi tiêu opens on: the amount (keyboard up at once), the category, the day, a note, then
+/// "Lưu khoản chi" (also the ✓ at the top right); the form is emptied for the next one. The balance (*** until
+/// shown) at the top.
 struct QuickEntryScreen: View {
     @Environment(ExpenseStore.self) private var store
     @Environment(\.locale) private var locale
@@ -14,6 +14,7 @@ struct QuickEntryScreen: View {
     @State private var busy = false
     @State private var saved = 0
     @State private var error: String?
+    @FocusState private var amountFocused: Bool
 
     var body: some View {
         Group {
@@ -25,6 +26,14 @@ struct QuickEntryScreen: View {
         }
         .navigationTitle("Ghi chi")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            if store.running != nil {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(role: .confirm, action: save)
+                        .disabled(busy || !valid)
+                }
+            }
+        }
         .sensoryFeedback(.success, trigger: saved)
         .errorAlert($error)
         .task { try? await store.loadRunning() }
@@ -63,20 +72,18 @@ struct QuickEntryScreen: View {
                 Text("Số dư hiện tại")
             }
             Section("Số tiền") {
-                AmountField(prompt: "0", amount: $amount, autofocus: true)
+                AmountField(prompt: "0", amount: $amount, focus: $amountFocused, autofocus: true)
             }
             Section("Danh mục") {
                 if store.categories.isEmpty {
                     Text("Chưa có danh mục nào. Tạo danh mục trong Cài đặt → Danh mục chi tiêu.")
                         .foregroundStyle(.secondary)
                 } else {
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 96), spacing: Space.s)], spacing: Space.s) {
-                        ForEach(store.categories) { c in
-                            Button { categoryId = c.id } label: {
-                                CategoryChip(category: c, selected: c.id == categoryId)
-                            }
-                            .buttonStyle(.plain)
+                    BalancedRows(items: store.categories) { c in
+                        Button { categoryId = c.id } label: {
+                            CategoryChip(category: c, selected: c.id == categoryId)
                         }
+                        .buttonStyle(.plain)
                     }
                     .cardInsets()
                 }
@@ -88,21 +95,22 @@ struct QuickEntryScreen: View {
                 TextField("Không bắt buộc", text: $note)
                     .submitLabel(.done)
             }
+            Section {
+                Button(action: save) {
+                    Text("Lưu khoản chi")
+                        .font(.body.weight(.semibold))
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.glassProminent)
+                .controlSize(.large)
+                .disabled(busy || !valid)
+                .listRowInsets(EdgeInsets())
+                .listRowBackground(Color.clear)
+            }
         }
         .scrollDismissesKeyboard(.interactively)
-        // always within reach: over the form, just above the menu (and above the keyboard while it is up)
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            Button(action: save) {
-                Text("Lưu khoản chi")
-                    .font(.body.weight(.semibold))
-                    .frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.glassProminent)
-            .controlSize(.large)
-            .disabled(busy || !valid)
-            .padding(.horizontal, Space.l)
-            .padding(.bottom, Space.s)
-        }
+        // typing the amount: 00 / 000 / 0000 and the keyboard away, over the number pad
+        .amountKeyboard(focused: amountFocused, amount: $amount, hide: { amountFocused = false })
     }
 
     private var cleanNote: String { note.trimmingCharacters(in: .whitespacesAndNewlines) }

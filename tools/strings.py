@@ -478,6 +478,7 @@ TEXTS = {
     "Báo cáo": ("Report", "报表"),
     "\\(chat.unreadTotal) chưa đọc": ("%lld chưa đọc", "%lld unread", "%lld 条未读"),
     "Thoát Chat?": ("Leave Chat?", "退出聊天？"),
+    "Thoát Chi tiêu?": ("Leave Spending?", "退出支出？"),
     "Nhấn giữ Trang chủ để thoát ngay, không cần hỏi.": (
         "Touch and hold Home to leave at once, without this question.", "长按“首页”可直接退出，无需确认。"),
     "Ở lại": ("Stay", "留下"),

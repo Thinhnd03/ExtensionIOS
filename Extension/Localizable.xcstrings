@@ -4946,6 +4946,29 @@
         }
       }
     },
+    "Thoát Chi tiêu?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave Spending?"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thoát Chi tiêu?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退出支出？"
+          }
+        }
+      }
+    },
     "Thêm": {
       "extractionState": "manual",
       "localizations": {

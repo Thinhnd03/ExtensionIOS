@@ -5,23 +5,30 @@ nonisolated enum ExpenseTab: Hashable, Sendable {
     case entry, history, report, cycles
 }
 
-/// "Trang chủ" at the top left of each tab's first screen (screens opened from it have their back button there):
-/// back to Tiện ích. Not on the menu bar, where the thumb could tap it by mistake. Held, the phone taps once (as
-/// Chat's) before leaving.
+/// "Trang chủ" at the top left of each tab's first screen (screens opened from it have their back button there),
+/// back to Tiện ích, as Chat's: a tap asks first; held for half a second, the phone taps once and it leaves at once.
 private struct ExpenseHomeButton: ViewModifier {
     @Environment(AppRouter.self) private var router
+    @State private var confirm = false
 
     func body(content: Content) -> some View {
-        content.toolbar {
-            ToolbarItem(placement: .topBarLeading) {
-                Button("Trang chủ", systemImage: "house") { router.goHome() }
-                    .simultaneousGesture(
-                        LongPressGesture(minimumDuration: 0.5).onEnded { _ in
-                            Haptics.leave()
-                            router.goHome()
-                        })
+        content
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("Trang chủ", systemImage: "house") { confirm = true }
+                        .simultaneousGesture(
+                            LongPressGesture(minimumDuration: 0.5).onEnded { _ in
+                                Haptics.leave()
+                                router.goHome()
+                            })
+                }
             }
-        }
+            .alert("Thoát Chi tiêu?", isPresented: $confirm) {
+                Button("Về trang chủ") { router.goHome() }
+                Button("Ở lại", role: .cancel) {}
+            } message: {
+                Text("Nhấn giữ Trang chủ để thoát ngay, không cần hỏi.")
+            }
     }
 }
 

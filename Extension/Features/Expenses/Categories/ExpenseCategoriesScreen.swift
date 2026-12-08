@@ -71,9 +71,10 @@ struct CategoryEditor: View {
     @State private var error: String?
 
     /// A name to start from, with a color of its own.
-    private nonisolated struct Suggestion: Hashable, Sendable {
+    private nonisolated struct Suggestion: Hashable, Identifiable, Sendable {
         var name: String
         var color: String
+        var id: String { name }
     }
 
     private static var suggestions: [Suggestion] {
@@ -100,18 +101,16 @@ struct CategoryEditor: View {
                 }
                 if category == nil, !unused.isEmpty {
                     Section("Gợi ý") {
-                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 96), spacing: Space.s)], spacing: Space.s) {
-                            ForEach(unused, id: \.self) { s in
-                                Button {
-                                    name = s.name
-                                    color = s.color
-                                } label: {
-                                    CategoryChip(
-                                        category: ExpenseCategory(id: s.name, name: s.name, color: s.color),
-                                        selected: name == s.name)
-                                }
-                                .buttonStyle(.plain)
+                        BalancedRows(items: unused) { s in
+                            Button {
+                                name = s.name
+                                color = s.color
+                            } label: {
+                                CategoryChip(
+                                    category: ExpenseCategory(id: s.name, name: s.name, color: s.color),
+                                    selected: name == s.name)
                             }
+                            .buttonStyle(.plain)
                         }
                         .cardInsets()
                     }

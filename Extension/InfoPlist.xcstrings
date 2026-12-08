@@ -7,19 +7,19 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opens your hidden chats and Personal Spending."
+            "value": "Opens your hidden chats and the features you locked."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mở các đoạn chat đã ẩn và Chi tiêu cá nhân."
+            "value": "Mở các đoạn chat đã ẩn và các chức năng đã khoá."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "打开已隐藏的聊天和个人支出。"
+            "value": "打开已隐藏的聊天和已锁定的功能。"
           }
         }
       }

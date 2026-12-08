@@ -98,11 +98,17 @@ struct SettingsScreen: View {
                     } label: {
                         SettingRow(symbol: "dock.rectangle", color: .blue, title: "Menu")
                     }
+                    NavigationLink {
+                        FeatureLockSettingsScreen()
+                    } label: {
+                        SettingRow(symbol: "lock.fill", color: .teal, title: "Khoá chức năng")
+                    }
                     // the page the app opens on ("Trang chủ" in Chat and Chi tiêu always goes to Tiện ích)
                     Picker(selection: $startPage) {
                         Text("Tiện ích").tag(StartPage.tools)
                         Text("Chat").tag(StartPage.chat)
                         Text("Chi tiêu cá nhân").tag(StartPage.expenses)
+                        Text("Trình duyệt").tag(StartPage.browser)
                     } label: {
                         SettingRow(symbol: "house.fill", color: .gray, title: "Trang mặc định")
                     }

@@ -21,9 +21,10 @@ project.yml                  XcodeGen: target, iOS 26, Swift 6 (mặc định Ma
 .github/workflows/build.yml  Mac của GitHub (Xcode 27): test trên simulator rồi build IPA arm64 chưa ký
 Extension/
   App/                       khung app: điểm vào (RootView), AppModel (dùng chung), AppRouter (menu chung / Chat /
-                             Chi tiêu, trang mặc định, khoá Chi tiêu), MainTabs (menu chung), Menu (mục trên menu)
+                             Chi tiêu / Trình duyệt, trang mặc định, khoá chức năng), MainTabs (menu chung), Menu (mục trên menu)
   Core/                      dùng chung, không thuộc tính năng nào
-    Auth/                    AuthStore (đăng nhập, tài khoản), User, DeviceLock (Face ID / mật mã)
+    Auth/                    AuthStore (đăng nhập, tài khoản), User, DeviceLock (Face ID / mật mã), FeatureLock
+                             (chức năng nào cần Face ID, màn khoá; thêm chức năng mới = thêm một case)
     Networking/              APIClient (token, tự làm mới), APIError, JSON (ngày giờ), EventStream (SSE)
     Storage/                 Keychain (refresh token), Cache (SwiftData: mở app là thấy ngay)
     Design/                  Metrics (khoảng cách), Components (avatar, màn trống, lề thẻ), Palette (màu cho tag /
@@ -37,15 +38,22 @@ Extension/
       Connections/ Tags/ Plan/  kết nối kênh, tag, gói Chat
       Alerts/                thông báo tin nhắn (tắt được trong Cài đặt → Chat), làm mới nền
       Wallpaper/             hình nền hội thoại
-    Expenses/                Chi tiêu cá nhân: ExpenseTabs (menu riêng, Face ID, Trang chủ góc trên trái),
+    Expenses/                Chi tiêu cá nhân: ExpenseTabs (menu riêng, Trang chủ góc trên trái),
                              ExpenseStore, ExpenseModels (lưu trên server: API /expenses của ExtensionApi)
       Entry/                 Ghi chi (màn mặc định), form sửa khoản chi / thêm tiền
       History/  Report/      Khoản chi; Báo cáo và biểu đồ
       Cycles/                danh sách chu kỳ, một chu kỳ, tạo / dừng chu kỳ
       Categories/            danh mục (mở từ Cài đặt)
       Components/            ô số tiền, ống heo, nhãn danh mục, thẻ số dư, lịch sử
+    Browser/                 Trình duyệt (menu riêng, không cần tài khoản): BrowserStore (tab nhớ qua lần mở app, tab
+                             riêng tư, yêu thích, lịch sử, phần tử đã ẩn, video đã tải, tải file thường + luồng HLS
+                             bằng AVAssetDownloadURLSession, công tắc), BrowserTab (mỗi tab một WKWebView, thanh dưới
+                             ẩn khi cuộn xuống), BrowserScripts (script trang: cử chỉ video, tốc độ, dò video và
+                             m3u8, đếm quảng cáo, chọn phần tử để ẩn, chế độ đọc, hình trong hình; luật chặn quảng
+                             cáo của WebKit), màn chính, danh sách, công cụ (chất lượng, đọc, phần tử đã ẩn), trình
+                             phát ngoại tuyến; dữ liệu trong Application Support/Browser (không ra Ảnh / Tệp)
     Tools/                   Tiện ích (trang đầu), tải video TikTok / Facebook (Download/)
-    Settings/                cài đặt, tài khoản, giao diện, menu, hình nền
+    Settings/                cài đặt, tài khoản, giao diện, menu, khoá chức năng, hình nền
   Localizable.xcstrings      chữ 3 thứ tiếng (sinh bằng tools/strings.py, đừng sửa tay)
   InfoPlist.xcstrings        chữ xin quyền (3 thứ tiếng)
 ExtensionTests/              test (Swift Testing): đọc dữ liệu API, bộ lọc, TikTok, mã QR Zalo, chi tiêu

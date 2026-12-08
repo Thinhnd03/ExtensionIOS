@@ -6,6 +6,7 @@ nonisolated enum MenuItem: String, CaseIterable, Identifiable, Hashable, Sendabl
     case chat
     case tools
     case expenses
+    case browser
     case tiktok
     case facebook
     case settings
@@ -17,6 +18,7 @@ nonisolated enum MenuItem: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .chat: "bubble.left.and.bubble.right.fill"
         case .tools: "square.grid.2x2.fill"
         case .expenses: "chart.pie.fill"
+        case .browser: "globe"
         case .tiktok: "arrow.down.to.line"
         case .facebook: "arrow.down.circle"
         case .settings: "gearshape.fill"
@@ -29,6 +31,7 @@ nonisolated enum MenuItem: String, CaseIterable, Identifiable, Hashable, Sendabl
         case .chat: .green
         case .tools: .blue
         case .expenses: .orange
+        case .browser: .cyan
         case .tiktok: .pink
         case .facebook: .blue
         case .settings: .gray
@@ -38,8 +41,8 @@ nonisolated enum MenuItem: String, CaseIterable, Identifiable, Hashable, Sendabl
     /// A tool of the Tiện ích list (it can also be put on the menu by itself).
     var isTool: Bool { self != .tools && self != .settings }
 
-    /// Opens a menu of its own (Chat, Chi tiêu) instead of a tab of this one.
-    var opensMenu: Bool { self == .chat || self == .expenses }
+    /// Opens a menu of its own (Chat, Chi tiêu, Trình duyệt) instead of a tab of this one.
+    var opensMenu: Bool { self == .chat || self == .expenses || self == .browser }
 }
 
 extension MenuItem {
@@ -48,6 +51,7 @@ extension MenuItem {
         case .chat: "Chat"
         case .tools: "Tiện ích"
         case .expenses: "Chi tiêu"
+        case .browser: "Trình duyệt"
         case .tiktok: "TikTok"
         case .facebook: "Facebook"
         case .settings: "Cài đặt"

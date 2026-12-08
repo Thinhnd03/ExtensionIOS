@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Tiện ích, the app's first page: Chat and Chi tiêu cá nhân (each opens a menu of its own, and needs an account),
-/// then the tools free for everyone (TikTok, Facebook videos). More will be added here, like on the web's /extension.
+/// Trình duyệt (a menu of its own, no account), then the tools free for everyone (TikTok, Facebook videos). More will be added here, like on the web's /extension.
 struct ToolsScreen: View {
     @Environment(AppRouter.self) private var router
     @Environment(AuthStore.self) private var auth
@@ -11,7 +11,7 @@ struct ToolsScreen: View {
             List {
                 Section {
                     MenuOpener {
-                        router.openChat()
+                        router.openChat(signedIn: auth.phase == .signedIn)
                     } label: {
                         ToolRow(symbol: "bubble.left.and.bubble.right.fill", color: .green, title: "Chat",
                                 text: "Tin nhắn Facebook Page, Telegram và Zalo trong một hộp thư.")
@@ -21,6 +21,12 @@ struct ToolsScreen: View {
                     } label: {
                         ToolRow(symbol: "chart.pie.fill", color: .orange, title: "Chi tiêu cá nhân",
                                 text: "Ghi tiền vào, tiền chi theo chu kỳ; xem chi mỗi ngày và theo danh mục.")
+                    }
+                    MenuOpener {
+                        router.openBrowser()
+                    } label: {
+                        ToolRow(symbol: "globe", color: .cyan, title: "Trình duyệt",
+                                text: "Duyệt web nhiều tab, chặn quảng cáo, tải video để xem trong app.")
                     }
                     NavigationLink {
                         DownloadScreen(platform: .tiktok)

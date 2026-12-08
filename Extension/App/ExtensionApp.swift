@@ -17,6 +17,7 @@ struct ExtensionApp: App {
                 .environment(app.auth)
                 .environment(app.chat)
                 .environment(app.expenses)
+                .environment(app.browser)
                 .environment(app.router)
         }
         .backgroundTask(.appRefresh(BackgroundRefresh.id)) {
@@ -39,6 +40,7 @@ struct RootView: View {
             case .main: MainTabs()
             case .chat: ChatScreen()
             case .expenses: ExpenseTabs()
+            case .browser: BrowserScreen()
             }
         }
         .transition(.opacity)
@@ -68,7 +70,7 @@ struct RootView: View {
             case .background:
                 BackgroundRefresh.markSeen()
                 app.enterBackground()
-                router.lockExpenses() // Chi tiêu asks Face ID again when the app comes back
+                router.lockAll() // a locked feature asks Face ID again when the app comes back
             default:
                 break
             }

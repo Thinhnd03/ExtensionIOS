@@ -1,13 +1,13 @@
 import SwiftUI
 
 /// Chat as an app of its own: its inbox (no menu bar; a round "Trang chủ" button floats in the inbox's corner).
-/// Without an account: the sign-in, with a way back to Tiện ích.
+/// Without an account: the sign-in, with a way back to Tiện ích. Locked in Cài đặt → Khoá chức năng: Face ID first.
 struct ChatScreen: View {
     @Environment(AuthStore.self) private var auth
 
     var body: some View {
         if auth.phase == .signedIn {
-            InboxScreen()
+            FeatureLockGate(feature: .chat) { InboxScreen() }
         } else {
             SignInPrompt(
                 title: "Chat", symbol: "bubble.left.and.bubble.right",

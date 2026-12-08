@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// The app's menu: Tiện ích and Cài đặt, and the items picked in Cài đặt → Menu between them. Chat and Chi tiêu
-/// there open their own menu instead of a tab.
+/// The app's menu: Tiện ích and Cài đặt, and the items picked in Cài đặt → Menu between them. Chat, Chi tiêu and
+/// Trình duyệt there open their own menu instead of a tab.
 struct MainTabs: View {
     @Environment(AppRouter.self) private var router
     @Environment(AuthStore.self) private var auth
@@ -24,7 +24,12 @@ struct MainTabs: View {
         .onChange(of: router.tab) { old, new in
             guard new.opensMenu else { return }
             router.tab = old.opensMenu ? (layout.items.first { !$0.opensMenu } ?? .settings) : old
-            if new == .chat { router.openChat() } else { router.openExpenses(signedIn: auth.phase == .signedIn) }
+            let signedIn = auth.phase == .signedIn
+            switch new {
+            case .chat: router.openChat(signedIn: signedIn)
+            case .expenses: router.openExpenses(signedIn: signedIn)
+            default: router.openBrowser()
+            }
         }
         .onChange(of: stored, initial: true) {
             // the tab on screen was taken off the menu: the first one instead
@@ -38,7 +43,7 @@ struct MainTabs: View {
     @ViewBuilder private func screen(_ item: MenuItem) -> some View {
         switch item {
         case .tools: ToolsScreen()
-        case .chat, .expenses: Color.clear // never shown: the item opens its own menu
+        case .chat, .expenses, .browser: Color.clear // never shown: the item opens its own menu
         case .tiktok: NavigationStack { DownloadScreen(platform: .tiktok, asTab: true) }
         case .facebook: NavigationStack { DownloadScreen(platform: .facebook, asTab: true) }
         case .settings: SettingsScreen()

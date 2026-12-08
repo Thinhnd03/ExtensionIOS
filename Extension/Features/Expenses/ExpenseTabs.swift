@@ -31,23 +31,21 @@ extension View {
 }
 
 /// Chi tiêu cá nhân as an app of its own: its menu (Ghi chi, Khoản chi, Báo cáo, Chu kỳ); "Trang chủ" at the top
-/// left of each tab goes back to Tiện ích. Needs an account (else its sign-in), and shows only after Face ID / the
-/// passcode (again after the app was in the background).
+/// left of each tab goes back to Tiện ích. Needs an account (else its sign-in); locked in Cài đặt → Khoá chức năng,
+/// it shows only after Face ID / the passcode.
 struct ExpenseTabs: View {
     @Environment(AppRouter.self) private var router
     @Environment(AuthStore.self) private var auth
-    @Environment(ExpenseStore.self) private var store
-    @Environment(\.scenePhase) private var phase
 
     var body: some View {
         @Bindable var router = router
-        Group {
-            if auth.phase != .signedIn {
-                SignInPrompt(
-                    title: "Chi tiêu cá nhân", symbol: "chart.pie",
-                    text: String(localized: "Đăng nhập để ghi chi tiêu theo chu kỳ, lưu theo tài khoản.", bundle: .app),
-                    showsHome: true)
-            } else if router.expensesUnlocked {
+        if auth.phase != .signedIn {
+            SignInPrompt(
+                title: "Chi tiêu cá nhân", symbol: "chart.pie",
+                text: String(localized: "Đăng nhập để ghi chi tiêu theo chu kỳ, lưu theo tài khoản.", bundle: .app),
+                showsHome: true)
+        } else {
+            FeatureLockGate(feature: .expenses) {
                 TabView(selection: $router.expensesTab) {
                     Tab("Ghi chi", systemImage: "square.and.pencil", value: ExpenseTab.entry) {
                         NavigationStack { QuickEntryScreen().expenseHomeButton() }
@@ -63,41 +61,7 @@ struct ExpenseTabs: View {
                     }
                 }
                 .tabBarMinimizeBehavior(.onScrollDown)
-                .transition(.opacity)
-            } else {
-                ExpenseLock()
-                    .transition(.opacity)
             }
-        }
-        .animation(.smooth, value: router.expensesUnlocked)
-        // the app came back (or opened on Chi tiêu), or just signed in: Face ID by itself, once
-        .onChange(of: phase, initial: true) { askFaceID() }
-        .onChange(of: auth.phase) { askFaceID() }
-    }
-
-    private func askFaceID() {
-        if phase == .active, auth.phase == .signedIn, !router.expensesUnlocked, !router.expensesAsked {
-            Task { await router.unlockExpenses() }
-        }
-    }
-}
-
-/// Chi tiêu locked: Face ID / the passcode to open it, or back to the app's menu.
-private struct ExpenseLock: View {
-    @Environment(AppRouter.self) private var router
-
-    var body: some View {
-        VStack(spacing: Space.xl) {
-            EmptyState(
-                title: "Chi tiêu cá nhân", symbol: "lock.fill",
-                text: String(localized: "Xác thực bằng Face ID hoặc mật mã để mở.", bundle: .app),
-                action: EmptyAction(title: "Mở khoá", symbol: "faceid") {
-                    Task { await router.unlockExpenses() }
-                })
-            Button("Về trang chủ", systemImage: "house") { router.goHome() }
-                .buttonStyle(.glass)
-                .controlSize(.large)
-                .padding(.bottom, Space.xl)
         }
     }
 }

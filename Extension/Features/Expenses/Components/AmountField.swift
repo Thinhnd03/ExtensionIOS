@@ -28,6 +28,7 @@ struct AmountField: View {
     /// The keyboard comes up by itself when the field is first shown.
     var autofocus = false
     @Environment(\.locale) private var locale
+    @Environment(\.scenePhase) private var phase
     @State private var text = ""
     @State private var focused = false
     /// Done once: a list shows its rows again when scrolled back (onAppear again), and the keyboard put away must stay
@@ -55,11 +56,18 @@ struct AmountField: View {
         }
         .onAppear {
             text = amount.map { $0.formatted(.number.locale(locale)) } ?? ""
-            if autofocus, !autofocused {
-                autofocused = true
-                focused = true
-            }
+            focusFirstTime()
         }
+        // opened while Face ID's panel was still up (the app not active yet): the keyboard waits for the app
+        .onChange(of: phase) { focusFirstTime() }
+    }
+
+    /// The keyboard up by itself, once, and only in an active app: before, iOS showed the bar above the number pad
+    /// alone at the bottom of the screen, with no keyboard under it.
+    private func focusFirstTime() {
+        guard autofocus, !autofocused, phase == .active else { return }
+        autofocused = true
+        focused = true
     }
 
     private static let maxDigits = 13
@@ -120,7 +128,7 @@ private struct AmountTextField: UIViewRepresentable {
 
         override func didMoveToWindow() {
             super.didMoveToWindow()
-            if wantsFocus, window != nil { _ = becomeFirstResponder() }
+            if wantsFocus, window != nil, UIApplication.shared.applicationState == .active { _ = becomeFirstResponder() }
         }
     }
 

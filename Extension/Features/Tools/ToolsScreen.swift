@@ -7,6 +7,12 @@ struct ToolsScreen: View {
             List {
                 Section {
                     NavigationLink {
+                        ExpensesScreen()
+                    } label: {
+                        ToolRow(symbol: "chart.pie.fill", color: .orange, title: "Chi tiêu cá nhân",
+                                text: "Ghi tiền vào, tiền chi theo chu kỳ; xem chi mỗi ngày và theo danh mục.")
+                    }
+                    NavigationLink {
                         DownloadScreen(platform: .tiktok)
                     } label: {
                         ToolRow(symbol: "arrow.down.to.line", color: .pink, title: "Tải video TikTok",

@@ -16,6 +16,7 @@ struct ExtensionApp: App {
                 .environment(app)
                 .environment(app.auth)
                 .environment(app.chat)
+                .environment(app.expenses)
                 .environment(app.router)
         }
         .backgroundTask(.appRefresh(BackgroundRefresh.id)) {
@@ -108,6 +109,7 @@ struct MainTabs: View {
         switch item {
         case .chat: InboxScreen()
         case .tools: ToolsScreen()
+        case .expenses: NavigationStack { ExpensesScreen() }
         case .tiktok: NavigationStack { DownloadScreen(platform: .tiktok, asTab: true) }
         case .facebook: NavigationStack { DownloadScreen(platform: .facebook, asTab: true) }
         case .settings: SettingsScreen()

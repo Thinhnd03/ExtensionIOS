@@ -34,6 +34,7 @@ final class AppModel {
     let api: APIClient
     let auth: AuthStore
     let chat: ChatStore
+    let expenses: ExpenseStore
     let router = AppRouter()
     let notifier = Notifier()
 
@@ -43,6 +44,7 @@ final class AppModel {
         api = APIClient()
         auth = AuthStore(api: api)
         chat = ChatStore(api: api)
+        expenses = ExpenseStore(api: api)
         notifier.onOpen = { [router] id in router.open(conversation: id) }
         chat.onIncoming = { [notifier, chat] c, m in
             notifier.post(c, m, channel: chat.channel(c.channelId))
@@ -70,6 +72,7 @@ final class AppModel {
 
     func signedOut() {
         chat.reset()
+        expenses.reset()
         router.chatPath = []
         router.tab = MenuLayout.current.items.first ?? .settings
         notifier.setBadge(0)

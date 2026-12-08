@@ -1,7 +1,7 @@
 # Extension cho iOS
 
 App iOS gốc của **Extension** (thinhnd.id.vn/extension): Chat (hộp thư chung cho Facebook Page, Telegram và Zalo cá
-nhân) và các tiện ích nhỏ (đầu tiên là tải video TikTok). App dùng chung tài khoản và API với web
+nhân) và các tiện ích nhỏ (Chi tiêu cá nhân, tải video TikTok / Facebook). App dùng chung tài khoản và API với web
 (`D:\Tool\ExtensionApi`, gọi qua `https://thinhnd.id.vn/api`). App không lên App Store: GitHub Actions build ra
 file IPA **chưa ký**, rồi cài bằng SideStore (hoặc app sideload khác), app đó ký bằng Apple ID miễn phí của người cài.
 
@@ -23,11 +23,13 @@ Extension/
   Core/Design/               ảnh mạng (giải mã nền, đúng kích thước), avatar, nhãn nền tảng, lưu vào Ảnh
   Features/Auth/             màn đăng nhập / tạo tài khoản
   Features/Chat/             hộp thư, tìm kiếm, hội thoại, kết nối kênh, tag, gói Chat
-  Features/Tools/            danh sách tiện ích, tải video TikTok
+  Features/Tools/            danh sách tiện ích, tải video TikTok / Facebook
+  Features/Tools/Expenses/   Chi tiêu cá nhân: chu kỳ, thêm tiền, ghi chi, danh mục, biểu đồ (lưu trên server theo
+                             tài khoản: API /expenses của ExtensionApi)
   Features/Settings/         cài đặt, tài khoản
   Localizable.xcstrings      chữ 3 thứ tiếng (sinh bằng tools/strings.py, đừng sửa tay)
   InfoPlist.xcstrings        chữ xin quyền (3 thứ tiếng)
-ExtensionTests/              test (Swift Testing): đọc dữ liệu API, bộ lọc, TikTok, mã QR Zalo
+ExtensionTests/              test (Swift Testing): đọc dữ liệu API, bộ lọc, TikTok, mã QR Zalo, chi tiêu
 tools/
   strings.py                 sinh 2 file .xcstrings; dừng lại nếu có chữ trong code chưa có bản dịch
   extract.py                 liệt kê chữ trong code (strings.py dùng)

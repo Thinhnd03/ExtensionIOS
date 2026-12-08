@@ -5,6 +5,7 @@ import SwiftUI
 nonisolated enum MenuItem: String, CaseIterable, Identifiable, Hashable, Sendable {
     case chat
     case tools
+    case expenses
     case tiktok
     case facebook
     case settings
@@ -15,6 +16,7 @@ nonisolated enum MenuItem: String, CaseIterable, Identifiable, Hashable, Sendabl
         switch self {
         case .chat: "bubble.left.and.bubble.right.fill"
         case .tools: "square.grid.2x2.fill"
+        case .expenses: "chart.pie.fill"
         case .tiktok: "arrow.down.to.line"
         case .facebook: "arrow.down.circle"
         case .settings: "gearshape.fill"
@@ -26,6 +28,7 @@ nonisolated enum MenuItem: String, CaseIterable, Identifiable, Hashable, Sendabl
         switch self {
         case .chat: .green
         case .tools: .blue
+        case .expenses: .orange
         case .tiktok: .pink
         case .facebook: .blue
         case .settings: .gray
@@ -33,7 +36,7 @@ nonisolated enum MenuItem: String, CaseIterable, Identifiable, Hashable, Sendabl
     }
 
     /// A tool of the Tiện ích list (it can also be put on the menu by itself).
-    var isTool: Bool { self == .tiktok || self == .facebook }
+    var isTool: Bool { self == .expenses || self == .tiktok || self == .facebook }
 }
 
 extension MenuItem {
@@ -41,6 +44,7 @@ extension MenuItem {
         switch self {
         case .chat: "Chat"
         case .tools: "Tiện ích"
+        case .expenses: "Chi tiêu"
         case .tiktok: "TikTok"
         case .facebook: "Facebook"
         case .settings: "Cài đặt"

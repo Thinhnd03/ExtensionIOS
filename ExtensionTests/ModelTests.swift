@@ -154,4 +154,33 @@ struct ZaloTests {
         #expect(w.look?.symbols == ["cat"])
         #expect(ChatWallpaper.decode("not json") == .none)
     }
+
+    /// Chi tiêu cá nhân: a cycle and its entries as the API writes them (ExtensionApi: src/expenses/router.ts).
+    @Test func expenseCycleDecodesAndAddsUp() throws {
+        let json = """
+        {"cycle":{"id":"c1","name":"Tháng 12","startAmount":5000000,"startedAt":"2026-12-01T01:00:00.000Z",
+        "endedAt":null,"endAmount":null,"active":true,"added":1000000,"spent":1500000},
+        "entries":[{"id":"e1","cycleId":"c1","kind":"out","amount":1500000,"note":null,"categoryId":"k1",
+        "at":"2026-12-03T05:00:00.000Z","createdAt":"2026-12-03T05:00:00.000Z"},
+        {"id":"e2","cycleId":"c1","kind":"in","amount":1000000,"note":"Lương tháng 12","categoryId":null,
+        "at":"2026-12-02T05:00:00.000Z","createdAt":"2026-12-02T05:00:00.000Z"}]}
+        """
+        struct Detail: Decodable { var cycle: ExpenseCycle; var entries: [ExpenseEntry] }
+        let d = try JSON.decoder().decode(Detail.self, from: Data(json.utf8))
+        #expect(d.cycle.total == 6_000_000)
+        #expect(d.cycle.balance == 4_500_000)
+        #expect(d.cycle.remaining == 0.75)
+        #expect(d.entries.map(\.kind) == [.spending, .income])
+        #expect(d.entries[1].note == "Lương tháng 12")
+
+        var over = d.cycle
+        over.spent = 7_000_000
+        #expect(over.balance == -1_000_000)
+        #expect(over.remaining == 0)
+        var empty = d.cycle
+        empty.startAmount = 0
+        empty.added = 0
+        empty.spent = 0
+        #expect(empty.remaining == 0)
+    }
 }

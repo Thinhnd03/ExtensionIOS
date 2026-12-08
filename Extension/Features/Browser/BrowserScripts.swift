@@ -13,8 +13,6 @@ nonisolated struct ScriptConfig: Encodable, Sendable {
     var seek: Int
     /// The speed videos play at.
     var speed: Double
-    /// The ad boxes hidden (counted, when the ad blocker is on; empty when off).
-    var ads: String
     var labels: Labels
 
     var json: String {
@@ -29,14 +27,87 @@ nonisolated struct ScriptConfig: Encodable, Sendable {
 ///   page and in a player's own full screen (element full screen); not in iOS's native full screen player.
 /// - under each video, its buttons: picture in picture, download, the app's own player (`vtkAction`). A video's
 ///   source is its own file or HLS playlist, or (a blob video) the playlist the page's player fetched.
-/// - counts the ad boxes hidden (`vtkPage`).
 nonisolated enum BrowserScript {
-    static let pageHandler = "vtkPage"
     static let actionHandler = "vtkAction"
 
     static func source(_ config: ScriptConfig) -> String {
         code.replacingOccurrences(of: "__CONFIG__", with: config.json)
     }
+
+    /// YouTube's video ads (with the ad blocker on): they come from the same servers as the videos, so no rule can
+    /// block them; like Brave or Cốc Cốc, the player is never told about them: the ad slots are taken out of the
+    /// player's data (the page's first data, and each video's data fetched later), the ad boxes of the pages are
+    /// hidden, and an ad that still starts is skipped (muted, to its end, its Skip button pressed).
+    static let youtube = #"""
+    (function () {
+      if (window.__vtkYouTube || !/(^|\.)youtube(-nocookie)?\.com$/.test(location.hostname)) { return; }
+      window.__vtkYouTube = true;
+
+      // ---- the ads taken out of the player's data ----
+      var keys = ['adPlacements', 'adSlots', 'playerAds', 'adBreakHeartbeatParams'];
+      function strip(o) {
+        if (o && typeof o === 'object') { keys.forEach(function (k) { if (k in o) { delete o[k]; } }); }
+      }
+      function prune(o) {
+        try {
+          if (!o || typeof o !== 'object') { return o; }
+          strip(o);
+          strip(o.playerResponse);
+          if (Array.isArray(o)) { o.forEach(function (x) { if (x) { strip(x.playerResponse); } }); }
+        } catch (e) {}
+        return o;
+      }
+      var parse0 = JSON.parse;
+      JSON.parse = function () { return prune(parse0.apply(this, arguments)); };
+      var json0 = Response.prototype.json;
+      Response.prototype.json = function () { return json0.apply(this, arguments).then(prune); };
+      var initial;
+      try {
+        Object.defineProperty(window, 'ytInitialPlayerResponse', {
+          configurable: true,
+          get: function () { return initial; },
+          set: function (v) { initial = prune(v); }
+        });
+      } catch (e) {}
+
+      // ---- the ad boxes of the pages ----
+      var style = document.createElement('style');
+      style.textContent = [
+        'ytd-ad-slot-renderer', 'ytm-ad-slot-renderer', 'ad-slot-renderer', 'ytd-promoted-sparkles-web-renderer',
+        'ytm-promoted-sparkles-web-renderer', 'ytm-promoted-video-renderer', 'ytm-companion-ad-renderer',
+        'ytd-display-ad-renderer', 'ytd-in-feed-ad-layout-renderer', 'ytd-banner-promo-renderer',
+        'ytm-mealbar-promo-renderer', '#player-ads', '#masthead-ad', '.ytp-ad-overlay-container',
+        '.ytp-ad-module .ytp-ad-overlay-slot', 'ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"]'
+      ].join(', ') + ' { display: none !important; }';
+      (document.head || document.documentElement).appendChild(style);
+
+      // ---- an ad that still starts: skipped ----
+      var inAd = false, mutedBefore = false;
+      setInterval(function () {
+        if (document.visibilityState !== 'visible') { return; }
+        var player = document.querySelector('.html5-video-player');
+        if (!player) { return; }
+        var video = player.querySelector('video');
+        var ad = player.classList.contains('ad-showing') || player.classList.contains('ad-interrupting');
+        var skip = document.querySelector('.ytp-ad-skip-button, .ytp-ad-skip-button-modern, .ytp-skip-ad-button, ' +
+          '.ytp-ad-skip-button-container button, button.ytp-ad-skip-button-modern');
+        if (skip) { try { skip.click(); } catch (e) {} }
+        if (!video) { return; }
+        if (ad) {
+          if (!inAd) { inAd = true; mutedBefore = video.muted; }
+          video.muted = true;
+          if (isFinite(video.duration) && video.duration > 0 && video.currentTime < video.duration - 0.2) {
+            video.currentTime = video.duration - 0.1;
+          }
+          if (video.playbackRate < 16) { video.playbackRate = 16; }
+        } else if (inAd) {
+          inAd = false;
+          video.muted = mutedBefore;
+          video.playbackRate = video.defaultPlaybackRate || 1;
+        }
+      }, 250);
+    })();
+    """#
 
     /// The pages already open take the new settings at once.
     static func update(_ config: ScriptConfig) -> String {
@@ -65,7 +136,6 @@ nonisolated enum BrowserScript {
         bars.forEach(function (bar) { bar.host.remove(); });
         bars = new Map();
         place();
-        report();
       };
 
       // ---- gestures on videos ----
@@ -308,24 +378,8 @@ nonisolated enum BrowserScript {
       window.addEventListener('resize', placeSoon);
       document.addEventListener('fullscreenchange', placeSoon);
       document.addEventListener('webkitfullscreenchange', placeSoon);
-      setInterval(place, 800);
+      setInterval(function () { if (document.visibilityState === 'visible') { place(); } }, 1000);
 
-      // ---- the ad boxes hidden ----
-      var pending = null, last = -1;
-      function report() {
-        if (pending) { return; }
-        pending = setTimeout(function () {
-          pending = null;
-          var ads = 0;
-          if (config.ads) { try { ads = document.querySelectorAll(config.ads).length; } catch (e) {} }
-          if (ads === last) { return; }
-          last = ads;
-          try { window.webkit.messageHandlers.vtkPage.postMessage({ page: location.href, ads: ads }); } catch (err) {}
-        }, 600);
-      }
-      new MutationObserver(function () { report(); placeSoon(); })
-        .observe(document.documentElement, { childList: true, subtree: true });
-      report();
     })();
     """#
 }
@@ -346,8 +400,8 @@ nonisolated enum AdRules {
         "admicro.vn", "eclick.vn", "adtimaserver.vn",
     ]
 
-    /// The usual ad boxes (hidden by the rules, counted by the page script).
-    static let selectors = [
+    /// The usual ad boxes, hidden.
+    private static let selectors = [
         ".adsbygoogle", "ins.adsbygoogle", "[id^='div-gpt-ad']", "[id^='google_ads_iframe']",
         "iframe[src*='doubleclick.net']", "iframe[src*='googlesyndication.com']", ".advertisement",
     ].joined(separator: ", ")

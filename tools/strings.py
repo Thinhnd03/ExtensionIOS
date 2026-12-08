@@ -532,7 +532,6 @@ TEXTS = {
     "Đây là video phát trực tiếp, không tải được.": ("This is a live stream; it can't be downloaded.", "这是直播视频，无法下载。"),
     "Dài \\(length). Video tải về chỉ xem được trong app.": ("Dài %@. Video tải về chỉ xem được trong app.", "Length %@. Downloaded videos play only in the app.", "时长 %@。下载的视频只能在应用内观看。"),
     "Không đọc được video: \\(error.localizedDescription)": ("Không đọc được video: %@", "Couldn't read the video: %@", "无法读取视频：%@"),
-    "Đã ẩn \\(page.adsHidden) quảng cáo trên trang này": ("Đã ẩn %lld quảng cáo trên trang này", "%lld ads hidden on this page", "此网页已隐藏 %lld 个广告"),
     "Bỏ yêu thích": ("Remove from favorites", "取消收藏"),
     "Chưa có video": ("No videos yet", "暂无视频"),
     "Chặn quảng cáo": ("Block ads", "拦截广告"),

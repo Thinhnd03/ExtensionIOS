@@ -39,8 +39,6 @@ final class BrowserTab: Identifiable {
     private(set) var isLoading = false
     private(set) var canGoBack = false
     private(set) var canGoForward = false
-    /// The ad boxes hidden on the page (and its frames).
-    private(set) var adsHidden = 0
     /// Scrolled down: the bar is hidden, only the page shows (scrolled up: back).
     private(set) var compact = false
     /// A tab of the last launch, opened when it is first shown.
@@ -50,7 +48,6 @@ final class BrowserTab: Identifiable {
 
     @ObservationIgnored weak var store: BrowserStore?
     private let relay = TabRelay()
-    @ObservationIgnored private var frameAds: [String: Int] = [:]
     @ObservationIgnored private var observations: [NSKeyValueObservation] = []
     @ObservationIgnored private var lastOffset: CGFloat = 0
 
@@ -68,7 +65,6 @@ final class BrowserTab: Identifiable {
         webView.navigationDelegate = relay
         webView.uiDelegate = relay
         let controller = webView.configuration.userContentController
-        controller.add(relay, name: BrowserScript.pageHandler)
         controller.add(relay, name: BrowserScript.actionHandler)
         observations = [
             watch(\.title), watch(\.url), watch(\.estimatedProgress), watch(\.isLoading), watch(\.canGoBack),
@@ -101,15 +97,20 @@ final class BrowserTab: Identifiable {
         }
     }
 
+    /// What the web view says, written only when it changed (each write redraws the bar).
     private func sync() {
-        if pending == nil || webView.url != nil {
-            title = webView.title ?? ""
-            url = webView.url
+        if pending == nil {
+            set(\.title, webView.title ?? "")
+            set(\.url, webView.url)
         }
-        progress = webView.estimatedProgress
-        isLoading = webView.isLoading
-        canGoBack = webView.canGoBack
-        canGoForward = webView.canGoForward
+        set(\.progress, webView.estimatedProgress)
+        set(\.isLoading, webView.isLoading)
+        set(\.canGoBack, webView.canGoBack)
+        set(\.canGoForward, webView.canGoForward)
+    }
+
+    private func set<Value: Equatable>(_ path: ReferenceWritableKeyPath<BrowserTab, Value>, _ value: Value) {
+        if self[keyPath: path] != value { self[keyPath: path] = value }
     }
 
     /// Scrolling down (by the finger) hides the bar; up, or the top of the page, shows it again.
@@ -131,12 +132,17 @@ final class BrowserTab: Identifiable {
 
     // ---- what the store sets ----
 
-    /// The page script with the settings (pages already open take them at once).
-    func setScript(_ config: ScriptConfig) {
+    /// The page script with the settings (pages already open take them at once), and YouTube's ad remover while
+    /// the ad blocker is on (from the next page loaded).
+    func setScript(_ config: ScriptConfig, blockAds: Bool) {
         let controller = webView.configuration.userContentController
         controller.removeAllUserScripts()
         controller.addUserScript(WKUserScript(
             source: BrowserScript.source(config), injectionTime: .atDocumentStart, forMainFrameOnly: false))
+        if blockAds {
+            controller.addUserScript(WKUserScript(
+                source: BrowserScript.youtube, injectionTime: .atDocumentStart, forMainFrameOnly: false))
+        }
         webView.evaluateJavaScript(BrowserScript.update(config), completionHandler: nil)
     }
 
@@ -152,7 +158,16 @@ final class BrowserTab: Identifiable {
         webView.load(URLRequest(url: url))
     }
 
-    /// A tab of the last launch shown for the first time: its page now.
+    /// Memory is short and the tab is not on screen: its page goes (an empty one instead), it comes back when the
+    /// tab is shown (`wake`).
+    func sleep() {
+        guard pending == nil, let url else { return }
+        pending = SitePage(url: url, title: title)
+        webView.stopLoading()
+        webView.loadHTMLString("", baseURL: nil)
+    }
+
+    /// A tab of the last launch, or one asleep, shown: its page now.
     func wake() {
         guard let page = pending else { return }
         load(page.url)
@@ -169,8 +184,6 @@ final class BrowserTab: Identifiable {
     // ---- what WebKit says (through the relay) ----
 
     fileprivate func committed() {
-        frameAds = [:]
-        adsHidden = 0
         compact = false
         lastOffset = 0
         sync()
@@ -190,12 +203,6 @@ final class BrowserTab: Identifiable {
         store?.message = String(localized: "Không mở được trang: \(error.localizedDescription)", bundle: .app)
     }
 
-    fileprivate func receivedPage(_ body: [String: Any]) {
-        let frame = body["page"] as? String ?? ""
-        frameAds[frame] = (body["ads"] as? NSNumber)?.intValue ?? 0
-        adsHidden = frameAds.values.reduce(0, +)
-    }
-
     fileprivate func receivedAction(_ body: [String: Any]) {
         guard let kind = (body["action"] as? String).flatMap({ VideoAction.Kind(rawValue: $0) }) else { return }
         let address = body["url"] as? String ?? ""
@@ -212,9 +219,6 @@ final class BrowserTab: Identifiable {
         store?.newTab(url: url, isPrivate: isPrivate)
     }
 
-    fileprivate func adopt(_ configuration: WKWebViewConfiguration) -> WKWebView? {
-        store?.adopt(configuration, isPrivate: isPrivate)
-    }
 }
 
 /// WebKit's delegates for a tab (apart from it: WebKit keeps the script handler, which must not keep the tab).
@@ -249,12 +253,28 @@ private final class TabRelay: NSObject, WKNavigationDelegate, WKUIDelegate, WKSc
         return .cancel
     }
 
-    /// A link to a new window (target=_blank, window.open): a new tab.
+    /// A page never opens a tab by itself (ad pages jump to new tabs): a link meant for a new tab (target=_blank)
+    /// opens here, a script's new window (window.open) only when it stays on the same site, here too; anything
+    /// else is dropped. Holding a link still offers "Mở trong tab mới".
     func webView(
         _ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration,
         for navigationAction: WKNavigationAction, windowFeatures: WKWindowFeatures
     ) -> WKWebView? {
-        tab?.adopt(configuration)
+        guard let url = navigationAction.request.url else { return nil }
+        if navigationAction.navigationType == .linkActivated || Self.sameSite(url, webView.url) {
+            webView.load(navigationAction.request)
+        }
+        return nil
+    }
+
+    /// The same site: the last two parts of the address match ("m.youtube.com" and "www.youtube.com").
+    private static func sameSite(_ a: URL, _ b: URL?) -> Bool {
+        func site(_ url: URL?) -> String? {
+            guard let host = url?.host()?.lowercased() else { return nil }
+            return host.split(separator: ".").suffix(2).joined(separator: ".")
+        }
+        guard let left = site(a) else { return false }
+        return left == site(b)
     }
 
     func webViewDidClose(_ webView: WKWebView) {
@@ -285,10 +305,6 @@ private final class TabRelay: NSObject, WKNavigationDelegate, WKUIDelegate, WKSc
 
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
         guard let body = message.body as? [String: Any] else { return }
-        if message.name == BrowserScript.actionHandler {
-            tab?.receivedAction(body)
-        } else {
-            tab?.receivedPage(body)
-        }
+        tab?.receivedAction(body)
     }
 }

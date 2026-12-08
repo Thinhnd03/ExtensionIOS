@@ -119,8 +119,12 @@ nonisolated enum BrowserFiles {
         return total
     }
 
+    /// Encoded here, written on a queue of its own (in order), so a page loading never waits for the disk.
     static func save<T: Encodable>(_ value: T, _ name: String) {
         guard let data = try? JSONEncoder().encode(value) else { return }
-        try? data.write(to: folder.appending(path: name), options: .atomic)
+        let file = folder.appending(path: name)
+        writer.async { try? data.write(to: file, options: .atomic) }
     }
+
+    private static let writer = DispatchQueue(label: "vn.id.thinhnd.extension.browser-files", qos: .utility)
 }

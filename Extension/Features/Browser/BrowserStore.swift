@@ -5,14 +5,15 @@ import UIKit
 @preconcurrency import WebKit
 
 /// Trình duyệt: its tabs (kept while the app runs, also when Trình duyệt is left), the favorites, the history, the
-/// downloaded videos and the switches (kept between launches).
+/// downloaded videos and the switches (kept between launches). Made with the app but started only when Trình duyệt
+/// is first opened (its files, the ad rules, the download session), so the app opens as fast as before.
 @Observable
 final class BrowserStore {
     private(set) var tabs: [BrowserTab] = []
     var currentID: UUID? = nil
-    private(set) var favorites: [SitePage]
-    private(set) var history: [SitePage]
-    private(set) var saved: [SavedVideo]
+    private(set) var favorites: [SitePage] = []
+    private(set) var history: [SitePage] = []
+    private(set) var saved: [SavedVideo] = []
     private(set) var downloads: [VideoDownload] = []
     /// An error to show.
     var message: String? = nil
@@ -28,8 +29,9 @@ final class BrowserStore {
     @ObservationIgnored private var adRules: WKContentRuleList?
     /// The private tabs' cookies and storage, in memory only (gone with the last private tab).
     @ObservationIgnored private var privateData: WKWebsiteDataStore?
-    /// The tabs of the last launch were put back (once, when Trình duyệt is first opened).
-    @ObservationIgnored private var restored = false
+    /// Started (once, when Trình duyệt is first opened): files read, tabs of the last launch put back.
+    @ObservationIgnored private var started = false
+    @ObservationIgnored private var memoryWatch: (any NSObjectProtocol)?
 
     /// An HLS stream read, its quality to pick.
     var choosing: StreamChoice? = nil
@@ -42,15 +44,38 @@ final class BrowserStore {
     @ObservationIgnored private var streamItems: [Int: VideoDownload] = [:]
 
     init() {
-        favorites = BrowserFiles.load("favorites.json", as: [SitePage].self) ?? []
-        history = BrowserFiles.load("history.json", as: [SitePage].self) ?? []
-        saved = BrowserFiles.load("videos.json", as: [SavedVideo].self) ?? []
         adBlock = UserDefaults.standard.object(forKey: BrowserPrefs.adBlockKey) as? Bool ?? true
         noHistory = UserDefaults.standard.bool(forKey: BrowserPrefs.noHistoryKey)
         seek = BrowserPrefs.seek
         speed = BrowserPrefs.speed
-        compileAdRules()
+    }
+
+    /// The first time Trình duyệt opens: its lists, the ad rules, the download session, the tabs of the last launch
+    /// (each opens its page when shown); memory short later: the tabs not on screen let their page go.
+    private func start() {
+        guard !started else { return }
+        started = true
+        favorites = BrowserFiles.load("favorites.json", as: [SitePage].self) ?? []
+        history = BrowserFiles.load("history.json", as: [SitePage].self) ?? []
+        saved = BrowserFiles.load("videos.json", as: [SavedVideo].self) ?? []
+        loadAdRules()
         startStreamSession()
+        let session = BrowserFiles.load("tabs.json", as: SavedTabs.self)
+        for page in session?.pages ?? [] {
+            make(BrowserTab.configuration(privateData: nil), isPrivate: false, pending: page)
+        }
+        if let index = session?.current, tabs.indices.contains(index) { currentID = tabs[index].id }
+        memoryWatch = NotificationCenter.default.addObserver(
+            forName: UIApplication.didReceiveMemoryWarningNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            guard let self else { return }
+            MainActor.assumeIsolated { self.sleepTabs() }
+        }
+    }
+
+    /// Memory is short: every tab but the one on screen lets its page go (back when it is shown again).
+    private func sleepTabs() {
+        for tab in tabs where tab.id != currentID { tab.sleep() }
     }
 
     var current: BrowserTab? { tabs.first { $0.id == currentID } }
@@ -85,7 +110,7 @@ final class BrowserStore {
     /// What the page script of every tab is told.
     private var scriptConfig: ScriptConfig {
         ScriptConfig(
-            seek: seek, speed: speed, ads: adBlock ? AdRules.selectors : "",
+            seek: seek, speed: speed,
             labels: ScriptConfig.Labels(
                 pip: String(localized: "Hình trong hình", bundle: .app),
                 download: String(localized: "Tải video", bundle: .app),
@@ -94,7 +119,7 @@ final class BrowserStore {
 
     private func applyScripts() {
         let config = scriptConfig
-        tabs.forEach { $0.setScript(config) }
+        tabs.forEach { $0.setScript(config, blockAds: adBlock) }
     }
 
     // ---- tabs ----
@@ -102,14 +127,7 @@ final class BrowserStore {
     /// At least one tab: the ones of the last launch the first time (each opens its page when shown), else a new
     /// one (Trình duyệt opened for the first time, or its last tab closed).
     func ensureTab() {
-        if !restored {
-            restored = true
-            let session = BrowserFiles.load("tabs.json", as: SavedTabs.self)
-            for page in session?.pages ?? [] {
-                make(BrowserTab.configuration(privateData: nil), isPrivate: false, pending: page)
-            }
-            if let index = session?.current, tabs.indices.contains(index) { currentID = tabs[index].id }
-        }
+        start()
         if tabs.isEmpty { newTab() }
         if current == nil { currentID = tabs.last?.id }
     }
@@ -122,13 +140,6 @@ final class BrowserStore {
         return tab
     }
 
-    /// The new window a page opens: a new tab (private when its page is) with WebKit's configuration.
-    func adopt(_ configuration: WKWebViewConfiguration, isPrivate: Bool) -> WKWebView {
-        let tab = make(configuration, isPrivate: isPrivate)
-        persistTabs()
-        return tab.webView
-    }
-
     private func configuration(isPrivate: Bool) -> WKWebViewConfiguration {
         guard isPrivate else { return BrowserTab.configuration(privateData: nil) }
         let data = privateData ?? WKWebsiteDataStore.nonPersistent()
@@ -139,7 +150,7 @@ final class BrowserStore {
     @discardableResult
     private func make(_ configuration: WKWebViewConfiguration, isPrivate: Bool, pending: SitePage? = nil) -> BrowserTab {
         let tab = BrowserTab(store: self, configuration: configuration, isPrivate: isPrivate, pending: pending)
-        tab.setScript(scriptConfig)
+        tab.setScript(scriptConfig, blockAds: adBlock)
         tab.setAdRules(adBlock ? adRules : nil, compiled: adRules)
         tabs.append(tab)
         currentID = tab.id
@@ -253,10 +264,16 @@ final class BrowserStore {
 
     // ---- ad blocker ----
 
-    private func compileAdRules() {
+    /// The rules compiled by WebKit at an earlier launch (compiled only the first time, or when they change: a new
+    /// identifier).
+    private func loadAdRules() {
         Task {
-            let list = try? await WKContentRuleListStore.default().compileContentRuleList(
-                forIdentifier: AdRules.identifier, encodedContentRuleList: AdRules.json)
+            let store: WKContentRuleListStore? = WKContentRuleListStore.default()
+            var list = try? await store?.lookUpContentRuleList(forIdentifier: AdRules.identifier)
+            if list == nil {
+                list = try? await store?.compileContentRuleList(
+                    forIdentifier: AdRules.identifier, encodedContentRuleList: AdRules.json)
+            }
             guard let list else { return }
             adRules = list
             applyAdRules()

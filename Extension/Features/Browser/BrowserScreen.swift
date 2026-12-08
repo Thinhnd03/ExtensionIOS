@@ -248,10 +248,6 @@ private struct BrowserMain: View {
                     }
                 }
                 .pickerStyle(.menu)
-            } header: {
-                if store.adBlock, let page, page.adsHidden > 0 {
-                    Text("Đã ẩn \(page.adsHidden) quảng cáo trên trang này")
-                }
             }
             Section {
                 Button("Về trang chủ", systemImage: "house") { router.goHome() }

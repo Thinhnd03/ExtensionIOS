@@ -10374,29 +10374,6 @@
         }
       }
     },
-    "Đã ẩn %lld quảng cáo trên trang này": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld ads hidden on this page"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Đã ẩn %lld quảng cáo trên trang này"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "此网页已隐藏 %lld 个广告"
-          }
-        }
-      }
-    },
     "Đêm sao": {
       "extractionState": "manual",
       "localizations": {

@@ -73,7 +73,7 @@ jobs:
           cd dist && zip -qry "Extension-$VERSION-unsigned.ipa" Payload && rm -rf Payload
           ls -lh
 
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
         with:
           name: Extension-${{ env.VERSION }}-unsigned-ipa
           path: dist/*.ipa

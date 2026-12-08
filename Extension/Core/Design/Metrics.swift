@@ -5,7 +5,10 @@ import CoreGraphics
 ///
 /// - `l` (16) is the screen gutter and the padding of a card, like the system's lists.
 /// - `xl` (24) separates blocks of a screen; `s` / `m` separate items inside a block.
-enum Space {
+///
+/// `nonisolated` (here and below): plain constants, usable in layout closures that run off the main actor
+/// (`alignmentGuide`...), not only in views.
+nonisolated enum Space {
     /// 2: lines of one item (name and text of a row), bubbles of one run.
     static let xxs: CGFloat = 2
     /// 4: an icon and its text, tags in a row.
@@ -23,7 +26,7 @@ enum Space {
 }
 
 /// Heights of controls (Apple's minimum touch target is 44 pt).
-enum Size {
+nonisolated enum Size {
     /// Buttons, the composer, floating bars.
     static let control: CGFloat = 44
     /// Text fields of forms and the link field.
@@ -39,7 +42,7 @@ enum Size {
 }
 
 /// Corner radii. Nested shapes are concentric: inner radius = outer radius - the padding between them.
-enum Radius {
+nonisolated enum Radius {
     /// Panels and cards (grouped content, the sign-in form, the TikTok card).
     static let card: CGFloat = 28
     /// A 44 pt control is a capsule.

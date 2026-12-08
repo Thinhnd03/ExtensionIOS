@@ -88,7 +88,7 @@ private struct DailyChart: View {
                 }
             }
         }
-        .frame(height: 220)
+        .frame(height: Size.chart)
     }
 
     /// One bar part per day and category, stacked in the categories' order.
@@ -127,7 +127,7 @@ private struct CategoryShare: View {
                     .foregroundStyle(s.color)
                     .accessibilityLabel(Text(s.name))
             }
-            .frame(height: 220)
+            .frame(height: Size.chart)
             .overlay {
                 VStack(spacing: Space.xxs) {
                     Text("Đã chi")

@@ -38,7 +38,7 @@ struct BalanceCard: View {
                 Spacer(minLength: 0)
                 VStack(spacing: Space.xs) {
                     PiggyBank(fraction: cycle.remaining)
-                        .frame(width: 88)
+                        .frame(width: 2 * Size.control)
                     Text(verbatim: "\(Int((cycle.remaining * 100).rounded()))%")
                         .font(.headline.monospacedDigit())
                         .contentTransition(.numericText())
@@ -84,7 +84,7 @@ struct EntryRow: View {
             if entry.kind == .income {
                 Circle()
                     .fill(Color.green.gradient)
-                    .frame(width: 36, height: 36)
+                    .frame(width: Size.swatch, height: Size.swatch)
                     .overlay { Image(systemName: "plus").font(.headline).foregroundStyle(.white) }
                     .accessibilityHidden(true)
             } else {

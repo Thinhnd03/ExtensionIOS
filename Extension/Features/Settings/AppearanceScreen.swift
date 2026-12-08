@@ -16,7 +16,7 @@ struct AppearanceScreen: View {
                         }
                     }
                 }
-                .padding(.vertical, Space.s)
+                .cardInsets()
             } header: {
                 Text("Chế độ")
             } footer: {

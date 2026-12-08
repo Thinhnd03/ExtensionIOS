@@ -17,7 +17,7 @@ struct WallpaperScreen: View {
                     ForEach(ChatWallpaper.presets) { p in choice(p.id) }
                     choice("custom")
                 }
-                .padding(.vertical, Space.s)
+                .cardInsets()
             } footer: {
                 Text("Hình nền hiện sau tin nhắn trong mọi hội thoại, tự đổi màu theo chế độ sáng / tối. Chỉ lưu trên iPhone này.")
             }
@@ -102,9 +102,12 @@ struct WallpaperScreen: View {
                         .accessibilityAddTraits(wallpaper.palette == i ? .isSelected : [])
                     }
                 }
-                .padding(.vertical, Space.xs)
+                // the colors start in line with the rows (20 pt) and scroll to the card's edge
+                .padding(.horizontal, Space.row)
+                .padding(.vertical, Space.row)
             }
             .scrollIndicators(.hidden)
+            .listRowInsets(EdgeInsets())
         } header: {
             Text("Màu nền")
         }
@@ -133,7 +136,7 @@ struct WallpaperScreen: View {
                     .accessibilityAddTraits(on ? .isSelected : [])
                 }
             }
-            .padding(.vertical, Space.xs)
+            .cardInsets()
         } header: {
             Text("Biểu tượng")
         } footer: {

@@ -3,7 +3,7 @@ import SwiftUI
 /// A category's color as a round mark (with its first letter), as in the history and the pickers.
 struct CategoryMark: View {
     let category: ExpenseCategory?
-    var size: CGFloat = 36
+    var size: CGFloat = Size.swatch
 
     var body: some View {
         let hex = category?.color ?? "#8B8D98"

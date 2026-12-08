@@ -25,7 +25,7 @@ struct ExpenseCategoriesScreen: View {
                         ForEach(store.categories) { c in
                             Button { editing = c } label: {
                                 HStack(spacing: Space.m) {
-                                    CategoryMark(category: c, size: 32)
+                                    CategoryMark(category: c, size: Size.inner)
                                     Text(c.name).foregroundStyle(.primary)
                                 }
                             }
@@ -121,7 +121,7 @@ struct CategoryEditor: View {
                             Button { color = c } label: {
                                 Circle()
                                     .fill(Color(hex: c))
-                                    .frame(width: 36, height: 36)
+                                    .frame(width: Size.swatch, height: Size.swatch)
                                     .overlay {
                                         if c == color {
                                             Image(systemName: "checkmark").font(.headline).foregroundStyle(.white)

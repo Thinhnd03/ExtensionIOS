@@ -77,7 +77,7 @@ struct TagEditor: View {
                             Button { color = c } label: {
                                 Circle()
                                     .fill(Color(hex: c))
-                                    .frame(width: 36, height: 36)
+                                    .frame(width: Size.swatch, height: Size.swatch)
                                     .overlay {
                                         if c == color { Image(systemName: "checkmark").font(.headline).foregroundStyle(.white) }
                                     }
@@ -86,7 +86,7 @@ struct TagEditor: View {
                             .accessibilityAddTraits(c == color ? .isSelected : [])
                         }
                     }
-                    .padding(.vertical, Space.s)
+                    .cardInsets()
                 }
                 Section {
                     HStack {

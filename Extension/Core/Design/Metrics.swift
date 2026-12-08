@@ -42,6 +42,10 @@ nonisolated enum Size {
     static let groupAvatar: CGFloat = 28
     /// The color dot of a tag.
     static let dot: CGFloat = 12
+    /// A color to pick (tags, categories) and a category's round mark in a list.
+    static let swatch: CGFloat = 36
+    /// A chart in a card (spending per day, each category's share).
+    static let chart: CGFloat = 220
 }
 
 /// Corner radii. Nested shapes are concentric: inner radius = outer radius - the padding between them.

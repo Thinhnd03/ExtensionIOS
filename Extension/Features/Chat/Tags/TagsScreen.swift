@@ -1,8 +1,5 @@
 import SwiftUI
 
-/// The colors a tag can have (the web's palette).
-let tagColors = ["#E5484D", "#F76B15", "#FFC53D", "#30A46C", "#12A594", "#0090FF", "#3E63DD", "#8E4EC6", "#D6409F", "#8B8D98"]
-
 /// The account's tags: add, rename, recolor, delete.
 struct TagsScreen: View {
     @Environment(ChatStore.self) private var chat
@@ -62,7 +59,7 @@ struct TagEditor: View {
     @Environment(ChatStore.self) private var chat
     @Environment(\.dismiss) private var dismiss
     @State private var name = ""
-    @State private var color = tagColors[5]
+    @State private var color = Palette.colors[5]
     @State private var busy = false
     @State private var error: String?
 
@@ -76,7 +73,7 @@ struct TagEditor: View {
                 }
                 Section("Màu") {
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 5), spacing: Space.m) {
-                        ForEach(tagColors, id: \.self) { c in
+                        ForEach(Palette.colors, id: \.self) { c in
                             Button { color = c } label: {
                                 Circle()
                                     .fill(Color(hex: c))

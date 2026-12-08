@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// The Chat tab: every conversation of the channels shown, newest first (pinned ones on top), like Messages.
+/// Chat's inbox: every conversation of the channels shown, newest first (pinned ones on top), like Messages. Its
+/// "Trang chủ" floats in the bottom corner (only here, not over a conversation's composer).
 struct InboxScreen: View {
     @Environment(ChatStore.self) private var chat
     @Environment(AppRouter.self) private var router
@@ -8,6 +9,7 @@ struct InboxScreen: View {
     @State private var tagging: Conversation?
     @State private var readAll = 0
     @State private var query = ""
+    @State private var confirmHome = false
 
     var body: some View {
         @Bindable var router = router
@@ -29,6 +31,20 @@ struct InboxScreen: View {
                 .errorAlert($error)
                 .sheet(item: $tagging) { c in TagPickerSheet(conversation: c) }
                 .sensoryFeedback(.success, trigger: readAll)
+                // the unread count under the title (Chat has no menu bar to carry it)
+                .navigationSubtitle(chat.unreadTotal > 0 ? String(localized: "\(chat.unreadTotal) chưa đọc", bundle: .app) : "")
+                // "Trang chủ": a tap asks, held it leaves at once; the list's end stays clear of it
+                .safeAreaInset(edge: .bottom, alignment: .trailing, spacing: 0) {
+                    ChatHomeButton(ask: { confirmHome = true }, leave: { router.goHome() })
+                        .padding(.trailing, Space.l)
+                        .padding(.bottom, Space.s)
+                }
+                .alert("Thoát Chat?", isPresented: $confirmHome) {
+                    Button("Về trang chủ") { router.goHome() }
+                    Button("Ở lại", role: .cancel) {}
+                } message: {
+                    Text("Nhấn giữ Trang chủ để thoát ngay, không cần hỏi.")
+                }
         }
     }
 
@@ -137,194 +153,6 @@ struct InboxScreen: View {
     private func act(_ work: @escaping () async throws -> Void) {
         Task {
             do { try await work() } catch { if !error.isCancellation { self.error = error.shownText } }
-        }
-    }
-}
-
-/// Which conversations the inbox lists: a quick view, some channels, a tag.
-struct FilterMenu: View {
-    @Environment(ChatStore.self) private var chat
-
-    var body: some View {
-        @Bindable var chat = chat
-        Menu {
-            Picker("Hiển thị", selection: $chat.filter.show) {
-                Label("Tất cả", systemImage: "tray").tag(InboxFilter.Show.all)
-                Label("Chưa đọc", systemImage: "envelope.badge").tag(InboxFilter.Show.unread)
-                Label("Chờ trả lời", systemImage: "clock").tag(InboxFilter.Show.waiting)
-            }
-            let shown = chat.channels.filter(\.isShown)
-            if shown.count > 1 {
-                Menu {
-                    ForEach(shown) { ch in
-                        Toggle(isOn: Binding(
-                            get: { chat.filter.channels.contains(ch.id) },
-                            set: { on in
-                                if on { chat.filter.channels.insert(ch.id) } else { chat.filter.channels.remove(ch.id) }
-                            })
-                        ) {
-                            Text(verbatim: "\(ch.name) · \(ch.provider.title)")
-                        }
-                    }
-                } label: {
-                    Label("Kênh", systemImage: "bubble.left.and.bubble.right")
-                }
-            }
-            if !chat.tags.isEmpty {
-                Picker(selection: $chat.filter.tag) {
-                    Text("Mọi tag").tag(String?.none)
-                    ForEach(chat.tags) { t in Text(t.name).tag(Optional(t.id)) }
-                } label: {
-                    Label("Tag", systemImage: "tag")
-                }
-                .pickerStyle(.menu)
-            }
-            if chat.filter.isNarrowed {
-                Divider()
-                Button(role: .destructive) { chat.filter = InboxFilter() } label: {
-                    Label("Bỏ lọc", systemImage: "xmark.circle")
-                }
-            }
-        } label: {
-            Label("Lọc", systemImage: chat.filter.isNarrowed
-                  ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease.circle")
-        }
-    }
-}
-
-/// The actions of a conversation (long press in the list, the menu of the open conversation).
-struct ConversationActions: View {
-    let conversation: Conversation
-    @Binding var tagging: Conversation?
-    @Binding var error: String?
-    @Environment(ChatStore.self) private var chat
-
-    var body: some View {
-        let c = conversation
-        Button { act { try await chat.setPinned(c, !c.isPinned) } } label: {
-            Label(c.isPinned ? "Bỏ ghim" : "Ghim lên đầu", systemImage: c.isPinned ? "pin.slash" : "pin")
-        }
-        Button { tagging = c } label: { Label("Gắn tag", systemImage: "tag") }
-        Button { act { try await chat.setMuted(c, !c.isMuted) } } label: {
-            Label(c.isMuted ? "Bật thông báo" : "Tắt thông báo", systemImage: c.isMuted ? "bell" : "bell.slash")
-        }
-        Button { act { try await chat.setLocked(c, !c.isLocked) } } label: {
-            Label(c.isLocked ? "Cho phép trả lời" : "Tạm chặn trả lời", systemImage: c.isLocked ? "lock.open" : "lock")
-        }
-        Divider()
-        Button(role: c.isHidden ? nil : .destructive) { act { try await chat.setHidden(c, !c.isHidden) } } label: {
-            Label(c.isHidden ? "Hiện lại trong hộp thư" : "Ẩn khỏi hộp thư", systemImage: c.isHidden ? "eye" : "eye.slash")
-        }
-    }
-
-    private func act(_ work: @escaping () async throws -> Void) {
-        Task {
-            do { try await work() } catch { if !error.isCancellation { self.error = error.shownText } }
-        }
-    }
-}
-
-/// A conversation of a list, opening it: a line under it from the name on and no chevron (like Messages), the same room above
-/// and below it (8 pt) and the screen's 16 pt gutter on both sides.
-struct ConversationLink: View {
-    let conversation: Conversation
-    @Environment(AppRouter.self) private var router
-
-    var body: some View {
-        Button {
-            router.chatPath.append(.conversation(conversation.id))
-        } label: {
-            ConversationRow(conversation: conversation)
-                .contentShape(.rect)
-        }
-        .buttonStyle(.plain)
-        .listRowInsets(EdgeInsets(top: Space.s + Space.xxs, leading: Space.l, bottom: Space.s + Space.xxs, trailing: Space.l))
-        // a line between conversations, like Messages: from under the name to the edge, not under the picture
-        .alignmentGuide(.listRowSeparatorLeading) { d in d[.leading] + Size.rowAvatar + Space.m }
-    }
-}
-
-/// One conversation in the list: the picture centered on the text beside it.
-struct ConversationRow: View {
-    let conversation: Conversation
-    @Environment(ChatStore.self) private var chat
-
-    var body: some View {
-        let c = conversation
-        let unread = c.unread > 0
-        HStack(alignment: .center, spacing: Space.m) {
-            Avatar(name: c.customer.name, url: c.customer.pictureUrl, size: Size.rowAvatar)
-                // the platform on the picture's top left corner, ringed with the background so it stands off it
-                .overlay(alignment: .topLeading) {
-                    if let p = chat.channel(c.channelId)?.provider {
-                        ProviderMark(provider: p, size: Space.l, ring: true).offset(x: -Space.xxs, y: -Space.xxs)
-                    }
-                }
-            VStack(alignment: .leading, spacing: Space.xxs) {
-                HStack(alignment: .firstTextBaseline, spacing: Space.xs) {
-                    if c.isGroup {
-                        Image(systemName: "person.2.fill").font(.caption).foregroundStyle(.secondary)
-                    }
-                    Text(c.customer.name)
-                        .font(.body.weight(unread ? .bold : .semibold))
-                        .lineLimit(1)
-                    Spacer(minLength: Space.xs)
-                    if c.isPinned { Image(systemName: "pin.fill").font(.caption2).foregroundStyle(.orange) }
-                    if c.isMuted { Image(systemName: "bell.slash.fill").font(.caption2).foregroundStyle(.secondary) }
-                    Text(When.short(c.lastMessageAt))
-                        .font(.subheadline)
-                        .foregroundStyle(unread ? Color.accentColor : .secondary)
-                        .monospacedDigit()
-                }
-                HStack(alignment: .top, spacing: Space.s) {
-                    preview
-                        .font(.subheadline)
-                        .foregroundStyle(unread ? .primary : .secondary)
-                        .lineLimit(2)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    if unread {
-                        Text(c.unread > 99 ? "99+" : "\(c.unread)")
-                            .font(.caption2.weight(.bold))
-                            .monospacedDigit()
-                            .foregroundStyle(.white)
-                            .padding(.horizontal, Space.xs + Space.xxs)
-                            .frame(minWidth: Size.dot + Space.s, minHeight: Size.dot + Space.s)
-                            .background(c.isMuted ? Color.gray : Color.accentColor, in: .capsule)
-                    }
-                }
-                let tags = c.tagIds.compactMap(chat.tag)
-                if !tags.isEmpty {
-                    HStack(spacing: Space.xs) { ForEach(tags.prefix(3)) { TagChip(tag: $0) } }
-                        .padding(.top, Space.xxs)
-                }
-            }
-        }
-        .accessibilityElement(children: .combine)
-    }
-
-    @ViewBuilder private var preview: some View {
-        let c = conversation
-        if let match = c.match {
-            Text(match)
-        } else if c.lastDirection == "out" {
-            Text("Bạn: \(c.lastText)")
-        } else {
-            Text(c.lastText)
-        }
-    }
-}
-
-/// The screens pushed from Chat (and from Settings).
-extension View {
-    func chatDestinations() -> some View {
-        navigationDestination(for: ChatRoute.self) { route in
-            switch route {
-            case .conversation(let id): ThreadScreen(conversationId: id)
-            case .connections: ConnectionsScreen()
-            case .tags: TagsScreen()
-            case .plan: PlanScreen()
-            case .hidden: HiddenChatsScreen()
-            }
         }
     }
 }

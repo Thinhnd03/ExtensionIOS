@@ -36,7 +36,10 @@ nonisolated enum MenuItem: String, CaseIterable, Identifiable, Hashable, Sendabl
     }
 
     /// A tool of the Tiện ích list (it can also be put on the menu by itself).
-    var isTool: Bool { self == .expenses || self == .tiktok || self == .facebook }
+    var isTool: Bool { self != .tools && self != .settings }
+
+    /// Opens a menu of its own (Chat, Chi tiêu) instead of a tab of this one.
+    var opensMenu: Bool { self == .chat || self == .expenses }
 }
 
 extension MenuItem {
@@ -52,11 +55,12 @@ extension MenuItem {
     }
 }
 
-/// The items on the menu, in order (kept in UserDefaults as "chat,tools,settings"). Settings is always on it and
-/// always last; at most `limit` items, so the bar never folds into "More".
+/// The items on the menu, in order (kept in UserDefaults as "tools,settings"). Settings is always on it and always
+/// last; at most `limit` items, so the bar never folds into "More". Chat and Chi tiêu may be put between them: they
+/// open their own menu.
 nonisolated struct MenuLayout: Equatable, Sendable {
     static let key = "menu.items"
-    static let standard = "chat,tools,settings"
+    static let standard = "tools,settings"
     /// The iPhone's tab bar shows 5 items before folding the rest.
     static let limit = 5
 

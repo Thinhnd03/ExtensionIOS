@@ -203,8 +203,9 @@ TEXTS = {
     "Ngắt kết nối \\(ch.name)?": ("Ngắt kết nối %@?", "Disconnect %@?", "断开 %@ 的连接？"),
     "Nhãn dán": ("Sticker", "贴纸"),
     "Nhập lại mật khẩu": ("Confirm Password", "再次输入密码"),
-    "Nhập mật khẩu để xác nhận. Mọi dữ liệu Chat của tài khoản sẽ bị xoá.": (
-        "Enter your password to confirm. All Chat data of the account will be deleted.", "输入密码以确认。账户的所有聊天数据都将被删除。"),
+    "Nhập mật khẩu để xác nhận. Mọi dữ liệu Chat và Chi tiêu của tài khoản sẽ bị xoá.": (
+        "Enter your password to confirm. All Chat and Spending data of the account will be deleted.",
+        "输入密码以确认。账户的所有聊天和支出数据都将被删除。"),
     "Nhập tên khách hoặc nội dung tin nhắn, không cần gõ dấu.": (
         "Type a customer's name or words of a message (Vietnamese accents optional).", "输入客户名称或消息内容（越南语可不输入声调）。"),
     "Nhắn Page VideoToolkit": ("Message the VideoToolkit Page", "联系 VideoToolkit 主页"),
@@ -306,9 +307,9 @@ TEXTS = {
         "The clipboard is empty: copy the video link first.", "剪贴板为空：请先复制视频链接。"),
     "Xuống tin nhắn mới nhất": ("Jump to the Newest Message", "跳到最新消息"),
     "Xoá tài khoản": ("Delete Account", "删除账户"),
-    "Xoá tài khoản sẽ ngắt mọi kênh và xoá toàn bộ hội thoại, tin nhắn, tag. Không thể hoàn tác.": (
-        "Deleting the account disconnects every channel and deletes all conversations, messages and tags. This cannot be undone.",
-        "删除账户将断开所有渠道并删除全部会话、消息和标签，且无法撤销。"),
+    "Xoá tài khoản sẽ ngắt mọi kênh, xoá toàn bộ hội thoại, tin nhắn, tag và dữ liệu chi tiêu. Không thể hoàn tác.": (
+        "Deleting the account disconnects every channel and deletes all conversations, messages, tags and spending data. This cannot be undone.",
+        "删除账户将断开所有渠道并删除全部会话、消息、标签和支出数据，且无法撤销。"),
     "Xoá tài khoản?": ("Delete Account?", "删除账户？"),
     "Xoá vĩnh viễn": ("Delete Permanently", "永久删除"),
     "Zalo chưa có cách kết nối chính thức cho tài khoản cá nhân. Extension kết nối giống như khi bạn mở Zalo trên trình duyệt (Zalo Web).": (
@@ -397,8 +398,9 @@ TEXTS = {
         "This period ends today and nothing more can be added to it.", "此周期今天结束，之后不能再添加记录。"),
     "Chưa có chu kỳ nào": ("No Periods Yet", "还没有周期"),
     "Chưa có danh mục nào": ("No Categories Yet", "还没有类别"),
-    "Chưa có danh mục nào. Tạo một danh mục để ghi khoản chi.": (
-        "No categories yet. Create one to record spending.", "还没有类别。先创建一个类别再记录支出。"),
+    "Chưa có danh mục nào. Tạo danh mục trong Cài đặt → Danh mục chi tiêu.": (
+        "No categories yet. Create them in Settings → Spending Categories.", "还没有类别。请在“设置 → 支出类别”中创建。"),
+    "Danh mục chi tiêu": ("Spending Categories", "支出类别"),
     "Chưa có giao dịch nào.": ("No transactions yet.", "还没有交易。"),
     "Chưa có khoản chi nào.": ("No spending yet.", "还没有支出。"),
     "Còn lại \\(Int((cycle.remaining * 100).rounded())) phần trăm": (
@@ -474,6 +476,24 @@ TEXTS = {
     "Đổi tên chu kỳ": ("Rename Period", "重命名周期"),
     "Ẩn số dư": ("Hide Balance", "隐藏余额"),
     "Báo cáo": ("Report", "报表"),
+    "\\(chat.unreadTotal) chưa đọc": ("%lld chưa đọc", "%lld unread", "%lld 条未读"),
+    "Thoát Chat?": ("Leave Chat?", "退出聊天？"),
+    "Nhấn giữ Trang chủ để thoát ngay, không cần hỏi.": (
+        "Touch and hold Home to leave at once, without this question.", "长按“首页”可直接退出，无需确认。"),
+    "Ở lại": ("Stay", "留下"),
+    "Đăng nhập để gộp tin nhắn Facebook Page, Telegram và Zalo vào một hộp thư.": (
+        "Sign in to bring your Facebook Page, Telegram and Zalo messages into one inbox.",
+        "登录后即可将 Facebook 主页、Telegram 和 Zalo 的消息汇集到一个收件箱。"),
+    "Đăng nhập để ghi chi tiêu theo chu kỳ, lưu theo tài khoản.": (
+        "Sign in to record your spending by period, saved to your account.", "登录后即可按周期记录支出，并保存到你的账户。"),
+    "Tin nhắn Facebook Page, Telegram và Zalo trong một hộp thư.": (
+        "Facebook Page, Telegram and Zalo messages in one inbox.", "在一个收件箱中查看 Facebook 主页、Telegram 和 Zalo 消息。"),
+    "Để dùng Chat và Chi tiêu cá nhân.": ("To use Chat and Personal Spending.", "以使用聊天和个人支出。"),
+    "Khi bật: tin nhắn mới không báo ra ngoài app và biểu tượng app không hiện số tin chưa đọc.": (
+        "When on: new messages send no alerts outside the app, and the app icon shows no unread count.",
+        "开启后：新消息不会在应用外发出通知，应用图标也不显示未读数。"),
+    "Trang mặc định": ("Start Page", "默认页面"),
+    "Thêm \\(n) số 0": ("Thêm %lld số 0", "Add %lld zeros", "添加 %lld 个 0"),
     "Ẩn bàn phím": ("Hide Keyboard", "隐藏键盘"),
     "Ghi chi": ("Add Spending", "记支出"),
     "Chu kỳ": ("Periods", "周期"),

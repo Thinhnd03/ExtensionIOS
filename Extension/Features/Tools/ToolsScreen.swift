@@ -1,25 +1,26 @@
 import SwiftUI
 
-/// The small tools that come with the app (more will be added here, like on the web's /extension page).
+/// Tiện ích, the app's first page: Chat and Chi tiêu cá nhân (each opens a menu of its own, and needs an account),
+/// then the tools free for everyone (TikTok, Facebook videos). More will be added here, like on the web's /extension.
 struct ToolsScreen: View {
     @Environment(AppRouter.self) private var router
+    @Environment(AuthStore.self) private var auth
 
     var body: some View {
         NavigationStack {
             List {
                 Section {
-                    // its own menu (Ghi chi, Khoản chi, Báo cáo, Chu kỳ, Trang chủ), not a page of this one
-                    Button { router.openExpenses() } label: {
-                        HStack {
-                            ToolRow(symbol: "chart.pie.fill", color: .orange, title: "Chi tiêu cá nhân",
-                                    text: "Ghi tiền vào, tiền chi theo chu kỳ; xem chi mỗi ngày và theo danh mục.")
-                            Spacer(minLength: Space.s)
-                            Image(systemName: "chevron.forward")
-                                .font(.footnote.weight(.semibold))
-                                .foregroundStyle(.tertiary)
-                        }
-                        .foregroundStyle(.primary)
-                        .contentShape(.rect)
+                    MenuOpener {
+                        router.openChat()
+                    } label: {
+                        ToolRow(symbol: "bubble.left.and.bubble.right.fill", color: .green, title: "Chat",
+                                text: "Tin nhắn Facebook Page, Telegram và Zalo trong một hộp thư.")
+                    }
+                    MenuOpener {
+                        router.openExpenses(signedIn: auth.phase == .signedIn)
+                    } label: {
+                        ToolRow(symbol: "chart.pie.fill", color: .orange, title: "Chi tiêu cá nhân",
+                                text: "Ghi tiền vào, tiền chi theo chu kỳ; xem chi mỗi ngày và theo danh mục.")
                     }
                     NavigationLink {
                         DownloadScreen(platform: .tiktok)
@@ -38,6 +39,26 @@ struct ToolsScreen: View {
                 }
             }
             .navigationTitle("Tiện ích")
+        }
+    }
+}
+
+/// A row that opens a feature's own menu (not a page of this list), drawn like the rows that open a page.
+private struct MenuOpener<RowLabel: View>: View {
+    let action: () -> Void
+    @ViewBuilder let label: RowLabel
+
+    var body: some View {
+        Button(action: action) {
+            HStack {
+                label
+                Spacer(minLength: Space.s)
+                Image(systemName: "chevron.forward")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+            }
+            .foregroundStyle(.primary)
+            .contentShape(.rect)
         }
     }
 }

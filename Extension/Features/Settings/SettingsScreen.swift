@@ -1,10 +1,14 @@
 import SwiftUI
 
-/// The account, Chat's settings, the app.
+/// The account (or "Đăng nhập"), Chat's settings and Chi tiêu's categories (with an account), the app.
 struct SettingsScreen: View {
+    @Environment(AppModel.self) private var app
     @Environment(AuthStore.self) private var auth
+    @Environment(ChatStore.self) private var chat
     @Environment(\.openURL) private var openURL
     @State private var confirmSignOut = false
+    @AppStorage(Notifier.offKey) private var alertsOff = false
+    @AppStorage(StartPage.key) private var startPage = StartPage.tools
 
     var body: some View {
         NavigationStack {
@@ -24,20 +28,56 @@ struct SettingsScreen: View {
                             .padding(.vertical, Space.xs)
                         }
                     }
+                } else {
+                    // no account: the free tools work; Chat and Chi tiêu need one
+                    Section {
+                        Button { app.router.signingIn = true } label: {
+                            HStack(spacing: Space.m) {
+                                Image(systemName: "person.crop.circle.fill")
+                                    .font(.system(size: 56))
+                                    .symbolRenderingMode(.hierarchical)
+                                    .foregroundStyle(.tint)
+                                VStack(alignment: .leading, spacing: Space.xxs) {
+                                    Text("Đăng nhập").font(.title3.weight(.semibold))
+                                    Text("Để dùng Chat và Chi tiêu cá nhân.").font(.subheadline).foregroundStyle(.secondary)
+                                }
+                            }
+                            .padding(.vertical, Space.xs)
+                        }
+                        .tint(.primary)
+                    }
                 }
 
-                Section("Chat") {
-                    NavigationLink(value: ChatRoute.connections) {
-                        SettingRow(symbol: "link", color: .blue, title: "Kết nối kênh")
+                if auth.user != nil {
+                    Section {
+                        NavigationLink(value: ChatRoute.connections) {
+                            SettingRow(symbol: "link", color: .blue, title: "Kết nối kênh")
+                        }
+                        NavigationLink(value: ChatRoute.tags) {
+                            SettingRow(symbol: "tag.fill", color: .orange, title: "Tag")
+                        }
+                        NavigationLink(value: ChatRoute.plan) {
+                            HStack {
+                                SettingRow(symbol: "creditcard.fill", color: .green, title: "Gói Chat")
+                                Spacer()
+                                if let user = auth.user { planText(user).foregroundStyle(.secondary) }
+                            }
+                        }
+                        Toggle(isOn: $alertsOff) {
+                            SettingRow(symbol: "bell.slash.fill", color: .red, title: "Tắt thông báo")
+                        }
+                    } header: {
+                        Text("Chat")
+                    } footer: {
+                        Text("Khi bật: tin nhắn mới không báo ra ngoài app và biểu tượng app không hiện số tin chưa đọc.")
                     }
-                    NavigationLink(value: ChatRoute.tags) {
-                        SettingRow(symbol: "tag.fill", color: .orange, title: "Tag")
-                    }
-                    NavigationLink(value: ChatRoute.plan) {
-                        HStack {
-                            SettingRow(symbol: "creditcard.fill", color: .green, title: "Gói Chat")
-                            Spacer()
-                            if let user = auth.user { planText(user).foregroundStyle(.secondary) }
+
+                    // the only place the categories are made or changed (the expense forms only pick one)
+                    Section("Chi tiêu") {
+                        NavigationLink {
+                            ExpenseCategoriesScreen()
+                        } label: {
+                            SettingRow(symbol: "square.grid.2x2.fill", color: .pink, title: "Danh mục chi tiêu")
                         }
                     }
                 }
@@ -57,6 +97,14 @@ struct SettingsScreen: View {
                         MenuSettingsScreen()
                     } label: {
                         SettingRow(symbol: "dock.rectangle", color: .blue, title: "Menu")
+                    }
+                    // the page the app opens on ("Trang chủ" in Chat and Chi tiêu always goes to Tiện ích)
+                    Picker(selection: $startPage) {
+                        Text("Tiện ích").tag(StartPage.tools)
+                        Text("Chat").tag(StartPage.chat)
+                        Text("Chi tiêu cá nhân").tag(StartPage.expenses)
+                    } label: {
+                        SettingRow(symbol: "house.fill", color: .gray, title: "Trang mặc định")
                     }
                     Button {
                         if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
@@ -80,12 +128,16 @@ struct SettingsScreen: View {
                     LabeledContent("Phiên bản", value: Bundle.main.version)
                 }
 
-                Section {
-                    Button("Đăng xuất", role: .destructive) { confirmSignOut = true }
-                        .frame(maxWidth: .infinity)
+                if auth.user != nil {
+                    Section {
+                        Button("Đăng xuất", role: .destructive) { confirmSignOut = true }
+                            .frame(maxWidth: .infinity)
+                    }
                 }
             }
             .navigationTitle("Cài đặt")
+            // Chat's alerts off: no count on the app's icon either (on again: the unread count comes back)
+            .onChange(of: alertsOff) { app.notifier.setBadge(chat.unreadTotal) }
             .chatDestinations()
             // an alert in the middle of the screen (a confirmation dialog would point at the whole list, at the top)
             .alert("Đăng xuất khỏi thiết bị này?", isPresented: $confirmSignOut) {
@@ -117,107 +169,6 @@ struct SettingRow: View {
                 .foregroundStyle(.white)
                 .frame(width: 29, height: 29)
                 .background(color.gradient, in: .rect(cornerRadius: Radius.tile(29), style: .continuous))
-        }
-    }
-}
-
-extension Bundle {
-    /// The version people see ("1.0.3"), without the build number.
-    var version: String {
-        infoDictionary?["CFBundleShortVersionString"] as? String ?? "?"
-    }
-}
-
-/// The account: name, password, sign out everywhere, delete.
-struct AccountScreen: View {
-    @Environment(AuthStore.self) private var auth
-    @State private var name = ""
-    @State private var current = ""
-    @State private var newPassword = ""
-    @State private var deletePassword = ""
-    @State private var confirmEverywhere = false
-    @State private var askDelete = false
-    @State private var busy = false
-    @State private var error: String?
-    @State private var done = 0
-
-    var body: some View {
-        Form {
-            Section("Tên hiển thị") {
-                TextField("Tên hiển thị", text: $name)
-                    .textContentType(.name)
-                    .submitLabel(.done)
-                    .onSubmit(rename)
-                if name != auth.user?.displayName, !name.trimmingCharacters(in: .whitespaces).isEmpty {
-                    Button("Lưu tên", action: rename).disabled(busy)
-                }
-            }
-
-            Section {
-                SecureField("Mật khẩu hiện tại", text: $current).textContentType(.password)
-                SecureField("Mật khẩu mới (ít nhất 8 ký tự)", text: $newPassword).textContentType(.newPassword)
-                Button("Đổi mật khẩu", action: changePassword)
-                    .disabled(busy || current.isEmpty || newPassword.count < 8)
-            } header: {
-                Text("Mật khẩu")
-            } footer: {
-                Text("Các thiết bị khác sẽ bị đăng xuất.")
-            }
-
-            Section {
-                Button("Đăng xuất mọi thiết bị") { confirmEverywhere = true }
-                Button("Xoá tài khoản", role: .destructive) { askDelete = true }
-            } footer: {
-                Text("Xoá tài khoản sẽ ngắt mọi kênh và xoá toàn bộ hội thoại, tin nhắn, tag. Không thể hoàn tác.")
-            }
-        }
-        .navigationTitle("Tài khoản")
-        .navigationBarTitleDisplayMode(.inline)
-        .onAppear { name = auth.user?.displayName ?? "" }
-        .alert("Đăng xuất mọi thiết bị?", isPresented: $confirmEverywhere) {
-            Button("Đăng xuất mọi thiết bị", role: .destructive) { run { try await auth.signOutEverywhere() } }
-            Button("Huỷ", role: .cancel) {}
-        }
-        .alert("Xoá tài khoản?", isPresented: $askDelete) {
-            SecureField("Mật khẩu", text: $deletePassword)
-            Button("Xoá vĩnh viễn", role: .destructive) {
-                let pw = deletePassword
-                deletePassword = ""
-                run { try await auth.deleteAccount(password: pw) }
-            }
-            Button("Huỷ", role: .cancel) { deletePassword = "" }
-        } message: {
-            Text("Nhập mật khẩu để xác nhận. Mọi dữ liệu Chat của tài khoản sẽ bị xoá.")
-        }
-        .errorAlert($error)
-        .sensoryFeedback(.success, trigger: done)
-    }
-
-    private func rename() {
-        let clean = name.trimmingCharacters(in: .whitespaces)
-        guard !clean.isEmpty, clean != auth.user?.displayName else { return }
-        run { try await auth.rename(clean) }
-    }
-
-    private func changePassword() {
-        let (a, b) = (current, newPassword)
-        run {
-            try await auth.changePassword(current: a, new: b)
-            current = ""
-            newPassword = ""
-        }
-    }
-
-    private func run(_ work: @escaping () async throws -> Void) {
-        busy = true
-        Task {
-            defer { busy = false }
-            do {
-                try await work()
-                done += 1
-            } catch {
-                self.error = error.shownText
-            }
         }
     }
 }

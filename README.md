@@ -1,7 +1,11 @@
 # Extension cho iOS
 
-App iOS gốc của **Extension** (thinhnd.id.vn/extension): Chat (hộp thư chung cho Facebook Page, Telegram và Zalo cá
-nhân) và các tiện ích nhỏ (Chi tiêu cá nhân, tải video TikTok / Facebook). App dùng chung tài khoản và API với web
+App iOS gốc của **Extension** (thinhnd.id.vn/extension). Mở app không cần đăng nhập: menu mặc định là Tiện ích và
+Cài đặt. Trong Tiện ích: Chat (hộp thư chung cho Facebook Page, Telegram và Zalo cá nhân) và Chi tiêu cá nhân, mỗi
+cái mở một menu riêng và cần tài khoản; tải video TikTok / Facebook thì ai cũng dùng được. Trang mở đầu chọn trong
+Cài đặt → Trang mặc định; nút Trang chủ của Chat (chạm rồi xác nhận, hoặc nhấn giữ: rung rồi thoát) và của Chi tiêu (nhấn giữ cũng rung) về
+Tiện ích.
+App dùng chung tài khoản và API với web
 (`D:\Tool\ExtensionApi`, gọi qua `https://thinhnd.id.vn/api`). App không lên App Store: GitHub Actions build ra
 file IPA **chưa ký**, rồi cài bằng SideStore (hoặc app sideload khác), app đó ký bằng Apple ID miễn phí của người cài.
 
@@ -16,18 +20,32 @@ file IPA **chưa ký**, rồi cài bằng SideStore (hoặc app sideload khác),
 project.yml                  XcodeGen: target, iOS 26, Swift 6 (mặc định MainActor), không ký
 .github/workflows/build.yml  Mac của GitHub (Xcode 27): test trên simulator rồi build IPA arm64 chưa ký
 Extension/
-  App/                       điểm vào, AppModel (dùng chung), tab, thông báo, làm mới nền
-  Core/Networking/           APIClient (token, tự làm mới), Models (dữ liệu API), EventStream (SSE), APIError
-  Core/Auth/AuthStore.swift  đăng nhập, đăng ký, tài khoản
-  Core/Storage/              Keychain (refresh token), Cache (SwiftData: dữ liệu đệm để mở app là thấy ngay)
-  Core/Design/               ảnh mạng (giải mã nền, đúng kích thước), avatar, nhãn nền tảng, lưu vào Ảnh
-  Features/Auth/             màn đăng nhập / tạo tài khoản
-  Features/Chat/             hộp thư, tìm kiếm, hội thoại, kết nối kênh, tag, gói Chat
-  Features/Tools/            danh sách tiện ích, tải video TikTok / Facebook
-  Features/Tools/Expenses/   Chi tiêu cá nhân: menu riêng (Ghi chi, Khoản chi, Báo cáo, Chu kỳ, Trang chủ), mở bằng
-                             Face ID / mật mã; chu kỳ, thêm tiền, ghi chi, danh mục, biểu đồ (lưu trên server theo
-                             tài khoản: API /expenses của ExtensionApi)
-  Features/Settings/         cài đặt, tài khoản
+  App/                       khung app: điểm vào (RootView), AppModel (dùng chung), AppRouter (menu chung / Chat /
+                             Chi tiêu, trang mặc định, khoá Chi tiêu), MainTabs (menu chung), Menu (mục trên menu)
+  Core/                      dùng chung, không thuộc tính năng nào
+    Auth/                    AuthStore (đăng nhập, tài khoản), User, DeviceLock (Face ID / mật mã)
+    Networking/              APIClient (token, tự làm mới), APIError, JSON (ngày giờ), EventStream (SSE)
+    Storage/                 Keychain (refresh token), Cache (SwiftData: mở app là thấy ngay)
+    Design/                  Metrics (khoảng cách), Components (avatar, màn trống, lề thẻ), Palette (màu cho tag /
+                             danh mục), Haptics (rung), Appearance (giao diện, ngôn ngữ), ảnh mạng, video, lưu Ảnh
+    Support/                 Bundle (chữ theo ngôn ngữ app, số phiên bản)
+  Features/                  mỗi tính năng một thư mục
+    Auth/                    màn đăng nhập / tạo tài khoản (sheet khi cần), lời mời đăng nhập
+    Chat/                    ChatScreen (Chat tách riêng, nút Trang chủ tròn góc dưới phải), ChatStore, ChatModels,
+                             ChatRoute, ChatComponents (nhãn nền tảng, tag, ngày giờ)
+      Inbox/  Thread/        hộp thư (dòng hội thoại, bộ lọc, đoạn chat ẩn, tìm kiếm), hội thoại
+      Connections/ Tags/ Plan/  kết nối kênh, tag, gói Chat
+      Alerts/                thông báo tin nhắn (tắt được trong Cài đặt → Chat), làm mới nền
+      Wallpaper/             hình nền hội thoại
+    Expenses/                Chi tiêu cá nhân: ExpenseTabs (menu riêng, Face ID, Trang chủ góc trên trái),
+                             ExpenseStore, ExpenseModels (lưu trên server: API /expenses của ExtensionApi)
+      Entry/                 Ghi chi (màn mặc định), form sửa khoản chi / thêm tiền
+      History/  Report/      Khoản chi; Báo cáo và biểu đồ
+      Cycles/                danh sách chu kỳ, một chu kỳ, tạo / dừng chu kỳ
+      Categories/            danh mục (mở từ Cài đặt)
+      Components/            ô số tiền, ống heo, nhãn danh mục, thẻ số dư, lịch sử
+    Tools/                   Tiện ích (trang đầu), tải video TikTok / Facebook (Download/)
+    Settings/                cài đặt, tài khoản, giao diện, menu, hình nền
   Localizable.xcstrings      chữ 3 thứ tiếng (sinh bằng tools/strings.py, đừng sửa tay)
   InfoPlist.xcstrings        chữ xin quyền (3 thứ tiếng)
 ExtensionTests/              test (Swift Testing): đọc dữ liệu API, bộ lọc, TikTok, mã QR Zalo, chi tiêu

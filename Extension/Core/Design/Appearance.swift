@@ -58,15 +58,3 @@ nonisolated enum AppLanguage: String, CaseIterable, Identifiable, Sendable {
         }
     }
 }
-
-extension Bundle {
-    /// The texts of the language picked in the app.
-    nonisolated static var app: Bundle {
-        let language = AppLanguage.current
-        guard language != .system,
-              let path = Bundle.main.path(forResource: language.rawValue, ofType: "lproj"),
-              let bundle = Bundle(path: path)
-        else { return .main }
-        return bundle
-    }
-}

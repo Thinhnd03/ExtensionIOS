@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// The categories of spending, the person's own, used from one cycle to the next: a tap changes one, a swipe deletes
-/// one (only when no spending is in it).
+/// The categories of spending, the person's own, used from one cycle to the next (Cài đặt → Danh mục chi tiêu, the
+/// only place they are made or changed): a tap changes one, a swipe deletes one (only when no spending is in it).
 struct ExpenseCategoriesScreen: View {
     @Environment(ExpenseStore.self) private var store
     @State private var editing: ExpenseCategory?
@@ -39,15 +39,15 @@ struct ExpenseCategoriesScreen: View {
                 }
             }
         }
-        .navigationTitle("Danh mục")
+        .navigationTitle("Danh mục chi tiêu")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button("Danh mục mới", systemImage: "plus") { creating = true }
             }
         }
-        .sheet(isPresented: $creating) { CategoryEditor(category: nil) { _ in } }
-        .sheet(item: $editing) { c in CategoryEditor(category: c) { _ in } }
+        .sheet(isPresented: $creating) { CategoryEditor(category: nil) }
+        .sheet(item: $editing) { c in CategoryEditor(category: c) }
         .errorAlert($error)
         .refreshable { try? await store.loadCategories() }
         .task { try? await store.loadCategories() }
@@ -63,12 +63,10 @@ struct ExpenseCategoriesScreen: View {
 /// A new category (with names to start from: Ăn uống, Đi lại, Mua sắm…) or one changed: its name and its color.
 struct CategoryEditor: View {
     let category: ExpenseCategory?
-    /// The category saved (the expense form picks it).
-    let onSaved: (ExpenseCategory) -> Void
     @Environment(ExpenseStore.self) private var store
     @Environment(\.dismiss) private var dismiss
     @State private var name = ""
-    @State private var color = tagColors[5]
+    @State private var color = Palette.colors[5]
     @State private var busy = false
     @State private var error: String?
 
@@ -120,7 +118,7 @@ struct CategoryEditor: View {
                 }
                 Section("Màu") {
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 5), spacing: Space.m) {
-                        ForEach(tagColors, id: \.self) { c in
+                        ForEach(Palette.colors, id: \.self) { c in
                             Button { color = c } label: {
                                 Circle()
                                     .fill(Color(hex: c))
@@ -173,8 +171,7 @@ struct CategoryEditor: View {
         Task {
             defer { busy = false }
             do {
-                let saved = try await store.saveCategory(category, name: clean, color: color)
-                onSaved(saved)
+                try await store.saveCategory(category, name: clean, color: color)
                 dismiss()
             } catch {
                 self.error = error.shownText

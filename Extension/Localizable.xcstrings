@@ -93,6 +93,29 @@
         }
       }
     },
+    "%lld chưa đọc": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld unread"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld chưa đọc"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 条未读"
+          }
+        }
+      }
+    },
     "%lld tháng · %@": {
       "extractionState": "manual",
       "localizations": {
@@ -852,25 +875,25 @@
         }
       }
     },
-    "Chưa có danh mục nào. Tạo một danh mục để ghi khoản chi.": {
+    "Chưa có danh mục nào. Tạo danh mục trong Cài đặt → Danh mục chi tiêu.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No categories yet. Create one to record spending."
+            "value": "No categories yet. Create them in Settings → Spending Categories."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chưa có danh mục nào. Tạo một danh mục để ghi khoản chi."
+            "value": "Chưa có danh mục nào. Tạo danh mục trong Cài đặt → Danh mục chi tiêu."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "还没有类别。先创建一个类别再记录支出。"
+            "value": "还没有类别。请在“设置 → 支出类别”中创建。"
           }
         }
       }
@@ -1492,6 +1515,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "类别"
+          }
+        }
+      }
+    },
+    "Danh mục chi tiêu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spending Categories"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danh mục chi tiêu"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支出类别"
           }
         }
       }
@@ -2458,6 +2504,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "收件箱至少需要显示一个渠道。"
+          }
+        }
+      }
+    },
+    "Khi bật: tin nhắn mới không báo ra ngoài app và biểu tượng app không hiện số tin chưa đọc.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When on: new messages send no alerts outside the app, and the app icon shows no unread count."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khi bật: tin nhắn mới không báo ra ngoài app và biểu tượng app không hiện số tin chưa đọc."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开启后：新消息不会在应用外发出通知，应用图标也不显示未读数。"
           }
         }
       }
@@ -4141,6 +4210,29 @@
         }
       }
     },
+    "Nhấn giữ Trang chủ để thoát ngay, không cần hỏi.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touch and hold Home to leave at once, without this question."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhấn giữ Trang chủ để thoát ngay, không cần hỏi."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "长按“首页”可直接退出，无需确认。"
+          }
+        }
+      }
+    },
     "Nhập lại mật khẩu": {
       "extractionState": "manual",
       "localizations": {
@@ -4164,25 +4256,25 @@
         }
       }
     },
-    "Nhập mật khẩu để xác nhận. Mọi dữ liệu Chat của tài khoản sẽ bị xoá.": {
+    "Nhập mật khẩu để xác nhận. Mọi dữ liệu Chat và Chi tiêu của tài khoản sẽ bị xoá.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enter your password to confirm. All Chat data of the account will be deleted."
+            "value": "Enter your password to confirm. All Chat and Spending data of the account will be deleted."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nhập mật khẩu để xác nhận. Mọi dữ liệu Chat của tài khoản sẽ bị xoá."
+            "value": "Nhập mật khẩu để xác nhận. Mọi dữ liệu Chat và Chi tiêu của tài khoản sẽ bị xoá."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "输入密码以确认。账户的所有聊天数据都将被删除。"
+            "value": "输入密码以确认。账户的所有聊天和支出数据都将被删除。"
           }
         }
       }
@@ -4831,6 +4923,29 @@
         }
       }
     },
+    "Thoát Chat?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave Chat?"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thoát Chat?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退出聊天？"
+          }
+        }
+      }
+    },
     "Thêm": {
       "extractionState": "manual",
       "localizations": {
@@ -4850,6 +4965,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "更多"
+          }
+        }
+      }
+    },
+    "Thêm %lld số 0": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add %lld zeros"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thêm %lld số 0"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加 %lld 个 0"
           }
         }
       }
@@ -5057,6 +5195,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "消息"
+          }
+        }
+      }
+    },
+    "Tin nhắn Facebook Page, Telegram và Zalo trong một hộp thư.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facebook Page, Telegram and Zalo messages in one inbox."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tin nhắn Facebook Page, Telegram và Zalo trong một hộp thư."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在一个收件箱中查看 Facebook 主页、Telegram 和 Zalo 消息。"
           }
         }
       }
@@ -5333,6 +5494,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "首页"
+          }
+        }
+      }
+    },
+    "Trang mặc định": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start Page"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trang mặc định"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "默认页面"
           }
         }
       }
@@ -6625,25 +6809,25 @@
         }
       }
     },
-    "Xoá tài khoản sẽ ngắt mọi kênh và xoá toàn bộ hội thoại, tin nhắn, tag. Không thể hoàn tác.": {
+    "Xoá tài khoản sẽ ngắt mọi kênh, xoá toàn bộ hội thoại, tin nhắn, tag và dữ liệu chi tiêu. Không thể hoàn tác.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deleting the account disconnects every channel and deletes all conversations, messages and tags. This cannot be undone."
+            "value": "Deleting the account disconnects every channel and deletes all conversations, messages, tags and spending data. This cannot be undone."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Xoá tài khoản sẽ ngắt mọi kênh và xoá toàn bộ hội thoại, tin nhắn, tag. Không thể hoàn tác."
+            "value": "Xoá tài khoản sẽ ngắt mọi kênh, xoá toàn bộ hội thoại, tin nhắn, tag và dữ liệu chi tiêu. Không thể hoàn tác."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "删除账户将断开所有渠道并删除全部会话、消息和标签，且无法撤销。"
+            "value": "删除账户将断开所有渠道并删除全部会话、消息、标签和支出数据，且无法撤销。"
           }
         }
       }
@@ -9017,6 +9201,52 @@
         }
       }
     },
+    "Đăng nhập để ghi chi tiêu theo chu kỳ, lưu theo tài khoản.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in to record your spending by period, saved to your account."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đăng nhập để ghi chi tiêu theo chu kỳ, lưu theo tài khoản."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "登录后即可按周期记录支出，并保存到你的账户。"
+          }
+        }
+      }
+    },
+    "Đăng nhập để gộp tin nhắn Facebook Page, Telegram và Zalo vào một hộp thư.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in to bring your Facebook Page, Telegram and Zalo messages into one inbox."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đăng nhập để gộp tin nhắn Facebook Page, Telegram và Zalo vào một hộp thư."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "登录后即可将 Facebook 主页、Telegram 和 Zalo 的消息汇集到一个收件箱。"
+          }
+        }
+      }
+    },
     "Đăng xuất": {
       "extractionState": "manual",
       "localizations": {
@@ -9128,6 +9358,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "至 %@"
+          }
+        }
+      }
+    },
+    "Để dùng Chat và Chi tiêu cá nhân.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To use Chat and Personal Spending."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Để dùng Chat và Chi tiêu cá nhân."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以使用聊天和个人支出。"
           }
         }
       }
@@ -9473,6 +9726,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "隐藏余额"
+          }
+        }
+      }
+    },
+    "Ở lại": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stay"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ở lại"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "留下"
           }
         }
       }

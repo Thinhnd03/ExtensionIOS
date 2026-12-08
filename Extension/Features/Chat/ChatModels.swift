@@ -1,6 +1,6 @@
 import Foundation
 
-// What the API gives (D:\Tool\ExtensionApi\src\chat\service.ts: *Dto, src\auth\router.ts: publicUser).
+// Chat: what the API gives (D:\Tool\ExtensionApi\src\chat\service.ts: *Dto).
 // Ids are strings, dates ISO 8601 with milliseconds. `nonisolated`: plain values, usable from any actor.
 
 nonisolated enum Provider: String, Codable, Sendable, CaseIterable {
@@ -25,26 +25,6 @@ nonisolated enum Provider: String, Codable, Sendable, CaseIterable {
 
     /// Replies to a given message ("Trả lời") exist on Telegram and Zalo, not on Facebook Pages.
     var canQuote: Bool { self != .facebook }
-}
-
-nonisolated struct User: Codable, Sendable, Equatable {
-    var id: String
-    var email: String
-    var displayName: String
-    var createdAt: Date
-    /// Opens the admin pages of the web (ADMIN_EMAILS); always has Chat.
-    var admin: Bool
-    /// Chat may be used until then (nil: not paid or not approved yet).
-    var chatUntil: Date?
-
-    var hasChat: Bool { admin || (chatUntil.map { $0 > .now } ?? false) }
-}
-
-nonisolated struct SignIn: Decodable, Sendable {
-    var accessToken: String
-    var expiresIn: Int
-    var refreshToken: String
-    var user: User
 }
 
 nonisolated struct Channel: Codable, Sendable, Identifiable, Hashable {
@@ -254,34 +234,3 @@ extension ChatEvent: Decodable {
 }
 
 // ---- JSON ----
-
-nonisolated enum JSON {
-    static func decoder() -> JSONDecoder {
-        let d = JSONDecoder()
-        d.dateDecodingStrategy = .custom { decoder in
-            let c = try decoder.singleValueContainer()
-            let text = try c.decode(String.self)
-            if let date = parseDate(text) { return date }
-            throw DecodingError.dataCorruptedError(in: c, debugDescription: "Not an ISO 8601 date: \(text)")
-        }
-        return d
-    }
-
-    static func encoder() -> JSONEncoder {
-        let e = JSONEncoder()
-        e.dateEncodingStrategy = .custom { date, encoder in
-            var c = encoder.singleValueContainer()
-            try c.encode(date.formatted(withMilliseconds))
-        }
-        return e
-    }
-
-    private static let withMilliseconds = Date.ISO8601FormatStyle(includingFractionalSeconds: true)
-    private static let withoutMilliseconds = Date.ISO8601FormatStyle()
-
-    /// "2026-12-05T01:02:03.456Z" (the API) or without the milliseconds.
-    static func parseDate(_ text: String) -> Date? {
-        if let d = try? Date(text, strategy: withMilliseconds) { return d }
-        return try? Date(text, strategy: withoutMilliseconds)
-    }
-}

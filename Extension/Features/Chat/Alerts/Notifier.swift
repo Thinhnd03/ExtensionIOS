@@ -9,6 +9,10 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
 
     private var center: UNUserNotificationCenter { .current() }
 
+    /// Cài đặt → Chat → Tắt thông báo: no alert and no count on the app's icon (unread is still counted in the app).
+    nonisolated static let offKey = "chat.notifications.off"
+    nonisolated static var off: Bool { UserDefaults.standard.bool(forKey: offKey) }
+
     override init() {
         super.init()
         UNUserNotificationCenter.current().delegate = self
@@ -20,6 +24,7 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
     }
 
     func post(_ c: Conversation, _ m: Message, channel: Channel?) {
+        guard !Self.off else { return }
         let content = UNMutableNotificationContent()
         content.title = c.customer.name
         if let channel { content.subtitle = "\(channel.provider.title) · \(channel.name)" }
@@ -32,7 +37,7 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
     }
 
     func setBadge(_ count: Int) {
-        center.setBadgeCount(count) { _ in }
+        center.setBadgeCount(Self.off ? 0 : count) { _ in }
     }
 
     /// The text of a message, or what it carries ("Ảnh", "Video"...).

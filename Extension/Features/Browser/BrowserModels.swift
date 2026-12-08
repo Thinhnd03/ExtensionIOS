@@ -72,10 +72,7 @@ nonisolated struct PageVideo: Identifiable, Hashable, Sendable {
     /// The page (or frame) it is in: sent as the referer, so the site lets it be downloaded.
     let page: URL?
     let title: String
-    let poster: URL?
     let duration: Double
-    let width: Int
-    let height: Int
 }
 
 /// A video downloaded to the app's own data (never to Photos or Files).

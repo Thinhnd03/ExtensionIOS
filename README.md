@@ -46,12 +46,12 @@ Extension/
       Categories/            danh mục (mở từ Cài đặt)
       Components/            ô số tiền, ống heo, nhãn danh mục, thẻ số dư, lịch sử
     Browser/                 Trình duyệt (menu riêng, không cần tài khoản): BrowserStore (tab nhớ qua lần mở app, tab
-                             riêng tư, yêu thích, lịch sử, phần tử đã ẩn, video đã tải, tải file thường + luồng HLS
-                             bằng AVAssetDownloadURLSession, công tắc), BrowserTab (mỗi tab một WKWebView, thanh dưới
-                             ẩn khi cuộn xuống), BrowserScripts (script trang: cử chỉ video, tốc độ, dò video và
-                             m3u8, đếm quảng cáo, chọn phần tử để ẩn, chế độ đọc, hình trong hình; luật chặn quảng
-                             cáo của WebKit), màn chính, danh sách, công cụ (chất lượng, đọc, phần tử đã ẩn), trình
-                             phát ngoại tuyến; dữ liệu trong Application Support/Browser (không ra Ảnh / Tệp)
+                             riêng tư, yêu thích, lịch sử cho gợi ý, video đã tải, tải file thường + luồng HLS bằng
+                             AVAssetDownloadURLSession, công tắc), BrowserTab (mỗi tab một WKWebView, thanh dưới ẩn
+                             khi cuộn xuống), BrowserScripts (script trang: cử chỉ video, tốc độ, nút dưới mỗi video:
+                             hình trong hình / tải / trình phát, dò m3u8, đếm quảng cáo; luật chặn quảng cáo của
+                             WebKit), màn chính, màn tab, Video đã tải, chọn chất lượng, VideoPlayer (trình phát riêng
+                             cho video trang và video đã tải); dữ liệu trong Application Support/Browser
     Tools/                   Tiện ích (trang đầu), tải video TikTok / Facebook (Download/)
     Settings/                cài đặt, tài khoản, giao diện, menu, khoá chức năng, hình nền
   Localizable.xcstrings      chữ 3 thứ tiếng (sinh bằng tools/strings.py, đừng sửa tay)

@@ -4,10 +4,33 @@ import Observation
 import SwiftUI
 import UIKit
 
-/// A downloaded video playing (without the network): where it is, how long it is, at the speed of Trình duyệt, 2x
-/// while held; in its little window when the app is left while it plays.
+/// What the app's own player plays: a downloaded video (no network), or a video of a page (its file or HLS
+/// playlist, with the page's headers, from where it was).
+struct PlayerSource: Identifiable {
+    let id = UUID()
+    let url: URL
+    let title: String
+    var headers: [String: String] = [:]
+    var start: Double = 0
+    var duration: Double = 0
+
+    init(url: URL, title: String, headers: [String: String] = [:], start: Double = 0, duration: Double = 0) {
+        self.url = url
+        self.title = title
+        self.headers = headers
+        self.start = start
+        self.duration = duration
+    }
+
+    init(saved video: SavedVideo) {
+        self.init(url: video.url, title: video.title, duration: video.duration)
+    }
+}
+
+/// A video playing in the app's own player: where it is, how long it is, at the speed of Trình duyệt, 2x while
+/// held; in its little window when the app is left while it plays.
 @Observable
-final class OfflinePlayback {
+final class VideoPlayback {
     let player: AVPlayer
     private(set) var time = 0.0
     private(set) var duration = 0.0
@@ -20,10 +43,15 @@ final class OfflinePlayback {
     @ObservationIgnored private var observer: Any?
     @ObservationIgnored private var pip: AVPictureInPictureController?
 
-    init(url: URL, duration: Double, speed: Double) {
-        player = AVPlayer(url: url)
+    init(_ source: PlayerSource, speed: Double) {
+        let options: [String: Any] = source.headers.isEmpty ? [:] : ["AVURLAssetHTTPHeaderFieldsKey": source.headers]
+        player = AVPlayer(playerItem: AVPlayerItem(asset: AVURLAsset(url: source.url, options: options)))
         player.defaultRate = Float(speed)
-        self.duration = duration
+        duration = source.duration
+        time = source.start
+        if source.start > 0 {
+            player.seek(to: CMTime(seconds: source.start, preferredTimescale: 600))
+        }
         observer = player.addPeriodicTimeObserver(
             forInterval: CMTime(value: 1, timescale: 4), queue: .main
         ) { [weak self] now in
@@ -105,13 +133,13 @@ final class OfflinePlayback {
     }
 }
 
-/// A downloaded video on the whole screen: a tap shows or hides the controls, two taps on the left / right half
+/// A video on the whole screen: a tap shows or hides the controls, two taps on the left / right half
 /// jump back / forward (the step of Trình duyệt), held while playing it plays at 2x.
-struct OfflinePlayerScreen: View {
-    let video: SavedVideo
+struct VideoPlayerScreen: View {
+    let source: PlayerSource
     @Environment(BrowserStore.self) private var store
     @Environment(\.dismiss) private var dismiss
-    @State private var playback: OfflinePlayback? = nil
+    @State private var playback: VideoPlayback? = nil
     @State private var controls = true
     /// The last double tap: which side, shown for a moment.
     @State private var jump: Jump? = nil
@@ -173,7 +201,7 @@ struct OfflinePlayerScreen: View {
         .persistentSystemOverlays(.hidden)
         .onAppear {
             guard playback == nil else { return }
-            let playback = OfflinePlayback(url: video.url, duration: video.duration, speed: store.speed)
+            let playback = VideoPlayback(source, speed: store.speed)
             self.playback = playback
             playback.play()
         }
@@ -200,7 +228,7 @@ struct OfflinePlayerScreen: View {
             .glassEffect(.regular, in: .capsule)
     }
 
-    private func controlsLayer(_ playback: OfflinePlayback) -> some View {
+    private func controlsLayer(_ playback: VideoPlayback) -> some View {
         VStack(spacing: Space.l) {
             HStack(spacing: Space.m) {
                 Button { dismiss() } label: {
@@ -211,7 +239,7 @@ struct OfflinePlayerScreen: View {
                 .buttonStyle(.plain)
                 .glassEffect(.regular.interactive(), in: .circle)
                 .accessibilityLabel(Text("Đóng"))
-                Text(video.title)
+                Text(source.title)
                     .font(.headline)
                     .lineLimit(1)
                 Spacer(minLength: 0)

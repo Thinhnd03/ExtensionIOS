@@ -2,14 +2,20 @@ import Foundation
 
 /// What the page script is told (and told again when it changes, `update`).
 nonisolated struct ScriptConfig: Encodable, Sendable {
+    /// The buttons under a video, in the app's language.
+    nonisolated struct Labels: Encodable, Sendable {
+        var pip: String
+        var download: String
+        var player: String
+    }
+
     /// How far a double tap on a video jumps, in seconds.
     var seek: Int
     /// The speed videos play at.
     var speed: Double
-    /// The parts hidden by hand, per site ("vnexpress.net": [CSS selectors]).
-    var hide: [String: [String]]
     /// The ad boxes hidden (counted, when the ad blocker is on; empty when off).
     var ads: String
+    var labels: Labels
 
     var json: String {
         guard let data = try? JSONEncoder().encode(self) else { return "{}" }
@@ -21,14 +27,12 @@ nonisolated struct ScriptConfig: Encodable, Sendable {
 /// - on a video: two taps on its left half jump back, on its right half forward (shown on it); held while it plays,
 ///   it plays at 2x with a "2×" label, back to its speed when let go; every video plays at the speed picked. In the
 ///   page and in a player's own full screen (element full screen); not in iOS's native full screen player.
-/// - lists the videos that can be downloaded (`vtkVideos`): plain http files, and HLS streams (.m3u8): a video's own
-///   source, or the playlist a player (hls.js…) fetches for a blob video. The first playlist of a folder is the
-///   main one; the qualities' playlists under it are left out.
-/// - counts the ad boxes hidden, hides the parts hidden by hand on this site.
-/// - picks a part of the page to hide (`vtkPick`), reads the article for the reader, starts picture in picture.
+/// - under each video, its buttons: picture in picture, download, the app's own player (`vtkAction`). A video's
+///   source is its own file or HLS playlist, or (a blob video) the playlist the page's player fetched.
+/// - counts the ad boxes hidden (`vtkPage`).
 nonisolated enum BrowserScript {
-    static let videosHandler = "vtkVideos"
-    static let pickHandler = "vtkPick"
+    static let pageHandler = "vtkPage"
+    static let actionHandler = "vtkAction"
 
     static func source(_ config: ScriptConfig) -> String {
         code.replacingOccurrences(of: "__CONFIG__", with: config.json)
@@ -39,27 +43,11 @@ nonisolated enum BrowserScript {
         "window.__vtkConfig && window.__vtkConfig(\(config.json));"
     }
 
-    static let pickStart = "window.__vtkPick && window.__vtkPick.start();"
-    static let pickParent = "window.__vtkPick && window.__vtkPick.parent();"
-    static let pickCancel = "window.__vtkPick && window.__vtkPick.cancel();"
-    static let reader = "window.__vtkReader ? window.__vtkReader() : '';"
-    static let pictureInPicture = "window.__vtkPiP ? window.__vtkPiP() : false;"
-
     private static let code = #"""
     (function () {
       if (window.__vtk) { return; }
       window.__vtk = true;
       var config = __CONFIG__;
-      var host = location.hostname.replace(/^www\./, '');
-
-      // ---- parts hidden by hand ----
-      var style = document.createElement('style');
-      function applyHide() {
-        var list = (config.hide && config.hide[host]) || [];
-        style.textContent = list.length ? list.join(', ') + ' { display: none !important; }' : '';
-        if (!style.parentNode && document.documentElement) { document.documentElement.appendChild(style); }
-      }
-      applyHide();
 
       // ---- speed ----
       var fast = null;
@@ -73,8 +61,10 @@ nonisolated enum BrowserScript {
 
       window.__vtkConfig = function (c) {
         config = c;
-        applyHide();
         document.querySelectorAll('video').forEach(applySpeed);
+        bars.forEach(function (bar) { bar.host.remove(); });
+        bars = new Map();
+        place();
         report();
       };
 
@@ -106,6 +96,7 @@ nonisolated enum BrowserScript {
         var el = label(video, text, where);
         setTimeout(function () { el.style.opacity = '0'; setTimeout(function () { el.remove(); }, 300); }, 600);
       }
+      function onBar(e) { return e.target && e.target.__vtkBar; }
 
       var lastTap = 0, lastX = 0, lastY = 0, startX = 0, startY = 0, timer = null, swallow = false;
       function stopTimer() { if (timer) { clearTimeout(timer); timer = null; } }
@@ -121,7 +112,7 @@ nonisolated enum BrowserScript {
       }
 
       document.addEventListener('touchstart', function (e) {
-        if (picking) { return; }
+        if (onBar(e)) { return; }
         if (e.touches.length !== 1) { release(); return; }
         var t = e.touches[0];
         var v = videoAt(t.clientX, t.clientY);
@@ -144,7 +135,7 @@ nonisolated enum BrowserScript {
       }, { capture: true, passive: true });
 
       document.addEventListener('touchend', function (e) {
-        if (picking) { return; }
+        if (onBar(e)) { return; }
         if (release()) { e.preventDefault(); e.stopPropagation(); lastTap = 0; return; }
         var t = e.changedTouches[0];
         var v = videoAt(t.clientX, t.clientY);
@@ -169,7 +160,7 @@ nonisolated enum BrowserScript {
         if (swallow) { swallow = false; e.preventDefault(); e.stopPropagation(); }
       }, true);
 
-      // ---- videos to download ----
+      // ---- the HLS playlists the page's player fetches (the first of a folder: the main one) ----
       var streams = [];
       function folder(u) { return u.split('?')[0].replace(/[^\/]*$/, ''); }
       function noteStream(u) {
@@ -180,7 +171,6 @@ nonisolated enum BrowserScript {
           if (streams[i] === u || dir.indexOf(folder(streams[i])) === 0) { return; }
         }
         streams.push(u);
-        report();
       }
       var fetch0 = window.fetch;
       if (fetch0) {
@@ -195,162 +185,147 @@ nonisolated enum BrowserScript {
         return open0.apply(this, arguments);
       };
 
-      function videos() {
-        var out = [], seen = {};
+      /// What the app can play or download for a video: its own http file or playlist, else the newest playlist.
+      function sourceOf(v) {
+        var list = [v.currentSrc, v.src];
+        v.querySelectorAll('source').forEach(function (s) { list.push(s.src); });
+        for (var i = 0; i < list.length; i++) {
+          var s = list[i];
+          if (s && /^https?:/i.test(s) && !/\.mpd(\?|#|$)/i.test(s)) { return s; }
+        }
+        return streams.length ? streams[streams.length - 1] : '';
+      }
+
+      // ---- picture in picture ----
+      function canPip(v) { return !!(v.webkitSupportsPresentationMode || v.requestPictureInPicture); }
+      function pip(v) {
+        if (v.webkitSupportsPresentationMode && v.webkitSupportsPresentationMode('picture-in-picture')) {
+          v.webkitSetPresentationMode(v.webkitPresentationMode === 'picture-in-picture' ? 'inline' : 'picture-in-picture');
+        } else if (v.requestPictureInPicture) {
+          v.requestPictureInPicture();
+        }
+      }
+      // leaving the app while a video plays: it goes on in its little window, like Safari
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState !== 'hidden') { return; }
         document.querySelectorAll('video').forEach(function (v) {
-          var sources = [v.currentSrc, v.src];
-          v.querySelectorAll('source').forEach(function (s) { sources.push(s.src); });
-          sources.forEach(function (s) {
-            if (!s || seen[s] || !/^https?:/i.test(s) || /\.mpd(\?|#|$)/i.test(s)) { return; }
-            if (/\.m3u8(\?|#|$)/i.test(s)) { noteStream(s); return; }
-            seen[s] = true;
-            out.push({ url: s, stream: false, poster: v.poster || '', duration: isFinite(v.duration) ? v.duration : 0,
-                       width: v.videoWidth || 0, height: v.videoHeight || 0 });
+          if (!v.paused && !v.ended && v.webkitSupportsPresentationMode && v.webkitSupportsPresentationMode('picture-in-picture')) {
+            try { v.webkitSetPresentationMode('picture-in-picture'); } catch (e) {}
+          }
+        });
+      });
+
+      // ---- the buttons under each video ----
+      var bars = new Map();
+      function act(v, kind) {
+        if (kind === 'pip') { pip(v); return; }
+        var url = sourceOf(v);
+        if (kind === 'player') { try { v.pause(); } catch (e) {} }
+        try {
+          window.webkit.messageHandlers.vtkAction.postMessage({
+            action: kind, url: url, page: location.href, title: document.title,
+            time: v.currentTime || 0, duration: isFinite(v.duration) ? v.duration : 0,
+            stream: /\.m3u8(\?|#|$)/i.test(url)
           });
-        });
-        streams.forEach(function (s) {
-          if (seen[s]) { return; }
-          seen[s] = true;
-          out.push({ url: s, stream: true, poster: '', duration: 0, width: 0, height: 0 });
-        });
-        return out;
+        } catch (e) {}
       }
-      function hiddenAds() {
-        if (!config.ads) { return 0; }
-        try { return document.querySelectorAll(config.ads).length; } catch (e) { return 0; }
+      // Liquid Glass drawn in the page (a page cannot hold the system's glass): a blurred, brighter backdrop, a
+      // light edge on top, a soft shadow; dark in the dark appearance. Two icons in a capsule (picture in picture,
+      // the app's player), download in its own circle, like the bar under a video in other browsers.
+      var icons = {
+        pip: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/>' +
+          '<rect x="12" y="11.5" width="7" height="5.5" rx="1.4" class="f"/></svg>',
+        player: '<svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg>',
+        download: '<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>'
+      };
+      var glassCSS =
+        ':host{all:initial}' +
+        '.row{display:flex;gap:8px;align-items:center}' +
+        '.g{display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;' +
+        'background:rgba(255,255,255,.32);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);' +
+        'box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(255,255,255,.18),0 0 0 .5px rgba(0,0,0,.14),0 6px 18px rgba(0,0,0,.18)}' +
+        '.g:empty{display:none}' +
+        'button{all:unset;box-sizing:border-box;width:38px;height:38px;border-radius:999px;display:grid;place-items:center;' +
+        'color:#1c1c1e;-webkit-tap-highlight-color:transparent;transition:transform .15s,background-color .15s}' +
+        'button:active{transform:scale(.88);background-color:rgba(255,255,255,.45)}' +
+        'svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}' +
+        'svg .f{fill:currentColor;stroke:none}' +
+        '@media (prefers-color-scheme: dark){' +
+        '.g{background:rgba(40,40,44,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.08),0 0 0 .5px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.4)}' +
+        'button{color:#fff}button:active{background-color:rgba(255,255,255,.18)}}';
+      function makeBar(v) {
+        var host = document.createElement('div');
+        host.__vtkBar = true;
+        host.style.cssText = 'position:fixed;z-index:2147483646;display:none;left:0;top:0';
+        var root = host.attachShadow({ mode: 'closed' });
+        root.innerHTML = '<style>' + glassCSS + '</style><div class="row"><div class="g"></div><div class="g"></div></div>';
+        var groups = root.querySelectorAll('.g');
+        function add(group, kind) {
+          var b = document.createElement('button');
+          b.innerHTML = icons[kind];
+          b.setAttribute('aria-label', config.labels[kind]);
+          b.title = config.labels[kind];
+          b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); act(v, kind); });
+          group.appendChild(b);
+          return b;
+        }
+        return { host: host, pip: add(groups[0], 'pip'), player: add(groups[0], 'player'),
+                 download: add(groups[1], 'download') };
       }
-      var pending = null, last = '';
+      function place() {
+        var full = document.fullscreenElement || document.webkitFullscreenElement;
+        bars.forEach(function (bar, v) { if (!v.isConnected) { bar.host.remove(); bars.delete(v); } });
+        document.querySelectorAll('video').forEach(function (v) {
+          var r = v.getBoundingClientRect();
+          var bar = bars.get(v);
+          if (r.width < 160 || r.height < 90 || r.bottom < 0 || r.top > innerHeight) {
+            if (bar) { bar.host.style.display = 'none'; }
+            return;
+          }
+          if (!bar) { bar = makeBar(v); bars.set(v, bar); }
+          var parent = full && full.contains(v) ? full : document.documentElement;
+          if (bar.host.parentNode !== parent) { parent.appendChild(bar.host); }
+          var source = sourceOf(v);
+          bar.download.style.display = source ? '' : 'none';
+          bar.download.parentNode.style.display = source ? '' : 'none';
+          bar.player.style.display = source ? '' : 'none';
+          bar.pip.style.display = canPip(v) ? '' : 'none';
+          bar.pip.parentNode.style.display = source || canPip(v) ? '' : 'none';
+          bar.host.style.display = 'block';
+          var w = bar.host.offsetWidth, h = bar.host.offsetHeight;
+          var inside = full || r.bottom + h + 12 > innerHeight;
+          bar.host.style.top = (inside ? r.top + 8 : r.bottom + 6) + 'px';
+          bar.host.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.right - w - 8)) + 'px';
+        });
+      }
+      var placing = false;
+      function placeSoon() {
+        if (placing) { return; }
+        placing = true;
+        requestAnimationFrame(function () { placing = false; place(); });
+      }
+      window.addEventListener('scroll', placeSoon, { capture: true, passive: true });
+      window.addEventListener('resize', placeSoon);
+      document.addEventListener('fullscreenchange', placeSoon);
+      document.addEventListener('webkitfullscreenchange', placeSoon);
+      setInterval(place, 800);
+
+      // ---- the ad boxes hidden ----
+      var pending = null, last = -1;
       function report() {
         if (pending) { return; }
         pending = setTimeout(function () {
           pending = null;
-          var message = { page: location.href, title: document.title, videos: videos(), ads: hiddenAds() };
-          var key = JSON.stringify(message);
-          if (key === last) { return; }
-          last = key;
-          try { window.webkit.messageHandlers.vtkVideos.postMessage(message); } catch (err) {}
-        }, 500);
+          var ads = 0;
+          if (config.ads) { try { ads = document.querySelectorAll(config.ads).length; } catch (e) {} }
+          if (ads === last) { return; }
+          last = ads;
+          try { window.webkit.messageHandlers.vtkPage.postMessage({ page: location.href, ads: ads }); } catch (err) {}
+        }, 600);
       }
-      ['loadstart', 'loadedmetadata', 'play'].forEach(function (n) { document.addEventListener(n, report, true); });
-      new MutationObserver(report).observe(document.documentElement, { childList: true, subtree: true });
+      new MutationObserver(function () { report(); placeSoon(); })
+        .observe(document.documentElement, { childList: true, subtree: true });
       report();
-
-      // ---- picture in picture ----
-      function playing() {
-        var list = Array.prototype.slice.call(document.querySelectorAll('video'));
-        return list.filter(function (v) { return !v.paused && !v.ended; })[0] || list[0] || null;
-      }
-      window.__vtkPiP = function () {
-        var v = playing();
-        if (!v) { return false; }
-        if (v.webkitSupportsPresentationMode && v.webkitSupportsPresentationMode('picture-in-picture')) {
-          v.webkitSetPresentationMode(v.webkitPresentationMode === 'picture-in-picture' ? 'inline' : 'picture-in-picture');
-          return true;
-        }
-        if (v.requestPictureInPicture) { v.requestPictureInPicture(); return true; }
-        return false;
-      };
-      // leaving the app while a video plays: it goes on in its little window, like Safari
-      document.addEventListener('visibilitychange', function () {
-        if (document.visibilityState !== 'hidden') { return; }
-        var v = playing();
-        if (v && !v.paused && v.webkitSupportsPresentationMode && v.webkitSupportsPresentationMode('picture-in-picture')) {
-          try { v.webkitSetPresentationMode('picture-in-picture'); } catch (e) {}
-        }
-      });
-
-      // ---- picking a part to hide (main page only) ----
-      var picking = false, box = null, target = null;
-      function selectorOf(el) {
-        var parts = [];
-        while (el && el.nodeType === 1 && el !== document.body && el !== document.documentElement && parts.length < 6) {
-          if (el.id && /^[A-Za-z][\w-]*$/.test(el.id)) { parts.unshift('#' + el.id); break; }
-          var part = el.tagName.toLowerCase();
-          var classes = Array.prototype.filter.call(el.classList, function (c) { return /^[A-Za-z][\w-]*$/.test(c); }).slice(0, 2);
-          if (classes.length) { part += '.' + classes.join('.'); }
-          var parent = el.parentElement;
-          if (parent) {
-            var same = Array.prototype.filter.call(parent.children, function (c) { return c.tagName === el.tagName; });
-            if (same.length > 1) { part += ':nth-of-type(' + (same.indexOf(el) + 1) + ')'; }
-          }
-          parts.unshift(part);
-          el = parent;
-        }
-        return parts.join(' > ');
-      }
-      function mark(el) {
-        target = el;
-        var r = el.getBoundingClientRect();
-        box.style.left = r.left + 'px'; box.style.top = r.top + 'px';
-        box.style.width = r.width + 'px'; box.style.height = r.height + 'px';
-        var name = el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (el.classList[0] ? '.' + el.classList[0] : '');
-        try { window.webkit.messageHandlers.vtkPick.postMessage({ selector: selectorOf(el), name: name, host: host }); } catch (e) {}
-      }
-      function pickTouch(e) {
-        if (!picking) { return; }
-        e.preventDefault();
-        e.stopPropagation();
-        var t = (e.changedTouches && e.changedTouches[0]) || e;
-        var el = document.elementFromPoint(t.clientX, t.clientY);
-        if (el && el !== box && el !== document.body && el !== document.documentElement) { mark(el); }
-      }
-      function stopPick() {
-        picking = false;
-        if (box) { box.remove(); box = null; }
-        target = null;
-        document.removeEventListener('touchend', pickTouch, true);
-        document.removeEventListener('click', pickClick, true);
-      }
-      function pickClick(e) { if (picking) { e.preventDefault(); e.stopPropagation(); } }
-      window.__vtkPick = {
-        start: function () {
-          if (picking || window.top !== window) { return; }
-          picking = true;
-          box = document.createElement('div');
-          box.style.cssText = 'position:fixed;z-index:2147483647;pointer-events:none;border:2px solid #0a84ff;' +
-            'background:rgba(10,132,255,.18);border-radius:6px;transition:all .12s;left:0;top:0;width:0;height:0';
-          document.documentElement.appendChild(box);
-          document.addEventListener('touchend', pickTouch, { capture: true, passive: false });
-          document.addEventListener('click', pickClick, true);
-        },
-        parent: function () {
-          if (target && target.parentElement && target.parentElement !== document.body) { mark(target.parentElement); }
-        },
-        cancel: stopPick
-      };
-
-      // ---- reader ----
-      window.__vtkReader = function () {
-        var root = document.querySelector('article') || document.querySelector('[itemprop=articleBody]') || document.querySelector('main');
-        if (!root) {
-          var best = null, score = 0;
-          document.querySelectorAll('div, section').forEach(function (el) {
-            var length = 0;
-            Array.prototype.forEach.call(el.children, function (c) { if (c.tagName === 'P') { length += c.textContent.length; } });
-            if (length > score) { score = length; best = el; }
-          });
-          root = best || document.body;
-        }
-        var blocks = [];
-        root.querySelectorAll('h1, h2, h3, p, li, blockquote, img, figcaption').forEach(function (el) {
-          if (el.closest('nav, aside, footer, form, [aria-hidden=true]')) { return; }
-          var tag = el.tagName.toLowerCase();
-          if (tag === 'img') {
-            var src = el.currentSrc || el.src;
-            if (src && /^https?:/i.test(src) && (el.naturalWidth || el.width) >= 200) { blocks.push({ kind: 'img', text: src }); }
-            return;
-          }
-          if (tag === 'p' && el.closest('li, blockquote')) { return; }
-          var text = (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
-          if (text.length < (tag === 'p' ? 20 : 2)) { return; }
-          var kind = /^h/.test(tag) ? 'h' : tag === 'li' ? 'li' : tag === 'blockquote' ? 'quote' : tag === 'figcaption' ? 'caption' : 'p';
-          blocks.push({ kind: kind, text: text });
-        });
-        var h1 = document.querySelector('h1');
-        var title = (h1 && h1.innerText.trim()) || document.title;
-        if (blocks.length && blocks[0].text === title) { blocks.shift(); }
-        return JSON.stringify({ title: title, site: host, blocks: blocks.slice(0, 800) });
-      };
     })();
     """#
 }

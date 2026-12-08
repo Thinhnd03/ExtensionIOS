@@ -24,8 +24,6 @@ final class BrowserStore {
     private(set) var seek: Int
     /// The speed every video plays at (the pages' and the downloaded ones).
     private(set) var speed: Double
-    /// The parts of pages hidden by hand, per site.
-    private(set) var hidden: [String: [String]]
 
     @ObservationIgnored private var adRules: WKContentRuleList?
     /// The private tabs' cookies and storage, in memory only (gone with the last private tab).
@@ -35,6 +33,8 @@ final class BrowserStore {
 
     /// An HLS stream read, its quality to pick.
     var choosing: StreamChoice? = nil
+    /// A video of a page in the app's own player.
+    var playing: PlayerSource? = nil
     /// Reading a stream's qualities.
     private(set) var preparing = false
     /// AVFoundation's downloads of HLS streams (a background session, as it requires).
@@ -45,7 +45,6 @@ final class BrowserStore {
         favorites = BrowserFiles.load("favorites.json", as: [SitePage].self) ?? []
         history = BrowserFiles.load("history.json", as: [SitePage].self) ?? []
         saved = BrowserFiles.load("videos.json", as: [SavedVideo].self) ?? []
-        hidden = BrowserFiles.load("hidden.json", as: [String: [String]].self) ?? [:]
         adBlock = UserDefaults.standard.object(forKey: BrowserPrefs.adBlockKey) as? Bool ?? true
         noHistory = UserDefaults.standard.bool(forKey: BrowserPrefs.noHistoryKey)
         seek = BrowserPrefs.seek
@@ -85,30 +84,17 @@ final class BrowserStore {
 
     /// What the page script of every tab is told.
     private var scriptConfig: ScriptConfig {
-        ScriptConfig(seek: seek, speed: speed, hide: hidden, ads: adBlock ? AdRules.selectors : "")
+        ScriptConfig(
+            seek: seek, speed: speed, ads: adBlock ? AdRules.selectors : "",
+            labels: ScriptConfig.Labels(
+                pip: String(localized: "Hình trong hình", bundle: .app),
+                download: String(localized: "Tải video", bundle: .app),
+                player: String(localized: "Trình phát", bundle: .app)))
     }
 
     private func applyScripts() {
         let config = scriptConfig
         tabs.forEach { $0.setScript(config) }
-    }
-
-    // ---- parts hidden by hand ----
-
-    /// The part picked stays hidden on its site, now and every time.
-    func hide(_ part: PickedPart) {
-        var list = hidden[part.host] ?? []
-        if !list.contains(part.selector) { list.append(part.selector) }
-        hidden[part.host] = list
-        BrowserFiles.save(hidden, "hidden.json")
-        applyScripts()
-    }
-
-    func unhide(_ selector: String, on host: String) {
-        hidden[host]?.removeAll { $0 == selector }
-        if hidden[host]?.isEmpty == true { hidden[host] = nil }
-        BrowserFiles.save(hidden, "hidden.json")
-        applyScripts()
     }
 
     // ---- tabs ----
@@ -175,10 +161,12 @@ final class BrowserStore {
         persistTabs()
     }
 
-    func closeAll() {
-        tabs.forEach { $0.close() }
-        tabs = []
-        currentID = nil
+    /// Every tab of one kind (the private ones, or the others) closed.
+    func closeAll(isPrivate: Bool) {
+        let closing = tabs.filter { $0.isPrivate == isPrivate }
+        closing.forEach { $0.close() }
+        tabs.removeAll { $0.isPrivate == isPrivate }
+        if current == nil { currentID = tabs.last?.id }
         dropPrivateData()
         ensureTab()
         persistTabs()
@@ -251,16 +239,6 @@ final class BrowserStore {
         BrowserFiles.save(history, "history.json")
     }
 
-    func removeHistory(_ page: SitePage) {
-        history.removeAll { $0.id == page.id }
-        BrowserFiles.save(history, "history.json")
-    }
-
-    func clearHistory() {
-        history = []
-        BrowserFiles.save(history, "history.json")
-    }
-
     /// The favorites, then the history, whose address or title has the words typed (the bar's suggestions).
     func suggestions(_ text: String) -> [SitePage] {
         let words = text.trimmingCharacters(in: .whitespaces)
@@ -291,6 +269,26 @@ final class BrowserStore {
 
     // ---- downloads ----
 
+    /// A button under a video of the page: download it, or play it in the app's own player (with the page's
+    /// headers, from where it was). A blob video the page gives no file or playlist for cannot.
+    func videoAction(_ action: VideoAction, from tab: BrowserTab) {
+        guard let video = action.video else {
+            message = String(localized: "Trang này không cho lấy video này (video phát từ dữ liệu tạm của trang).", bundle: .app)
+            return
+        }
+        switch action.kind {
+        case .download:
+            download(video, from: tab)
+        case .player:
+            Task {
+                let fields = await headers(for: video, webView: tab.webView)
+                playing = PlayerSource(
+                    url: video.url, title: video.title, headers: fields, start: action.time,
+                    duration: action.duration)
+            }
+        }
+    }
+
     /// A video of the page into the app's own data, with its progress in "Video đã tải".
     /// A plain file: at once. An HLS stream: its qualities read first (one: at once; more: to pick).
     func download(_ video: PageVideo, from tab: BrowserTab) {
@@ -306,7 +304,7 @@ final class BrowserStore {
 
     /// What the page itself would send: its address as the referer, the browser's name, the site's cookies (a video
     /// behind a sign-in).
-    private func headers(for video: PageVideo, webView: WKWebView) async -> [String: String] {
+    func headers(for video: PageVideo, webView: WKWebView) async -> [String: String] {
         var fields: [String: String] = [:]
         if let page = video.page { fields["Referer"] = page.absoluteString }
         if let agent = try? await webView.evaluateJavaScript("navigator.userAgent") as? String {

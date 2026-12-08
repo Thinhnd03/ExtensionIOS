@@ -139,6 +139,29 @@
         }
       }
     },
+    "%lld tab": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld tabs"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld tab"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 个标签页"
+          }
+        }
+      }
+    },
     "%lld tab đang mở": {
       "extractionState": "manual",
       "localizations": {
@@ -1036,29 +1059,6 @@
         }
       }
     },
-    "Chưa có lịch sử": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No history yet"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chưa có lịch sử"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "暂无历史记录"
-          }
-        }
-      }
-    },
     "Chưa có tag nào.": {
       "extractionState": "manual",
       "localizations": {
@@ -1124,29 +1124,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "还没有消息"
-          }
-        }
-      }
-    },
-    "Chưa có trang yêu thích": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No favorites yet"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chưa có trang yêu thích"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "暂无收藏"
           }
         }
       }
@@ -1289,52 +1266,6 @@
         }
       }
     },
-    "Chưa ẩn phần tử nào": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nothing hidden yet"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chưa ẩn phần tử nào"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "尚未隐藏任何元素"
-          }
-        }
-      }
-    },
-    "Chạm vào phần muốn ẩn trên trang.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tap the part of the page to hide."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chạm vào phần muốn ẩn trên trang."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "轻点网页上要隐藏的部分。"
-          }
-        }
-      }
-    },
     "Chất lượng gốc": {
       "extractionState": "manual",
       "localizations": {
@@ -1423,29 +1354,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "模式"
-          }
-        }
-      }
-    },
-    "Chế độ đọc": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reader"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chế độ đọc"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "阅读模式"
           }
         }
       }
@@ -1542,29 +1450,6 @@
         }
       }
     },
-    "Chọn rộng hơn": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Select larger"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chọn rộng hơn"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "选择更大范围"
-          }
-        }
-      }
-    },
     "Chọn từ 1 đến %lld biểu tượng. Vị trí, cỡ, góc xoay và hướng do app tự xếp ngẫu nhiên.": {
       "extractionState": "manual",
       "localizations": {
@@ -1584,29 +1469,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "选择 1 到 %lld 个图标。位置、大小、旋转角度和方向由应用随机排列。"
-          }
-        }
-      }
-    },
-    "Chọn video để tải": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose a video to download"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chọn video để tải"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "选择要下载的视频"
           }
         }
       }
@@ -1653,52 +1515,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "账户持有人"
-          }
-        }
-      }
-    },
-    "Chữ lớn hơn": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Larger text"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chữ lớn hơn"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "放大文字"
-          }
-        }
-      }
-    },
-    "Chữ nhỏ hơn": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Smaller text"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chữ nhỏ hơn"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "缩小文字"
           }
         }
       }
@@ -2159,6 +1975,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "结束“%@”？"
+          }
+        }
+      }
+    },
+    "Dừng tải": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop loading"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dừng tải"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "停止载入"
           }
         }
       }
@@ -3221,29 +3060,6 @@
         }
       }
     },
-    "Không có bài để đọc": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nothing to read"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Không có bài để đọc"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "没有可阅读的文章"
-          }
-        }
-      }
-    },
     "Không có hội thoại phù hợp": {
       "extractionState": "manual",
       "localizations": {
@@ -3263,6 +3079,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "没有符合条件的会话"
+          }
+        }
+      }
+    },
+    "Không có tab nào khớp": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No matching tabs"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không có tab nào khớp"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有匹配的标签页"
           }
         }
       }
@@ -3861,29 +3700,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "始终显示"
-          }
-        }
-      }
-    },
-    "Luồng HLS: chọn chất lượng khi tải": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "HLS stream: choose the quality when downloading"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Luồng HLS: chọn chất lượng khi tải"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "HLS 流：下载时选择画质"
           }
         }
       }
@@ -5015,52 +4831,6 @@
         }
       }
     },
-    "Nhấn ngôi sao trên thanh địa chỉ để lưu trang vào đây.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tap the star in the address bar to save a page here."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nhấn ngôi sao trên thanh địa chỉ để lưu trang vào đây."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "点击地址栏中的星标，将网页保存到这里。"
-          }
-        }
-      }
-    },
-    "Nhấn ngôi sao trên thanh địa chỉ để lưu trang.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tap the star in the address bar to save a page."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nhấn ngôi sao trên thanh địa chỉ để lưu trang."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "点击地址栏中的星标保存网页。"
-          }
-        }
-      }
-    },
     "Nhập lại mật khẩu": {
       "extractionState": "manual",
       "localizations": {
@@ -5245,29 +5015,6 @@
         }
       }
     },
-    "Phần tử đã ẩn": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hidden elements"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Phần tử đã ẩn"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已隐藏的元素"
-          }
-        }
-      }
-    },
     "Quay lại": {
       "extractionState": "manual",
       "localizations": {
@@ -5356,6 +5103,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "管理标签"
+          }
+        }
+      }
+    },
+    "Riêng tư": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riêng tư"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无痕"
           }
         }
       }
@@ -5816,29 +5586,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "新建无痕标签页"
-          }
-        }
-      }
-    },
-    "Tab riêng tư: trang không vào lịch sử, đăng nhập và cookie mất khi đóng tab.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Private tab: pages aren't saved to history; sign-ins and cookies are gone when the tab closes."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tab riêng tư: trang không vào lịch sử, đăng nhập và cookie mất khi đóng tab."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "无痕标签页：网页不会记入历史记录，关闭标签页后登录信息和 Cookie 将被清除。"
           }
         }
       }
@@ -6556,6 +6303,52 @@
         }
       }
     },
+    "Trang không vào lịch sử, đăng nhập và cookie mất khi đóng tab.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pages aren't saved to history; sign-ins and cookies are gone when the tab closes."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trang không vào lịch sử, đăng nhập và cookie mất khi đóng tab."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "网页不会记入历史记录，关闭标签页后登录信息和 Cookie 将被清除。"
+          }
+        }
+      }
+    },
+    "Trang không vào lịch sử, đăng nhập và cookie mất khi đóng tab. Nhấn + để mở.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pages aren't saved to history; sign-ins and cookies are gone when the tab closes. Tap + to open one."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trang không vào lịch sử, đăng nhập và cookie mất khi đóng tab. Nhấn + để mở."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "网页不会记入历史记录，关闭标签页后登录信息和 Cookie 将被清除。轻点 + 打开。"
+          }
+        }
+      }
+    },
     "Trang mặc định": {
       "extractionState": "manual",
       "localizations": {
@@ -6579,71 +6372,25 @@
         }
       }
     },
-    "Trang này không có video mở được hình trong hình.": {
+    "Trang này không cho lấy video này (video phát từ dữ liệu tạm của trang).": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This page has no video that can play in Picture in Picture."
+            "value": "This page doesn't let the app take this video (it plays from the page's own temporary data)."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Trang này không có video mở được hình trong hình."
+            "value": "Trang này không cho lấy video này (video phát từ dữ liệu tạm của trang)."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "此网页没有可使用画中画的视频。"
-          }
-        }
-      }
-    },
-    "Trang này không có đoạn văn nào đủ dài.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This page has no long enough text."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trang này không có đoạn văn nào đủ dài."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "此网页没有足够长的文字。"
-          }
-        }
-      }
-    },
-    "Trang yêu thích": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Favorites"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trang yêu thích"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "收藏"
+            "value": "此网页不允许获取此视频（视频来自网页的临时数据）。"
           }
         }
       }
@@ -6717,29 +6464,6 @@
         }
       }
     },
-    "Trên một trang, mở menu ··· → Ẩn phần tử trên trang, rồi chạm vào phần muốn ẩn.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "On a page, open the ··· menu → Hide element on page, then tap the part to hide."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trên một trang, mở menu ··· → Ẩn phần tử trên trang, rồi chạm vào phần muốn ẩn."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在网页上打开 ··· 菜单 → 隐藏网页元素，然后轻点要隐藏的部分。"
-          }
-        }
-      }
-    },
     "Trình duyệt": {
       "extractionState": "manual",
       "localizations": {
@@ -6759,6 +6483,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "浏览器"
+          }
+        }
+      }
+    },
+    "Trình phát": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Player"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trình phát"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "播放器"
           }
         }
       }
@@ -7131,25 +6878,25 @@
         }
       }
     },
-    "Tìm trong trang": {
+    "Tìm trong các tab": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Find on Page"
+            "value": "Search tabs"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tìm trong trang"
+            "value": "Tìm trong các tab"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在页面中查找"
+            "value": "搜索标签页"
           }
         }
       }
@@ -8120,6 +7867,29 @@
         }
       }
     },
+    "Xoá khỏi yêu thích": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove from Favorites"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xoá khỏi yêu thích"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从收藏中移除"
+          }
+        }
+      }
+    },
     "Xoá link": {
       "extractionState": "manual",
       "localizations": {
@@ -8139,52 +7909,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "清除链接"
-          }
-        }
-      }
-    },
-    "Xoá lịch sử": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clear History"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Xoá lịch sử"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "清除历史记录"
-          }
-        }
-      }
-    },
-    "Xoá toàn bộ lịch sử?": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clear all history?"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Xoá toàn bộ lịch sử?"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "清除全部历史记录？"
           }
         }
       }
@@ -8346,6 +8070,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "随机重排"
+          }
+        }
+      }
+    },
+    "Yêu thích": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favorites"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yêu thích"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收藏"
           }
         }
       }
@@ -10006,29 +9753,6 @@
         }
       }
     },
-    "Đang không lưu lịch sử: các trang mở mới không được ghi lại.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "History is off: new pages you open are not saved."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Đang không lưu lịch sử: các trang mở mới không được ghi lại."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "未保存历史记录：新打开的网页不会被记录。"
-          }
-        }
-      }
-    },
     "Đang nhận tin": {
       "extractionState": "manual",
       "localizations": {
@@ -10765,6 +10489,75 @@
         }
       }
     },
+    "Đóng tất cả tab": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close All Tabs"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đóng tất cả tab"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭所有标签页"
+          }
+        }
+      }
+    },
+    "Đóng tất cả tab riêng tư": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close All Private Tabs"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đóng tất cả tab riêng tư"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭所有无痕标签页"
+          }
+        }
+      }
+    },
+    "Đóng tất cả tab riêng tư?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close all private tabs?"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đóng tất cả tab riêng tư?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭所有无痕标签页？"
+          }
+        }
+      }
+    },
     "Đóng tất cả tab?": {
       "extractionState": "manual",
       "localizations": {
@@ -11336,29 +11129,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "从收件箱隐藏"
-          }
-        }
-      }
-    },
-    "Ẩn phần tử trên trang": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hide element on page"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ẩn phần tử trên trang"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "隐藏网页元素"
           }
         }
       }

@@ -2,12 +2,27 @@ import Observation
 import UIKit
 @preconcurrency import WebKit
 
-/// The part of a page picked to hide (Ẩn phần tử trên trang).
-nonisolated struct PickedPart: Equatable, Sendable {
-    let selector: String
-    /// Its tag and first class, to show.
-    let name: String
-    let host: String
+/// A button under a video of the page was tapped: download it, or play it in the app's own player.
+nonisolated struct VideoAction: Sendable {
+    nonisolated enum Kind: String, Sendable {
+        case download, player
+    }
+
+    let kind: Kind
+    /// Its file or HLS playlist (nil: the page gives none the app can use, a blob video).
+    let url: URL?
+    let page: URL?
+    let title: String
+    /// Where it was (the player goes on from there).
+    let time: Double
+    let duration: Double
+    let stream: Bool
+
+    var video: PageVideo? {
+        url.map {
+            PageVideo(url: $0, stream: stream, page: page, title: title, duration: duration)
+        }
+    }
 }
 
 /// One tab of Trình duyệt: its own web view, kept while the tab is open, so its page, its history and where it was
@@ -24,15 +39,10 @@ final class BrowserTab: Identifiable {
     private(set) var isLoading = false
     private(set) var canGoBack = false
     private(set) var canGoForward = false
-    /// The videos of the page (and its frames) that can be downloaded.
-    private(set) var videos: [PageVideo] = []
     /// The ad boxes hidden on the page (and its frames).
     private(set) var adsHidden = 0
     /// Scrolled down: the bar is hidden, only the page shows (scrolled up: back).
     private(set) var compact = false
-    /// The part being picked to hide.
-    private(set) var picked: PickedPart? = nil
-    var picking = false
     /// A tab of the last launch, opened when it is first shown.
     private(set) var pending: SitePage? = nil
     /// How it looked when last left (the tabs' grid).
@@ -40,7 +50,6 @@ final class BrowserTab: Identifiable {
 
     @ObservationIgnored weak var store: BrowserStore?
     private let relay = TabRelay()
-    @ObservationIgnored private var frames: [String: [PageVideo]] = [:]
     @ObservationIgnored private var frameAds: [String: Int] = [:]
     @ObservationIgnored private var observations: [NSKeyValueObservation] = []
     @ObservationIgnored private var lastOffset: CGFloat = 0
@@ -55,13 +64,12 @@ final class BrowserTab: Identifiable {
         webView = WKWebView(frame: .zero, configuration: configuration)
         webView.allowsBackForwardNavigationGestures = true
         webView.allowsLinkPreview = true
-        webView.isFindInteractionEnabled = true
         relay.tab = self
         webView.navigationDelegate = relay
         webView.uiDelegate = relay
         let controller = webView.configuration.userContentController
-        controller.add(relay, name: BrowserScript.videosHandler)
-        controller.add(relay, name: BrowserScript.pickHandler)
+        controller.add(relay, name: BrowserScript.pageHandler)
+        controller.add(relay, name: BrowserScript.actionHandler)
         observations = [
             watch(\.title), watch(\.url), watch(\.estimatedProgress), watch(\.isLoading), watch(\.canGoBack),
             watch(\.canGoForward),
@@ -158,52 +166,13 @@ final class BrowserTab: Identifiable {
         observations = []
     }
 
-    // ---- tools of the page ----
-
-    func findInPage() {
-        webView.findInteraction?.presentFindNavigator(showingReplace: false)
-    }
-
-    /// The video playing (or the first) in its little window; false when the page has none.
-    func pictureInPicture() async -> Bool {
-        (try? await webView.evaluateJavaScript(BrowserScript.pictureInPicture) as? Bool) ?? false
-    }
-
-    /// The page's article, for the reader.
-    func article() async -> ReaderArticle? {
-        guard let text = try? await webView.evaluateJavaScript(BrowserScript.reader) as? String,
-              let data = text.data(using: .utf8)
-        else { return nil }
-        return try? JSONDecoder().decode(ReaderArticle.self, from: data)
-    }
-
-    func startPicking() {
-        picked = nil
-        picking = true
-        compact = false
-        webView.evaluateJavaScript(BrowserScript.pickStart, completionHandler: nil)
-    }
-
-    func pickParent() {
-        webView.evaluateJavaScript(BrowserScript.pickParent, completionHandler: nil)
-    }
-
-    func stopPicking() {
-        picking = false
-        picked = nil
-        webView.evaluateJavaScript(BrowserScript.pickCancel, completionHandler: nil)
-    }
-
     // ---- what WebKit says (through the relay) ----
 
     fileprivate func committed() {
-        frames = [:]
         frameAds = [:]
-        videos = []
         adsHidden = 0
         compact = false
         lastOffset = 0
-        if picking { stopPicking() }
         sync()
     }
 
@@ -221,28 +190,22 @@ final class BrowserTab: Identifiable {
         store?.message = String(localized: "Không mở được trang: \(error.localizedDescription)", bundle: .app)
     }
 
-    fileprivate func received(_ body: [String: Any]) {
+    fileprivate func receivedPage(_ body: [String: Any]) {
         let frame = body["page"] as? String ?? ""
-        let title = body["title"] as? String ?? ""
-        let list = (body["videos"] as? [[String: Any]] ?? []).compactMap { item -> PageVideo? in
-            guard let text = item["url"] as? String, let url = URL(string: text) else { return nil }
-            return PageVideo(
-                url: url, stream: (item["stream"] as? NSNumber)?.boolValue ?? false, page: URL(string: frame),
-                title: title, poster: (item["poster"] as? String).flatMap { URL(string: $0) },
-                duration: (item["duration"] as? NSNumber)?.doubleValue ?? 0,
-                width: (item["width"] as? NSNumber)?.intValue ?? 0,
-                height: (item["height"] as? NSNumber)?.intValue ?? 0)
-        }
-        frames[frame] = list
         frameAds[frame] = (body["ads"] as? NSNumber)?.intValue ?? 0
-        var seen = Set<URL>()
-        videos = frames.values.flatMap { $0 }.filter { seen.insert($0.url).inserted }
         adsHidden = frameAds.values.reduce(0, +)
     }
 
-    fileprivate func receivedPick(_ body: [String: Any]) {
-        guard picking, let selector = body["selector"] as? String, !selector.isEmpty else { return }
-        picked = PickedPart(selector: selector, name: body["name"] as? String ?? "", host: body["host"] as? String ?? "")
+    fileprivate func receivedAction(_ body: [String: Any]) {
+        guard let kind = (body["action"] as? String).flatMap({ VideoAction.Kind(rawValue: $0) }) else { return }
+        let address = body["url"] as? String ?? ""
+        let action = VideoAction(
+            kind: kind, url: address.isEmpty ? nil : URL(string: address),
+            page: (body["page"] as? String).flatMap { URL(string: $0) }, title: body["title"] as? String ?? "",
+            time: (body["time"] as? NSNumber)?.doubleValue ?? 0,
+            duration: (body["duration"] as? NSNumber)?.doubleValue ?? 0,
+            stream: (body["stream"] as? NSNumber)?.boolValue ?? false)
+        store?.videoAction(action, from: self)
     }
 
     fileprivate func openInNewTab(_ url: URL) {
@@ -322,23 +285,10 @@ private final class TabRelay: NSObject, WKNavigationDelegate, WKUIDelegate, WKSc
 
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
         guard let body = message.body as? [String: Any] else { return }
-        if message.name == BrowserScript.pickHandler {
-            tab?.receivedPick(body)
+        if message.name == BrowserScript.actionHandler {
+            tab?.receivedAction(body)
         } else {
-            tab?.received(body)
+            tab?.receivedPage(body)
         }
     }
-}
-
-/// The article of a page, for the reader.
-nonisolated struct ReaderArticle: Decodable, Sendable {
-    nonisolated struct Block: Decodable, Sendable {
-        /// h, p, li, quote, caption, img (its address in `text`).
-        let kind: String
-        let text: String
-    }
-
-    let title: String
-    let site: String
-    let blocks: [Block]
 }

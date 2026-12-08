@@ -25,7 +25,6 @@ struct EntryEditor: View {
     @State private var busy = false
     @State private var error: String?
     @State private var filled = false
-    @FocusState private var amountFocused: Bool
 
     private var entry: ExpenseEntry? {
         if case .edit(let e) = target { return e }
@@ -50,7 +49,7 @@ struct EntryEditor: View {
         NavigationStack {
             Form {
                 Section("Số tiền") {
-                    AmountField(prompt: "0", amount: $amount, focus: $amountFocused, autofocus: entry == nil)
+                    AmountField(amount: $amount, autofocus: entry == nil)
                 }
                 if kind == .spending {
                     Section("Danh mục") {
@@ -88,7 +87,6 @@ struct EntryEditor: View {
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.interactively)
-            .amountKeyboard(focused: amountFocused, amount: $amount, hide: { amountFocused = false })
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Huỷ", role: .cancel) { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {

@@ -3,7 +3,7 @@
 App iOS gốc của **Extension** (thinhnd.id.vn/extension). Mở app không cần đăng nhập: menu mặc định là Tiện ích và
 Cài đặt. Trong Tiện ích: Chat (hộp thư chung cho Facebook Page, Telegram và Zalo cá nhân) và Chi tiêu cá nhân, mỗi
 cái mở một menu riêng và cần tài khoản; tải video TikTok / Facebook thì ai cũng dùng được. Trang mở đầu chọn trong
-Cài đặt → Trang mặc định; nút Trang chủ của Chat (chạm rồi xác nhận, hoặc nhấn giữ: rung rồi thoát) và của Chi tiêu (nhấn giữ cũng rung) về
+Cài đặt → Trang mặc định; nút Trang chủ của Chat (chạm rồi xác nhận, hoặc nhấn giữ: rung rồi thoát) và của Chi tiêu (chạm rồi xác nhận) về
 Tiện ích.
 App dùng chung tài khoản và API với web
 (`D:\Tool\ExtensionApi`, gọi qua `https://thinhnd.id.vn/api`). App không lên App Store: GitHub Actions build ra

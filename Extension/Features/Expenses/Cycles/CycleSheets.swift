@@ -7,7 +7,6 @@ struct NewCycleSheet: View {
     @Environment(\.locale) private var locale
     @State private var name = ""
     @State private var amount: Int?
-    @FocusState private var amountFocused: Bool
     @State private var busy = false
     @State private var error: String?
 
@@ -19,7 +18,7 @@ struct NewCycleSheet: View {
                         .submitLabel(.done)
                 }
                 Section {
-                    AmountField(prompt: "0", amount: $amount, focus: $amountFocused, autofocus: true)
+                    AmountField(amount: $amount, autofocus: true)
                 } header: {
                     Text("Số tiền đầu kỳ")
                 } footer: {
@@ -29,7 +28,6 @@ struct NewCycleSheet: View {
             .navigationTitle("Chu kỳ mới")
             .navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.interactively)
-            .amountKeyboard(focused: amountFocused, amount: $amount, hide: { amountFocused = false })
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Huỷ", role: .cancel) { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
@@ -69,7 +67,6 @@ struct CloseCycleSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     @State private var amount: Int?
-    @FocusState private var amountFocused: Bool
     @State private var name = ""
     @State private var confirming = false
     @State private var busy = false
@@ -79,7 +76,7 @@ struct CloseCycleSheet: View {
         NavigationStack {
             Form {
                 Section {
-                    AmountField(prompt: "0", amount: $amount, focus: $amountFocused, autofocus: true)
+                    AmountField(amount: $amount, autofocus: true)
                 } header: {
                     Text("Số tiền thực tế đang có")
                 } footer: {
@@ -93,7 +90,6 @@ struct CloseCycleSheet: View {
             .navigationTitle("Dừng chu kỳ")
             .navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.interactively)
-            .amountKeyboard(focused: amountFocused, amount: $amount, hide: { amountFocused = false })
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Huỷ", role: .cancel) { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {

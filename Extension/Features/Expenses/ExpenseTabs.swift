@@ -6,7 +6,7 @@ nonisolated enum ExpenseTab: Hashable, Sendable {
 }
 
 /// "Trang chủ" at the top left of each tab's first screen (screens opened from it have their back button there),
-/// back to Tiện ích, as Chat's: a tap asks first; held for half a second, the phone taps once and it leaves at once.
+/// back to Tiện ích after a question (it is easy to touch by mistake).
 private struct ExpenseHomeButton: ViewModifier {
     @Environment(AppRouter.self) private var router
     @State private var confirm = false
@@ -16,18 +16,11 @@ private struct ExpenseHomeButton: ViewModifier {
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button("Trang chủ", systemImage: "house") { confirm = true }
-                        .simultaneousGesture(
-                            LongPressGesture(minimumDuration: 0.5).onEnded { _ in
-                                Haptics.leave()
-                                router.goHome()
-                            })
                 }
             }
             .alert("Thoát Chi tiêu?", isPresented: $confirm) {
                 Button("Về trang chủ") { router.goHome() }
                 Button("Ở lại", role: .cancel) {}
-            } message: {
-                Text("Nhấn giữ Trang chủ để thoát ngay, không cần hỏi.")
             }
     }
 }

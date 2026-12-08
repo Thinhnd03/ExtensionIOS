@@ -6,6 +6,9 @@ import SwiftUI
 struct MenuSettingsScreen: View {
     @AppStorage(MenuLayout.key) private var stored = MenuLayout.standard
     @State private var changed = 0
+    /// Always editing (drag handles shown), set again after an item is put on or taken off: a row added to a list
+    /// already in edit mode came without its drag handle.
+    @State private var editMode = EditMode.active
 
     private var layout: MenuLayout { MenuLayout(stored) }
 
@@ -28,9 +31,6 @@ struct MenuSettingsScreen: View {
                     }
                 }
                 .onMove(perform: move)
-                // an item just put on the menu came without its drag handle (the list in edit mode does not give one to
-                // a row added later): the rows are made again when the items on it change, not when they are only moved
-                .id(layout.movable.map(\.rawValue).sorted().joined(separator: ","))
                 row(.settings) {
                     Image(systemName: "lock.fill").font(.body).foregroundStyle(.tertiary)
                         .frame(width: 28)
@@ -68,7 +68,13 @@ struct MenuSettingsScreen: View {
                     .disabled(stored == MenuLayout.standard)
             }
         }
-        .environment(\.editMode, .constant(.active)) // drag handles always shown
+        .environment(\.editMode, $editMode)
+        // the list made again (every row with its handle) when the items on the menu change, not when only moved
+        .id(layout.movable.map(\.rawValue).sorted().joined(separator: ","))
+        .onChange(of: layout.movable.count) {
+            editMode = .inactive
+            Task { editMode = .active }
+        }
         .navigationTitle("Menu")
         .navigationBarTitleDisplayMode(.inline)
         .animation(.smooth, value: stored)

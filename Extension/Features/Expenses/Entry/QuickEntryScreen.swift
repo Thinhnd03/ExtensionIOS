@@ -14,7 +14,6 @@ struct QuickEntryScreen: View {
     @State private var busy = false
     @State private var saved = 0
     @State private var error: String?
-    @FocusState private var amountFocused: Bool
 
     var body: some View {
         Group {
@@ -72,7 +71,7 @@ struct QuickEntryScreen: View {
                 Text("Số dư hiện tại")
             }
             Section("Số tiền") {
-                AmountField(prompt: "0", amount: $amount, focus: $amountFocused, autofocus: true)
+                AmountField(amount: $amount, autofocus: true)
             }
             Section("Danh mục") {
                 if store.categories.isEmpty {
@@ -109,8 +108,6 @@ struct QuickEntryScreen: View {
             }
         }
         .scrollDismissesKeyboard(.interactively)
-        // typing the amount: 00 / 000 / 0000 and the keyboard away, over the number pad
-        .amountKeyboard(focused: amountFocused, amount: $amount, hide: { amountFocused = false })
     }
 
     private var cleanNote: String { note.trimmingCharacters(in: .whitespacesAndNewlines) }

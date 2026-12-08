@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// Amounts of VND as the app's language writes them ("1.234.000 ₫", "₫1,234,000").
 enum Money {
@@ -19,39 +20,35 @@ enum Money {
 }
 
 /// A field for an amount of VND: digits only, grouped as they are typed ("1.250.000"), with the currency after it.
-/// Its focus belongs to the screen, which puts the bar above the number pad (`amountKeyboard`): declared in a row
-/// of a list, that bar showed only now and then (rows are made lazily).
+/// Above its number pad, always: 00 / 000 / 0000 after the amount (amounts end in zeros: written faster) and the button
+/// that puts the keyboard away (the pad has no return key). That bar is the field's own (UIKit's input accessory): a
+/// SwiftUI keyboard toolbar showed only now and then.
 struct AmountField: View {
-    let prompt: LocalizedStringKey
     @Binding var amount: Int?
-    /// The screen's focus for this field.
-    let focus: FocusState<Bool>.Binding
     /// The keyboard comes up by itself when the field is first shown.
     var autofocus = false
     @Environment(\.locale) private var locale
     @State private var text = ""
+    @State private var focused = false
     /// Done once: a list shows its rows again when scrolled back (onAppear again), and the keyboard put away must stay
     /// away.
     @State private var autofocused = false
 
     var body: some View {
         HStack(spacing: Space.s) {
-            TextField(prompt, text: $text)
-                .keyboardType(.numberPad)
-                .font(.title2.weight(.semibold).monospacedDigit())
-                .focused(focus)
+            AmountTextField(text: $text, focused: $focused, canAddZeros: !digits.isEmpty, addZeros: appendZeros)
             Text(verbatim: "₫")
                 .font(.title2.weight(.semibold))
                 .foregroundStyle(.secondary)
         }
         .onChange(of: text) { _, new in
-            let digits = String(new.filter { $0.isASCII && $0.isNumber }.prefix(Self.maxDigits))
-            let value = Int(digits)
+            let typed = String(new.filter { $0.isASCII && $0.isNumber }.prefix(Self.maxDigits))
+            let value = Int(typed)
             let shown = value.map { $0.formatted(.number.locale(locale)) } ?? ""
             if shown != new { text = shown }
             if amount != value { amount = value }
         }
-        // the amount changed from outside (zeros added, emptied after a save): the field follows
+        // the amount changed from outside (emptied after a save): the field follows
         .onChange(of: amount) { _, new in
             let typed = Int(String(text.filter { $0.isASCII && $0.isNumber }.prefix(Self.maxDigits)))
             if typed != new { text = new.map { $0.formatted(.number.locale(locale)) } ?? "" }
@@ -60,42 +57,130 @@ struct AmountField: View {
             text = amount.map { $0.formatted(.number.locale(locale)) } ?? ""
             if autofocus, !autofocused {
                 autofocused = true
-                focus.wrappedValue = true
+                focused = true
             }
         }
     }
 
-    static let maxDigits = 13
+    private static let maxDigits = 13
 
-    /// *count* zeros after *amount* (nothing when there is no amount yet, or it is 0; 13 digits at most).
-    static func appendingZeros(_ count: Int, to amount: Int?) -> Int? {
-        guard let amount, amount > 0 else { return amount }
-        return Int(String((String(amount) + String(repeating: "0", count: count)).prefix(maxDigits)))
+    /// The digits typed (no grouping marks); "" when none, or only zeros.
+    private var digits: String {
+        let d = text.filter { $0.isASCII && $0.isNumber }
+        return d.allSatisfy { $0 == "0" } ? "" : d
+    }
+
+    /// *count* zeros after the amount typed (13 digits at most).
+    private func appendZeros(_ count: Int) {
+        guard !digits.isEmpty else { return }
+        text = String((digits + String(repeating: "0", count: count)).prefix(Self.maxDigits))
     }
 }
 
-extension View {
-    /// The bar above the number pad while the amount is being typed: 00 / 000 / 0000 after it (amounts end in zeros:
-    /// written faster) and the button that puts the keyboard away (the pad has no return key). On the screen, never
-    /// in a row of its list.
-    func amountKeyboard(focused: Bool, amount: Binding<Int?>, hide: @escaping () -> Void) -> some View {
-        toolbar {
-            if focused {
-                ToolbarItemGroup(placement: .keyboard) {
-                    ForEach([2, 3, 4], id: \.self) { n in
-                        Button {
-                            amount.wrappedValue = AmountField.appendingZeros(n, to: amount.wrappedValue)
-                        } label: {
-                            Text(verbatim: String(repeating: "0", count: n))
-                                .font(.body.weight(.semibold).monospacedDigit())
-                        }
-                        .disabled((amount.wrappedValue ?? 0) == 0)
-                        .accessibilityLabel(Text("Thêm \(n) số 0"))
-                    }
-                    Spacer()
-                    Button("Ẩn bàn phím", systemImage: "keyboard.chevron.compact.down", action: hide)
-                }
-            }
+/// The text field itself (UIKit): the number pad, and the bar above it as its input accessory, so it comes up with
+/// the keyboard every time.
+private struct AmountTextField: UIViewRepresentable {
+    @Binding var text: String
+    @Binding var focused: Bool
+    let canAddZeros: Bool
+    let addZeros: (Int) -> Void
+
+    func makeCoordinator() -> Coordinator { Coordinator(self) }
+
+    func makeUIView(context: Context) -> FieldView {
+        let field = FieldView()
+        field.keyboardType = .numberPad
+        field.placeholder = "0"
+        let size = UIFont.preferredFont(forTextStyle: .title2).pointSize
+        field.font = UIFont.monospacedDigitSystemFont(ofSize: size, weight: .semibold)
+        field.delegate = context.coordinator
+        field.addTarget(context.coordinator, action: #selector(Coordinator.changed(_:)), for: .editingChanged)
+        field.setContentHuggingPriority(.defaultLow, for: .horizontal)
+        field.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        field.inputAccessoryView = context.coordinator.bar.view
+        return field
+    }
+
+    func updateUIView(_ field: FieldView, context: Context) {
+        context.coordinator.parent = self
+        if field.text != text { field.text = text }
+        context.coordinator.bar.rootView = KeyboardBar(
+            canAddZeros: canAddZeros, addZeros: addZeros, hide: { focused = false })
+        field.wantsFocus = focused
+        if focused, !field.isFirstResponder, field.window != nil {
+            Task { _ = field.becomeFirstResponder() }
+        } else if !focused, field.isFirstResponder {
+            _ = field.resignFirstResponder()
         }
+    }
+
+    /// Takes the focus as soon as it is in a window, when asked before (the keyboard up as the screen opens).
+    final class FieldView: UITextField {
+        var wantsFocus = false
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            if wantsFocus, window != nil { _ = becomeFirstResponder() }
+        }
+    }
+
+    final class Coordinator: NSObject, UITextFieldDelegate {
+        var parent: AmountTextField
+        /// The bar above the number pad (its height: a field and a little room).
+        let bar: UIHostingController<KeyboardBar>
+
+        init(_ parent: AmountTextField) {
+            let host = UIHostingController(rootView: KeyboardBar(canAddZeros: false, addZeros: { _ in }, hide: {}))
+            host.view.backgroundColor = .clear
+            host.safeAreaRegions = [] // laid out in its own height, with no room added for the screen's edges
+            host.view.frame = CGRect(x: 0, y: 0, width: 0, height: Size.field + Space.s)
+            host.view.autoresizingMask = .flexibleWidth
+            self.parent = parent
+            bar = host
+            super.init()
+        }
+
+        @objc func changed(_ field: UITextField) {
+            parent.text = field.text ?? ""
+        }
+
+        func textFieldDidBeginEditing(_ textField: UITextField) {
+            if !parent.focused { parent.focused = true }
+        }
+
+        func textFieldDidEndEditing(_ textField: UITextField) {
+            if parent.focused { parent.focused = false }
+        }
+    }
+}
+
+/// Above the number pad: 00 / 000 / 0000 (faded while there is no amount) and the keyboard away, in glass.
+private struct KeyboardBar: View {
+    let canAddZeros: Bool
+    let addZeros: (Int) -> Void
+    let hide: () -> Void
+
+    var body: some View {
+        HStack(spacing: Space.s) {
+            ForEach([2, 3, 4], id: \.self) { n in
+                Button { addZeros(n) } label: {
+                    Text(verbatim: String(repeating: "0", count: n))
+                        .font(.body.weight(.semibold).monospacedDigit())
+                }
+                .buttonStyle(.glass)
+                .disabled(!canAddZeros)
+                .accessibilityLabel(Text("Thêm \(n) số 0"))
+            }
+            Spacer(minLength: Space.s)
+            Button(action: hide) {
+                Image(systemName: "keyboard.chevron.compact.down")
+                    .font(.body.weight(.semibold))
+            }
+            .buttonStyle(.glass)
+            .accessibilityLabel(Text("Ẩn bàn phím"))
+        }
+        .controlSize(.large)
+        .padding(.horizontal, Space.s)
+        .frame(maxHeight: .infinity)
     }
 }

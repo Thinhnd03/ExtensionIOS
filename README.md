@@ -21,7 +21,7 @@ project.yml                  XcodeGen: target, iOS 26, Swift 6 (mặc định Ma
 .github/workflows/build.yml  Mac của GitHub (Xcode 27): test trên simulator rồi build IPA arm64 chưa ký
 Extension/
   App/                       khung app: điểm vào (RootView), AppModel (dùng chung), AppRouter (menu chung / Chat /
-                             Chi tiêu / Trình duyệt, trang mặc định, khoá chức năng), MainTabs (menu chung), Menu (mục trên menu)
+                             Chi tiêu, trang mặc định, khoá chức năng), MainTabs (menu chung), Menu (mục trên menu)
   Core/                      dùng chung, không thuộc tính năng nào
     Auth/                    AuthStore (đăng nhập, tài khoản), User, DeviceLock (Face ID / mật mã), FeatureLock
                              (chức năng nào cần Face ID, màn khoá; thêm chức năng mới = thêm một case)
@@ -45,13 +45,6 @@ Extension/
       Cycles/                danh sách chu kỳ, một chu kỳ, tạo / dừng chu kỳ
       Categories/            danh mục (mở từ Cài đặt)
       Components/            ô số tiền, ống heo, nhãn danh mục, thẻ số dư, lịch sử
-    Browser/                 Trình duyệt (menu riêng, không cần tài khoản): BrowserStore (tab nhớ qua lần mở app, tab
-                             riêng tư, yêu thích, lịch sử cho gợi ý, video đã tải, tải file thường + luồng HLS bằng
-                             AVAssetDownloadURLSession, công tắc), BrowserTab (mỗi tab một WKWebView, thanh dưới ẩn
-                             khi cuộn xuống), BrowserScripts (script trang: cử chỉ video, tốc độ, nút dưới mỗi video:
-                             hình trong hình / tải / trình phát, dò m3u8, đếm quảng cáo; luật chặn quảng cáo của
-                             WebKit), màn chính, màn tab, Video đã tải, chọn chất lượng, VideoPlayer (trình phát riêng
-                             cho video trang và video đã tải); dữ liệu trong Application Support/Browser
     Tools/                   Tiện ích (trang đầu), tải video TikTok / Facebook (Download/)
     Settings/                cài đặt, tài khoản, giao diện, menu, khoá chức năng, hình nền
   Localizable.xcstrings      chữ 3 thứ tiếng (sinh bằng tools/strings.py, đừng sửa tay)

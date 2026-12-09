@@ -3,7 +3,7 @@ import SwiftUI
 /// The features that can ask Face ID / the passcode before they show (Cài đặt → Khoá chức năng), each on its own,
 /// off until turned on. A new feature to lock is one more case here.
 nonisolated enum LockedFeature: String, CaseIterable, Identifiable, Sendable {
-    case chat, expenses, browser
+    case chat, expenses
 
     var id: String { rawValue }
     /// Its switch in UserDefaults (true: locked).
@@ -14,7 +14,6 @@ nonisolated enum LockedFeature: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .chat: "Chat"
         case .expenses: "Chi tiêu cá nhân"
-        case .browser: "Trình duyệt"
         }
     }
 
@@ -22,7 +21,6 @@ nonisolated enum LockedFeature: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .chat: "bubble.left.and.bubble.right.fill"
         case .expenses: "chart.pie.fill"
-        case .browser: "globe"
         }
     }
 
@@ -30,7 +28,6 @@ nonisolated enum LockedFeature: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .chat: .green
         case .expenses: .orange
-        case .browser: .cyan
         }
     }
 
@@ -39,7 +36,6 @@ nonisolated enum LockedFeature: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .chat: String(localized: "Mở Chat", bundle: .app)
         case .expenses: String(localized: "Mở Chi tiêu cá nhân", bundle: .app)
-        case .browser: String(localized: "Mở Trình duyệt", bundle: .app)
         }
     }
 }

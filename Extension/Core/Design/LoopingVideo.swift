@@ -49,12 +49,6 @@ enum AppAudio {
         try? AVAudioSession.sharedInstance().setCategory(.ambient, options: [.mixWithOthers])
     }
 
-    /// Trình duyệt: the pages' videos have their sound with the phone on silent (the session is made active only when
-    /// one plays, so music of another app goes on until then).
-    static func media() {
-        try? AVAudioSession.sharedInstance().setCategory(.playback)
-    }
-
     static func playback() {
         try? AVAudioSession.sharedInstance().setCategory(.playback)
         try? AVAudioSession.sharedInstance().setActive(true)

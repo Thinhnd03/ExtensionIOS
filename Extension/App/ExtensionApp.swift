@@ -17,7 +17,6 @@ struct ExtensionApp: App {
                 .environment(app.auth)
                 .environment(app.chat)
                 .environment(app.expenses)
-                .environment(app.browser)
                 .environment(app.router)
         }
         .backgroundTask(.appRefresh(BackgroundRefresh.id)) {
@@ -40,7 +39,6 @@ struct RootView: View {
             case .main: MainTabs()
             case .chat: ChatScreen()
             case .expenses: ExpenseTabs()
-            case .browser: BrowserScreen()
             }
         }
         .transition(.opacity)

@@ -10,8 +10,6 @@ final class AppModel {
     let auth: AuthStore
     let chat: ChatStore
     let expenses: ExpenseStore
-    /// Trình duyệt's tabs stay while the app runs, also when it is left for Tiện ích.
-    let browser = BrowserStore()
     let router = AppRouter()
     let notifier = Notifier()
 

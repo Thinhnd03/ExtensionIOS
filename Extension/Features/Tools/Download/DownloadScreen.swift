@@ -138,32 +138,35 @@ struct DownloadScreen: View {
 
     private func card(_ v: FoundVideo) -> some View {
         VStack(alignment: .leading, spacing: Space.m) {
-            Group {
-                if v.covers.isEmpty {
-                    VideoFrame(url: v.video) // Facebook gives no cover: a frame of the video itself
-                } else {
-                    RemoteImage(url: v.covers.first, fallbacks: Array(v.covers.dropFirst()), size: DownloadModel.coverPixels / 3) {
-                        Rectangle().fill(Color(.tertiarySystemFill)).overlay { ProgressView() }
+            // the box is sized first (the video's shape, fitted in the room it has), the picture fills it after: a
+            // picture never sizes the box itself (a frame taller than the room spilled over the whole screen)
+            Color.clear
+                .aspectRatio(v.aspect, contentMode: .fit)
+                .overlay {
+                    if v.covers.isEmpty {
+                        VideoFrame(url: v.video) // Facebook gives no cover: a frame of the video itself
+                    } else {
+                        RemoteImage(url: v.covers.first, fallbacks: Array(v.covers.dropFirst()), size: DownloadModel.coverPixels / 3) {
+                            Rectangle().fill(Color(.tertiarySystemFill)).overlay { ProgressView() }
+                        }
                     }
                 }
-            }
-            .aspectRatio(v.aspect, contentMode: .fit)
-            .clipShape(.rect(cornerRadius: Radius.inner(Radius.card, padding: Space.l), style: .continuous))
-            .overlay(alignment: .bottomLeading) {
-                HStack(spacing: Space.xs) {
-                    if v.hd { Text(verbatim: "HD").font(.caption2.bold()) }
-                    if v.duration > 0 { Text(Duration.seconds(v.duration).formatted(.time(pattern: .minuteSecond))) }
-                    if v.size > 0 { Text(Int64(v.size).formatted(.byteCount(style: .file))) }
+                .clipShape(.rect(cornerRadius: Radius.inner(Radius.card, padding: Space.l), style: .continuous))
+                .overlay(alignment: .bottomLeading) {
+                    HStack(spacing: Space.xs) {
+                        if v.hd { Text(verbatim: "HD").font(.caption2.bold()) }
+                        if v.duration > 0 { Text(Duration.seconds(v.duration).formatted(.time(pattern: .minuteSecond))) }
+                        if v.size > 0 { Text(Int64(v.size).formatted(.byteCount(style: .file))) }
+                    }
+                    .font(.caption.weight(.semibold))
+                    .padding(.horizontal, Space.s)
+                    .padding(.vertical, Space.xs)
+                    .glassEffect(.regular, in: .capsule)
+                    .padding(Space.s)
                 }
-                .font(.caption.weight(.semibold))
-                .padding(.horizontal, Space.s)
-                .padding(.vertical, Space.xs)
-                .glassEffect(.regular, in: .capsule)
-                .padding(Space.s)
-            }
-            // 4/10 of the screen's height: the whole card (cover, name, text, button) fits without scrolling
-            .containerRelativeFrame(.vertical) { height, _ in height * 0.4 }
-            .frame(maxWidth: .infinity)
+                // 4/10 of the screen's height: the whole card (cover, name, text, button) fits without scrolling
+                .containerRelativeFrame(.vertical) { height, _ in height * 0.4 }
+                .frame(maxWidth: .infinity)
 
             if !v.author.isEmpty {
                 Text(verbatim: "@\(v.author)").font(.headline)

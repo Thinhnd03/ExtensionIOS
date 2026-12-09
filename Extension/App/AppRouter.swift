@@ -2,18 +2,14 @@ import Foundation
 import Observation
 
 /// What the app shows: its menu (Tiện ích, Cài đặt and the items picked), or one of the features that have a menu of
-/// their own (Chat, Chi tiêu cá nhân, Trình duyệt), apart from the rest until "Trang chủ" takes the app back to
-/// Tiện ích.
+/// their own (Chat, Chi tiêu cá nhân), apart from the rest until "Trang chủ" takes the app back to Tiện ích.
 nonisolated enum AppMode: Hashable, Sendable {
-    case main, chat, expenses, browser
-
-    /// Chat and Chi tiêu keep their data on the account (without one: their sign-in); Trình duyệt does not.
-    var needsAccount: Bool { self == .chat || self == .expenses }
+    case main, chat, expenses
 }
 
 /// The page the app opens on (Cài đặt → Trang mặc định). "Trang chủ" in Chat and Chi tiêu always goes to Tiện ích.
 nonisolated enum StartPage: String, CaseIterable, Identifiable, Sendable {
-    case tools, chat, expenses, browser
+    case tools, chat, expenses
 
     static let key = "app.startPage"
     var id: String { rawValue }
@@ -48,7 +44,6 @@ final class AppRouter {
             } else {
                 goTools()
             }
-        case .browser: mode = .browser
         }
     }
 
@@ -62,15 +57,10 @@ final class AppRouter {
         enter(.expenses, signedIn: signedIn)
     }
 
-    /// Trình duyệt's own menu (locked: after Face ID / the passcode).
-    func openBrowser() {
-        enter(.browser, signedIn: false)
-    }
-
-    /// A feature's own menu. Locked (and with an account when it needs one; without, its sign-in shows at once):
-    /// Face ID first, and nothing changes when it is cancelled.
+    /// A feature's own menu. Locked (and with an account; without one its sign-in shows at once): Face ID first, and
+    /// nothing changes when it is cancelled.
     private func enter(_ next: AppMode, signedIn: Bool) {
-        guard signedIn || !next.needsAccount, let feature = next.lock, isLocked(feature) else {
+        guard signedIn, let feature = next.lock, isLocked(feature) else {
             show(next)
             return
         }
@@ -156,7 +146,6 @@ extension AppMode {
         case .main: nil
         case .chat: .chat
         case .expenses: .expenses
-        case .browser: .browser
         }
     }
 }

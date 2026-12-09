@@ -7,7 +7,7 @@ import Foundation
 /// decodes its screen (H.264) straight into the picture's renderer, and tells the session the rest (`Event`).
 nonisolated final class RemoteLink: @unchecked Sendable {
     enum Event: Sendable {
-        case welcome(width: Int, height: Int, name: String, encoder: String)
+        case welcome(width: Int, height: Int, name: String)
         case denied(String)
         case cursor(x: Double, y: Double, visible: Bool)
         case locked(Bool)
@@ -171,7 +171,7 @@ nonisolated final class RemoteLink: @unchecked Sendable {
             let value = (try? JSONSerialization.jsonObject(with: Data(payload))) as? [String: Any] ?? [:]
             onEvent(.welcome(
                 width: value["width"] as? Int ?? 1920, height: value["height"] as? Int ?? 1080,
-                name: value["name"] as? String ?? "", encoder: value["encoder"] as? String ?? ""))
+                name: value["name"] as? String ?? ""))
         case RemoteMessage.denied:
             let value = (try? JSONSerialization.jsonObject(with: Data(payload))) as? [String: Any] ?? [:]
             onEvent(.denied(value["reason"] as? String ?? ""))

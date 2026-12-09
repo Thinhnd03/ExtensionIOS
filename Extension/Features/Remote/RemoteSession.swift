@@ -23,7 +23,6 @@ final class RemoteSession: Identifiable {
     /// The PC's screen, in its pixels.
     private(set) var screen = CGSize(width: 1920, height: 1080)
     private(set) var name: String
-    private(set) var encoder = ""
     /// Where the cursor is, in 0...1 of the screen.
     private(set) var cursor = CGPoint(x: 0.5, y: 0.5)
     private(set) var cursorVisible = true
@@ -60,10 +59,9 @@ final class RemoteSession: Identifiable {
 
     private func handle(_ event: RemoteLink.Event) {
         switch event {
-        case .welcome(let width, let height, let name, let encoder):
+        case .welcome(let width, let height, let name):
             screen = CGSize(width: max(1, width), height: max(1, height))
             if !name.isEmpty { self.name = name }
-            self.encoder = encoder
             phase = .live
         case .denied(let reason):
             phase = reason == "busy" ? .busy : .wrongCode

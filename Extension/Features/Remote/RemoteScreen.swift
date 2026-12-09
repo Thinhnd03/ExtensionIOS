@@ -74,8 +74,9 @@ struct RemoteScreen: View {
     // ---- the band on the right ----
 
     private var controls: some View {
-        GlassEffectContainer(spacing: Space.m) {
-            VStack(spacing: Space.m) {
+        // fits the shortest phone held sideways (375 pt): 2 circles, 2 buttons, the wheel
+        GlassEffectContainer(spacing: Space.s) {
+            VStack(spacing: Space.s) {
                 Button { session.setLocked(!session.locked) } label: {
                     Image(systemName: session.locked ? "lock.fill" : "lock.open")
                         .font(.title3)
@@ -110,7 +111,7 @@ struct RemoteScreen: View {
     private func mouseButton(right: Bool, down: Binding<Bool>) -> some View {
         (right ? Text("Phải") : Text("Trái"))
             .font(.subheadline.weight(.semibold))
-            .frame(width: Size.field, height: Size.field * 1.4)
+            .frame(width: Size.field, height: Size.field * 1.25)
             .background(down.wrappedValue ? Color.white.opacity(0.25) : .clear, in: .rect(cornerRadius: Radius.control))
             .glassEffect(.regular.interactive(), in: .rect(cornerRadius: Radius.control))
             .contentShape(.rect(cornerRadius: Radius.control))
@@ -137,7 +138,7 @@ struct RemoteScreen: View {
             Image(systemName: "chevron.down")
         }
         .font(.caption.weight(.semibold))
-        .frame(width: Size.field, height: Size.field * 2)
+        .frame(width: Size.field, height: Size.field * 1.6)
         .glassEffect(.regular.interactive(), in: .capsule)
         .contentShape(.capsule)
         .gesture(

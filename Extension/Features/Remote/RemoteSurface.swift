@@ -40,7 +40,8 @@ final class SurfaceView: UIView, UIGestureRecognizerDelegate {
     private var shift = CGPoint.zero
     private var lastPan = CGPoint.zero
     private var lastHold = CGPoint.zero
-    private var lastPinchCenter = CGPoint.zero
+    /// Two fingers on the picture (zooming or sliding it): the one-finger slide does not move the cursor meanwhile.
+    private var zooming = false
 
     init(session: RemoteSession, typing: Binding<Bool>) {
         self.session = session
@@ -188,6 +189,10 @@ final class SurfaceView: UIView, UIGestureRecognizerDelegate {
     }
 
     @objc private func moved(_ pan: UIPanGestureRecognizer) {
+        guard !zooming else {
+            lastPan = pan.translation(in: self)
+            return
+        }
         let now = pan.translation(in: self)
         switch pan.state {
         case .began:
@@ -228,10 +233,15 @@ final class SurfaceView: UIView, UIGestureRecognizerDelegate {
     }
 
     @objc private func pinched(_ pinch: UIPinchGestureRecognizer) {
-        guard pinch.numberOfTouches >= 2 || pinch.state != .changed else { return }
+        switch pinch.state {
+        case .began, .changed:
+            zooming = true
+        default:
+            zooming = false
+            return
+        }
+        guard pinch.numberOfTouches == 2 else { return }
         let center = pinch.location(in: self)
-        if pinch.state == .began { lastPinchCenter = center }
-        guard pinch.state == .changed || pinch.state == .began else { return }
         let before = shown
         let next = min(6, max(1, scale * pinch.scale))
         let factor = next / scale
@@ -246,6 +256,7 @@ final class SurfaceView: UIView, UIGestureRecognizerDelegate {
     }
 
     @objc private func slid(_ pan: UIPanGestureRecognizer) {
+        zooming = pan.state == .began || pan.state == .changed
         let moved = pan.translation(in: self)
         pan.setTranslation(.zero, in: self)
         guard scale > 1 else { return }

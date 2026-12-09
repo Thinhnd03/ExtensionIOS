@@ -76,6 +76,16 @@ struct RemoteScreen: View {
     private var controls: some View {
         GlassEffectContainer(spacing: Space.m) {
             VStack(spacing: Space.m) {
+                Button { session.setLocked(!session.locked) } label: {
+                    Image(systemName: session.locked ? "lock.fill" : "lock.open")
+                        .font(.title3)
+                        .frame(width: Size.field, height: Size.field)
+                }
+                .buttonStyle(.plain)
+                .glassEffect(
+                    session.locked ? .regular.tint(.orange).interactive() : .regular.interactive(), in: .circle)
+                .accessibilityLabel(session.locked ? Text("Mở khoá màn hình máy tính") : Text("Khoá màn hình máy tính"))
+
                 Button { typing.toggle() } label: {
                     Image(systemName: typing ? "keyboard.chevron.compact.down" : "keyboard")
                         .font(.title3)

@@ -503,6 +503,8 @@ TEXTS = {
     "Lưu khoản chi": ("Save Spending", "保存支出"),
     "Mở Chi tiêu cá nhân": ("Open Personal Spending", "打开个人支出"),
     "Mở Chat": ("Open Chat", "打开聊天"),
+    "Khoá màn hình máy tính": ("Lock the computer's screen", "锁定电脑屏幕"),
+    "Mở khoá màn hình máy tính": ("Unlock the computer's screen", "解锁电脑屏幕"),
     "Máy tính không trả lời.": ("The computer doesn't answer.", "电脑没有响应。"),
     "Mở Extension Remote trên laptop Windows: máy tính hiện mã QR và mã 6 số. Cùng Wi-Fi thì quét là vào; ở xa (4G, 5G, Wi-Fi khác) thì bật Tailscale trên cả laptop và điện thoại, cùng một tài khoản.": ("Open Extension Remote on the Windows laptop: it shows a QR code and a 6-digit code. On the same Wi-Fi, scan and you're in; from elsewhere (4G, 5G, another Wi-Fi), turn on Tailscale on both the laptop and the phone, with the same account.", "在 Windows 笔记本上打开 Extension Remote：电脑会显示二维码和 6 位代码。同一 Wi-Fi 下扫码即可连接；在别处（4G、5G 或其他 Wi-Fi）时，请在笔记本和手机上用同一账户开启 Tailscale。"),
     "Nhập địa chỉ máy tính": ("Enter the computer's address", "输入电脑地址"),

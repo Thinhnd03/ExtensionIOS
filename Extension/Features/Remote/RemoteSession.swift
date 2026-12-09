@@ -27,6 +27,8 @@ final class RemoteSession: Identifiable {
     /// Where the cursor is, in 0...1 of the screen.
     private(set) var cursor = CGPoint(x: 0.5, y: 0.5)
     private(set) var cursorVisible = true
+    /// The PC's screen locked: black, its own keyboard and mouse off, the phone still in control.
+    private(set) var locked = false
     /// The picture: the link decodes the screen straight into it.
     let layer = AVSampleBufferDisplayLayer()
 
@@ -65,16 +67,24 @@ final class RemoteSession: Identifiable {
             phase = .live
         case .denied(let reason):
             phase = reason == "busy" ? .busy : .wrongCode
+        case .locked(let on):
+            locked = on
         case .cursor(let x, let y, let visible):
             cursorVisible = visible
             if Date.now.timeIntervalSince(movedAt) > 0.25 { cursor = CGPoint(x: x, y: y) }
         case .ended(let reason):
+            locked = false // the PC unlocks itself when the phone goes away
             if case .live = phase {
                 phase = .ended(reason)
             } else if phase == .connecting {
                 phase = .ended(reason)
             }
         }
+    }
+
+    /// Lock or unlock the PC's screen (the PC answers with its state).
+    func setLocked(_ on: Bool) {
+        link?.send(RemoteMessage.frame(RemoteMessage.privacy, Data([on ? 1 : 0])))
     }
 
     func stop() {

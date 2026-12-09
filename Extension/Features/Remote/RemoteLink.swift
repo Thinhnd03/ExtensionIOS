@@ -10,6 +10,7 @@ nonisolated final class RemoteLink: @unchecked Sendable {
         case welcome(width: Int, height: Int, name: String, encoder: String)
         case denied(String)
         case cursor(x: Double, y: Double, visible: Bool)
+        case locked(Bool)
         case ended(String?)
     }
 
@@ -175,6 +176,8 @@ nonisolated final class RemoteLink: @unchecked Sendable {
             let value = (try? JSONSerialization.jsonObject(with: Data(payload))) as? [String: Any] ?? [:]
             onEvent(.denied(value["reason"] as? String ?? ""))
             finish(nil, silent: true)
+        case RemoteMessage.locked where !payload.isEmpty:
+            onEvent(.locked(payload[payload.startIndex] != 0))
         case RemoteMessage.bye:
             finish("bye")
         default:

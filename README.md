@@ -48,7 +48,7 @@ Extension/
       Components/            ô số tiền, ống heo, nhãn danh mục, thẻ số dư, lịch sử
     Remote/                  Điều khiển máy tính: tìm máy (Bonjour) / quét QR / nhập mã (RemoteConnectScreen),
                              kết nối + giải mã H.264 (RemoteLink), phiên (RemoteSession), màn ngang cố định có
-                             chuột / zoom / nút trái phải / cuộn / bàn phím (RemoteScreen, RemoteSurface). App phía
+                             chuột / zoom / nút trái phải / cuộn / bàn phím / khoá màn hình máy tính (RemoteScreen, RemoteSurface). App phía
                              Windows: D:\Tool\ExtensionRemote (Extension Remote)
     Tools/                   Tiện ích (trang đầu), tải video TikTok / Facebook (Download/)
     Settings/                cài đặt, tài khoản, giao diện, menu, khoá chức năng, hình nền

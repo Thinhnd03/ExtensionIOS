@@ -14,6 +14,8 @@ nonisolated enum RemoteMessage {
     static let scroll: UInt8 = 0x12
     static let text: UInt8 = 0x13
     static let key: UInt8 = 0x14
+    /// The PC's screen locked (1) or not (0).
+    static let privacy: UInt8 = 0x15
     static let ping: UInt8 = 0x1F
     // the PC's
     static let welcome: UInt8 = 0x81
@@ -21,6 +23,8 @@ nonisolated enum RemoteMessage {
     static let video: UInt8 = 0x83
     static let cursor: UInt8 = 0x84
     static let bye: UInt8 = 0x85
+    /// The PC's screen is locked (1) or not (0).
+    static let locked: UInt8 = 0x86
 
     static func frame(_ kind: UInt8, _ payload: Data = Data()) -> Data {
         var data = Data(capacity: 5 + payload.count)

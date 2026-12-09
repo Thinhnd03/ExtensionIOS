@@ -284,7 +284,7 @@ private final class TabRelay: NSObject, WKNavigationDelegate, WKUIDelegate, WKSc
 
     /// Holding a link: open it in a new tab, here, or copy it.
     func webView(
-        _ webView: WKWebView, contextMenuConfigurationForElement elementInfo: WKContextMenuElementInfo
+        _ webView: WKWebView, contextMenuConfigurationFor elementInfo: WKContextMenuElementInfo
     ) async -> UIContextMenuConfiguration? {
         guard let url = elementInfo.linkURL else { return nil }
         return UIContextMenuConfiguration(identifier: nil, previewProvider: nil) { [weak self] _ in

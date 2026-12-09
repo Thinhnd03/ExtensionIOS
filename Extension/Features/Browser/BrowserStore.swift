@@ -267,17 +267,32 @@ final class BrowserStore {
     /// The rules compiled by WebKit at an earlier launch (compiled only the first time, or when they change: a new
     /// identifier).
     private func loadAdRules() {
-        Task {
-            let store: WKContentRuleListStore? = WKContentRuleListStore.default()
-            var list = try? await store?.lookUpContentRuleList(forIdentifier: AdRules.identifier)
-            if list == nil {
-                list = try? await store?.compileContentRuleList(
-                    forIdentifier: AdRules.identifier, encodedContentRuleList: AdRules.json)
+        guard let store = WKContentRuleListStore.default() as WKContentRuleListStore? else { return }
+        // WebKit answers on the main thread
+        store.lookUpContentRuleList(forIdentifier: AdRules.identifier) { [weak self] found, _ in
+            guard let self else { return }
+            MainActor.assumeIsolated {
+                if let found {
+                    self.useAdRules(found)
+                } else {
+                    self.compileAdRules(store)
+                }
             }
-            guard let list else { return }
-            adRules = list
-            applyAdRules()
         }
+    }
+
+    private func compileAdRules(_ store: WKContentRuleListStore) {
+        store.compileContentRuleList(
+            forIdentifier: AdRules.identifier, encodedContentRuleList: AdRules.json
+        ) { [weak self] compiled, _ in
+            guard let self, let compiled else { return }
+            MainActor.assumeIsolated { self.useAdRules(compiled) }
+        }
+    }
+
+    private func useAdRules(_ list: WKContentRuleList) {
+        adRules = list
+        applyAdRules()
     }
 
     private func applyAdRules() {

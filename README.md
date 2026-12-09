@@ -20,8 +20,9 @@ file IPA **chưa ký**, rồi cài bằng SideStore (hoặc app sideload khác),
 project.yml                  XcodeGen: target, iOS 26, Swift 6 (mặc định MainActor), không ký
 .github/workflows/build.yml  Mac của GitHub (Xcode 27): test trên simulator rồi build IPA arm64 chưa ký
 Extension/
-  App/                       khung app: điểm vào (RootView), AppModel (dùng chung), AppRouter (menu chung / Chat /
-                             Chi tiêu, trang mặc định, khoá chức năng), MainTabs (menu chung), Menu (mục trên menu)
+  App/                       khung app: điểm vào (RootView), AppDelegate (xoay màn hình), AppModel (dùng chung),
+                             AppRouter (menu chung / Chat / Chi tiêu, trang mặc định, khoá chức năng), MainTabs
+                             (menu chung), Menu (mục trên menu)
   Core/                      dùng chung, không thuộc tính năng nào
     Auth/                    AuthStore (đăng nhập, tài khoản), User, DeviceLock (Face ID / mật mã), FeatureLock
                              (chức năng nào cần Face ID, màn khoá; thêm chức năng mới = thêm một case)
@@ -45,6 +46,10 @@ Extension/
       Cycles/                danh sách chu kỳ, một chu kỳ, tạo / dừng chu kỳ
       Categories/            danh mục (mở từ Cài đặt)
       Components/            ô số tiền, ống heo, nhãn danh mục, thẻ số dư, lịch sử
+    Remote/                  Điều khiển máy tính: tìm máy (Bonjour) / quét QR / nhập mã (RemoteConnectScreen),
+                             kết nối + giải mã H.264 (RemoteLink), phiên (RemoteSession), màn ngang cố định có
+                             chuột / zoom / nút trái phải / cuộn / bàn phím (RemoteScreen, RemoteSurface). App phía
+                             Windows: D:\Tool\ExtensionRemote (Extension Remote)
     Tools/                   Tiện ích (trang đầu), tải video TikTok / Facebook (Download/)
     Settings/                cài đặt, tài khoản, giao diện, menu, khoá chức năng, hình nền
   Localizable.xcstrings      chữ 3 thứ tiếng (sinh bằng tools/strings.py, đừng sửa tay)

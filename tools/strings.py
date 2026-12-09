@@ -503,6 +503,33 @@ TEXTS = {
     "Lưu khoản chi": ("Save Spending", "保存支出"),
     "Mở Chi tiêu cá nhân": ("Open Personal Spending", "打开个人支出"),
     "Mở Chat": ("Open Chat", "打开聊天"),
+    "Bàn phím": ("Keyboard", "键盘"),
+    "Chuột phải": ("Right click", "右键"),
+    "Chuột trái": ("Left click", "左键"),
+    "Cuộn": ("Scroll", "滚动"),
+    "Kết nối lại": ("Reconnect", "重新连接"),
+    "Máy này không quét được mã QR: hãy chọn máy tính ở dưới và nhập mã.": ("This phone can't scan QR codes: pick the computer below and type its code.", "此设备无法扫描二维码：请在下方选择电脑并输入代码。"),
+    "Máy tính sẽ được ngắt kết nối.": ("The computer will be disconnected.", "将断开与电脑的连接。"),
+    "Máy tính trong mạng": ("Computers on this network", "此网络中的电脑"),
+    "Máy tính đang được một điện thoại khác điều khiển.": ("The computer is being controlled from another phone.", "电脑正被另一部手机控制。"),
+    "Máy tính đã ngắt kết nối.": ("The computer ended the connection.", "电脑已断开连接。"),
+    "Mã 6 số": ("6-digit code", "6 位代码"),
+    "Mã QR này không phải của Extension Remote.": ("This QR code isn't from Extension Remote.", "此二维码不是 Extension Remote 的。"),
+    "Mã gồm 6 số, hiện trên màn hình máy tính.": ("The code has 6 digits, shown on the computer's screen.", "代码为 6 位数字，显示在电脑屏幕上。"),
+    "Mã không đúng. Xem lại mã 6 số trên màn hình máy tính.": ("Wrong code. Check the 6-digit code on the computer's screen.", "代码错误。请核对电脑屏幕上的 6 位代码。"),
+    "Mất kết nối với máy tính.": ("Lost the connection to the computer.", "与电脑的连接已断开。"),
+    "Mở Extension Remote trên laptop Windows (cùng mạng Wi-Fi với điện thoại): máy tính hiện mã QR và mã 6 số.": ("Open Extension Remote on the Windows laptop (same Wi-Fi as the phone): it shows a QR code and a 6-digit code.", "在 Windows 笔记本上打开 Extension Remote（与手机连接同一 Wi-Fi）：电脑会显示二维码和 6 位代码。"),
+    "Nhập mã trên máy tính": ("Enter the code shown on the computer", "输入电脑上显示的代码"),
+    "Phải": ("Right", "右"),
+    "Quét mã QR": ("Scan QR Code", "扫描二维码"),
+    "Quét mã QR trên máy tính": ("Scan the QR code on the computer", "扫描电脑上的二维码"),
+    "Thoát điều khiển máy tính?": ("Stop controlling the computer?", "退出电脑控制？"),
+    "Trái": ("Left", "左"),
+    "Đang tìm máy tính trong mạng…": ("Looking for computers on the network…", "正在查找网络中的电脑…"),
+    "Điều khiển máy tính": ("Remote Computer", "远程控制电脑"),
+    "Điện thoại làm chuột và bàn phím cho laptop Windows cùng Wi-Fi.": ("Your phone as the mouse and keyboard of a Windows laptop on the same Wi-Fi.", "用手机作为同一 Wi-Fi 下 Windows 笔记本的鼠标和键盘。"),
+    "Mất kết nối với máy tính: \\(reason)": ("Mất kết nối với máy tính: %@", "Lost the connection to the computer: %@", "与电脑的连接已断开：%@"),
+    "Đang kết nối tới \\(session.name)…": ("Đang kết nối tới %@…", "Connecting to %@…", "正在连接 %@…"),
     "Khoá chức năng": ("Feature lock", "功能锁"),
     "Đổi khoá chức năng": ("Change the feature lock", "更改功能锁"),
     "Khi bật, mở chức năng phải qua Face ID hoặc mật mã máy; khoá lại khi app vào nền hoặc về Trang chủ. Bật, tắt cũng cần xác thực.": (
@@ -553,6 +580,13 @@ APP_ERRORS = {
 }
 
 INFO_PLIST = {
+    "NSCameraUsageDescription": (
+        "Quét mã QR trên máy tính để điều khiển nó.", "Scans the QR code on a computer to control it.",
+        "扫描电脑上的二维码以控制它。"),
+    "NSLocalNetworkUsageDescription": (
+        "Tìm và điều khiển máy tính chạy Extension Remote trong cùng mạng Wi-Fi.",
+        "Finds and controls computers running Extension Remote on the same Wi-Fi.",
+        "查找并控制同一 Wi-Fi 中运行 Extension Remote 的电脑。"),
     "NSFaceIDUsageDescription": (
         "Mở các đoạn chat đã ẩn và các chức năng đã khoá.", "Opens your hidden chats and the features you locked.",
         "打开已隐藏的聊天和已锁定的功能。"),

@@ -41,6 +41,14 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_vtkremote._tcp</string>
+	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Quét mã QR trên máy tính để điều khiển nó.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Tìm và điều khiển máy tính chạy Extension Remote trong cùng mạng Wi-Fi.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Mở các đoạn chat đã ẩn và các chức năng đã khoá.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>

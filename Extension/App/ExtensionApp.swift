@@ -2,6 +2,7 @@ import SwiftUI
 
 @main
 struct ExtensionApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     @State private var app = AppModel.shared
     @AppStorage(AppTheme.key) private var theme = AppTheme.system
     @AppStorage(AppLanguage.key) private var language = AppLanguage.system

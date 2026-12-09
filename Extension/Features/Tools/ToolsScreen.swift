@@ -23,6 +23,12 @@ struct ToolsScreen: View {
                                 text: "Ghi tiền vào, tiền chi theo chu kỳ; xem chi mỗi ngày và theo danh mục.")
                     }
                     NavigationLink {
+                        RemoteConnectScreen()
+                    } label: {
+                        ToolRow(symbol: "laptopcomputer", color: .indigo, title: "Điều khiển máy tính",
+                                text: "Điện thoại làm chuột và bàn phím cho laptop Windows cùng Wi-Fi.")
+                    }
+                    NavigationLink {
                         DownloadScreen(platform: .tiktok)
                     } label: {
                         ToolRow(symbol: "arrow.down.to.line", color: .pink, title: "Tải video TikTok",

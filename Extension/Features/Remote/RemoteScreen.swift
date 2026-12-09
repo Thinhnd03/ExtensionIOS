@@ -2,8 +2,9 @@ import SwiftUI
 import UIKit
 
 /// Controlling the PC: its screen held sideways and fixed (the iPhone's notch on the left, so nothing on the right is
-/// hidden), the picture as large as it fits against the left; in the black band on the right, the left and right
-/// buttons, the wheel and the keyboard; "Trang chủ" at the top left, after a question. The screen stays on.
+/// hidden), the picture in the PC's own shape, as tall as the phone and in the middle; in the black band on the
+/// right, the left and right buttons, the wheel and the keyboard (over the picture's edge when the band is narrow);
+/// "Trang chủ" at the picture's top left, after a question. The screen stays on.
 struct RemoteScreen: View {
     let session: RemoteSession
     /// "Trang chủ": back to Tiện ích.
@@ -15,7 +16,7 @@ struct RemoteScreen: View {
     @State private var rightDown = false
     @State private var lastScroll: CGFloat = 0
 
-    /// The band of the buttons at least this wide (the picture narrows when the screen's shape leaves less).
+    /// The buttons' column (they lie over the picture's edge when the band beside it is narrower).
     private let band = Size.field + Space.l * 2
 
     var body: some View {
@@ -24,17 +25,19 @@ struct RemoteScreen: View {
             let full = CGSize(width: geo.size.width + insets.leading + insets.trailing,
                               height: geo.size.height + insets.top + insets.bottom)
             let ratio = session.screen.width / max(1, session.screen.height)
-            let room = full.width - insets.leading - band
-            let pictureWidth = max(0, min(room, full.height * ratio))
-            HStack(spacing: 0) {
-                Color.black.frame(width: insets.leading)
+            // the PC's screen in its own shape, as tall as the phone, in the middle
+            let pictureWidth = min(full.width, full.height * ratio)
+            let side = (full.width - pictureWidth) / 2
+            ZStack {
                 RemoteSurface(session: session, typing: $typing)
-                    .frame(width: pictureWidth)
-                    .overlay(alignment: .topLeading) { homeButton }
-                    .overlay { state }
+                    .frame(width: full.width, height: full.height)
+                homeButton
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                    .padding(.leading, max(side, insets.leading))
                 controls
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .padding(.trailing, insets.trailing / 2)
+                    .frame(width: max(side, band))
+                    .frame(maxWidth: .infinity, alignment: .trailing)
+                state
             }
             .frame(width: full.width, height: full.height)
             .background(Color.black)

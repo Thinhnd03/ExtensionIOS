@@ -14,7 +14,11 @@ nonisolated final class RemoteLink: @unchecked Sendable {
     }
 
     private let queue = DispatchQueue(label: "vn.id.thinhnd.extension.remote", qos: .userInteractive)
-    private let connection: NWConnection
+    private let endpoints: [NWEndpoint]
+    /// The addresses being tried, at once; the first ready one becomes `connection`.
+    private var tries: [NWConnection] = []
+    private var failedTries = 0
+    private var connection: NWConnection?
     private let hello: Data
     private let video: VideoStream
     private let onEvent: @Sendable (Event) -> Void
@@ -27,19 +31,36 @@ nonisolated final class RemoteLink: @unchecked Sendable {
         target: RemoteTarget, code: String, device: String, renderer: AVSampleBufferVideoRenderer,
         onEvent: @escaping @Sendable (Event) -> Void
     ) {
-        let tcp = NWProtocolTCP.Options()
-        tcp.noDelay = true
-        tcp.enableKeepalive = true
-        connection = NWConnection(to: target.endpoint, using: NWParameters(tls: nil, tcp: tcp))
+        endpoints = target.endpoints
         let json = (try? JSONSerialization.data(withJSONObject: ["code": code, "name": device])) ?? Data()
         hello = RemoteMessage.frame(RemoteMessage.hello, json)
         video = VideoStream(renderer: renderer)
         self.onEvent = onEvent
     }
 
+    private static func parameters() -> NWParameters {
+        let tcp = NWProtocolTCP.Options()
+        tcp.noDelay = true
+        tcp.enableKeepalive = true
+        tcp.connectionTimeout = 8
+        return NWParameters(tls: nil, tcp: tcp)
+    }
+
+    /// Every address at once (the Wi-Fi one and Tailscale's); 10 seconds without an answer: over.
     func start() {
-        connection.stateUpdateHandler = { [weak self] state in self?.changed(state) }
-        connection.start(queue: queue)
+        queue.async { [self] in
+            for endpoint in endpoints {
+                let attempt = NWConnection(to: endpoint, using: Self.parameters())
+                attempt.stateUpdateHandler = { [weak self] state in self?.tried(attempt, state) }
+                tries.append(attempt)
+                attempt.start(queue: queue)
+            }
+            if tries.isEmpty { finish(nil) }
+            queue.asyncAfter(deadline: .now() + 10) { [weak self] in
+                guard let self, self.connection == nil else { return }
+                self.finish(String(localized: "Máy tính không trả lời.", bundle: .app))
+            }
+        }
     }
 
     func close() {
@@ -51,21 +72,48 @@ nonisolated final class RemoteLink: @unchecked Sendable {
     // ---- the phone's ----
 
     func send(_ data: Data) {
-        connection.send(content: data, completion: .contentProcessed { _ in })
+        queue.async { [self] in
+            connection?.send(content: data, completion: .contentProcessed { _ in })
+        }
     }
 
     // ---- the connection ----
 
-    private func changed(_ state: NWConnection.State) {
+    private func tried(_ attempt: NWConnection, _ state: NWConnection.State) {
+        guard connection == nil, !ended else { return }
         switch state {
         case .ready:
-            send(hello)
-            receive()
-            let timer = DispatchSource.makeTimerSource(queue: queue)
-            timer.schedule(deadline: .now() + 5, repeating: 5)
-            timer.setEventHandler { [weak self] in self?.send(RemoteMessage.frame(RemoteMessage.ping)) }
-            timer.resume()
-            pinger = timer
+            connection = attempt
+            for other in tries where other !== attempt {
+                other.stateUpdateHandler = nil
+                other.cancel()
+            }
+            tries = []
+            attempt.stateUpdateHandler = { [weak self] state in self?.changed(state) }
+            ready()
+        case .failed(let error), .waiting(let error):
+            attempt.stateUpdateHandler = nil
+            attempt.cancel()
+            failedTries += 1
+            if failedTries >= tries.count { finish(error.localizedDescription) }
+        default:
+            break
+        }
+    }
+
+    private func ready() {
+        guard let connection else { return }
+        connection.send(content: hello, completion: .contentProcessed { _ in })
+        receive()
+        let timer = DispatchSource.makeTimerSource(queue: queue)
+        timer.schedule(deadline: .now() + 5, repeating: 5)
+        timer.setEventHandler { [weak self] in self?.send(RemoteMessage.frame(RemoteMessage.ping)) }
+        timer.resume()
+        pinger = timer
+    }
+
+    private func changed(_ state: NWConnection.State) {
+        switch state {
         case .failed(let error), .waiting(let error):
             finish(error.localizedDescription)
         case .cancelled:
@@ -76,7 +124,7 @@ nonisolated final class RemoteLink: @unchecked Sendable {
     }
 
     private func receive() {
-        connection.receive(minimumIncompleteLength: 1, maximumLength: 256 * 1024) { [weak self] data, _, complete, error in
+        connection?.receive(minimumIncompleteLength: 1, maximumLength: 256 * 1024) { [weak self] data, _, complete, error in
             guard let self, !self.ended else { return }
             if let data, !data.isEmpty {
                 self.buffer.append(contentsOf: data)
@@ -139,8 +187,13 @@ nonisolated final class RemoteLink: @unchecked Sendable {
         ended = true
         pinger?.cancel()
         pinger = nil
-        connection.stateUpdateHandler = nil
-        connection.cancel()
+        for attempt in tries {
+            attempt.stateUpdateHandler = nil
+            attempt.cancel()
+        }
+        tries = []
+        connection?.stateUpdateHandler = nil
+        connection?.cancel()
         if !silent { onEvent(.ended(reason)) }
     }
 }

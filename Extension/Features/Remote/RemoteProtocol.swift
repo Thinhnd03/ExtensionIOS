@@ -49,24 +49,45 @@ nonisolated enum RemoteMessage {
     }
 }
 
-/// A PC to connect to: read from its QR code (address and code), or found on the Wi-Fi (its name; the code typed).
+/// A PC to connect to: read from its QR code (its Wi-Fi address and, with Tailscale on, its Tailscale address; its
+/// code), found on the Wi-Fi (its name; the code typed), or its address typed. Every address is tried at once: the
+/// first to answer is kept (on the same Wi-Fi, the Wi-Fi one; on 4G / 5G or elsewhere, Tailscale's).
 nonisolated struct RemoteTarget: Hashable, Sendable, Identifiable {
-    let endpoint: NWEndpoint
+    let endpoints: [NWEndpoint]
     let name: String
     var code: String?
 
-    var id: String { name + endpoint.debugDescription }
+    var id: String { name + endpoints.map(\.debugDescription).joined(separator: ",") }
 
-    /// vtkremote://192.168.1.5:47820?code=123456&name=LAPTOP
+    /// vtkremote://192.168.1.5:47820?code=123456&name=LAPTOP&alt=100.101.102.103
     static func from(qr text: String) -> RemoteTarget? {
         guard let parts = URLComponents(string: text.trimmingCharacters(in: .whitespacesAndNewlines)),
-              parts.scheme == "vtkremote", let host = parts.host, !host.isEmpty
+              parts.scheme == "vtkremote", let host = parts.host, !host.isEmpty,
+              let port = NWEndpoint.Port(rawValue: UInt16(exactly: parts.port ?? Int(RemoteMessage.port)) ?? 0),
+              port.rawValue > 0
         else { return nil }
-        guard let port = UInt16(exactly: parts.port ?? Int(RemoteMessage.port)) else { return nil }
         let items = parts.queryItems ?? []
         let code = items.first { $0.name == "code" }?.value
         let name = items.first { $0.name == "name" }?.value ?? host
-        guard let nwPort = NWEndpoint.Port(rawValue: port) else { return nil }
-        return RemoteTarget(endpoint: .hostPort(host: NWEndpoint.Host(host), port: nwPort), name: name, code: code)
+        let others = (items.first { $0.name == "alt" }?.value ?? "")
+            .split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+        let endpoints = ([host] + others).map { NWEndpoint.hostPort(host: NWEndpoint.Host($0), port: port) }
+        return RemoteTarget(endpoints: endpoints, name: name, code: code)
+    }
+
+    /// An address typed: "100.101.102.103", "192.168.1.5:47820" or a name.
+    static func from(address text: String) -> RemoteTarget? {
+        let typed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !typed.isEmpty, !typed.contains(" ") else { return nil }
+        var host = typed
+        var port = RemoteMessage.port
+        if let colon = typed.lastIndex(of: ":"), typed.filter({ $0 == ":" }).count == 1 {
+            host = String(typed[..<colon])
+            guard let value = UInt16(typed[typed.index(after: colon)...]) else { return nil }
+            port = value
+        }
+        guard !host.isEmpty, let nwPort = NWEndpoint.Port(rawValue: port) else { return nil }
+        return RemoteTarget(
+            endpoints: [.hostPort(host: NWEndpoint.Host(host), port: nwPort)], name: host, code: nil)
     }
 }

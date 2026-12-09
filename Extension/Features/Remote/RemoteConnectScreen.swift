@@ -17,7 +17,7 @@ final class RemoteFinder {
             guard let self else { return }
             let found = results.compactMap { result -> RemoteTarget? in
                 guard case .service(let name, _, _, _) = result.endpoint else { return nil }
-                return RemoteTarget(endpoint: result.endpoint, name: name, code: nil)
+                return RemoteTarget(endpoints: [result.endpoint], name: name, code: nil)
             }
             MainActor.assumeIsolated {
                 self.targets = found.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
@@ -43,6 +43,8 @@ struct RemoteConnectScreen: View {
     @State private var scanning = false
     @State private var asking: RemoteTarget? = nil
     @State private var code = ""
+    @State private var typingAddress = false
+    @State private var address = ""
     @State private var message: String? = nil
     /// "Trang chủ" in the control screen: back to Tiện ích, not to this list.
     @State private var leaving = false
@@ -60,8 +62,14 @@ struct RemoteConnectScreen: View {
                     Label("Quét mã QR trên máy tính", systemImage: "qrcode.viewfinder")
                         .font(.body.weight(.semibold))
                 }
+                Button {
+                    code = ""
+                    typingAddress = true
+                } label: {
+                    Label("Nhập địa chỉ máy tính", systemImage: "keyboard")
+                }
             } footer: {
-                Text("Mở Extension Remote trên laptop Windows (cùng mạng Wi-Fi với điện thoại): máy tính hiện mã QR và mã 6 số.")
+                Text("Mở Extension Remote trên laptop Windows: máy tính hiện mã QR và mã 6 số. Cùng Wi-Fi thì quét là vào; ở xa (4G, 5G, Wi-Fi khác) thì bật Tailscale trên cả laptop và điện thoại, cùng một tài khoản.")
             }
 
             Section {
@@ -103,6 +111,24 @@ struct RemoteConnectScreen: View {
             Button("Huỷ", role: .cancel) {}
         } message: { target in
             Text(verbatim: target.name)
+        }
+        .alert("Nhập địa chỉ máy tính", isPresented: $typingAddress) {
+            TextField("Địa chỉ (VD 100.101.102.103)", text: $address)
+                .keyboardType(.numbersAndPunctuation)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+            TextField("Mã 6 số", text: $code)
+                .keyboardType(.numberPad)
+            Button("Kết nối") {
+                guard let target = RemoteTarget.from(address: address) else {
+                    message = String(localized: "Địa chỉ không đúng: nhập dạng 100.101.102.103 hoặc 192.168.1.5.", bundle: .app)
+                    return
+                }
+                open(target, code: code)
+            }
+            Button("Huỷ", role: .cancel) {}
+        } message: {
+            Text("Địa chỉ Wi-Fi hoặc Tailscale hiện trên cửa sổ Extension Remote.")
         }
         .sheet(isPresented: $scanning) {
             QRScanSheet { text in

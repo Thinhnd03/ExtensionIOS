@@ -4,12 +4,12 @@ import Observation
 /// What the app shows: its menu (Tiện ích, Cài đặt and the items picked), or one of the features that have a menu of
 /// their own (Chat, Chi tiêu cá nhân), apart from the rest until "Trang chủ" takes the app back to Tiện ích.
 nonisolated enum AppMode: Hashable, Sendable {
-    case main, chat, expenses
+    case main, chat, expenses, rubik
 }
 
 /// The page the app opens on (Cài đặt → Trang mặc định). "Trang chủ" in Chat and Chi tiêu always goes to Tiện ích.
 nonisolated enum StartPage: String, CaseIterable, Identifiable, Sendable {
-    case tools, chat, expenses
+    case tools, chat, expenses, rubik
 
     static let key = "app.startPage"
     var id: String { rawValue }
@@ -44,6 +44,7 @@ final class AppRouter {
             } else {
                 goTools()
             }
+        case .rubik: mode = .rubik
         }
     }
 
@@ -55,6 +56,11 @@ final class AppRouter {
     /// Chi tiêu's own menu, on "Ghi chi" (locked: after Face ID / the passcode).
     func openExpenses(signedIn: Bool) {
         enter(.expenses, signedIn: signedIn)
+    }
+
+    /// Rubik's own menu (no account, no lock).
+    func openRubik() {
+        enter(.rubik, signedIn: false)
     }
 
     /// A feature's own menu. Locked (and with an account; without one its sign-in shows at once): Face ID first, and
@@ -146,6 +152,7 @@ extension AppMode {
         case .main: nil
         case .chat: .chat
         case .expenses: .expenses
+        case .rubik: nil
         }
     }
 }

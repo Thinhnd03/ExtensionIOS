@@ -28,8 +28,9 @@ Extension/
                              (chức năng nào cần Face ID, màn khoá; thêm chức năng mới = thêm một case)
     Networking/              APIClient (token, tự làm mới), APIError, JSON (ngày giờ), EventStream (SSE)
     Storage/                 Keychain (refresh token), Cache (SwiftData: mở app là thấy ngay)
-    Design/                  Metrics (khoảng cách), Components (avatar, màn trống, lề thẻ), Palette (màu cho tag /
-                             danh mục), Haptics (rung), Appearance (giao diện, ngôn ngữ), ảnh mạng, video, lưu Ảnh
+    Design/                  Metrics (khoảng cách), Components (avatar, màn trống, lề thẻ), HomeButton (Trang chủ
+                             của menu riêng), FlowLayout (xuống dòng như chữ), Palette (màu cho tag / danh mục),
+                             Haptics (rung), Appearance (giao diện, ngôn ngữ), ảnh mạng, video, lưu Ảnh
     Support/                 Bundle (chữ theo ngôn ngữ app, số phiên bản)
   Features/                  mỗi tính năng một thư mục
     Auth/                    màn đăng nhập / tạo tài khoản (sheet khi cần), lời mời đăng nhập
@@ -46,6 +47,10 @@ Extension/
       Cycles/                danh sách chu kỳ, một chu kỳ, tạo / dừng chu kỳ
       Categories/            danh mục (mở từ Cài đặt)
       Components/            ô số tiền, ống heo, nhãn danh mục, thẻ số dư, lịch sử
+    Rubik/                   Rubik (menu riêng, không cần tài khoản): RubikScreen (các loại khối), mỗi khối một
+                             thư mục: Cube3/ (Cube3Screen: các phần; Cube3Geometry + Cube3.json, CubeDiagram: vẽ
+                             khối 3×3) → Cube3/F2L/ (F2LScreen, F2LData + F2L.json: 41 thế). Dữ liệu giống web
+                             (extensions/rubik/3x3/…). Sau này Cube4/, Cube5/, Cube3/Cross/…
     Remote/                  Điều khiển máy tính: tìm máy (Bonjour) / quét QR / nhập mã (RemoteConnectScreen),
                              kết nối + giải mã H.264 (RemoteLink), phiên (RemoteSession), màn ngang cố định có
                              chuột / zoom / nút trái phải / cuộn / bàn phím / khoá màn hình máy tính (RemoteScreen, RemoteSurface). App phía

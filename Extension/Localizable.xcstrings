@@ -139,6 +139,75 @@
         }
       }
     },
+    "**G** là góc trắng–xanh lá–cam. **C** là cạnh xanh lá–cam. Các ô xám có thể là màu bất kỳ. Đổi sang cặp màu khác bằng cách đưa khe tương ứng về trước–phải và so màu theo hai tâm mới.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**C** is the white–green–orange corner. **E** is the green–orange edge. Grey stickers can be any colour. For another pair of colours, turn its slot to the front–right and compare with the two new centres."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**G** là góc trắng–xanh lá–cam. **C** là cạnh xanh lá–cam. Các ô xám có thể là màu bất kỳ. Đổi sang cặp màu khác bằng cách đưa khe tương ứng về trước–phải và so màu theo hai tâm mới."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**角** 是白–绿–橙角块。**棱** 是绿–橙棱块。灰色格子可以是任意颜色。换成别的颜色对时，把对应槽位转到前右，再按新的两个中心块对照。"
+          }
+        }
+      }
+    },
+    "**U** là mặt trên, **R** là mặt phải, **F** là mặt trước. Nhìn thẳng vào mặt đang xoay. Chữ đứng một mình là 90° thuận chiều kim đồng hồ, dấu **'** là ngược chiều, số **2** là 180°. Khoảng trống giữa các cụm chỉ để dễ đọc.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**U** is the top face, **R** the right face, **F** the front face. Look straight at the face being turned. A letter alone is 90° clockwise, **'** is counter-clockwise, **2** is 180°. The gaps between groups are only to read them easily."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**U** là mặt trên, **R** là mặt phải, **F** là mặt trước. Nhìn thẳng vào mặt đang xoay. Chữ đứng một mình là 90° thuận chiều kim đồng hồ, dấu **'** là ngược chiều, số **2** là 180°. Khoảng trống giữa các cụm chỉ để dễ đọc."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**U** 是上面，**R** 是右面，**F** 是前面。正对着要转的那一面看。单独一个字母表示顺时针转 90°，**'** 表示逆时针，**2** 表示 180°。各组之间的空格只是为了便于阅读。"
+          }
+        }
+      }
+    },
+    "41 thế F2L": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The 41 F2L cases"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "41 thế F2L"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "F2L 的 41 种情况"
+          }
+        }
+      }
+    },
     "Admin": {
       "extractionState": "manual",
       "localizations": {
@@ -323,6 +392,29 @@
         }
       }
     },
+    "Bảng hình": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pictures"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bảng hình"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图表"
+          }
+        }
+      }
+    },
     "Bấm Tải video rồi Lưu vào Ảnh.": {
       "extractionState": "manual",
       "localizations": {
@@ -503,6 +595,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "取消回复"
+          }
+        }
+      }
+    },
+    "Bốn thế cơ bản": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The four basic cases"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bốn thế cơ bản"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "四种基本情况"
           }
         }
       }
@@ -1335,6 +1450,75 @@
         }
       }
     },
+    "Chọn loại khối để học giải.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick a cube to learn to solve."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn loại khối để học giải."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择要学习还原的魔方。"
+          }
+        }
+      }
+    },
+    "Chọn một nước trong công thức để xem ngay kết quả sau nước đó.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick a move in the algorithm to see the cube right after it."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn một nước trong công thức để xem ngay kết quả sau nước đó."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点击公式中的任意一步，立即查看该步之后的魔方。"
+          }
+        }
+      }
+    },
+    "Chọn trường hợp": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick a case"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn trường hợp"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择情况"
+          }
+        }
+      }
+    },
     "Chọn từ 1 đến %lld biểu tượng. Vị trí, cỡ, góc xoay và hướng do app tự xếp ngẫu nhiên.": {
       "extractionState": "manual",
       "localizations": {
@@ -1427,6 +1611,29 @@
         }
       }
     },
+    "CÔNG THỨC": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ALGORITHM"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CÔNG THỨC"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "公式"
+          }
+        }
+      }
+    },
     "Cài đặt": {
       "extractionState": "manual",
       "localizations": {
@@ -1492,6 +1699,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "新工具将添加在这里。"
+          }
+        }
+      }
+    },
+    "Cách cầm khối và đọc hình": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How to hold the cube and read the pictures"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cách cầm khối và đọc hình"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如何拿魔方和看图"
           }
         }
       }
@@ -1565,6 +1795,305 @@
         }
       }
     },
+    "Cạnh": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edge"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cạnh"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "棱块"
+          }
+        }
+      }
+    },
+    "Cạnh nằm trong khe, bị lật (hai màu ngược tâm).": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edge in the slot, flipped (its two colours opposite their centres)."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cạnh nằm trong khe, bị lật (hai màu ngược tâm)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "棱块在槽内但翻转（两种颜色与中心块相反）。"
+          }
+        }
+      }
+    },
+    "Cạnh nằm trong khe, khớp cả hai tâm.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edge in the slot, matching both centres."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cạnh nằm trong khe, khớp cả hai tâm."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "棱块在槽内，与两个中心块都对齐。"
+          }
+        }
+      }
+    },
+    "Cạnh trên–phải, ô cam hướng lên.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edge top–right, orange sticker up."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cạnh trên–phải, ô cam hướng lên."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "棱块在上右，橙色朝上。"
+          }
+        }
+      }
+    },
+    "Cạnh trên–phải, ô xanh lá hướng lên.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edge top–right, green sticker up."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cạnh trên–phải, ô xanh lá hướng lên."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "棱块在上右，绿色朝上。"
+          }
+        }
+      }
+    },
+    "Cạnh trên–sau, ô cam hướng lên.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edge top–back, orange sticker up."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cạnh trên–sau, ô cam hướng lên."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "棱块在上后，橙色朝上。"
+          }
+        }
+      }
+    },
+    "Cạnh trên–sau, ô xanh lá hướng lên.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edge top–back, green sticker up."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cạnh trên–sau, ô xanh lá hướng lên."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "棱块在上后，绿色朝上。"
+          }
+        }
+      }
+    },
+    "Cạnh trên–trái, ô cam hướng lên.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edge top–left, orange sticker up."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cạnh trên–trái, ô cam hướng lên."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "棱块在上左，橙色朝上。"
+          }
+        }
+      }
+    },
+    "Cạnh trên–trái, ô xanh lá hướng lên.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edge top–left, green sticker up."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cạnh trên–trái, ô xanh lá hướng lên."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "棱块在上左，绿色朝上。"
+          }
+        }
+      }
+    },
+    "Cạnh trên–trước, ô cam hướng lên.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edge top–front, orange sticker up."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cạnh trên–trước, ô cam hướng lên."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "棱块在上前，橙色朝上。"
+          }
+        }
+      }
+    },
+    "Cạnh trên–trước, ô xanh lá hướng lên.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edge top–front, green sticker up."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cạnh trên–trước, ô xanh lá hướng lên."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "棱块在上前，绿色朝上。"
+          }
+        }
+      }
+    },
+    "Cạnh ở trong khe": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edge in the slot"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cạnh ở trong khe"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "棱块在槽内"
+          }
+        }
+      }
+    },
+    "Cả hai viên ở trong khe": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Both pieces in the slot"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cả hai viên ở trong khe"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "两块都在槽内"
+          }
+        }
+      }
+    },
     "Cần Face ID hoặc mật khẩu máy để mở": {
       "extractionState": "manual",
       "localizations": {
@@ -1584,6 +2113,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "需要面容 ID 或设备密码才能打开"
+          }
+        }
+      }
+    },
+    "Cặp đã vào khe. Hai màu bên khớp tâm xanh lá và tâm cam.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The pair is in its slot. Its two side colours match the green and orange centres."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cặp đã vào khe. Hai màu bên khớp tâm xanh lá và tâm cam."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这一对已进入槽位，两侧颜色与绿色和橙色中心块对齐。"
           }
         }
       }
@@ -1910,6 +2462,29 @@
         }
       }
     },
+    "F2L · 41 thế": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "F2L · 41 cases"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "F2L · 41 thế"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "F2L · 41 种情况"
+          }
+        }
+      }
+    },
     "Ghi chi": {
       "extractionState": "manual",
       "localizations": {
@@ -2025,6 +2600,52 @@
         }
       }
     },
+    "Ghép góc trắng với cạnh tầng giữa rồi đưa cả cặp vào khe. Tập từng nước, tra thế theo hình.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pair a white corner with its middle-layer edge and insert the pair into its slot. Practise move by move, find a case by its picture."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ghép góc trắng với cạnh tầng giữa rồi đưa cả cặp vào khe. Tập từng nước, tra thế theo hình."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把白色角块与中层棱块配对，再一起放入槽位。逐步练习，按图查找情况。"
+          }
+        }
+      }
+    },
+    "Ghép một góc trắng với cạnh tầng giữa cùng màu. Đưa cả cặp vào khe giữa hai tâm tương ứng, rồi lặp lại cho ba khe còn lại.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pair a white corner with the middle-layer edge of the same colours. Put the pair into the slot between its two centres, then do the same for the other three slots."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ghép một góc trắng với cạnh tầng giữa cùng màu. Đưa cả cặp vào khe giữa hai tâm tương ứng, rồi lặp lại cho ba khe còn lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把一个白色角块与同色的中层棱块配对，把这一对放进两个对应中心块之间的槽位，再对其余三个槽位重复同样的步骤。"
+          }
+        }
+      }
+    },
     "Giao diện": {
       "extractionState": "manual",
       "localizations": {
@@ -2048,6 +2669,52 @@
         }
       }
     },
+    "Giải theo CFOP: tập từng thế F2L, xem khối sau mỗi nước.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solved with CFOP: practise each F2L case, see the cube after every move."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giải theo CFOP: tập từng thế F2L, xem khối sau mỗi nước."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用 CFOP 还原：逐个练习 F2L 情况，每一步都能看到魔方。"
+          }
+        }
+      }
+    },
+    "Giải theo cách CFOP. Chọn một phần để tập.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solved with CFOP. Pick a part to practise."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giải theo cách CFOP. Chọn một phần để tập."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用 CFOP 方法还原。选择一个部分开始练习。"
+          }
+        }
+      }
+    },
     "Giải trí": {
       "extractionState": "manual",
       "localizations": {
@@ -2067,6 +2734,190 @@
           "stringUnit": {
             "state": "translated",
             "value": "娱乐"
+          }
+        }
+      }
+    },
+    "Góc": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corner"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Góc"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "角块"
+          }
+        }
+      }
+    },
+    "Góc dưới–trước–phải, ô trắng hướng ra trước.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corner bottom–front–right, white sticker facing front."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Góc dưới–trước–phải, ô trắng hướng ra trước."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "角块在下前右，白色朝前。"
+          }
+        }
+      }
+    },
+    "Góc dưới–trước–phải, ô trắng hướng sang phải.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corner bottom–front–right, white sticker facing right."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Góc dưới–trước–phải, ô trắng hướng sang phải."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "角块在下前右，白色朝右。"
+          }
+        }
+      }
+    },
+    "Góc dưới–trước–phải, ô trắng hướng xuống đáy.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corner bottom–front–right, white sticker facing down."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Góc dưới–trước–phải, ô trắng hướng xuống đáy."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "角块在下前右，白色朝下。"
+          }
+        }
+      }
+    },
+    "Góc trên–trước–phải, ô trắng hướng lên trên.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corner top–front–right, white sticker facing up."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Góc trên–trước–phải, ô trắng hướng lên trên."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "角块在上前右，白色朝上。"
+          }
+        }
+      }
+    },
+    "Góc trên–trước–phải, ô trắng hướng ra trước.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corner top–front–right, white sticker facing front."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Góc trên–trước–phải, ô trắng hướng ra trước."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "角块在上前右，白色朝前。"
+          }
+        }
+      }
+    },
+    "Góc trên–trước–phải, ô trắng hướng sang phải.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corner top–front–right, white sticker facing right."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Góc trên–trước–phải, ô trắng hướng sang phải."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "角块在上前右，白色朝右。"
+          }
+        }
+      }
+    },
+    "Góc ở tầng đáy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corner in the bottom layer"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Góc ở tầng đáy"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "角块在底层"
           }
         }
       }
@@ -2416,6 +3267,52 @@
         }
       }
     },
+    "HÌNH BẮT ĐẦU": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "START"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HÌNH BẮT ĐẦU"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开始"
+          }
+        }
+      }
+    },
+    "Hình khối Rubik": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The cube"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hình khối Rubik"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "魔方图"
+          }
+        }
+      }
+    },
     "Hình nền hiện sau tin nhắn trong mọi hội thoại, tự đổi màu theo chế độ sáng / tối. Chỉ lưu trên iPhone này.": {
       "extractionState": "manual",
       "localizations": {
@@ -2504,6 +3401,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "昨天"
+          }
+        }
+      }
+    },
+    "Học giải Rubik: tập từng phần, xem khối thay đổi sau mỗi nước.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Learn to solve the Rubik's Cube: practise each part, watch the cube after every move."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Học giải Rubik: tập từng phần, xem khối thay đổi sau mỗi nước."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "学习还原魔方：逐个部分练习，每一步都能看到魔方的变化。"
           }
         }
       }
@@ -3428,6 +4348,29 @@
         }
       }
     },
+    "Luyện trường hợp %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Practise case %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luyện trường hợp %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "练习情况 %@"
+          }
+        }
+      }
+    },
     "Luôn hiện": {
       "extractionState": "manual",
       "localizations": {
@@ -3447,6 +4390,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "始终显示"
+          }
+        }
+      }
+    },
+    "Làm dấu cộng trắng ở đáy, khớp bốn cạnh với bốn tâm bên. Trong hình, tâm vàng ở trên, xanh lá ở trước, cam bên phải. Khe đích ở trước–phải.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make the white cross on the bottom, its four edges matching the four side centres. In the pictures the yellow centre is on top, green in front, orange on the right. The target slot is front–right."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Làm dấu cộng trắng ở đáy, khớp bốn cạnh với bốn tâm bên. Trong hình, tâm vàng ở trên, xanh lá ở trước, cam bên phải. Khe đích ở trước–phải."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先在底面做好白色十字，四个棱块与四个侧面中心块对齐。图中黄色中心在上，绿色在前，橙色在右。目标槽位在前右。"
+          }
+        }
+      }
+    },
+    "Lùi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lùi"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "后退"
           }
         }
       }
@@ -3608,6 +4597,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "筛选"
+          }
+        }
+      }
+    },
+    "Lọc nhóm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Group"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lọc nhóm"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分组"
           }
         }
       }
@@ -4900,6 +5912,52 @@
         }
       }
     },
+    "Nước tiếp theo là %@. %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The next move is %@. %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nước tiếp theo là %@. %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一步是 %@。%@"
+          }
+        }
+      }
+    },
+    "Nếu một viên mắc ở khe khác, đưa khe đó về trước–phải, thử **R U R'** để lấy viên ra tầng trên. Sau đó đưa khe đích về trước–phải rồi đối chiếu lại hình. Với viên cạnh ở tầng giữa của khe đó, ba nước này cũng đưa cạnh ra ngoài.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If a piece is stuck in another slot, turn that slot to the front–right and do **R U R'** to bring the piece to the top layer. Then turn the target slot back to the front–right and compare with the pictures again. For an edge in that slot's middle layer, the same three moves take it out too."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nếu một viên mắc ở khe khác, đưa khe đó về trước–phải, thử **R U R'** để lấy viên ra tầng trên. Sau đó đưa khe đích về trước–phải rồi đối chiếu lại hình. Với viên cạnh ở tầng giữa của khe đó, ba nước này cũng đưa cạnh ra ngoài."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果某块卡在别的槽位，把那个槽位转到前右，做 **R U R'** 把它带到顶层。然后把目标槽位转回前右，再对照图。若棱块在那个槽位的中层，这三步也能把它取出。"
+          }
+        }
+      }
+    },
     "Nội dung": {
       "extractionState": "manual",
       "localizations": {
@@ -5107,6 +6165,75 @@
         }
       }
     },
+    "Rubik": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rubik's Cube"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rubik"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "魔方"
+          }
+        }
+      }
+    },
+    "Rubik 3×3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rubik's Cube 3×3"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rubik 3×3"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "三阶魔方"
+          }
+        }
+      }
+    },
+    "SAU NƯỚC %lld / %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AFTER MOVE %lld / %lld"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SAU NƯỚC %lld / %lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %lld / %lld 步之后"
+          }
+        }
+      }
+    },
     "Sao chép": {
       "extractionState": "manual",
       "localizations": {
@@ -5149,6 +6276,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "拷贝备注"
+          }
+        }
+      }
+    },
+    "Sau nước %lld: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After move %lld: %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sau nước %lld: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %lld 步之后：%@"
           }
         }
       }
@@ -5613,6 +6763,29 @@
         }
       }
     },
+    "Thoát Rubik?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave Rubik?"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thoát Rubik?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退出魔方？"
+          }
+        }
+      }
+    },
     "Thoát điều khiển máy tính?": {
       "extractionState": "manual",
       "localizations": {
@@ -5816,6 +6989,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "信息"
+          }
+        }
+      }
+    },
+    "Thế %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Case %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thế %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "情况 %@"
           }
         }
       }
@@ -6303,6 +7499,29 @@
         }
       }
     },
+    "Trường hợp %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Case %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trường hợp %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "情况 %@"
+          }
+        }
+      }
+    },
     "Trả lời": {
       "extractionState": "manual",
       "localizations": {
@@ -6345,6 +7564,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "回复 %@"
+          }
+        }
+      }
+    },
+    "Trở lại hình khối": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to the cube"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trở lại hình khối"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "返回立体图"
           }
         }
       }
@@ -6648,6 +7890,29 @@
         }
       }
     },
+    "Tìm thế trên khối của bạn": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find the case on your cube"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tìm thế trên khối của bạn"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在你的魔方上找到情况"
+          }
+        }
+      }
+    },
     "Tìm video": {
       "extractionState": "manual",
       "localizations": {
@@ -6832,6 +8097,29 @@
         }
       }
     },
+    "Tạo thế này từ khối đã giải": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make this case from a solved cube"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tạo thế này từ khối đã giải"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从已还原的魔方做出这个情况"
+          }
+        }
+      }
+    },
     "Tạo tài khoản": {
       "extractionState": "manual",
       "localizations": {
@@ -6989,6 +8277,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "全部"
+          }
+        }
+      }
+    },
+    "Tất cả 41 thế": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All 41 cases"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tất cả 41 thế"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部 41 种情况"
           }
         }
       }
@@ -7361,6 +8672,52 @@
         }
       }
     },
+    "Về đầu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start over"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Về đầu"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回到开头"
+          }
+        }
+      }
+    },
+    "Xem cả 6 mặt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See all 6 faces"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xem cả 6 mặt"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看全部 6 面"
+          }
+        }
+      }
+    },
     "Xem gói Chat": {
       "extractionState": "manual",
       "localizations": {
@@ -7449,6 +8806,75 @@
           "stringUnit": {
             "state": "translated",
             "value": "菜单预览"
+          }
+        }
+      }
+    },
+    "Xoay mặt %@ 180° (nửa vòng).": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn the %@ face 180° (half a turn)."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xoay mặt %@ 180° (nửa vòng)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将%@面转 180°（半圈）。"
+          }
+        }
+      }
+    },
+    "Xoay mặt %@ 90° ngược chiều kim đồng hồ.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn the %@ face 90° counter-clockwise."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xoay mặt %@ 90° ngược chiều kim đồng hồ."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将%@面逆时针转 90°。"
+          }
+        }
+      }
+    },
+    "Xoay mặt %@ 90° thuận chiều kim đồng hồ.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn the %@ face 90° clockwise."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xoay mặt %@ 90° thuận chiều kim đồng hồ."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将%@面顺时针转 90°。"
           }
         }
       }
@@ -9155,6 +10581,121 @@
         }
       }
     },
+    "phải": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "right"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "phải"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "右"
+          }
+        }
+      }
+    },
+    "trên": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "top"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "trên"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上"
+          }
+        }
+      }
+    },
+    "trước": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "front"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "trước"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前"
+          }
+        }
+      }
+    },
+    "Ô trắng hướng lên": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "White sticker facing up"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ô trắng hướng lên"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "白色朝上"
+          }
+        }
+      }
+    },
+    "Ô trắng hướng sang bên": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "White sticker facing the side"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ô trắng hướng sang bên"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "白色朝侧面"
+          }
+        }
+      }
+    },
     "Ăn uống": {
       "extractionState": "manual",
       "localizations": {
@@ -9569,6 +11110,29 @@
         }
       }
     },
+    "ĐÃ GIẢI XONG": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SOLVED"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ĐÃ GIẢI XONG"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已完成"
+          }
+        }
+      }
+    },
     "Đánh dấu đã đọc tất cả": {
       "extractionState": "manual",
       "localizations": {
@@ -9588,6 +11152,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "全部标为已读"
+          }
+        }
+      }
+    },
+    "Đánh số theo SpeedCubeDB. Mỗi trường hợp có một cách giải dùng các mặt U, R, F. Nếu bảng khác dùng số khác, đối chiếu vị trí và hướng của hai viên.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numbered as on SpeedCubeDB. Each case has one solution using the U, R and F faces. If another chart numbers them differently, compare where the two pieces are and how they face."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đánh số theo SpeedCubeDB. Mỗi trường hợp có một cách giải dùng các mặt U, R, F. Nếu bảng khác dùng số khác, đối chiếu vị trí và hướng của hai viên."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "编号与 SpeedCubeDB 相同。每种情况给出一个只用 U、R、F 面的解法。如果其他表格编号不同，请对照两块的位置和朝向。"
           }
         }
       }
@@ -10140,6 +11727,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "退出所有设备？"
+          }
+        }
+      }
+    },
+    "Đặt khe cần giải ở trước–phải. So vị trí góc, hướng ô trắng và màu ô mặt trên của cạnh. Chọn hình trùng để tập.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Put the slot to solve at the front–right. Compare where the corner is, where its white sticker faces and the colour on top of the edge. Pick the matching picture to practise it."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đặt khe cần giải ở trước–phải. So vị trí góc, hướng ô trắng và màu ô mặt trên của cạnh. Chọn hình trùng để tập."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把要还原的槽位放在前右。对比角块的位置、白色贴纸的朝向以及棱块顶面的颜色，选择相同的图来练习。"
           }
         }
       }

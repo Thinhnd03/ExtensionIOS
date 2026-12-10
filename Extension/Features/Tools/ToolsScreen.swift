@@ -22,6 +22,12 @@ struct ToolsScreen: View {
                         ToolRow(symbol: "chart.pie.fill", color: .orange, title: "Chi tiêu cá nhân",
                                 text: "Ghi tiền vào, tiền chi theo chu kỳ; xem chi mỗi ngày và theo danh mục.")
                     }
+                    MenuOpener {
+                        router.openRubik()
+                    } label: {
+                        ToolRow(symbol: "square.grid.3x3.fill", color: .purple, title: "Rubik",
+                                text: "Học giải Rubik: tập từng phần, xem khối thay đổi sau mỗi nước.")
+                    }
                     NavigationLink {
                         RemoteConnectScreen()
                     } label: {

@@ -625,13 +625,16 @@ TEXTS = {
     "Chạm để dừng": ("Tap to stop", "轻触以停止"),
     "CÁC LƯỢT": ("SOLVES", "成绩"),
     "Cần ít nhất 3 lượt": ("Needs at least 3 solves", "至少需要 3 次"),
-    "Giữ rồi thả để bắt đầu, chạm để dừng. Lưu các lượt và tính trung bình.": (
-        "Hold and let go to start, tap to stop. Keeps your solves and their average.",
-        "按住后松开即开始，轻触即停止。记录每次成绩并计算平均。"),
-    "Giữ tay trên ô này, thả ra để bắt đầu": ("Hold this box, let go to start", "按住此区域，松开即开始"),
+    "Giữ 2 giây rồi thả để bắt đầu, chạm để dừng. Lưu các lượt và tính trung bình.": (
+        "Hold for 2 seconds and let go to start, tap to stop. Keeps your solves and their average.",
+        "按住 2 秒后松开即开始，轻触即停止。记录每次成绩并计算平均。"),
+    "Giữ đủ 2 giây…": ("Keep holding for 2 seconds…", "请按住满 2 秒…"),
+    "Giữ tay trên ô này ít nhất 2 giây, thả ra để bắt đầu": (
+        "Hold this box for at least 2 seconds, let go to start", "按住此区域至少 2 秒，松开即开始"),
     "Reset các lượt": ("Reset solves", "清空成绩"),
     "Thả ra để bắt đầu": ("Let go to start", "松开即开始"),
     "Trung bình:": ("Average:", "平均："),
+    "Xoá lượt": ("Delete solve", "删除成绩"),
 }
 
 # the app's own wording of a few errors (the web's mention its own pages)

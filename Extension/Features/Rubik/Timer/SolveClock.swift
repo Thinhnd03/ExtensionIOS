@@ -1,12 +1,17 @@
 import Foundation
 
 /// The solve timer's clock, one control for every way in (a finger on the timer area, Space on a keyboard):
-/// - stopped: press and hold → the clock shows 0 and stands still; let go → a new solve starts from 0;
+/// - stopped: press and hold → the clock shows 0 and stands still; after `holdTime` it is armed; let go then → a new
+///   solve starts from 0 (let go sooner → nothing starts: a slip never starts a solve);
 /// - running: press → it stops at once and the time is kept (once); letting go after that changes nothing.
-/// The solves stay until `reset()` (only while the app is open); holding for a new solve never clears them.
+/// The solves stay until `reset()` (only while the screen is open); each can be deleted (a solve timed by mistake);
+/// holding for a new solve never clears them.
 @Observable
 final class SolveClock {
-    enum State { case stopped, holding, running }
+    enum State { case stopped, holding, armed, running }
+
+    /// How long the press must be held before letting go starts a solve.
+    static let holdTime: Duration = .seconds(2)
 
     private(set) var state = State.stopped
     /// The time shown while not running (the last solve, or 0).
@@ -15,6 +20,8 @@ final class SolveClock {
     private var startedAt = Date()
     /// The press that stopped a solve: its release must not start a new one.
     private var stopPress = false
+    /// Arms the clock once the press has been held for `holdTime`.
+    private var holdTask: Task<Void, Never>?
 
     /// The time to show at `date` (the clock runs between frames).
     func time(at date: Date) -> TimeInterval {
@@ -31,7 +38,12 @@ final class SolveClock {
         case .stopped:
             elapsed = 0
             state = .holding
-        case .holding:
+            holdTask = Task { [weak self] in
+                try? await Task.sleep(for: Self.holdTime)
+                guard !Task.isCancelled, let self, self.state == .holding else { return }
+                self.state = .armed
+            }
+        case .holding, .armed:
             break
         }
     }
@@ -41,13 +53,34 @@ final class SolveClock {
             stopPress = false
             return
         }
-        guard state == .holding else { return }
-        startedAt = Date()
-        state = .running
+        holdTask?.cancel()
+        switch state {
+        case .holding:
+            state = .stopped
+        case .armed:
+            startedAt = Date()
+            state = .running
+        case .stopped, .running:
+            break
+        }
+    }
+
+    /// The hold was lost (the gesture taken by the system): no solve starts.
+    func cancel() {
+        stopPress = false
+        holdTask?.cancel()
+        if state == .holding || state == .armed { state = .stopped }
+    }
+
+    /// One solve gone (timed by mistake); the clock is left as it is.
+    func remove(at index: Int) {
+        guard solves.indices.contains(index) else { return }
+        solves.remove(at: index)
     }
 
     /// Every solve and the average gone, the clock stopped at 0.
     func reset() {
+        holdTask?.cancel()
         solves = []
         elapsed = 0
         state = .stopped

@@ -1,7 +1,8 @@
 import SwiftUI
 
-/// Rubik → Bấm giờ giải: hold the timer area and let go to start, touch it to stop (Space on a keyboard does the same);
-/// the solves of this visit, their average (one fastest and one slowest left out if ticked), and a reset.
+/// Rubik → Bấm giờ giải (beside the cubes): hold the timer area for 2 s and let go to start, touch it to stop (Space on a
+/// keyboard does the same); the solves of this visit, each deletable, their average (one fastest and one slowest left
+/// out if ticked), and a reset.
 struct RubikTimerScreen: View {
     @State private var clock = SolveClock()
     @State private var trim = false
@@ -44,7 +45,7 @@ struct RubikTimerScreen: View {
                     .font(.system(size: 64, weight: .bold, design: .monospaced))
                     .minimumScaleFactor(0.5)
                     .lineLimit(1)
-                    .foregroundStyle(clock.state == .holding ? Color.accentColor : .primary)
+                    .foregroundStyle(timeColor)
             }
             Text(hint)
                 .font(.subheadline)
@@ -54,7 +55,7 @@ struct RubikTimerScreen: View {
         .frame(maxWidth: .infinity, minHeight: 200)
         .padding(Space.row)
         .background(
-            clock.state == .holding ? Color.accentColor.opacity(0.15) : Color(.secondarySystemGroupedBackground),
+            clock.state == .armed ? Color.accentColor.opacity(0.15) : Color(.secondarySystemGroupedBackground),
             in: .rect(cornerRadius: Radius.card, style: .continuous)
         )
         .contentShape(.rect(cornerRadius: Radius.card, style: .continuous))
@@ -66,8 +67,18 @@ struct RubikTimerScreen: View {
     private var hint: LocalizedStringKey {
         switch clock.state {
         case .running: "Chạm để dừng"
-        case .holding: "Thả ra để bắt đầu"
-        case .stopped: "Giữ tay trên ô này, thả ra để bắt đầu"
+        case .armed: "Thả ra để bắt đầu"
+        case .holding: "Giữ đủ 2 giây…"
+        case .stopped: "Giữ tay trên ô này ít nhất 2 giây, thả ra để bắt đầu"
+        }
+    }
+
+    /// Red while the hold is too short, the accent once letting go would start.
+    private var timeColor: Color {
+        switch clock.state {
+        case .holding: .red
+        case .armed: .accentColor
+        case .stopped, .running: .primary
         }
     }
 
@@ -102,10 +113,19 @@ struct RubikTimerScreen: View {
                 Text("Chưa có lượt nào.")
                     .foregroundStyle(.secondary)
             } else {
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 130), alignment: .leading)], alignment: .leading, spacing: Space.s) {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), alignment: .leading)], alignment: .leading, spacing: Space.xs) {
                     ForEach(Array(clock.solves.enumerated()), id: \.offset) { index, time in
-                        Text(verbatim: "\(index + 1). \(SolveClock.format(time))")
-                            .font(.body.monospaced())
+                        HStack(spacing: Space.xs) {
+                            Text(verbatim: "\(index + 1). \(SolveClock.format(time))")
+                                .font(.body.monospaced())
+                            Button("Xoá lượt", systemImage: "xmark.circle.fill", role: .destructive) {
+                                withAnimation(.smooth) { clock.remove(at: index) }
+                            }
+                            .labelStyle(.iconOnly)
+                            .foregroundStyle(.secondary)
+                            .frame(minWidth: Size.control, minHeight: Size.control)
+                            .contentShape(.rect)
+                        }
                     }
                 }
             }

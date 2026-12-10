@@ -619,6 +619,19 @@ TEXTS = {
         "Create a period with the money you have now to start recording your spending.", "用你现在手上的钱创建一个周期，开始记录支出。"),
     "Về trang chủ": ("Back to Home", "返回首页"),
     "Xác thực bằng Face ID hoặc mật mã để mở.": ("Use Face ID or your passcode to open it.", "使用面容 ID 或密码打开。"),
+    "Bấm giờ giải": ("Solve timer", "还原计时"),
+    "Bỏ 1 lượt nhanh nhất và 1 lượt chậm nhất": ("Leave out the fastest and the slowest solve", "去掉 1 次最快和 1 次最慢"),
+    "Chưa có lượt nào.": ("No solves yet.", "还没有成绩。"),
+    "Chạm để dừng": ("Tap to stop", "轻触以停止"),
+    "CÁC LƯỢT": ("SOLVES", "成绩"),
+    "Cần ít nhất 3 lượt": ("Needs at least 3 solves", "至少需要 3 次"),
+    "Giữ rồi thả để bắt đầu, chạm để dừng. Lưu các lượt và tính trung bình.": (
+        "Hold and let go to start, tap to stop. Keeps your solves and their average.",
+        "按住后松开即开始，轻触即停止。记录每次成绩并计算平均。"),
+    "Giữ tay trên ô này, thả ra để bắt đầu": ("Hold this box, let go to start", "按住此区域，松开即开始"),
+    "Reset các lượt": ("Reset solves", "清空成绩"),
+    "Thả ra để bắt đầu": ("Let go to start", "松开即开始"),
+    "Trung bình:": ("Average:", "平均："),
 }
 
 # the app's own wording of a few errors (the web's mention its own pages)

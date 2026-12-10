@@ -66,7 +66,7 @@ struct F2LScreen: View {
         } label: {
             Text("Cách cầm khối và đọc hình").font(.headline)
         }
-        .card()
+        .rubikCard()
     }
 
     // ---- one case, move by move ----
@@ -168,7 +168,7 @@ struct F2LScreen: View {
                 Text("Tạo thế này từ khối đã giải").font(.subheadline.weight(.semibold))
             }
         }
-        .card()
+        .rubikCard()
     }
 
     // ---- every case as a picture ----
@@ -210,7 +210,7 @@ struct F2LScreen: View {
                 }
             }
         }
-        .card()
+        .rubikCard()
     }
 
     // ---- words ----
@@ -247,14 +247,5 @@ struct F2LScreen: View {
                 return Move(name: String(name), number: number)
             }
         }
-    }
-}
-
-extension View {
-    /// A block of a screen on its rounded card (grouped background), its content `Space.row` from the edges.
-    fileprivate func card() -> some View {
-        frame(maxWidth: .infinity, alignment: .leading)
-            .padding(Space.row)
-            .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: Radius.card, style: .continuous))
     }
 }

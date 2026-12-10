@@ -51,6 +51,8 @@ Extension/
                              thư mục: Cube3/ (Cube3Screen: các phần; Cube3Geometry + Cube3.json, CubeDiagram: vẽ
                              khối 3×3) → Cube3/F2L/ (F2LScreen, F2LData + F2L.json: 41 thế). Dữ liệu giống web
                              (extensions/rubik/3x3/…). Sau này Cube4/, Cube5/, Cube3/Cross/…
+                             Timer/: bấm giờ giải (SolveClock: giữ-thả để bắt đầu, chạm hoặc Space để dừng; các
+                             lượt, trung bình, bỏ lượt nhanh/chậm nhất), như web. RubikCard: thẻ dùng chung.
     Remote/                  Điều khiển máy tính: tìm máy (Bonjour) / quét QR / nhập mã (RemoteConnectScreen),
                              kết nối + giải mã H.264 (RemoteLink), phiên (RemoteSession), màn ngang cố định có
                              chuột / zoom / nút trái phải / cuộn / bàn phím / khoá màn hình máy tính (RemoteScreen, RemoteSurface). App phía

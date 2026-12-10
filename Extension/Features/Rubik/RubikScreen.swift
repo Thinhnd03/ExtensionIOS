@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Rubik as an app of its own (no menu bar): the cubes to learn (3×3 first; 4×4, 5×5 later, each in its own folder
-/// next to Cube3), then each cube's parts. "Trang chủ" at the top left goes back to Tiện ích, after a question.
+/// next to Cube3), then each cube's parts; the solve timer (Timer/). "Trang chủ" at the top left goes back to Tiện ích, after a question.
 struct RubikScreen: View {
     var body: some View {
         NavigationStack {
@@ -15,6 +15,14 @@ struct RubikScreen: View {
                     }
                 } footer: {
                     Text("Chọn loại khối để học giải.")
+                }
+                Section {
+                    NavigationLink {
+                        RubikTimerScreen()
+                    } label: {
+                        ToolRow(symbol: "stopwatch.fill", color: .orange, title: "Bấm giờ giải",
+                                text: "Giữ rồi thả để bắt đầu, chạm để dừng. Lưu các lượt và tính trung bình.")
+                    }
                 }
             }
             .navigationTitle("Rubik")

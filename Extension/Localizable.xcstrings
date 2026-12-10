@@ -438,6 +438,29 @@
         }
       }
     },
+    "Bấm giờ giải": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solve timer"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bấm giờ giải"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还原计时"
+          }
+        }
+      }
+    },
     "Bật thông báo": {
       "extractionState": "manual",
       "localizations": {
@@ -480,6 +503,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "必填：这笔钱的来源（工资、订单退款…）。"
+          }
+        }
+      }
+    },
+    "Bỏ 1 lượt nhanh nhất và 1 lượt chậm nhất": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave out the fastest and the slowest solve"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bỏ 1 lượt nhanh nhất và 1 lượt chậm nhất"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "去掉 1 次最快和 1 次最慢"
           }
         }
       }
@@ -1151,6 +1197,29 @@
         }
       }
     },
+    "Chưa có lượt nào.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No solves yet."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa có lượt nào."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还没有成绩。"
+          }
+        }
+      }
+    },
     "Chưa có tag nào.": {
       "extractionState": "manual",
       "localizations": {
@@ -1331,6 +1400,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "未读"
+          }
+        }
+      }
+    },
+    "Chạm để dừng": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to stop"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chạm để dừng"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轻触以停止"
           }
         }
       }
@@ -1607,6 +1699,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "滚动"
+          }
+        }
+      }
+    },
+    "CÁC LƯỢT": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SOLVES"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CÁC LƯỢT"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "成绩"
           }
         }
       }
@@ -2113,6 +2228,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "需要面容 ID 或设备密码才能打开"
+          }
+        }
+      }
+    },
+    "Cần ít nhất 3 lượt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Needs at least 3 solves"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cần ít nhất 3 lượt"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "至少需要 3 次"
           }
         }
       }
@@ -2734,6 +2872,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "娱乐"
+          }
+        }
+      }
+    },
+    "Giữ rồi thả để bắt đầu, chạm để dừng. Lưu các lượt và tính trung bình.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hold and let go to start, tap to stop. Keeps your solves and their average."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giữ rồi thả để bắt đầu, chạm để dừng. Lưu các lượt và tính trung bình."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按住后松开即开始，轻触即停止。记录每次成绩并计算平均。"
+          }
+        }
+      }
+    },
+    "Giữ tay trên ô này, thả ra để bắt đầu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hold this box, let go to start"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giữ tay trên ô này, thả ra để bắt đầu"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按住此区域，松开即开始"
           }
         }
       }
@@ -6165,6 +6349,29 @@
         }
       }
     },
+    "Reset các lượt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset solves"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset các lượt"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清空成绩"
+          }
+        }
+      }
+    },
     "Rubik": {
       "extractionState": "manual",
       "localizations": {
@@ -6993,6 +7200,29 @@
         }
       }
     },
+    "Thả ra để bắt đầu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let go to start"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thả ra để bắt đầu"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "松开即开始"
+          }
+        }
+      }
+    },
     "Thế %@": {
       "extractionState": "manual",
       "localizations": {
@@ -7449,6 +7679,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "在 TikTok 中点击 分享 → 复制链接。"
+          }
+        }
+      }
+    },
+    "Trung bình:": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Average:"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trung bình:"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "平均："
           }
         }
       }

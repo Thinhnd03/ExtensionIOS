@@ -25,6 +25,8 @@ nonisolated enum RemoteMessage {
     static let bye: UInt8 = 0x85
     /// The PC's screen is locked (1) or not (0).
     static let locked: UInt8 = 0x86
+    /// The cursor's picture as the PC shows it (arrow, hand, I-beam...): width, height, hot spot (4 x UInt16), RGBA.
+    static let shape: UInt8 = 0x87
 
     static func frame(_ kind: UInt8, _ payload: Data = Data()) -> Data {
         var data = Data(capacity: 5 + payload.count)

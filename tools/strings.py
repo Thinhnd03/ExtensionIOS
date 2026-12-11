@@ -577,7 +577,16 @@ TEXTS = {
     "Khoá màn hình máy tính": ("Lock the computer's screen", "锁定电脑屏幕"),
     "Mở khoá màn hình máy tính": ("Unlock the computer's screen", "解锁电脑屏幕"),
     "Máy tính không trả lời.": ("The computer doesn't answer.", "电脑没有响应。"),
-    "Mở Extension Remote trên laptop Windows: máy tính hiện mã QR và mã 6 số. Cùng Wi-Fi thì quét là vào; ở xa (4G, 5G, Wi-Fi khác) thì bật Tailscale trên cả laptop và điện thoại, cùng một tài khoản.": ("Open Extension Remote on the Windows laptop: it shows a QR code and a 6-digit code. On the same Wi-Fi, scan and you're in; from elsewhere (4G, 5G, another Wi-Fi), turn on Tailscale on both the laptop and the phone, with the same account.", "在 Windows 笔记本上打开 Extension Remote：电脑会显示二维码和 6 位代码。同一 Wi-Fi 下扫码即可连接；在别处（4G、5G 或其他 Wi-Fi）时，请在笔记本和手机上用同一账户开启 Tailscale。"),
+    "Mở Extension Remote trên laptop Windows: máy tính hiện mã QR và mã 6 số. Cùng Wi-Fi thì quét là vào; ở xa (4G, 5G, Wi-Fi khác) thì bật Tailscale trên cả laptop và điện thoại, cùng một tài khoản. Kết nối một lần là máy được lưu, lần sau chạm tên máy là vào.": (
+        "Open Extension Remote on the Windows laptop: it shows a QR code and a 6-digit code. On the same Wi-Fi, scan and you're in; from elsewhere (4G, 5G, another Wi-Fi), turn on Tailscale on both the laptop and the phone, with the same account. Once connected, the computer is saved: next time, tap its name.",
+        "在 Windows 笔记本上打开 Extension Remote：电脑会显示二维码和 6 位代码。同一 Wi-Fi 下扫码即可连接；在别处（4G、5G 或其他 Wi-Fi）时，请在笔记本和手机上用同一账户开启 Tailscale。连接一次后电脑会被保存，下次点按名称即可连接。"),
+    "Máy tính đã lưu": ("Saved computers", "已保存的电脑"),
+    "Chạm để kết nối, không cần mã. Ở xa (4G, 5G, Wi-Fi khác) thì cần bật Tailscale trên cả hai máy.": (
+        "Tap to connect, no code needed. From elsewhere (4G, 5G, another Wi-Fi), Tailscale must be on on both devices.",
+        "点按即可连接，无需代码。在别处（4G、5G 或其他 Wi-Fi）时，需要在两台设备上都开启 Tailscale。"),
+    "Máy tính đã quên điện thoại này. Quét mã QR hoặc nhập mã 6 số để lưu lại.": (
+        "The computer forgot this phone. Scan the QR code or enter the 6-digit code to save it again.",
+        "电脑已忘记这部手机。请扫描二维码或输入 6 位代码以重新保存。"),
     "Nhập địa chỉ máy tính": ("Enter the computer's address", "输入电脑地址"),
     "Địa chỉ (VD 100.101.102.103)": ("Address (e.g. 100.101.102.103)", "地址（例如 100.101.102.103）"),
     "Địa chỉ Wi-Fi hoặc Tailscale hiện trên cửa sổ Extension Remote.": ("The Wi-Fi or Tailscale address shown in the Extension Remote window.", "Extension Remote 窗口中显示的 Wi-Fi 或 Tailscale 地址。"),
@@ -625,12 +634,12 @@ TEXTS = {
     "Chạm để dừng": ("Tap to stop", "轻触以停止"),
     "CÁC LƯỢT": ("SOLVES", "成绩"),
     "Cần ít nhất 3 lượt": ("Needs at least 3 solves", "至少需要 3 次"),
-    "Giữ 2 giây rồi thả để bắt đầu, chạm để dừng. Lưu các lượt và tính trung bình.": (
-        "Hold for 2 seconds and let go to start, tap to stop. Keeps your solves and their average.",
-        "按住 2 秒后松开即开始，轻触即停止。记录每次成绩并计算平均。"),
-    "Giữ đủ 2 giây…": ("Keep holding for 2 seconds…", "请按住满 2 秒…"),
-    "Giữ tay trên ô này ít nhất 2 giây, thả ra để bắt đầu": (
-        "Hold this box for at least 2 seconds, let go to start", "按住此区域至少 2 秒，松开即开始"),
+    "Giữ 0,5 giây rồi thả để bắt đầu, chạm để dừng. Lưu các lượt và tính trung bình.": (
+        "Hold for half a second and let go to start, tap to stop. Keeps your solves and their average.",
+        "按住 0.5 秒后松开即开始，轻触即停止。记录每次成绩并计算平均。"),
+    "Giữ đủ 0,5 giây…": ("Keep holding for half a second…", "请按住满 0.5 秒…"),
+    "Giữ tay trên ô này ít nhất 0,5 giây, thả ra để bắt đầu": (
+        "Hold this box for at least half a second, let go to start", "按住此区域至少 0.5 秒，松开即开始"),
     "Reset các lượt": ("Reset solves", "清空成绩"),
     "Thả ra để bắt đầu": ("Let go to start", "松开即开始"),
     "Trung bình:": ("Average:", "平均："),

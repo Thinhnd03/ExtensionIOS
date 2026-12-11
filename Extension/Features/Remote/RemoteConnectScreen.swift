@@ -34,12 +34,14 @@ final class RemoteFinder {
     }
 }
 
-/// Tiện ích → Điều khiển máy tính: scan the PC's QR code, or pick it on the Wi-Fi and type its code; then its
-/// screen, held sideways (`RemoteScreen`).
+/// Tiện ích → Điều khiển máy tính: the saved PCs first (one tap, no code: saved the first time the code was used);
+/// else scan the PC's QR code, or pick it on the Wi-Fi and type its code; then its screen, held sideways
+/// (`RemoteScreen`).
 struct RemoteConnectScreen: View {
     @Environment(\.dismiss) private var dismiss
     @State private var finder = RemoteFinder()
     @State private var session: RemoteSession? = nil
+    @State private var saved = RemoteSaved.all()
     @State private var scanning = false
     @State private var asking: RemoteTarget? = nil
     @State private var code = ""
@@ -51,6 +53,31 @@ struct RemoteConnectScreen: View {
 
     var body: some View {
         List {
+            if !saved.isEmpty {
+                Section {
+                    ForEach(saved) { pc in
+                        Button {
+                            open(pc)
+                        } label: {
+                            Label {
+                                Text(verbatim: pc.name)
+                            } icon: {
+                                Image(systemName: "laptopcomputer")
+                            }
+                        }
+                        .tint(.primary)
+                    }
+                    .onDelete { rows in
+                        for row in rows { RemoteSaved.forget(key: saved[row].key) }
+                        saved = RemoteSaved.all()
+                    }
+                } header: {
+                    Text("Máy tính đã lưu")
+                } footer: {
+                    Text("Chạm để kết nối, không cần mã. Ở xa (4G, 5G, Wi-Fi khác) thì cần bật Tailscale trên cả hai máy.")
+                }
+            }
+
             Section {
                 Button {
                     if DataScannerViewController.isSupported {
@@ -69,7 +96,7 @@ struct RemoteConnectScreen: View {
                     Label("Nhập địa chỉ máy tính", systemImage: "keyboard")
                 }
             } footer: {
-                Text("Mở Extension Remote trên laptop Windows: máy tính hiện mã QR và mã 6 số. Cùng Wi-Fi thì quét là vào; ở xa (4G, 5G, Wi-Fi khác) thì bật Tailscale trên cả laptop và điện thoại, cùng một tài khoản.")
+                Text("Mở Extension Remote trên laptop Windows: máy tính hiện mã QR và mã 6 số. Cùng Wi-Fi thì quét là vào; ở xa (4G, 5G, Wi-Fi khác) thì bật Tailscale trên cả laptop và điện thoại, cùng một tài khoản. Kết nối một lần là máy được lưu, lần sau chạm tên máy là vào.")
             }
 
             Section {
@@ -81,8 +108,14 @@ struct RemoteConnectScreen: View {
                 }
                 ForEach(finder.targets) { target in
                     Button {
-                        code = ""
-                        asking = target
+                        // a saved PC found on the Wi-Fi: no code
+                        if let pc = saved.first(where: { $0.name == target.name }) {
+                            leaving = false
+                            session = RemoteSession(target: target, code: "", key: pc.key)
+                        } else {
+                            code = ""
+                            asking = target
+                        }
                     } label: {
                         Label {
                             Text(verbatim: target.name)
@@ -141,6 +174,7 @@ struct RemoteConnectScreen: View {
             }
         }
         .fullScreenCover(item: $session, onDismiss: {
+            saved = RemoteSaved.all()
             if leaving { dismiss() }
         }) { session in
             RemoteScreen(session: session) {
@@ -148,6 +182,11 @@ struct RemoteConnectScreen: View {
             }
         }
         .errorAlert($message)
+    }
+
+    private func open(_ pc: SavedPC) {
+        leaving = false
+        session = RemoteSession(target: pc.target, code: "", key: pc.key)
     }
 
     private func open(_ target: RemoteTarget, code: String) {

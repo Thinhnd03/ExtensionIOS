@@ -21,7 +21,7 @@ struct RubikScreen: View {
                         RubikTimerScreen()
                     } label: {
                         ToolRow(symbol: "stopwatch.fill", color: .orange, title: "Bấm giờ giải",
-                                text: "Giữ 2 giây rồi thả để bắt đầu, chạm để dừng. Lưu các lượt và tính trung bình.")
+                                text: "Giữ 0,5 giây rồi thả để bắt đầu, chạm để dừng. Lưu các lượt và tính trung bình.")
                     }
                 }
             }

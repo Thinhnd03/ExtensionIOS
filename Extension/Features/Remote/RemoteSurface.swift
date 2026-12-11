@@ -30,7 +30,7 @@ struct RemoteSurface: UIViewRepresentable {
 final class SurfaceView: UIView, UIGestureRecognizerDelegate {
     private let session: RemoteSession
     var typingBinding: Binding<Bool>
-    /// The picture, zoomed and slid (the cursor is drawn above it, always the same size).
+    /// The picture, zoomed and slid (the cursor is drawn above it, at the picture's scale, as on the PC).
     private let content = UIView()
     private let arrow = UIImageView()
     let keys: KeyCatcher
@@ -52,17 +52,21 @@ final class SurfaceView: UIView, UIGestureRecognizerDelegate {
         clipsToBounds = true
         content.layer.addSublayer(session.layer)
         addSubview(content)
-        let configuration = UIImage.SymbolConfiguration(pointSize: 22, weight: .regular)
-        arrow.image = UIImage(systemName: "cursorarrow", withConfiguration: configuration)?
-            .withTintColor(.black, renderingMode: .alwaysOriginal)
+        arrow.image = Self.ownArrow
+        arrow.contentMode = .scaleToFill
+        // a thin light edge: the PC's black I-beam shows on dark parts too
         arrow.layer.shadowColor = UIColor.white.cgColor
-        arrow.layer.shadowOpacity = 1
-        arrow.layer.shadowRadius = 1.5
+        arrow.layer.shadowOpacity = 0.9
+        arrow.layer.shadowRadius = 0.75
         arrow.layer.shadowOffset = .zero
-        arrow.sizeToFit()
         addSubview(arrow)
         addSubview(keys)
-        keys.onHide = { [weak self] in self?.typingBinding.wrappedValue = false }
+        // the keyboard gone some other way (an iPad's hide key): the keyboard button follows
+        keys.onHide = { [weak self] in
+            Task { @MainActor in
+                if self?.typingBinding.wrappedValue == true { self?.typingBinding.wrappedValue = false }
+            }
+        }
         gestures()
     }
 
@@ -103,10 +107,29 @@ final class SurfaceView: UIView, UIGestureRecognizerDelegate {
         session.layer.frame = content.bounds
         let point = cursorPoint
         arrow.isHidden = !session.cursorVisible || session.phase != .live
-        // the arrow's tip is its top left corner, a little in
-        arrow.frame.origin = CGPoint(x: point.x - arrow.bounds.width * 0.3, y: point.y - arrow.bounds.height * 0.12)
+        if let shape = session.cursorShape {
+            // the PC's own cursor at the picture's scale (bigger when zoomed in, as the screen is), never too small
+            // to find
+            let scale = max(frame.width / max(1, session.screen.width), Self.smallest / max(1, shape.size.height))
+            if arrow.image !== shape.image { arrow.image = shape.image }
+            arrow.frame = CGRect(
+                x: point.x - shape.hotSpot.x * scale, y: point.y - shape.hotSpot.y * scale,
+                width: shape.size.width * scale, height: shape.size.height * scale)
+        } else {
+            // a PC that does not send its cursor: the phone's own arrow, its tip at the top left, a little in
+            if arrow.image !== Self.ownArrow { arrow.image = Self.ownArrow }
+            let size = Self.ownArrow?.size ?? .zero
+            arrow.frame = CGRect(
+                x: point.x - size.width * 0.3, y: point.y - size.height * 0.12, width: size.width, height: size.height)
+        }
         CATransaction.commit()
     }
+
+    /// The cursor's smallest height on the phone (a PC's 32 px cursor is drawn at the picture's scale above it).
+    private static let smallest: CGFloat = 16
+    private static let ownArrow = UIImage(
+        systemName: "cursorarrow", withConfiguration: UIImage.SymbolConfiguration(pointSize: 15, weight: .regular))?
+        .withTintColor(.black, renderingMode: .alwaysOriginal)
 
     private var cursorPoint: CGPoint {
         let frame = shown
@@ -273,13 +296,11 @@ final class KeyCatcher: UIView, UIKeyInput {
     /// The bar's controller, kept (only its view is given to the keyboard).
     private var barHost: UIHostingController<KeyBar>?
     private lazy var bar: UIView = {
-        let host = UIHostingController(rootView: KeyBar(send: { [weak self] key in self?.session.key(key) }, hide: { [weak self] in
-            self?.resignFirstResponder()
-            self?.onHide?()
-        }))
+        let host = UIHostingController(rootView: KeyBar(send: { [weak self] key in self?.session.key(key) }))
         host.view.backgroundColor = .clear
         host.sizingOptions = .intrinsicContentSize
-        host.safeAreaRegions = []
+        // the notch's side kept clear, as the keyboard's keys do
+        host.safeAreaRegions = .container
         host.view.frame = CGRect(x: 0, y: 0, width: 0, height: Size.control + Space.s * 2)
         barHost = host
         return host.view
@@ -294,6 +315,12 @@ final class KeyCatcher: UIView, UIKeyInput {
     required init?(coder: NSCoder) { fatalError() }
 
     override var canBecomeFirstResponder: Bool { true }
+
+    override func resignFirstResponder() -> Bool {
+        let gone = super.resignFirstResponder()
+        if gone { onHide?() }
+        return gone
+    }
     override var inputAccessoryView: UIView? { bar }
 
     var hasText: Bool { true }
@@ -319,10 +346,10 @@ final class KeyCatcher: UIView, UIKeyInput {
     }
 }
 
-/// The keys a phone's keyboard lacks: Esc, Tab, the arrows, Delete; and the keyboard away.
+/// The keys a phone's keyboard lacks, in one row above it: Esc and Tab over its first keys, the arrows over its last
+/// (the keyboard has its own delete; it goes away from the keyboard button beside the picture).
 private struct KeyBar: View {
     let send: (String) -> Void
-    let hide: () -> Void
 
     var body: some View {
         GlassEffectContainer(spacing: Space.s) {
@@ -334,18 +361,10 @@ private struct KeyBar: View {
                 icon("arrow.up", "up")
                 icon("arrow.down", "down")
                 icon("arrow.right", "right")
-                icon("delete.right", "delete")
-                Spacer(minLength: 0)
-                Button(action: hide) {
-                    Image(systemName: "keyboard.chevron.compact.down")
-                        .frame(width: Size.control, height: Size.control)
-                }
-                .buttonStyle(.plain)
-                .glassEffect(.regular.interactive(), in: .circle)
-                .accessibilityLabel(Text("Ẩn bàn phím"))
             }
             .font(.body.weight(.semibold))
-            .padding(.horizontal, Space.l)
+            // in line with the keyboard's keys (they keep clear of the notch and the rounded corners)
+            .padding(.horizontal, Space.row)
             .padding(.vertical, Space.s)
         }
     }

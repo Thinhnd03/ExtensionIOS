@@ -51,10 +51,11 @@ Extension/
                              thư mục: Cube3/ (Cube3Screen: các phần; Cube3Geometry + Cube3.json, CubeDiagram: vẽ
                              khối 3×3) → Cube3/F2L/ (F2LScreen, F2LData + F2L.json: 41 thế). Dữ liệu giống web
                              (extensions/rubik/3x3/…). Sau này Cube4/, Cube5/, Cube3/Cross/…
-                             Timer/: bấm giờ giải (SolveClock: giữ 2 giây rồi thả để bắt đầu, chạm hoặc Space để dừng; các
+                             Timer/: bấm giờ giải (SolveClock: giữ 0,5 giây rồi thả để bắt đầu, chạm hoặc Space để dừng; các
                              lượt, xoá từng lượt, trung bình, bỏ lượt nhanh/chậm nhất), như web. RubikCard: thẻ dùng chung.
     Remote/                  Điều khiển máy tính: tìm máy (Bonjour) / quét QR / nhập mã (RemoteConnectScreen),
-                             kết nối + giải mã H.264 (RemoteLink), phiên (RemoteSession), màn ngang cố định có
+                             máy đã lưu (RemoteSaved: khoá máy tính cấp sau lần nhập mã đầu,
+                             trong Keychain; chạm là vào), kết nối + giải mã H.264 (RemoteLink), phiên (RemoteSession), màn ngang cố định có
                              chuột / zoom / nút trái phải / cuộn / bàn phím / khoá màn hình máy tính (RemoteScreen, RemoteSurface). App phía
                              Windows: D:\Tool\ExtensionRemote (Extension Remote)
     Tools/                   Tiện ích (trang đầu), tải video TikTok / Facebook (Download/)

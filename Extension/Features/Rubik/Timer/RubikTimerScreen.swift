@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Rubik → Bấm giờ giải (beside the cubes): hold the timer area for 2 s and let go to start, touch it to stop (Space on a
+/// Rubik → Bấm giờ giải (beside the cubes): hold the timer area for 0.5 s and let go to start, touch it to stop (Space on a
 /// keyboard does the same); the solves of this visit, each deletable, their average (one fastest and one slowest left
 /// out if ticked), and a reset.
 struct RubikTimerScreen: View {
@@ -52,7 +52,7 @@ struct RubikTimerScreen: View {
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
         }
-        .frame(maxWidth: .infinity, minHeight: 200)
+        .frame(maxWidth: .infinity, minHeight: 350)
         .padding(Space.row)
         .background(
             clock.state == .armed ? Color.accentColor.opacity(0.15) : Color(.secondarySystemGroupedBackground),
@@ -68,8 +68,8 @@ struct RubikTimerScreen: View {
         switch clock.state {
         case .running: "Chạm để dừng"
         case .armed: "Thả ra để bắt đầu"
-        case .holding: "Giữ đủ 2 giây…"
-        case .stopped: "Giữ tay trên ô này ít nhất 2 giây, thả ra để bắt đầu"
+        case .holding: "Giữ đủ 0,5 giây…"
+        case .stopped: "Giữ tay trên ô này ít nhất 0,5 giây, thả ra để bắt đầu"
         }
     }
 

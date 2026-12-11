@@ -11,7 +11,7 @@ final class SolveClock {
     enum State { case stopped, holding, armed, running }
 
     /// How long the press must be held before letting go starts a solve.
-    static let holdTime: Duration = .seconds(2)
+    static let holdTime: Duration = .milliseconds(500)
 
     private(set) var state = State.stopped
     /// The time shown while not running (the last solve, or 0).

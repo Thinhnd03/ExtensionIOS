@@ -7,9 +7,13 @@ import Foundation
 /// decodes its screen (H.264) straight into the picture's renderer, and tells the session the rest (`Event`).
 nonisolated final class RemoteLink: @unchecked Sendable {
     enum Event: Sendable {
-        case welcome(width: Int, height: Int, name: String)
+        /// `pc`, `port`, `addresses`: who the PC is and where (to save it); `key`: given after the code, to come back
+        /// without it.
+        case welcome(width: Int, height: Int, name: String, pc: String, port: Int, addresses: [String], key: String?)
         case denied(String)
         case cursor(x: Double, y: Double, visible: Bool)
+        /// The cursor's picture: its size and hot spot in the PC's pixels, RGBA rows (straight alpha).
+        case shape(width: Int, height: Int, hotX: Int, hotY: Int, rgba: Data)
         case locked(Bool)
         case ended(String?)
     }
@@ -29,11 +33,13 @@ nonisolated final class RemoteLink: @unchecked Sendable {
     private var pinger: DispatchSourceTimer?
 
     init(
-        target: RemoteTarget, code: String, device: String, renderer: AVSampleBufferVideoRenderer,
+        target: RemoteTarget, code: String, key: String?, device: String, renderer: AVSampleBufferVideoRenderer,
         onEvent: @escaping @Sendable (Event) -> Void
     ) {
         endpoints = target.endpoints
-        let json = (try? JSONSerialization.data(withJSONObject: ["code": code, "name": device])) ?? Data()
+        // a saved PC: its key instead of the code
+        let greeting = key.map { ["key": $0, "name": device] } ?? ["code": code, "name": device]
+        let json = (try? JSONSerialization.data(withJSONObject: greeting)) ?? Data()
         hello = RemoteMessage.frame(RemoteMessage.hello, json)
         video = VideoStream(renderer: renderer)
         self.onEvent = onEvent
@@ -167,11 +173,21 @@ nonisolated final class RemoteLink: @unchecked Sendable {
             let x = Double(RemoteMessage.float(payload, at: 0))
             let y = Double(RemoteMessage.float(payload, at: 4))
             onEvent(.cursor(x: x, y: y, visible: payload[payload.startIndex + 8] != 0))
+        case RemoteMessage.shape where payload.count >= 8:
+            let start = payload.startIndex
+            let number = { (at: Int) in Int(payload[start + at]) << 8 | Int(payload[start + at + 1]) }
+            let width = number(0)
+            let height = number(2)
+            guard width > 0, height > 0, payload.count == 8 + width * height * 4 else { break }
+            onEvent(.shape(width: width, height: height, hotX: number(4), hotY: number(6),
+                           rgba: Data(payload[(start + 8)...])))
         case RemoteMessage.welcome:
             let value = (try? JSONSerialization.jsonObject(with: Data(payload))) as? [String: Any] ?? [:]
             onEvent(.welcome(
                 width: value["width"] as? Int ?? 1920, height: value["height"] as? Int ?? 1080,
-                name: value["name"] as? String ?? ""))
+                name: value["name"] as? String ?? "", pc: value["pc"] as? String ?? "",
+                port: value["port"] as? Int ?? Int(RemoteMessage.port),
+                addresses: value["addresses"] as? [String] ?? [], key: value["key"] as? String))
         case RemoteMessage.denied:
             let value = (try? JSONSerialization.jsonObject(with: Data(payload))) as? [String: Any] ?? [:]
             onEvent(.denied(value["reason"] as? String ?? ""))

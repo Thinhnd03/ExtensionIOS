@@ -4,7 +4,8 @@ import UIKit
 /// Controlling the PC: its screen held sideways and fixed (the iPhone's notch on the left, so nothing on the right is
 /// hidden), the picture in the PC's own shape, as tall as the phone and in the middle; in the black band on the
 /// right, the left and right buttons, the wheel and the keyboard (over the picture's edge when the band is narrow);
-/// "Trang chủ" at the picture's top left, after a question. The screen stays on.
+/// "Trang chủ" in the band on the left, level with the lock on the right (the two bands are as wide), after a
+/// question. The screen stays on.
 struct RemoteScreen: View {
     let session: RemoteSession
     /// "Trang chủ": back to Tiện ích.
@@ -31,9 +32,13 @@ struct RemoteScreen: View {
             ZStack {
                 RemoteSurface(session: session, typing: $typing)
                     .frame(width: full.width, height: full.height)
-                homeButton
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                    .padding(.leading, max(side, insets.leading))
+                // the same column as the controls, mirrored: the home button where the lock is
+                ZStack(alignment: .top) {
+                    controls.hidden()
+                    homeButton
+                }
+                .frame(width: max(side, band))
+                .frame(maxWidth: .infinity, alignment: .leading)
                 controls
                     .frame(width: max(side, band))
                     .frame(maxWidth: .infinity, alignment: .trailing)
@@ -155,13 +160,12 @@ struct RemoteScreen: View {
     private var homeButton: some View {
         Button { confirmHome = true } label: {
             Image(systemName: "house.fill")
-                .font(.body.weight(.semibold))
+                .font(.title3)
                 .foregroundStyle(.white)
-                .frame(width: Size.control, height: Size.control)
+                .frame(width: Size.field, height: Size.field)
         }
         .buttonStyle(.plain)
         .glassEffect(.regular.interactive(), in: .circle)
-        .padding(Space.m)
         .accessibilityLabel(Text("Trang chủ"))
     }
 
@@ -179,7 +183,7 @@ struct RemoteScreen: View {
             .foregroundStyle(.white)
             .padding(Space.xl)
             .glassEffect(.regular, in: .rect(cornerRadius: Radius.card))
-        case .ended, .wrongCode, .busy:
+        case .ended, .wrongCode, .busy, .forgotten:
             VStack(spacing: Space.l) {
                 Text(endedText)
                     .multilineTextAlignment(.center)
@@ -209,6 +213,8 @@ struct RemoteScreen: View {
             String(localized: "Mã không đúng. Xem lại mã 6 số trên màn hình máy tính.", bundle: .app)
         case .busy:
             String(localized: "Máy tính đang được một điện thoại khác điều khiển.", bundle: .app)
+        case .forgotten:
+            String(localized: "Máy tính đã quên điện thoại này. Quét mã QR hoặc nhập mã 6 số để lưu lại.", bundle: .app)
         case .ended(let reason) where reason == "bye":
             String(localized: "Máy tính đã ngắt kết nối.", bundle: .app)
         case .ended(let reason?):

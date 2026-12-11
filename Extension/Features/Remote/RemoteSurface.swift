@@ -316,6 +316,7 @@ final class KeyCatcher: UIView, UIKeyInput {
 
     override var canBecomeFirstResponder: Bool { true }
 
+    @discardableResult
     override func resignFirstResponder() -> Bool {
         let gone = super.resignFirstResponder()
         if gone { onHide?() }

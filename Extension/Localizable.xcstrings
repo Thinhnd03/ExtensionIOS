@@ -1,6 +1,29 @@
 {
   "sourceLanguage": "vi",
   "strings": {
+    "%@ %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@%2$@"
+          }
+        }
+      }
+    },
     "%@ Chạm để gửi lại.": {
       "extractionState": "manual",
       "localizations": {
@@ -185,6 +208,75 @@
         }
       }
     },
+    "**r** và **l** xoay hai lớp cùng phía. **M** xoay lớp giữa theo chiều mặt trái. **x** và **y** xoay cả khối theo chiều R và U. Ô xám không cần đối chiếu. Chọn từng nước để xem hình sau khi xoay.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**r** and **l** turn two layers on that side. **M** turns the middle layer the way L does. **x** and **y** turn the whole cube the way R and U do. Grey stickers need not be matched. Pick each move to see the cube after it."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**r** và **l** xoay hai lớp cùng phía. **M** xoay lớp giữa theo chiều mặt trái. **x** và **y** xoay cả khối theo chiều R và U. Ô xám không cần đối chiếu. Chọn từng nước để xem hình sau khi xoay."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**r** 和 **l** 表示同侧两层一起转。**M** 表示中间层按 L 的方向转。**x** 和 **y** 表示整个魔方按 R 和 U 的方向转。灰色格子无需对照。点击每一步可查看转动后的魔方。"
+          }
+        }
+      }
+    },
+    "180° (nửa vòng).": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "180° (half a turn)."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "180° (nửa vòng)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "转 180°（半圈）。"
+          }
+        }
+      }
+    },
+    "21 thế PLL": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The 21 PLL cases"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "21 thế PLL"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PLL 的 21 种情况"
+          }
+        }
+      }
+    },
     "41 thế F2L": {
       "extractionState": "manual",
       "localizations": {
@@ -204,6 +296,75 @@
           "stringUnit": {
             "state": "translated",
             "value": "F2L 的 41 种情况"
+          }
+        }
+      }
+    },
+    "57 thế OLL": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The 57 OLL cases"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "57 thế OLL"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OLL 的 57 种情况"
+          }
+        }
+      }
+    },
+    "90° ngược chiều kim đồng hồ.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "90° counter-clockwise."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "90° ngược chiều kim đồng hồ."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "逆时针转 90°。"
+          }
+        }
+      }
+    },
+    "90° thuận chiều kim đồng hồ.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "90° clockwise."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "90° thuận chiều kim đồng hồ."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顺时针转 90°。"
           }
         }
       }
@@ -319,6 +480,167 @@
           "stringUnit": {
             "state": "translated",
             "value": "报表"
+          }
+        }
+      }
+    },
+    "Bước 1 của CFOP. Sáu ví dụ giúp tập đưa cạnh trắng về đáy. Khi giải thực tế, hãy chọn thứ tự các cạnh theo trạng thái khối.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step 1 of CFOP. Six examples to practise bringing the white edges to the bottom. On a real solve, choose the order of the edges from how the cube looks."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bước 1 của CFOP. Sáu ví dụ giúp tập đưa cạnh trắng về đáy. Khi giải thực tế, hãy chọn thứ tự các cạnh theo trạng thái khối."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CFOP 第 1 步。六个例子帮助练习把白色棱块放到底面。实际还原时，请根据魔方状态决定棱块的顺序。"
+          }
+        }
+      }
+    },
+    "Bước 1 · Cross": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step 1 · Cross"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bước 1 · Cross"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 1 步 · 十字"
+          }
+        }
+      }
+    },
+    "Bước 2 · F2L · 41 thế": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step 2 · F2L · 41 cases"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bước 2 · F2L · 41 thế"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 2 步 · F2L · 41 种情况"
+          }
+        }
+      }
+    },
+    "Bước 3 của CFOP. Sau F2L, xoay để cả mặt trên có màu vàng.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step 3 of CFOP. After F2L, turn the cube so the whole top face is yellow."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bước 3 của CFOP. Sau F2L, xoay để cả mặt trên có màu vàng."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CFOP 第 3 步。完成 F2L 后，转动使整个顶面变成黄色。"
+          }
+        }
+      }
+    },
+    "Bước 3 · OLL · 57 thế": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step 3 · OLL · 57 cases"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bước 3 · OLL · 57 thế"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 3 步 · OLL · 57 种情况"
+          }
+        }
+      }
+    },
+    "Bước 4 của CFOP. Sau OLL, hoán đổi vị trí các viên tầng trên để hoàn thành khối.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step 4 of CFOP. After OLL, swap the top layer's pieces into place to finish the cube."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bước 4 của CFOP. Sau OLL, hoán đổi vị trí các viên tầng trên để hoàn thành khối."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CFOP 第 4 步。完成 OLL 后，交换顶层各块的位置以完成魔方。"
+          }
+        }
+      }
+    },
+    "Bước 4 · PLL · 21 thế": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step 4 · PLL · 21 cases"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bước 4 · PLL · 21 thế"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 4 步 · PLL · 21 种情况"
           }
         }
       }
@@ -645,6 +967,29 @@
         }
       }
     },
+    "Bốn cạnh trắng ở đáy và cả bốn màu bên khớp tâm.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The four white edges are on the bottom and all four side colours match their centres."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bốn cạnh trắng ở đáy và cả bốn màu bên khớp tâm."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "四个白色棱块都在底面，四种侧面颜色都与中心块对齐。"
+          }
+        }
+      }
+    },
     "Bốn thế cơ bản": {
       "extractionState": "manual",
       "localizations": {
@@ -687,6 +1032,75 @@
           "stringUnit": {
             "state": "translated",
             "value": "剪贴板为空：请先复制视频链接。"
+          }
+        }
+      }
+    },
+    "CFOP 3×3 · Cross · Các ví dụ luyện dấu cộng": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CFOP 3×3 · Cross · Examples to practise the cross"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CFOP 3×3 · Cross · Các ví dụ luyện dấu cộng"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CFOP 三阶 · 十字 · 十字练习示例"
+          }
+        }
+      }
+    },
+    "CFOP 3×3 · OLL · Tham khảo danh mục công thức: aqchess.com/rubik/algorithms": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CFOP 3×3 · OLL · Algorithm list for reference: aqchess.com/rubik/algorithms"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CFOP 3×3 · OLL · Tham khảo danh mục công thức: aqchess.com/rubik/algorithms"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CFOP 三阶 · OLL · 参考公式列表：aqchess.com/rubik/algorithms"
+          }
+        }
+      }
+    },
+    "CFOP 3×3 · PLL · Tham khảo danh mục công thức: aqchess.com/rubik/algorithms": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CFOP 3×3 · PLL · Algorithm list for reference: aqchess.com/rubik/algorithms"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CFOP 3×3 · PLL · Tham khảo danh mục công thức: aqchess.com/rubik/algorithms"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CFOP 三阶 · PLL · 参考公式列表：aqchess.com/rubik/algorithms"
           }
         }
       }
@@ -1542,6 +1956,75 @@
         }
       }
     },
+    "Chỉ đổi cạnh": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edges only"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chỉ đổi cạnh"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只换棱块"
+          }
+        }
+      }
+    },
+    "Chỉ đổi góc": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corners only"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chỉ đổi góc"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只换角块"
+          }
+        }
+      }
+    },
+    "Chọn cách giải để tập.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick a method to practise."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn cách giải để tập."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择一种还原方法开始练习。"
+          }
+        }
+      }
+    },
     "Chọn gói": {
       "extractionState": "manual",
       "localizations": {
@@ -1703,6 +2186,29 @@
         }
       }
     },
+    "Cross · Dấu cộng trắng": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cross · The white cross"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cross · Dấu cộng trắng"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "十字 · 白色十字"
+          }
+        }
+      }
+    },
     "Cuộn": {
       "extractionState": "manual",
       "localizations": {
@@ -1837,6 +2343,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "新工具将添加在这里。"
+          }
+        }
+      }
+    },
+    "Các viên tầng cuối đã đúng vị trí.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The last layer's pieces are all in place."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Các viên tầng cuối đã đúng vị trí."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最后一层的各块都已到位。"
           }
         }
       }
@@ -2182,6 +2711,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "棱块在上前，绿色朝上。"
+          }
+        }
+      }
+    },
+    "Cạnh ở mặt trước": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edge on the front face"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cạnh ở mặt trước"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "棱块在前面"
           }
         }
       }
@@ -2623,29 +3175,6 @@
         }
       }
     },
-    "F2L · 41 thế": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "F2L · 41 cases"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "F2L · 41 thế"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "F2L · 41 种情况"
-          }
-        }
-      }
-    },
     "Ghi chi": {
       "extractionState": "manual",
       "localizations": {
@@ -2761,25 +3290,25 @@
         }
       }
     },
-    "Ghép góc trắng với cạnh tầng giữa rồi đưa cả cặp vào khe. Tập từng nước, tra thế theo hình.": {
+    "Ghép góc trắng với cạnh tầng giữa rồi đưa cả cặp vào khe.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pair a white corner with its middle-layer edge and insert the pair into its slot. Practise move by move, find a case by its picture."
+            "value": "Pair a white corner with its middle-layer edge and insert the pair into its slot."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ghép góc trắng với cạnh tầng giữa rồi đưa cả cặp vào khe. Tập từng nước, tra thế theo hình."
+            "value": "Ghép góc trắng với cạnh tầng giữa rồi đưa cả cặp vào khe."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "把白色角块与中层棱块配对，再一起放入槽位。逐步练习，按图查找情况。"
+            "value": "把白色角块与中层棱块配对，再一起放入槽位。"
           }
         }
       }
@@ -2830,48 +3359,48 @@
         }
       }
     },
-    "Giải theo CFOP: tập từng thế F2L, xem khối sau mỗi nước.": {
+    "Giải Rubik 3×3 theo 4 bước, làm lần lượt từ trên xuống. Chọn một bước để tập.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Solved with CFOP: practise each F2L case, see the cube after every move."
+            "value": "Solve the 3×3 in 4 steps, one after the other from the top. Pick a step to practise."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Giải theo CFOP: tập từng thế F2L, xem khối sau mỗi nước."
+            "value": "Giải Rubik 3×3 theo 4 bước, làm lần lượt từ trên xuống. Chọn một bước để tập."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "用 CFOP 还原：逐个练习 F2L 情况，每一步都能看到魔方。"
+            "value": "分 4 步还原三阶魔方，从上到下依次进行。选择一步开始练习。"
           }
         }
       }
     },
-    "Giải theo cách CFOP. Chọn một phần để tập.": {
+    "Giải theo 4 bước: Cross, F2L, OLL, PLL.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Solved with CFOP. Pick a part to practise."
+            "value": "Solved in 4 steps: Cross, F2L, OLL, PLL."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Giải theo cách CFOP. Chọn một phần để tập."
+            "value": "Giải theo 4 bước: Cross, F2L, OLL, PLL."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "用 CFOP 方法还原。选择一个部分开始练习。"
+            "value": "分 4 步还原：十字、F2L、OLL、PLL。"
           }
         }
       }
@@ -2941,6 +3470,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "按住此区域至少 0.5 秒，松开即开始"
+          }
+        }
+      }
+    },
+    "Giữ tâm trắng ở đáy. Chọn “Xem cả 6 mặt” để theo dõi cạnh trắng và màu tâm bên.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep the white centre on the bottom. Pick “See all 6 faces” to follow the white edges and the side centres' colours."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giữ tâm trắng ở đáy. Chọn “Xem cả 6 mặt” để theo dõi cạnh trắng và màu tâm bên."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保持白色中心在底面。选择“查看全部 6 面”来跟踪白色棱块和侧面中心块的颜色。"
+          }
+        }
+      }
+    },
+    "Giữ tâm vàng trên, xanh lá trước và cam bên phải. **U, D, R, L, F, B** là trên, dưới, phải, trái, trước, sau. Nhìn thẳng vào mặt được gọi tên. Chữ đơn xoay thuận chiều kim đồng hồ, dấu nháy xoay ngược, số 2 xoay nửa vòng.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hold the cube with the yellow centre on top, green in front and orange on the right. **U, D, R, L, F, B** are the top, bottom, right, left, front and back faces. Look straight at the face named. A letter alone turns it clockwise, a prime (') counter-clockwise, a 2 half a turn."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giữ tâm vàng trên, xanh lá trước và cam bên phải. **U, D, R, L, F, B** là trên, dưới, phải, trái, trước, sau. Nhìn thẳng vào mặt được gọi tên. Chữ đơn xoay thuận chiều kim đồng hồ, dấu nháy xoay ngược, số 2 xoay nửa vòng."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "黄色中心朝上、绿色朝前、橙色在右手握住魔方。**U、D、R、L、F、B** 分别是上、下、右、左、前、后面。正对着所指的那一面看。单个字母表示顺时针转，带撇号表示逆时针，2 表示转半圈。"
           }
         }
       }
@@ -3428,6 +4003,29 @@
         }
       }
     },
+    "Hoàn thành bốn cạnh": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finish all four edges"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoàn thành bốn cạnh"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成四个棱块"
+          }
+        }
+      }
+    },
     "Hoàng hôn": {
       "extractionState": "manual",
       "localizations": {
@@ -3470,6 +4068,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "账单"
+          }
+        }
+      }
+    },
+    "Hoán đổi các viên tầng trên để hoàn thành khối.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swap the top layer's pieces into place to finish the cube."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoán đổi các viên tầng trên để hoàn thành khối."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "交换顶层各块的位置以完成魔方。"
           }
         }
       }
@@ -3654,6 +4275,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "学习还原魔方：逐个部分练习，每一步都能看到魔方的变化。"
+          }
+        }
+      }
+    },
+    "Học giải khối 3×3 theo từng phương pháp, có công thức và hình minh hoạ cho từng nước.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Learn to solve the 3×3 method by method, with algorithms and a picture for every move."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Học giải khối 3×3 theo từng phương pháp, có công thức và hình minh hoạ cho từng nước."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按方法学习还原三阶魔方，每一步都有公式和图示。"
           }
         }
       }
@@ -4578,25 +5222,25 @@
         }
       }
     },
-    "Luyện trường hợp %@": {
+    "Luyện %@": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Practise case %@"
+            "value": "Practise %@"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Luyện trường hợp %@"
+            "value": "Luyện %@"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "练习情况 %@"
+            "value": "练习%@"
           }
         }
       }
@@ -4643,6 +5287,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "先在底面做好白色十字，四个棱块与四个侧面中心块对齐。图中黄色中心在上，绿色在前，橙色在右。目标槽位在前右。"
+          }
+        }
+      }
+    },
+    "Làm dấu cộng trắng ở đáy.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make the white cross on the bottom."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Làm dấu cộng trắng ở đáy."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在底面做出白色十字。"
           }
         }
       }
@@ -5590,6 +6257,29 @@
         }
       }
     },
+    "Một cạnh": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One edge"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Một cạnh"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "单个棱块"
+          }
+        }
+      }
+    },
     "Mở Chat": {
       "extractionState": "manual",
       "localizations": {
@@ -6326,6 +7016,29 @@
         }
       }
     },
+    "Phối hợp nhiều nước": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Several moves together"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phối hợp nhiều nước"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "多步组合"
+          }
+        }
+      }
+    },
     "Quay lại đây, bấm nút Dán.": {
       "extractionState": "manual",
       "localizations": {
@@ -6598,6 +7311,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "第 %lld 步之后：%@"
+          }
+        }
+      }
+    },
+    "So các dải màu quanh mặt trên. Dải dưới hình là phía trước (F). Nếu cả tầng trên đã cùng mẫu nhưng lệch tâm, chỉnh U sau khi giải.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compare the colour strips around the top face. The strip at the bottom of the picture is the front (F). If the whole top layer matches but is off from the centres, adjust U after solving."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So các dải màu quanh mặt trên. Dải dưới hình là phía trước (F). Nếu cả tầng trên đã cùng mẫu nhưng lệch tâm, chỉnh U sau khi giải."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "对照顶面四周的颜色条。图下方的边条是前面（F）。如果整个顶层图案一致但与中心块错开，还原后再调整 U。"
           }
         }
       }
@@ -6989,6 +7725,75 @@
           "stringUnit": {
             "state": "translated",
             "value": "跟随 iPhone 语言"
+          }
+        }
+      }
+    },
+    "Theo số cạnh vàng hướng lên · 0": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yellow edges facing up · 0"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Theo số cạnh vàng hướng lên · 0"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "朝上的黄色棱块 · 0"
+          }
+        }
+      }
+    },
+    "Theo số cạnh vàng hướng lên · 2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yellow edges facing up · 2"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Theo số cạnh vàng hướng lên · 2"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "朝上的黄色棱块 · 2"
+          }
+        }
+      }
+    },
+    "Theo số cạnh vàng hướng lên · 4": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yellow edges facing up · 4"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Theo số cạnh vàng hướng lên · 4"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "朝上的黄色棱块 · 4"
           }
         }
       }
@@ -7679,6 +8484,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "工具"
+          }
+        }
+      }
+    },
+    "Toàn bộ mặt trên đã vàng. Tiếp theo là PLL.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The whole top face is yellow. Next is PLL."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toàn bộ mặt trên đã vàng. Tiếp theo là PLL."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "整个顶面已是黄色。接下来是 PLL。"
           }
         }
       }
@@ -8626,6 +9454,29 @@
         }
       }
     },
+    "Tất cả 21 thế": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All 21 cases"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tất cả 21 thế"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部 21 种情况"
+          }
+        }
+      }
+    },
     "Tất cả 41 thế": {
       "extractionState": "manual",
       "localizations": {
@@ -8645,6 +9496,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "全部 41 种情况"
+          }
+        }
+      }
+    },
+    "Tất cả 57 thế": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All 57 cases"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tất cả 57 thế"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部 57 种情况"
+          }
+        }
+      }
+    },
+    "Tất cả 6 thế": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All 6 cases"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tất cả 6 thế"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部 6 种情况"
           }
         }
       }
@@ -9155,71 +10052,301 @@
         }
       }
     },
-    "Xoay mặt %@ 180° (nửa vòng).": {
+    "Xoay cả khối theo R": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn the %@ face 180° (half a turn)."
+            "value": "Turn the whole cube (as R)"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Xoay mặt %@ 180° (nửa vòng)."
+            "value": "Xoay cả khối theo R"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "将%@面转 180°（半圈）。"
+            "value": "将整个魔方（同 R）"
           }
         }
       }
     },
-    "Xoay mặt %@ 90° ngược chiều kim đồng hồ.": {
+    "Xoay cả khối theo U": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn the %@ face 90° counter-clockwise."
+            "value": "Turn the whole cube (as U)"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Xoay mặt %@ 90° ngược chiều kim đồng hồ."
+            "value": "Xoay cả khối theo U"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "将%@面逆时针转 90°。"
+            "value": "将整个魔方（同 U）"
           }
         }
       }
     },
-    "Xoay mặt %@ 90° thuận chiều kim đồng hồ.": {
+    "Xoay hai lớp phải theo R": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn the %@ face 90° clockwise."
+            "value": "Turn the two right layers (as R)"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Xoay mặt %@ 90° thuận chiều kim đồng hồ."
+            "value": "Xoay hai lớp phải theo R"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "将%@面顺时针转 90°。"
+            "value": "将右侧两层（同 R）"
+          }
+        }
+      }
+    },
+    "Xoay hai lớp trái theo L": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn the two left layers (as L)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xoay hai lớp trái theo L"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将左侧两层（同 L）"
+          }
+        }
+      }
+    },
+    "Xoay lớp giữa theo L": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn the middle layer (as L)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xoay lớp giữa theo L"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将中间层（同 L）"
+          }
+        }
+      }
+    },
+    "Xoay mặt dưới": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn the bottom face"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xoay mặt dưới"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将下面"
+          }
+        }
+      }
+    },
+    "Xoay mặt phải": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn the right face"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xoay mặt phải"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将右面"
+          }
+        }
+      }
+    },
+    "Xoay mặt sau": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn the back face"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xoay mặt sau"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将后面"
+          }
+        }
+      }
+    },
+    "Xoay mặt trái": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn the left face"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xoay mặt trái"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将左面"
+          }
+        }
+      }
+    },
+    "Xoay mặt trên": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn the top face"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xoay mặt trên"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将上面"
+          }
+        }
+      }
+    },
+    "Xoay mặt trước": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn the front face"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xoay mặt trước"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将前面"
+          }
+        }
+      }
+    },
+    "Xoay tầng trên để khớp tâm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn the top layer to match the centre"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xoay tầng trên để khớp tâm"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "转动顶层对齐中心块"
+          }
+        }
+      }
+    },
+    "Xoay để cả mặt trên có màu vàng.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn the cube so the whole top face is yellow."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xoay để cả mặt trên có màu vàng."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "转动使整个顶面变成黄色。"
           }
         }
       }
@@ -10949,75 +12076,6 @@
         }
       }
     },
-    "phải": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "right"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "phải"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "右"
-          }
-        }
-      }
-    },
-    "trên": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "top"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "trên"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "上"
-          }
-        }
-      }
-    },
-    "trước": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "front"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "trước"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "前"
-          }
-        }
-      }
-    },
     "Ô trắng hướng lên": {
       "extractionState": "manual",
       "localizations": {
@@ -12099,6 +13157,52 @@
         }
       }
     },
+    "Đưa cạnh tầng giữa vào khe": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bring a middle-layer edge down"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đưa cạnh tầng giữa vào khe"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把中层棱块放到底面"
+          }
+        }
+      }
+    },
+    "Đưa hai cạnh về đáy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bring two edges down"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đưa hai cạnh về đáy"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把两个棱块放到底面"
+          }
+        }
+      }
+    },
     "Đặt khe cần giải ở trước–phải. So vị trí góc, hướng ô trắng và màu ô mặt trên của cạnh. Chọn hình trùng để tập.": {
       "extractionState": "manual",
       "localizations": {
@@ -12260,6 +13364,29 @@
         }
       }
     },
+    "Đối chiếu các ô vàng trên mặt U và bốn dải bên. Dải dưới hình là phía trước (F).": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compare the yellow stickers on the U face and the four side strips. The strip at the bottom of the picture is the front (F)."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đối chiếu các ô vàng trên mặt U và bốn dải bên. Dải dưới hình là phía trước (F)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "对照 U 面上的黄色格子和四周的侧边条。图下方的边条是前面（F）。"
+          }
+        }
+      }
+    },
     "Đồng bộ": {
       "extractionState": "manual",
       "localizations": {
@@ -12371,6 +13498,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "草地"
+          }
+        }
+      }
+    },
+    "Đổi góc và cạnh": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corners and edges"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đổi góc và cạnh"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "角块和棱块都换"
           }
         }
       }

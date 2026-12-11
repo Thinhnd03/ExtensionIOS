@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "Extension")
 LITERAL = re.compile(r'(?<![A-Za-z_#])"((?:[^"\\\n]|\\.)*)"')
 VIETNAMESE = re.compile(r"[À-ỹĐđ]")
-WORDS = {"Chat", "Tag", "OK", "Email", "Video", "Admin", "Menu", "Ghi chi", "Rubik"}
+WORDS = {"Chat", "Tag", "OK", "Email", "Video", "Admin", "Menu", "Ghi chi", "Rubik", "\\(turn) \\(angle)"}
 
 
 def literals():

@@ -1,22 +1,29 @@
 import SwiftUI
 
-/// Rubik → 3×3 → F2L: the 41 cases. One case at a time, move by move (the cube after each move, the move said in
-/// words), any move picked at once; below, every case as a picture to find the one on the cube, by group.
-struct F2LScreen: View {
-    @State private var id = 1
+/// Rubik → 3×3 → CFOP → a step (Cross, F2L, OLL, PLL: its data and texts come from `stepContent`). One case at a time,
+/// move by move (the cube after each move, the move said in words), any move picked at once; below, every case as a
+/// picture to find the one on the cube, by group.
+struct CaseTrainerScreen: View {
+    let stepContent: any CFOPStep
+    @State private var id: Int
     @State private var step = 0
     @State private var net = false
     @State private var group = -1
-    private let data = F2LData.shared
 
-    private var current: F2LData.Case? { data.cases.first { $0.id == id } ?? data.cases.first }
-    private var shown: [F2LData.Case] { group == -1 ? data.cases : data.cases.filter { $0.group == group } }
+    init(_ stepContent: any CFOPStep) {
+        self.stepContent = stepContent
+        _id = State(initialValue: stepContent.data.cases.first?.id ?? 1)
+    }
+
+    private var data: CFOPData { stepContent.data }
+    private var current: CFOPData.Case? { data.cases.first { $0.id == id } ?? data.cases.first }
+    private var shown: [CFOPData.Case] { group == -1 ? data.cases : data.cases.filter { $0.group == group } }
 
     var body: some View {
         ScrollViewReader { scroller in
             ScrollView {
                 VStack(alignment: .leading, spacing: Space.l) {
-                    Text("Ghép một góc trắng với cạnh tầng giữa cùng màu. Đưa cả cặp vào khe giữa hai tâm tương ứng, rồi lặp lại cho ba khe còn lại.")
+                    Text(verbatim: stepContent.lead)
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                     guide
@@ -31,7 +38,7 @@ struct F2LScreen: View {
                         withAnimation(.smooth) { scroller.scrollTo("practice", anchor: .top) }
                     }
                     .id("catalog")
-                    Text("Đánh số theo SpeedCubeDB. Mỗi trường hợp có một cách giải dùng các mặt U, R, F. Nếu bảng khác dùng số khác, đối chiếu vị trí và hướng của hai viên.")
+                    Text(verbatim: stepContent.footer)
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
@@ -41,7 +48,7 @@ struct F2LScreen: View {
             }
             .background(Color(.systemGroupedBackground))
         }
-        .navigationTitle("41 thế F2L")
+        .navigationTitle(Text(verbatim: stepContent.title))
         .navigationBarTitleDisplayMode(.inline)
         .sensoryFeedback(.selection, trigger: step)
     }
@@ -56,10 +63,9 @@ struct F2LScreen: View {
     private var guide: some View {
         DisclosureGroup {
             VStack(alignment: .leading, spacing: Space.s) {
-                Text("Làm dấu cộng trắng ở đáy, khớp bốn cạnh với bốn tâm bên. Trong hình, tâm vàng ở trên, xanh lá ở trước, cam bên phải. Khe đích ở trước–phải.")
-                Text("**G** là góc trắng–xanh lá–cam. **C** là cạnh xanh lá–cam. Các ô xám có thể là màu bất kỳ. Đổi sang cặp màu khác bằng cách đưa khe tương ứng về trước–phải và so màu theo hai tâm mới.")
-                Text("**U** là mặt trên, **R** là mặt phải, **F** là mặt trước. Nhìn thẳng vào mặt đang xoay. Chữ đứng một mình là 90° thuận chiều kim đồng hồ, dấu **'** là ngược chiều, số **2** là 180°. Khoảng trống giữa các cụm chỉ để dễ đọc.")
-                Text("Nếu một viên mắc ở khe khác, đưa khe đó về trước–phải, thử **R U R'** để lấy viên ra tầng trên. Sau đó đưa khe đích về trước–phải rồi đối chiếu lại hình. Với viên cạnh ở tầng giữa của khe đó, ba nước này cũng đưa cạnh ra ngoài.")
+                ForEach(Array(stepContent.guide.enumerated()), id: \.offset) { _, line in
+                    Text((try? AttributedString(markdown: line)) ?? AttributedString(line))
+                }
             }
             .font(.subheadline)
             .padding(.top, Space.s)
@@ -71,13 +77,13 @@ struct F2LScreen: View {
 
     // ---- one case, move by move ----
 
-    private func practice(_ item: F2LData.Case, toCatalog: @escaping () -> Void) -> some View {
+    private func practice(_ item: CFOPData.Case, toCatalog: @escaping () -> Void) -> some View {
         let moves = item.moves
         let last = item.st.count - 1
         return VStack(alignment: .leading, spacing: Space.m) {
             HStack {
                 Picker("Chọn trường hợp", selection: Binding(get: { id }, set: { pick($0) })) {
-                    ForEach(data.cases) { c in Text("Thế \(number(c.id))").tag(c.id) }
+                    ForEach(data.cases) { c in Text(verbatim: stepContent.label(c)).tag(c.id) }
                 }
                 .pickerStyle(.menu)
                 .labelsHidden()
@@ -90,7 +96,8 @@ struct F2LScreen: View {
                     .font(.caption.weight(.bold))
                     .foregroundStyle(.tint)
                 CubeDiagram(
-                    state: item.st[min(step, last)], stickers: data.sticker, letters: F2LText.letters, net: net)
+                    state: item.st[min(step, last)], stickers: data.sticker, letters: stepContent.letters, net: net,
+                    top: data.top && step == 0)
                     .frame(maxHeight: Size.chart)
                 Button(net ? "Trở lại hình khối" : "Xem cả 6 mặt") { net.toggle() }
                     .font(.footnote)
@@ -101,12 +108,12 @@ struct F2LScreen: View {
             .background(Color(.tertiarySystemFill), in: .rect(cornerRadius: Radius.inner(Radius.card, padding: Space.row)))
 
             VStack(alignment: .leading, spacing: Space.xs) {
-                Text(verbatim: F2LText.group(item.group).uppercased())
+                Text(verbatim: stepContent.group(item.group).uppercased())
                     .font(.caption.weight(.bold))
                     .foregroundStyle(.tint)
-                Text("Trường hợp \(number(item.id))").font(.title2.bold())
+                Text(verbatim: stepContent.heading(item)).font(.title2.bold())
                 ForEach(item.desc, id: \.self) { line in
-                    Text(verbatim: F2LText.description(line)).font(.subheadline)
+                    Text(verbatim: stepContent.description(line)).font(.subheadline)
                 }
             }
 
@@ -176,12 +183,12 @@ struct F2LScreen: View {
     private func catalog(open: @escaping (Int) -> Void) -> some View {
         VStack(alignment: .leading, spacing: Space.m) {
             Text("Tìm thế trên khối của bạn").font(.title3.bold())
-            Text("Đặt khe cần giải ở trước–phải. So vị trí góc, hướng ô trắng và màu ô mặt trên của cạnh. Chọn hình trùng để tập.")
+            Text(verbatim: stepContent.catalogLead)
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             Picker("Lọc nhóm", selection: $group) {
-                Text("Tất cả 41 thế").tag(-1)
-                ForEach(Array(F2LText.groups.enumerated()), id: \.offset) { index, name in
+                Text(verbatim: stepContent.all).tag(-1)
+                ForEach(Array(stepContent.groups.enumerated()), id: \.offset) { index, name in
                     Text(verbatim: name).tag(index)
                 }
             }
@@ -190,8 +197,9 @@ struct F2LScreen: View {
                 ForEach(shown) { item in
                     Button { open(item.id) } label: {
                         VStack(spacing: Space.xxs) {
-                            CubeDiagram(state: item.st[0], stickers: data.sticker, letters: F2LText.letters)
-                            Text("Thế \(number(item.id))").font(.caption.weight(.semibold))
+                            CubeDiagram(
+                                state: item.st[0], stickers: data.sticker, letters: stepContent.letters, top: data.top)
+                            Text(verbatim: stepContent.label(item)).font(.caption.weight(.semibold))
                         }
                         .padding(Space.s)
                         .frame(maxWidth: .infinity)
@@ -206,7 +214,7 @@ struct F2LScreen: View {
                         }
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel(Text("Luyện trường hợp \(number(item.id))"))
+                    .accessibilityLabel(Text("Luyện \(stepContent.label(item))"))
                 }
             }
         }
@@ -215,10 +223,6 @@ struct F2LScreen: View {
 
     // ---- words ----
 
-    private func number(_ id: Int) -> String {
-        id < 10 ? "0\(id)" : "\(id)"
-    }
-
     private func status(step: Int, last: Int) -> String {
         if step == 0 { return String(localized: "HÌNH BẮT ĐẦU", bundle: .app) }
         if step >= last { return String(localized: "ĐÃ GIẢI XONG", bundle: .app) }
@@ -226,11 +230,9 @@ struct F2LScreen: View {
     }
 
     private func instruction(moves: [String], last: Int) -> String {
-        guard step < last, step < moves.count else {
-            return String(localized: "Cặp đã vào khe. Hai màu bên khớp tâm xanh lá và tâm cam.", bundle: .app)
-        }
+        guard step < last, step < moves.count else { return stepContent.done }
         let move = moves[step]
-        return String(localized: "Nước tiếp theo là \(move). \(F2LText.say(move))", bundle: .app)
+        return String(localized: "Nước tiếp theo là \(move). \(CFOPText.say(move))", bundle: .app)
     }
 
     private struct Move {
@@ -239,7 +241,7 @@ struct F2LScreen: View {
     }
 
     /// The moves in their groups, each with its number (1…).
-    private func chunks(_ item: F2LData.Case) -> [[Move]] {
+    private func chunks(_ item: CFOPData.Case) -> [[Move]] {
         var number = 0
         return item.chunks.map { chunk in
             chunk.split(separator: " ").map { name in

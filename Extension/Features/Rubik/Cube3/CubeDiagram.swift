@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// A 3×3 cube state drawn (`Cube3Geometry`): seen from above-front-right, or all six faces laid flat (`net`). Each
+/// A 3×3 cube state drawn (`Cube3Geometry`): seen from above-front-right, from straight above with the top layer's
+/// sides around (`top`: OLL, PLL), or all six faces laid flat (`net`). Each
 /// letter of the state takes its colour and its letter from the part's `stickers` (the letter shown through
 /// `letters`, in the app's language); letters without a sticker are grey. Fitted in the room it is given.
 struct CubeDiagram: View {
@@ -8,10 +9,11 @@ struct CubeDiagram: View {
     let stickers: [String: Sticker]
     var letters: [String: String] = [:]
     var net = false
+    var top = false
 
     var body: some View {
         let geometry = Cube3Geometry.shared
-        let pieces = net ? geometry.net : geometry.geo
+        let pieces = net ? geometry.net : top ? geometry.rim : geometry.geo
         let box = net ? Cube3Geometry.netBox : Cube3Geometry.geoBox
         let marks = Array(state)
         Canvas { context, size in

@@ -1,18 +1,18 @@
 import SwiftUI
 
-/// Rubik → 3×3: the parts of solving it (F2L first; Cross, OLL, PLL… later), each in its own folder (Cube3/F2L…).
+/// Rubik → 3×3: the ways to solve it (CFOP first), each in its own folder (Cube3/CFOP…).
 struct Cube3Screen: View {
     var body: some View {
         List {
             Section {
                 NavigationLink {
-                    F2LScreen()
+                    CFOPScreen()
                 } label: {
-                    ToolRow(symbol: "square.split.bottomrightquarter.fill", color: .green, title: "F2L · 41 thế",
-                            text: "Ghép góc trắng với cạnh tầng giữa rồi đưa cả cặp vào khe. Tập từng nước, tra thế theo hình.")
+                    ToolRow(symbol: "square.stack.3d.up.fill", color: .green, title: "CFOP",
+                            text: "Giải theo 4 bước: Cross, F2L, OLL, PLL.")
                 }
             } footer: {
-                Text("Giải theo cách CFOP. Chọn một phần để tập.")
+                Text("Chọn cách giải để tập.")
             }
         }
         .navigationTitle("Rubik 3×3")

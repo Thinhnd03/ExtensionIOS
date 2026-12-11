@@ -2,8 +2,9 @@ import CoreGraphics
 import Foundation
 
 /// How a 3×3 cube is drawn (Cube3.json, the same as the website's `extensions/rubik/3x3/cube3-geometry.ts`): seen
-/// from above-front-right (27 stickers, a 150 × 145 box) or all six faces laid flat (54 stickers, 316 × 232). A
-/// state is 54 letters; each piece is drawn from the letter at its index, coloured by the part's own stickers (F2L's
+/// from above-front-right (27 stickers, a 150 × 145 box), from straight above with the top layer's sides around (21,
+/// same box: OLL, PLL) or all six faces laid flat (54 stickers, 316 × 232). A
+/// state is 54 letters; each piece is drawn from the letter at its index, coloured by the step's own stickers (F2L's
 /// corner and edge…); letters without a sticker are grey (a grey per face).
 nonisolated struct Cube3Geometry: Decodable, Sendable {
     /// One sticker drawn: its index in a state, its polygon, where its letter goes, its face.
@@ -27,16 +28,18 @@ nonisolated struct Cube3Geometry: Decodable, Sendable {
 
     let geo: [Piece]
     let net: [Piece]
+    let rim: [Piece]
     let grey: [String: String]
 
     static let geoBox = CGSize(width: 150, height: 145)
     static let netBox = CGSize(width: 316, height: 232)
 
-    static let shared: Cube3Geometry = bundledJSON("Cube3") ?? Cube3Geometry(geo: [], net: [], grey: [:])
+    static let shared: Cube3Geometry = bundledJSON("Cube3") ?? Cube3Geometry(geo: [], net: [], rim: [], grey: [:])
 
-    private init(geo: [Piece], net: [Piece], grey: [String: String]) {
+    private init(geo: [Piece], net: [Piece], rim: [Piece], grey: [String: String]) {
         self.geo = geo
         self.net = net
+        self.rim = rim
         self.grey = grey
     }
 }

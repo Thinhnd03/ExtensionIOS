@@ -1,39 +1,23 @@
 import Foundation
 
-/// The 41 F2L cases (F2L.json, the same data as the website's `extensions/rubik/3x3/f2l/f2l-data.ts`; numbered as
-/// on SpeedCubeDB): each case's moves in groups, the cube after each move (54 letters, drawn by `CubeDiagram`), how
-/// to recognise it, its group, how to make it from a solved cube; and the colours and letters of its stickers.
-nonisolated struct F2LData: Decodable, Sendable {
-    nonisolated struct Case: Decodable, Identifiable, Sendable {
-        let id: Int
-        let group: Int
-        /// The moves in groups ("U", "R U' R'").
-        let chunks: [String]
-        let setup: String
-        /// How to recognise it: Vietnamese, translated by `F2LText.description`.
-        let desc: [String]
-        /// The cube at the start, then after each move.
-        let st: [String]
+/// CFOP step 2, F2L: the 41 cases (F2L.json, numbered as on SpeedCubeDB), in the shared trainer.
+struct F2LStep: CFOPStep {
+    private static let loaded = CFOPData.load("F2L")
+    var data: CFOPData { Self.loaded }
 
-        var moves: [String] { chunks.flatMap { $0.split(separator: " ").map(String.init) } }
+    var title: String { String(localized: "41 thế F2L", bundle: .app) }
+    var lead: String {
+        String(localized: "Ghép một góc trắng với cạnh tầng giữa cùng màu. Đưa cả cặp vào khe giữa hai tâm tương ứng, rồi lặp lại cho ba khe còn lại.", bundle: .app)
     }
-
-    let cases: [Case]
-    /// a b c: the corner (white, green, orange: letter G); d e: the edge (green, orange: letter C); U R F D L B: the
-    /// centres; '.' (none): any colour.
-    let sticker: [String: Sticker]
-
-    static let shared: F2LData = bundledJSON("F2L") ?? F2LData(cases: [], sticker: [:])
-
-    private init(cases: [Case], sticker: [String: Sticker]) {
-        self.cases = cases
-        self.sticker = sticker
+    var guide: [String] {
+        [
+            String(localized: "Làm dấu cộng trắng ở đáy, khớp bốn cạnh với bốn tâm bên. Trong hình, tâm vàng ở trên, xanh lá ở trước, cam bên phải. Khe đích ở trước–phải.", bundle: .app),
+            String(localized: "**G** là góc trắng–xanh lá–cam. **C** là cạnh xanh lá–cam. Các ô xám có thể là màu bất kỳ. Đổi sang cặp màu khác bằng cách đưa khe tương ứng về trước–phải và so màu theo hai tâm mới.", bundle: .app),
+            String(localized: "**U** là mặt trên, **R** là mặt phải, **F** là mặt trước. Nhìn thẳng vào mặt đang xoay. Chữ đứng một mình là 90° thuận chiều kim đồng hồ, dấu **'** là ngược chiều, số **2** là 180°. Khoảng trống giữa các cụm chỉ để dễ đọc.", bundle: .app),
+            String(localized: "Nếu một viên mắc ở khe khác, đưa khe đó về trước–phải, thử **R U R'** để lấy viên ra tầng trên. Sau đó đưa khe đích về trước–phải rồi đối chiếu lại hình. Với viên cạnh ở tầng giữa của khe đó, ba nước này cũng đưa cạnh ra ngoài.", bundle: .app),
+        ]
     }
-}
-
-/// The F2L texts in the app's language (the data's are Vietnamese).
-enum F2LText {
-    static var groups: [String] {
+    var groups: [String] {
         [
             String(localized: "Bốn thế cơ bản", bundle: .app),
             String(localized: "Ô trắng hướng sang bên", bundle: .app),
@@ -43,20 +27,27 @@ enum F2LText {
             String(localized: "Cả hai viên ở trong khe", bundle: .app),
         ]
     }
-
-    static func group(_ index: Int) -> String {
-        groups.indices.contains(index) ? groups[index] : ""
+    var done: String { String(localized: "Cặp đã vào khe. Hai màu bên khớp tâm xanh lá và tâm cam.", bundle: .app) }
+    var catalogLead: String {
+        String(localized: "Đặt khe cần giải ở trước–phải. So vị trí góc, hướng ô trắng và màu ô mặt trên của cạnh. Chọn hình trùng để tập.", bundle: .app)
+    }
+    var all: String { String(localized: "Tất cả 41 thế", bundle: .app) }
+    var footer: String {
+        String(localized: "Đánh số theo SpeedCubeDB. Mỗi trường hợp có một cách giải dùng các mặt U, R, F. Nếu bảng khác dùng số khác, đối chiếu vị trí và hướng của hai viên.", bundle: .app)
     }
 
     /// The letters on the corner's and the edge's stickers: the first letter of "Góc" / "Cạnh" in the language.
-    static var letters: [String: String] {
+    var letters: [String: String] {
         [
             "G": String(String(localized: "Góc", bundle: .app).prefix(1)),
             "C": String(String(localized: "Cạnh", bundle: .app).prefix(1)),
         ]
     }
 
-    static func description(_ vi: String) -> String {
+    func label(_ item: CFOPData.Case) -> String { String(localized: "Thế \(item.number)", bundle: .app) }
+    func heading(_ item: CFOPData.Case) -> String { String(localized: "Trường hợp \(item.number)", bundle: .app) }
+
+    func description(_ vi: String) -> String {
         switch vi {
         case "Cạnh nằm trong khe, bị lật (hai màu ngược tâm).":
             String(localized: "Cạnh nằm trong khe, bị lật (hai màu ngược tâm).", bundle: .app)
@@ -93,18 +84,5 @@ enum F2LText {
         default:
             vi
         }
-    }
-
-    /// A move in words: "Xoay mặt phải 90° thuận chiều kim đồng hồ."
-    static func say(_ move: String) -> String {
-        let face = switch move.prefix(1) {
-        case "U": String(localized: "trên", bundle: .app)
-        case "F": String(localized: "trước", bundle: .app)
-        case "R": String(localized: "phải", bundle: .app)
-        default: String(move.prefix(1))
-        }
-        if move.hasSuffix("2") { return String(localized: "Xoay mặt \(face) 180° (nửa vòng).", bundle: .app) }
-        if move.hasSuffix("'") { return String(localized: "Xoay mặt \(face) 90° ngược chiều kim đồng hồ.", bundle: .app) }
-        return String(localized: "Xoay mặt \(face) 90° thuận chiều kim đồng hồ.", bundle: .app)
     }
 }

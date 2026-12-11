@@ -11,7 +11,7 @@ struct RubikScreen: View {
                         Cube3Screen()
                     } label: {
                         ToolRow(symbol: "square.grid.3x3.fill", color: .purple, title: "Rubik 3×3",
-                                text: "Giải theo CFOP: tập từng thế F2L, xem khối sau mỗi nước.")
+                                text: "Học giải khối 3×3 theo từng phương pháp, có công thức và hình minh hoạ cho từng nước.")
                     }
                 } footer: {
                     Text("Chọn loại khối để học giải.")

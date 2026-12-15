@@ -27,8 +27,7 @@ struct MainTabs: View {
             let signedIn = auth.phase == .signedIn
             switch new {
             case .chat: router.openChat(signedIn: signedIn)
-            case .expenses: router.openExpenses(signedIn: signedIn)
-            default: router.openRubik()
+            default: router.openExpenses(signedIn: signedIn)
             }
         }
         .onChange(of: stored, initial: true) {
@@ -43,7 +42,8 @@ struct MainTabs: View {
     @ViewBuilder private func screen(_ item: MenuItem) -> some View {
         switch item {
         case .tools: ToolsScreen()
-        case .chat, .expenses, .rubik: Color.clear // never shown: the item opens its own menu
+        case .chat, .expenses: Color.clear // never shown: the item opens its own menu
+        case .rubik: NavigationStack { RubikScreen() }
         case .tiktok: NavigationStack { DownloadScreen(platform: .tiktok, asTab: true) }
         case .facebook: NavigationStack { DownloadScreen(platform: .facebook, asTab: true) }
         case .settings: SettingsScreen()

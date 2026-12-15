@@ -31,6 +31,11 @@ struct RubikTimerScreen: View {
             return .handled
         }
         .onAppear { focused = true }
+        // the screen stays on while a solve runs (it would dim and lock in the middle of a long one)
+        .onChange(of: clock.state) { _, state in
+            UIApplication.shared.isIdleTimerDisabled = state == .running
+        }
+        .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
         .onChange(of: touching) { _, down in
             if down { clock.press() } else { clock.release() }
         }

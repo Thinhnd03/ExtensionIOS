@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// "Trang chủ" at the top left of a feature's own menu (Chi tiêu, Rubik): back to Tiện ích after a question (it is
+/// "Trang chủ" at the top left of a feature's own menu (Chi tiêu): back to Tiện ích after a question (it is
 /// easy to touch by mistake). On each tab's first screen; screens opened from it have their back button there.
 private struct HomeButton: ViewModifier {
     let question: LocalizedStringKey

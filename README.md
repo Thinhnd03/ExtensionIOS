@@ -47,13 +47,14 @@ Extension/
       Cycles/                danh sách chu kỳ, một chu kỳ, tạo / dừng chu kỳ
       Categories/            danh mục (mở từ Cài đặt)
       Components/            ô số tiền, ống heo, nhãn danh mục, thẻ số dư, lịch sử
-    Rubik/                   Rubik (menu riêng, không cần tài khoản): RubikScreen (các loại khối và bấm giờ), mỗi
-                             khối một thư mục: Cube3/ (Cube3Screen: các cách giải; Cube3Geometry + Cube3.json,
-                             CubeDiagram: vẽ khối 3×3, nhìn chéo / nhìn từ trên có viền tầng trên / trải 6 mặt)
-                             → Cube3/CFOP/ (CFOPScreen: 4 bước theo thứ tự; CaseTrainerScreen: màn tập từng thế
-                             dùng chung; CFOPStep: dữ liệu + chữ của một bước) → Cube3/CFOP/Cross|F2L|OLL|PLL/
-                             (mỗi bước: <Bước>.json + <Bước>Step.swift; 6 / 41 / 57 / 21 thế). Dữ liệu giống web
-                             (extensions/rubik/3x3/cfop/…). Sau này Cube4/, Cube5/ theo cùng cách.
+    Rubik/                   Rubik (một trang trong Tiện ích như trang tải video, không cần tài khoản): RubikScreen
+                             (các loại khối và bấm giờ), mỗi khối một thư mục: Cube3/ (Cube3Screen: các cách giải,
+                             CFOP đầu tiên; MethodScreen: các bước của một cách; Cube3Methods: đọc dữ liệu;
+                             Cube3Geometry + Cube3.json, CubeDiagram: vẽ khối 3×3) → Cube3/Trainer/
+                             (CaseTrainerScreen: tập từng thế, chạm hình là mở thế đó trong sheet; EdgeLookupCard:
+                             tra EO của ZZ) → Cube3/Methods/ (Methods.json + <Cách>/<Cách>-<Bước>.json: dữ liệu và chữ
+                             3 thứ tiếng, xuất từ web bằng `python tools/rubik/export.py`; chạy lại khi web đổi dữ liệu
+                             Rubik). Sau này Cube4/, Cube5/ theo cùng cách.
                              Timer/: bấm giờ giải (SolveClock: giữ 0,5 giây rồi thả để bắt đầu, chạm hoặc Space để dừng; các
                              lượt, xoá từng lượt, trung bình, bỏ lượt nhanh/chậm nhất), như web. RubikCard: thẻ dùng chung.
     Remote/                  Điều khiển máy tính: tìm máy (Bonjour) / quét QR / nhập mã (RemoteConnectScreen),

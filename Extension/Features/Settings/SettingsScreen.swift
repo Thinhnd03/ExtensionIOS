@@ -108,7 +108,6 @@ struct SettingsScreen: View {
                         Text("Tiện ích").tag(StartPage.tools)
                         Text("Chat").tag(StartPage.chat)
                         Text("Chi tiêu cá nhân").tag(StartPage.expenses)
-                        Text("Rubik").tag(StartPage.rubik)
                     } label: {
                         SettingRow(symbol: "house.fill", color: .gray, title: "Trang mặc định")
                     }

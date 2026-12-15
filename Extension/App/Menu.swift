@@ -41,8 +41,8 @@ nonisolated enum MenuItem: String, CaseIterable, Identifiable, Hashable, Sendabl
     /// A tool of the Tiện ích list (it can also be put on the menu by itself).
     var isTool: Bool { self != .tools && self != .settings }
 
-    /// Opens a menu of its own (Chat, Chi tiêu, Rubik) instead of a tab of this one.
-    var opensMenu: Bool { self == .chat || self == .expenses || self == .rubik }
+    /// Opens a menu of its own (Chat, Chi tiêu) instead of a tab of this one.
+    var opensMenu: Bool { self == .chat || self == .expenses }
 }
 
 extension MenuItem {

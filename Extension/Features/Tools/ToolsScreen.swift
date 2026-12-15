@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Tiện ích, the app's first page: Chat and Chi tiêu cá nhân (each opens a menu of its own, and needs an account),
-/// then the tools free for everyone (TikTok, Facebook videos). More will be added here, like on the web's /extension.
+/// then the tools free for everyone (Rubik, TikTok, Facebook videos). More will be added here, like on the web's /extension.
 struct ToolsScreen: View {
     @Environment(AppRouter.self) private var router
     @Environment(AuthStore.self) private var auth
@@ -22,11 +22,11 @@ struct ToolsScreen: View {
                         ToolRow(symbol: "chart.pie.fill", color: .orange, title: "Chi tiêu cá nhân",
                                 text: "Ghi tiền vào, tiền chi theo chu kỳ; xem chi mỗi ngày và theo danh mục.")
                     }
-                    MenuOpener {
-                        router.openRubik()
+                    NavigationLink {
+                        RubikScreen()
                     } label: {
                         ToolRow(symbol: "square.grid.3x3.fill", color: .purple, title: "Rubik",
-                                text: "Học giải Rubik: tập từng phần, xem khối thay đổi sau mỗi nước.")
+                                text: "Học giải Rubik theo nhiều phương pháp và bấm giờ khi giải.")
                     }
                     NavigationLink {
                         RemoteConnectScreen()

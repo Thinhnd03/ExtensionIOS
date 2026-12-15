@@ -40,7 +40,6 @@ struct RootView: View {
             case .main: MainTabs()
             case .chat: ChatScreen()
             case .expenses: ExpenseTabs()
-            case .rubik: RubikScreen()
             }
         }
         .transition(.opacity)

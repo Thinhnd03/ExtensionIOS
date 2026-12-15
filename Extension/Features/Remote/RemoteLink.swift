@@ -31,6 +31,9 @@ nonisolated final class RemoteLink: @unchecked Sendable {
     private var head = 0
     private var ended = false
     private var pinger: DispatchSourceTimer?
+    /// Seconds since the connection was made (on the queue's timer), and when a fresh stream was last asked for.
+    private var ticks = 0
+    private var keyAskedAt = Date.distantPast
 
     init(
         target: RemoteTarget, code: String, key: String?, device: String, renderer: AVSampleBufferVideoRenderer,
@@ -112,9 +115,21 @@ nonisolated final class RemoteLink: @unchecked Sendable {
         guard let connection else { return }
         connection.send(content: hello, completion: .contentProcessed { _ in })
         receive()
+        // every second: a ping every 5, and a fresh stream asked for when no picture was shown for 3 seconds (else
+        // the picture stays black while the cursor still moves)
+        video.shownAt = Date()
         let timer = DispatchSource.makeTimerSource(queue: queue)
-        timer.schedule(deadline: .now() + 5, repeating: 5)
-        timer.setEventHandler { [weak self] in self?.send(RemoteMessage.frame(RemoteMessage.ping)) }
+        timer.schedule(deadline: .now() + 1, repeating: 1)
+        timer.setEventHandler { [weak self] in
+            guard let self else { return }
+            self.ticks += 1
+            if self.ticks % 5 == 0 { self.send(RemoteMessage.frame(RemoteMessage.ping)) }
+            let now = Date()
+            if now.timeIntervalSince(self.video.shownAt) > 3, now.timeIntervalSince(self.keyAskedAt) > 3 {
+                self.keyAskedAt = now
+                self.send(RemoteMessage.frame(RemoteMessage.keyframe))
+            }
+        }
         timer.resume()
         pinger = timer
     }
@@ -233,6 +248,8 @@ nonisolated final class VideoStream {
     private var sliceIsKey = false
     /// After a new format or a decoder reset: nothing is shown until a key frame.
     private var needsKey = true
+    /// When a picture was last given to the screen.
+    var shownAt = Date()
 
     init(renderer: AVSampleBufferVideoRenderer) {
         self.renderer = renderer
@@ -323,6 +340,7 @@ nonisolated final class VideoStream {
         }
         guard let sample = Self.sample(slices, format: format) else { return }
         renderer.enqueue(sample)
+        shownAt = Date()
     }
 
     private static func format(sps: [UInt8]?, pps: [UInt8]?) -> CMVideoFormatDescription? {

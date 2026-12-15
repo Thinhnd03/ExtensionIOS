@@ -16,6 +16,8 @@ nonisolated enum RemoteMessage {
     static let key: UInt8 = 0x14
     /// The PC's screen locked (1) or not (0).
     static let privacy: UInt8 = 0x15
+    /// No picture shown for a while (the decoder reset, the stream lost): the PC starts a fresh stream (a key frame).
+    static let keyframe: UInt8 = 0x16
     static let ping: UInt8 = 0x1F
     // the PC's
     static let welcome: UInt8 = 0x81

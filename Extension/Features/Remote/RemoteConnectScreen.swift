@@ -1,261 +1,227 @@
-import Observation
 import SwiftUI
-import VisionKit
-@preconcurrency import Network
 
-/// The PCs running Extension Remote on this Wi-Fi (Bonjour), found while the screen is open. The first search asks
-/// iOS's permission for the local network.
-@Observable
-final class RemoteFinder {
-    private(set) var targets: [RemoteTarget] = []
-    @ObservationIgnored private var browser: NWBrowser?
-
-    func start() {
-        guard browser == nil else { return }
-        let browser = NWBrowser(for: .bonjour(type: RemoteMessage.service, domain: nil), using: .tcp)
-        browser.browseResultsChangedHandler = { [weak self] results, _ in
-            guard let self else { return }
-            let found = results.compactMap { result -> RemoteTarget? in
-                guard case .service(let name, _, _, _) = result.endpoint else { return nil }
-                return RemoteTarget(endpoints: [result.endpoint], name: name, code: nil)
-            }
-            MainActor.assumeIsolated {
-                self.targets = found.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
-            }
-        }
-        browser.start(queue: .main)
-        self.browser = browser
-    }
-
-    func stop() {
-        browser?.cancel()
-        browser = nil
-        targets = []
-    }
-}
-
-/// Tiện ích → Điều khiển máy tính: the saved PCs first (one tap, no code: saved the first time the code was used);
-/// else scan the PC's QR code, or pick it on the Wi-Fi and type its code; then its screen, held sideways
-/// (`RemoteScreen`).
+/// Tiện ích → Điều khiển máy tính: the saved PCs (online or not, when last used; rename, forget), the QR code to add
+/// one, and "connect to the last one by itself".
+///
+/// Opening it connects to the most recently used PC in the background (no full-screen wait): its control screen
+/// (`RemoteScreen`) comes up once it is in. A PC is tapped to connect to it (the one connected stays connected);
+/// a QR code scanned once pairs a new one.
 struct RemoteConnectScreen: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
+    @AppStorage(RemoteStore.autoConnectKey) private var autoConnect = true
     @State private var finder = RemoteFinder()
+    @State private var saved = RemoteStore.all()
+    /// The connection being made or used (with the list's PC it belongs to).
     @State private var session: RemoteSession? = nil
-    @State private var saved = RemoteSaved.all()
+    /// The control screen, shown for this session.
+    @State private var shown: RemoteSession? = nil
+    /// Connected by itself once per visit (not again after the user left a PC's screen).
+    @State private var autoTried = false
     @State private var scanning = false
-    @State private var asking: RemoteTarget? = nil
-    @State private var code = ""
-    @State private var typingAddress = false
-    @State private var address = ""
+    @State private var renaming: SavedPC? = nil
+    @State private var newName = ""
     @State private var message: String? = nil
     /// "Trang chủ" in the control screen: back to Tiện ích, not to this list.
     @State private var leaving = false
 
     var body: some View {
         List {
+            if finder.denied || session?.phase == .stopped(.localNetworkDenied) {
+                Section {
+                    Label("Extension chưa được phép dùng mạng cục bộ nên không thấy máy tính.",
+                          systemImage: "exclamationmark.triangle.fill")
+                        .foregroundStyle(.orange)
+                    Button("Mở Cài đặt") {
+                        if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                    }
+                }
+            }
+
             if !saved.isEmpty {
                 Section {
-                    ForEach(saved) { pc in
-                        Button {
-                            open(pc)
-                        } label: {
-                            Label {
-                                Text(verbatim: pc.name)
-                            } icon: {
-                                Image(systemName: "laptopcomputer")
-                            }
-                        }
-                        .tint(.primary)
-                    }
-                    .onDelete { rows in
-                        for row in rows { RemoteSaved.forget(key: saved[row].key) }
-                        saved = RemoteSaved.all()
-                    }
+                    ForEach(saved) { pc in row(pc) }
                 } header: {
                     Text("Máy tính đã lưu")
                 } footer: {
-                    Text("Chạm để kết nối, không cần mã. Ở xa (4G, 5G, Wi-Fi khác) thì cần bật Tailscale trên cả hai máy.")
+                    Text("Cùng mạng với máy tính là tự kết nối, không cần quét lại mã QR.")
+                }
+                Section {
+                    Toggle("Tự kết nối máy tính dùng gần nhất", isOn: $autoConnect)
                 }
             }
 
             Section {
                 Button {
-                    if DataScannerViewController.isSupported {
-                        scanning = true
-                    } else {
-                        message = String(localized: "Máy này không quét được mã QR: hãy chọn máy tính ở dưới và nhập mã.", bundle: .app)
-                    }
+                    scanning = true
                 } label: {
-                    Label("Quét mã QR trên máy tính", systemImage: "qrcode.viewfinder")
+                    Label("Quét mã QR để thêm máy tính", systemImage: "qrcode.viewfinder")
                         .font(.body.weight(.semibold))
                 }
-                Button {
-                    code = ""
-                    typingAddress = true
-                } label: {
-                    Label("Nhập địa chỉ máy tính", systemImage: "keyboard")
-                }
             } footer: {
-                Text("Mở Extension Remote trên laptop Windows: máy tính hiện mã QR và mã 6 số. Cùng Wi-Fi thì quét là vào; ở xa (4G, 5G, Wi-Fi khác) thì bật Tailscale trên cả laptop và điện thoại, cùng một tài khoản. Kết nối một lần là máy được lưu, lần sau chạm tên máy là vào.")
-            }
-
-            Section {
-                if finder.targets.isEmpty {
-                    HStack(spacing: Space.m) {
-                        ProgressView()
-                        Text("Đang tìm máy tính trong mạng…").foregroundStyle(.secondary)
-                    }
-                }
-                ForEach(finder.targets) { target in
-                    Button {
-                        // a saved PC found on the Wi-Fi: no code
-                        if let pc = saved.first(where: { $0.name == target.name }) {
-                            leaving = false
-                            session = RemoteSession(target: target, code: "", key: pc.key)
-                        } else {
-                            code = ""
-                            asking = target
-                        }
-                    } label: {
-                        Label {
-                            Text(verbatim: target.name)
-                        } icon: {
-                            Image(systemName: "laptopcomputer")
-                        }
-                    }
-                    .tint(.primary)
-                }
-            } header: {
-                Text("Máy tính trong mạng")
+                Text("Mở Extension Remote trên máy tính Windows rồi quét mã QR trên cửa sổ của nó. Chỉ cần quét một lần.")
             }
         }
         .navigationTitle("Điều khiển máy tính")
         .navigationBarTitleDisplayMode(.inline)
-        .onAppear { finder.start() }
-        .onDisappear { finder.stop() }
-        .alert(
-            "Nhập mã trên máy tính",
-            isPresented: Binding(get: { asking != nil }, set: { if !$0 { asking = nil } }),
-            presenting: asking
-        ) { target in
-            TextField("Mã 6 số", text: $code)
-                .keyboardType(.numberPad)
-            Button("Kết nối") { open(target, code: code) }
-            Button("Huỷ", role: .cancel) {}
-        } message: { target in
-            Text(verbatim: target.name)
+        .onAppear {
+            finder.start()
+            connectByItself()
         }
-        .alert("Nhập địa chỉ máy tính", isPresented: $typingAddress) {
-            TextField("Địa chỉ (VD 100.101.102.103)", text: $address)
-                .keyboardType(.numbersAndPunctuation)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-            TextField("Mã 6 số", text: $code)
-                .keyboardType(.numberPad)
-            Button("Kết nối") {
-                guard let target = RemoteTarget.from(address: address) else {
-                    message = String(localized: "Địa chỉ không đúng: nhập dạng 100.101.102.103 hoặc 192.168.1.5.", bundle: .app)
-                    return
-                }
-                open(target, code: code)
-            }
+        .onDisappear {
+            // the control screen covering the list is not leaving it
+            guard shown == nil else { return }
+            session?.stop()
+            finder.stop()
+        }
+        .onChange(of: finder.denied) { _, denied in
+            // allowed at iOS's prompt (or in Settings): a connection stopped for it goes again
+            if !denied, let session, session.phase == .stopped(.localNetworkDenied) { session.retryNow() }
+        }
+        .onChange(of: session?.phase) { _, phase in
+            saved = RemoteStore.all()
+            if phase == .live, shown == nil, let session { shown = session }
+        }
+        .alert("Đổi tên máy tính", isPresented: Binding(get: { renaming != nil }, set: { if !$0 { renaming = nil } })) {
+            TextField("Tên", text: $newName)
+            Button("Lưu") { rename() }
             Button("Huỷ", role: .cancel) {}
-        } message: {
-            Text("Địa chỉ Wi-Fi hoặc Tailscale hiện trên cửa sổ Extension Remote.")
         }
         .sheet(isPresented: $scanning) {
             QRScanSheet { text in
                 scanning = false
-                guard let target = RemoteTarget.from(qr: text), let code = target.code else {
-                    message = String(localized: "Mã QR này không phải của Extension Remote.", bundle: .app)
+                guard let pairing = RemotePairing(qr: text) else {
+                    message = String(localized: "Mã QR này không phải của Extension Remote (bản mới).", bundle: .app)
                     return
                 }
-                open(target, code: code)
+                begin(RemoteSession(pairing: pairing), show: true)
             }
         }
-        .fullScreenCover(item: $session, onDismiss: {
-            saved = RemoteSaved.all()
+        .fullScreenCover(item: $shown, onDismiss: {
+            saved = RemoteStore.all()
             if leaving { dismiss() }
         }) { session in
-            RemoteScreen(session: session) {
+            RemoteScreen(session: session, canSwitch: saved.count > 1) {
                 leaving = true
             }
         }
         .errorAlert($message)
     }
 
-    private func open(_ pc: SavedPC) {
-        leaving = false
-        session = RemoteSession(target: pc.target, code: "", key: pc.key)
-    }
+    // ---- a saved PC ----
 
-    private func open(_ target: RemoteTarget, code: String) {
-        let digits = code.filter(\.isNumber)
-        guard digits.count == 6 else {
-            message = String(localized: "Mã gồm 6 số, hiện trên màn hình máy tính.", bundle: .app)
-            return
-        }
-        leaving = false
-        session = RemoteSession(target: target, code: digits)
-    }
-}
-
-/// The camera, reading the PC's QR code (VisionKit): the first one read is given back.
-private struct QRScanSheet: View {
-    let found: (String) -> Void
-    @Environment(\.dismiss) private var dismiss
-
-    var body: some View {
-        NavigationStack {
-            QRScanner(found: found)
-                .ignoresSafeArea()
-                .navigationTitle("Quét mã QR")
-                .navigationBarTitleDisplayMode(.inline)
-                .toolbar {
-                    ToolbarItem(placement: .cancellationAction) {
-                        Button("Huỷ", systemImage: "xmark") { dismiss() }
-                    }
+    private func row(_ pc: SavedPC) -> some View {
+        Button {
+            open(pc)
+        } label: {
+            HStack(spacing: Space.m) {
+                Image(systemName: "laptopcomputer")
+                    .font(.title3)
+                    .foregroundStyle(.indigo)
+                VStack(alignment: .leading, spacing: Space.xxs) {
+                    Text(verbatim: pc.displayName)
+                    Text(verbatim: detail(pc))
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
                 }
-        }
-    }
-}
-
-private struct QRScanner: UIViewControllerRepresentable {
-    let found: (String) -> Void
-
-    func makeCoordinator() -> Coordinator { Coordinator(found: found) }
-
-    func makeUIViewController(context: Context) -> DataScannerViewController {
-        let scanner = DataScannerViewController(
-            recognizedDataTypes: [.barcode(symbologies: [.qr])], qualityLevel: .balanced,
-            recognizesMultipleItems: false, isHighFrameRateTrackingEnabled: false, isHighlightingEnabled: true)
-        scanner.delegate = context.coordinator
-        try? scanner.startScanning()
-        return scanner
-    }
-
-    func updateUIViewController(_ scanner: DataScannerViewController, context: Context) {}
-
-    static func dismantleUIViewController(_ scanner: DataScannerViewController, coordinator: Coordinator) {
-        scanner.stopScanning()
-    }
-
-    final class Coordinator: NSObject, DataScannerViewControllerDelegate {
-        let found: (String) -> Void
-        private var done = false
-
-        init(found: @escaping (String) -> Void) {
-            self.found = found
-        }
-
-        func dataScanner(_ scanner: DataScannerViewController, didAdd items: [RecognizedItem], allItems: [RecognizedItem]) {
-            for item in items {
-                if case .barcode(let code) = item, let text = code.payloadStringValue, !done {
-                    done = true
-                    found(text)
-                    return
+                Spacer(minLength: 0)
+                if session?.pcID == pc.id, session?.phase == .connecting || session?.phase == .searching {
+                    ProgressView()
                 }
             }
         }
+        .tint(.primary)
+        .swipeActions {
+            Button("Quên", systemImage: "trash", role: .destructive) { forget(pc) }
+            Button("Đổi tên", systemImage: "pencil") { startRenaming(pc) }
+        }
+        .contextMenu {
+            Button("Đổi tên", systemImage: "pencil") { startRenaming(pc) }
+            Button("Quên máy tính", systemImage: "trash", role: .destructive) { forget(pc) }
+        }
+    }
+
+    /// Its state now (connecting, online...) and when it was last used.
+    private func detail(_ pc: SavedPC) -> String {
+        var parts: [String] = []
+        if let session, session.pcID == pc.id {
+            parts.append(Self.text(session.phase))
+        } else if let online = finder.isOnline(pc.id) {
+            parts.append(online
+                ? String(localized: "Trực tuyến", bundle: .app) : String(localized: "Ngoại tuyến", bundle: .app))
+        }
+        if let date = pc.lastConnected {
+            parts.append(date.formatted(date: .abbreviated, time: .shortened))
+        }
+        return parts.joined(separator: " · ")
+    }
+
+    private static func text(_ phase: RemoteSession.Phase) -> String {
+        switch phase {
+        case .connecting: String(localized: "Đang kết nối…", bundle: .app)
+        case .searching: String(localized: "Đang tìm máy tính…", bundle: .app)
+        case .live: String(localized: "Đang điều khiển", bundle: .app)
+        case .reconnecting: String(localized: "Đang kết nối lại…", bundle: .app)
+        case .stopped(.forgotten): String(localized: "Cần quét lại mã QR", bundle: .app)
+        case .stopped(.localNetworkDenied): String(localized: "Chưa được phép dùng mạng cục bộ", bundle: .app)
+        case .stopped: String(localized: "Đã ngắt kết nối", bundle: .app)
+        }
+    }
+
+    // ---- connecting ----
+
+    /// The most recently used PC, by itself, once per visit.
+    private func connectByItself() {
+        guard autoConnect, !autoTried, session == nil, let last = saved.first else { return }
+        autoTried = true
+        let session = RemoteSession(saved: last)
+        begin(session, show: false)
+    }
+
+    /// Tapped: its control screen now (the connection already made to it is used again).
+    private func open(_ pc: SavedPC) {
+        if let session, session.pcID == pc.id, !isStopped(session) {
+            shown = session
+            return
+        }
+        begin(RemoteSession(saved: pc), show: true)
+    }
+
+    private func begin(_ next: RemoteSession, show: Bool) {
+        session?.stop()
+        autoTried = true
+        leaving = false
+        next.bonjour = { [finder] id in finder.endpoint(for: id) }
+        session = next
+        next.start()
+        if show { shown = next }
+    }
+
+    private func isStopped(_ session: RemoteSession) -> Bool {
+        if case .stopped = session.phase { return true }
+        return false
+    }
+
+    // ---- rename, forget ----
+
+    private func startRenaming(_ pc: SavedPC) {
+        newName = pc.displayName
+        renaming = pc
+    }
+
+    private func rename() {
+        guard let pc = renaming else { return }
+        let name = newName.trimmingCharacters(in: .whitespacesAndNewlines)
+        RemoteStore.update(pc.id) { $0.customName = name.isEmpty || name == $0.name ? nil : name }
+        saved = RemoteStore.all()
+    }
+
+    private func forget(_ pc: SavedPC) {
+        if session?.pcID == pc.id {
+            session?.stop()
+            session = nil
+        }
+        RemoteStore.forget(pc.id)
+        saved = RemoteStore.all()
     }
 }

@@ -1910,6 +1910,29 @@
         }
       }
     },
+    "Chưa được phép dùng mạng cục bộ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local network not allowed"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa được phép dùng mạng cục bộ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未获准使用本地网络"
+          }
+        }
+      }
+    },
     "Chưa được phép gửi thông báo. Hãy bật thông báo cho Extension trong Cài đặt của iPhone.": {
       "extractionState": "manual",
       "localizations": {
@@ -1998,29 +2021,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "轻触以停止"
-          }
-        }
-      }
-    },
-    "Chạm để kết nối, không cần mã. Ở xa (4G, 5G, Wi-Fi khác) thì cần bật Tailscale trên cả hai máy.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tap to connect, no code needed. From elsewhere (4G, 5G, another Wi-Fi), Tailscale must be on on both devices."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chạm để kết nối, không cần mã. Ở xa (4G, 5G, Wi-Fi khác) thì cần bật Tailscale trên cả hai máy."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "点按即可连接，无需代码。在别处（4G、5G 或其他 Wi-Fi）时，需要在两台设备上都开启 Tailscale。"
           }
         }
       }
@@ -3336,6 +3336,29 @@
         }
       }
     },
+    "Cùng mạng với máy tính là tự kết nối, không cần quét lại mã QR.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On the same network as the computer, it connects by itself: no need to scan the QR code again."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cùng mạng với máy tính là tự kết nối, không cần quét lại mã QR."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "与电脑在同一网络时会自动连接，无需再次扫描二维码。"
+          }
+        }
+      }
+    },
     "Cùng phiên bản với bản đang cài: ứng dụng sẽ được cài lại.": {
       "extractionState": "manual",
       "localizations": {
@@ -3401,6 +3424,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "需要重新签名"
+          }
+        }
+      }
+    },
+    "Cần quét lại mã QR": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan the QR code again"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cần quét lại mã QR"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要重新扫描二维码"
           }
         }
       }
@@ -4022,6 +4068,75 @@
           "stringUnit": {
             "state": "translated",
             "value": "邮箱"
+          }
+        }
+      }
+    },
+    "Extension Remote trên máy tính khác phiên bản: hãy cập nhật cả hai app.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extension Remote on the computer is a different version: update both apps."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extension Remote trên máy tính khác phiên bản: hãy cập nhật cả hai app."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "电脑上的 Extension Remote 版本不同：请更新两个应用。"
+          }
+        }
+      }
+    },
+    "Extension chưa được phép dùng mạng cục bộ nên không thấy máy tính.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extension isn't allowed on the local network, so it can't see computers."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extension chưa được phép dùng mạng cục bộ nên không thấy máy tính."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extension 未获准使用本地网络，因此看不到电脑。"
+          }
+        }
+      }
+    },
+    "Extension chưa được phép dùng mạng cục bộ: Cài đặt → Extension → bật Mạng cục bộ.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extension isn't allowed on the local network: Settings → Extension → turn on Local Network."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extension chưa được phép dùng mạng cục bộ: Cài đặt → Extension → bật Mạng cục bộ."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extension 未获准使用本地网络：设置 → Extension → 打开“本地网络”。"
           }
         }
       }
@@ -7591,52 +7706,6 @@
         }
       }
     },
-    "Máy này không quét được mã QR: hãy chọn máy tính ở dưới và nhập mã.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This phone can't scan QR codes: pick the computer below and type its code."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Máy này không quét được mã QR: hãy chọn máy tính ở dưới và nhập mã."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "此设备无法扫描二维码：请在下方选择电脑并输入代码。"
-          }
-        }
-      }
-    },
-    "Máy tính không trả lời.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The computer doesn't answer."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Máy tính không trả lời."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "电脑没有响应。"
-          }
-        }
-      }
-    },
     "Máy tính sẽ được ngắt kết nối.": {
       "extractionState": "manual",
       "localizations": {
@@ -7656,52 +7725,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "将断开与电脑的连接。"
-          }
-        }
-      }
-    },
-    "Máy tính trong mạng": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Computers on this network"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Máy tính trong mạng"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "此网络中的电脑"
-          }
-        }
-      }
-    },
-    "Máy tính đang được một điện thoại khác điều khiển.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The computer is being controlled from another phone."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Máy tính đang được một điện thoại khác điều khiển."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "电脑正被另一部手机控制。"
           }
         }
       }
@@ -7752,48 +7775,25 @@
         }
       }
     },
-    "Máy tính đã quên điện thoại này. Quét mã QR hoặc nhập mã 6 số để lưu lại.": {
+    "Máy tính đã quên iPhone này. Quét lại mã QR trên máy tính để ghép đôi.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The computer forgot this phone. Scan the QR code or enter the 6-digit code to save it again."
+            "value": "The computer forgot this iPhone. Scan the QR code on the computer again to pair."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Máy tính đã quên điện thoại này. Quét mã QR hoặc nhập mã 6 số để lưu lại."
+            "value": "Máy tính đã quên iPhone này. Quét lại mã QR trên máy tính để ghép đôi."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "电脑已忘记这部手机。请扫描二维码或输入 6 位代码以重新保存。"
-          }
-        }
-      }
-    },
-    "Mã 6 số": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "6-digit code"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mã 6 số"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "6 位代码"
+            "value": "电脑已忘记这部 iPhone。请重新扫描电脑上的二维码以配对。"
           }
         }
       }
@@ -7821,25 +7821,25 @@
         }
       }
     },
-    "Mã QR này không phải của Extension Remote.": {
+    "Mã QR này không phải của Extension Remote (bản mới).": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This QR code isn't from Extension Remote."
+            "value": "This QR code isn't from Extension Remote (the new version)."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mã QR này không phải của Extension Remote."
+            "value": "Mã QR này không phải của Extension Remote (bản mới)."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "此二维码不是 Extension Remote 的。"
+            "value": "此二维码不是 Extension Remote（新版）的。"
           }
         }
       }
@@ -7867,48 +7867,25 @@
         }
       }
     },
-    "Mã gồm 6 số, hiện trên màn hình máy tính.": {
+    "Mã QR đã đổi. Quét mã QR đang hiện trên máy tính.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The code has 6 digits, shown on the computer's screen."
+            "value": "The QR code has changed. Scan the one shown on the computer now."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mã gồm 6 số, hiện trên màn hình máy tính."
+            "value": "Mã QR đã đổi. Quét mã QR đang hiện trên máy tính."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "代码为 6 位数字，显示在电脑屏幕上。"
-          }
-        }
-      }
-    },
-    "Mã không đúng. Xem lại mã 6 số trên màn hình máy tính.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wrong code. Check the 6-digit code on the computer's screen."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mã không đúng. Xem lại mã 6 số trên màn hình máy tính."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "代码错误。请核对电脑屏幕上的 6 位代码。"
+            "value": "二维码已更改。请扫描电脑上当前显示的二维码。"
           }
         }
       }
@@ -7932,52 +7909,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "登录码"
-          }
-        }
-      }
-    },
-    "Mất kết nối với máy tính.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lost the connection to the computer."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mất kết nối với máy tính."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "与电脑的连接已断开。"
-          }
-        }
-      }
-    },
-    "Mất kết nối với máy tính: %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lost the connection to the computer: %@"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mất kết nối với máy tính: %@"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "与电脑的连接已断开：%@"
           }
         }
       }
@@ -8235,6 +8166,29 @@
         }
       }
     },
+    "Một kết nối khác vừa điều khiển máy tính này.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another connection just took control of this computer."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Một kết nối khác vừa điều khiển máy tính này."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "另一个连接刚刚接管了这台电脑。"
+          }
+        }
+      }
+    },
     "Một thông báo trên iPhone này, 24 giờ trước khi Extension hết hạn. Lịch nhắc tự đổi khi hạn đổi.": {
       "extractionState": "manual",
       "localizations": {
@@ -8350,25 +8304,48 @@
         }
       }
     },
-    "Mở Extension Remote trên laptop Windows: máy tính hiện mã QR và mã 6 số. Cùng Wi-Fi thì quét là vào; ở xa (4G, 5G, Wi-Fi khác) thì bật Tailscale trên cả laptop và điện thoại, cùng một tài khoản. Kết nối một lần là máy được lưu, lần sau chạm tên máy là vào.": {
+    "Mở Cài đặt": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Extension Remote on the Windows laptop: it shows a QR code and a 6-digit code. On the same Wi-Fi, scan and you're in; from elsewhere (4G, 5G, another Wi-Fi), turn on Tailscale on both the laptop and the phone, with the same account. Once connected, the computer is saved: next time, tap its name."
+            "value": "Open Settings"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mở Extension Remote trên laptop Windows: máy tính hiện mã QR và mã 6 số. Cùng Wi-Fi thì quét là vào; ở xa (4G, 5G, Wi-Fi khác) thì bật Tailscale trên cả laptop và điện thoại, cùng một tài khoản. Kết nối một lần là máy được lưu, lần sau chạm tên máy là vào."
+            "value": "Mở Cài đặt"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在 Windows 笔记本上打开 Extension Remote：电脑会显示二维码和 6 位代码。同一 Wi-Fi 下扫码即可连接；在别处（4G、5G 或其他 Wi-Fi）时，请在笔记本和手机上用同一账户开启 Tailscale。连接一次后电脑会被保存，下次点按名称即可连接。"
+            "value": "打开设置"
+          }
+        }
+      }
+    },
+    "Mở Extension Remote trên máy tính Windows rồi quét mã QR trên cửa sổ của nó. Chỉ cần quét một lần.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Extension Remote on the Windows computer and scan the QR code in its window. You only scan it once."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở Extension Remote trên máy tính Windows rồi quét mã QR trên cửa sổ của nó. Chỉ cần quét một lần."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Windows 电脑上打开 Extension Remote，然后扫描其窗口中的二维码。只需扫描一次。"
           }
         }
       }
@@ -8668,6 +8645,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "打开银行应用扫描二维码（或准确输入账号、金额和备注）。请保持备注不变，以便管理员识别你的账户。"
+          }
+        }
+      }
+    },
+    "Ngoại tuyến": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offline"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ngoại tuyến"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "离线"
           }
         }
       }
@@ -8994,29 +8994,6 @@
         }
       }
     },
-    "Nhập mã trên máy tính": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enter the code shown on the computer"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nhập mã trên máy tính"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "输入电脑上显示的代码"
-          }
-        }
-      }
-    },
     "Nhập mật khẩu để xác nhận. Mọi dữ liệu Chat và Chi tiêu của tài khoản sẽ bị xoá.": {
       "extractionState": "manual",
       "localizations": {
@@ -9059,29 +9036,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "输入客户名称或消息内容（越南语可不输入声调）。"
-          }
-        }
-      }
-    },
-    "Nhập địa chỉ máy tính": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enter the computer's address"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nhập địa chỉ máy tính"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "输入电脑地址"
           }
         }
       }
@@ -9408,6 +9362,29 @@
         }
       }
     },
+    "Quét lại mã QR": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan the QR Code Again"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quét lại mã QR"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新扫描二维码"
+          }
+        }
+      }
+    },
     "Quét mã QR": {
       "extractionState": "manual",
       "localizations": {
@@ -9431,25 +9408,71 @@
         }
       }
     },
-    "Quét mã QR trên máy tính": {
+    "Quét mã QR để thêm máy tính": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Scan the QR code on the computer"
+            "value": "Scan a QR code to add a computer"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quét mã QR trên máy tính"
+            "value": "Quét mã QR để thêm máy tính"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "扫描电脑上的二维码"
+            "value": "扫描二维码添加电脑"
+          }
+        }
+      }
+    },
+    "Quên": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forget"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quên"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "忘记"
+          }
+        }
+      }
+    },
+    "Quên máy tính": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forget Computer"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quên máy tính"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "忘记电脑"
           }
         }
       }
@@ -11225,6 +11248,29 @@
         }
       }
     },
+    "Trực tuyến": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Online"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trực tuyến"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在线"
+          }
+        }
+      }
+    },
     "Tuỳ chọn": {
       "extractionState": "manual",
       "localizations": {
@@ -12279,6 +12325,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "自定义"
+          }
+        }
+      }
+    },
+    "Tự kết nối máy tính dùng gần nhất": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect to the last computer automatically"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tự kết nối máy tính dùng gần nhất"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动连接最近使用的电脑"
           }
         }
       }
@@ -15135,6 +15204,29 @@
         }
       }
     },
+    "Đang kết nối lại…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reconnecting…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang kết nối lại…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在重新连接…"
+          }
+        }
+      }
+    },
     "Đang kết nối tới %@…": {
       "extractionState": "manual",
       "localizations": {
@@ -15154,6 +15246,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在连接 %@…"
+          }
+        }
+      }
+    },
+    "Đang kết nối…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecting…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang kết nối…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在连接…"
           }
         }
       }
@@ -15227,25 +15342,48 @@
         }
       }
     },
-    "Đang tìm máy tính trong mạng…": {
+    "Đang tìm %@…": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Looking for computers on the network…"
+            "value": "Looking for %@…"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Đang tìm máy tính trong mạng…"
+            "value": "Đang tìm %@…"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "正在查找网络中的电脑…"
+            "value": "正在查找 %@…"
+          }
+        }
+      }
+    },
+    "Đang tìm máy tính…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looking for the computer…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang tìm máy tính…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在查找电脑…"
           }
         }
       }
@@ -15292,6 +15430,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在加载"
+          }
+        }
+      }
+    },
+    "Đang điều khiển": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In control"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang điều khiển"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在控制"
           }
         }
       }
@@ -16032,6 +16193,52 @@
         }
       }
     },
+    "Đã ngắt kết nối": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disconnected"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã ngắt kết nối"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已断开连接"
+          }
+        }
+      }
+    },
+    "Đã ngắt kết nối.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disconnected."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã ngắt kết nối."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已断开连接。"
+          }
+        }
+      }
+    },
     "Đã nhận %lld tin nhắn của %lld hội thoại.": {
       "extractionState": "manual",
       "localizations": {
@@ -16423,75 +16630,6 @@
         }
       }
     },
-    "Địa chỉ (VD 100.101.102.103)": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Address (e.g. 100.101.102.103)"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Địa chỉ (VD 100.101.102.103)"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "地址（例如 100.101.102.103）"
-          }
-        }
-      }
-    },
-    "Địa chỉ Wi-Fi hoặc Tailscale hiện trên cửa sổ Extension Remote.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The Wi-Fi or Tailscale address shown in the Extension Remote window."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Địa chỉ Wi-Fi hoặc Tailscale hiện trên cửa sổ Extension Remote."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Extension Remote 窗口中显示的 Wi-Fi 或 Tailscale 地址。"
-          }
-        }
-      }
-    },
-    "Địa chỉ không đúng: nhập dạng 100.101.102.103 hoặc 192.168.1.5.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Invalid address: type it like 100.101.102.103 or 192.168.1.5."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Địa chỉ không đúng: nhập dạng 100.101.102.103 hoặc 192.168.1.5."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "地址无效：请按 100.101.102.103 或 192.168.1.5 的格式输入。"
-          }
-        }
-      }
-    },
     "Đọc kỹ trước khi kết nối": {
       "extractionState": "manual",
       "localizations": {
@@ -16653,6 +16791,29 @@
         }
       }
     },
+    "Đổi máy tính": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switch Computer"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đổi máy tính"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切换电脑"
+          }
+        }
+      }
+    },
     "Đổi mật khẩu": {
       "extractionState": "manual",
       "localizations": {
@@ -16741,6 +16902,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "重命名"
+          }
+        }
+      }
+    },
+    "Đổi tên máy tính": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename Computer"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đổi tên máy tính"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重命名电脑"
           }
         }
       }

@@ -1,85 +1,264 @@
 @preconcurrency import AVFoundation
 import Foundation
+@preconcurrency import Network
 import Observation
 import UIKit
 
-/// One time controlling a PC: its screen's size and name, the cursor (moved here at once, the PC's word after), the
-/// picture's layer, and the mouse and keys sent to it.
+/// Controlling one PC, and staying connected to it:
+///
+/// - a lost connection (Wi-Fi gone for a moment, the PC asleep, the phone locked) is made again by itself: at once,
+///   then every 0.5, 1, 2, 3 seconds, and at once when the network comes back or the app returns to the front. The
+///   control screen stays as it was, with a small "reconnecting" line;
+/// - in the background the PC is told the phone left (it lets go of the mouse and stops the video); back in front,
+///   the connection is made again;
+/// - it stops for good only when the user leaves, the PC disconnects the phone or forgets it, or another connection
+///   takes over (never pushed back to the QR code by a drop).
+///
+/// Pairing (a QR code just scanned) saves the PC once WELCOME brings this phone's key; from then on it is a saved PC.
 @Observable
 final class RemoteSession: Identifiable {
     enum Phase: Equatable {
+        /// The first connection, nothing shown yet.
         case connecting
+        /// The PC did not answer: tried again every few seconds.
+        case searching
         case live
-        /// Over: why (nil: closed here).
-        case ended(String?)
-        case wrongCode
-        case busy
-        /// A saved PC no longer knows this phone ("Quên các điện thoại" on it): its code is needed again.
-        case forgotten
+        /// Was live: the picture and the controls stay while the connection is made again.
+        case reconnecting
+        case stopped(Stop)
     }
 
+    enum Stop: Equatable {
+        case byUser
+        case pcDisconnected
+        case replaced
+        case forgotten
+        case unsupported
+        case qrExpired
+        case localNetworkDenied
+    }
+
+    private static let backoff: [Duration] = [.milliseconds(500), .seconds(1), .seconds(2), .seconds(3)]
+
     let id = UUID()
-    let target: RemoteTarget
-    let code: String
-    /// A saved PC's key (instead of the code).
-    let key: String?
-    private(set) var phase: Phase = .connecting
+    /// The PC's id (hex).
+    let pcID: String
+    private(set) var name: String
+    private(set) var phase = Phase.connecting
     /// The PC's screen, in its pixels.
     private(set) var screen = CGSize(width: 1920, height: 1080)
-    private(set) var name: String
     /// Where the cursor is, in 0...1 of the screen.
     private(set) var cursor = CGPoint(x: 0.5, y: 0.5)
     private(set) var cursorVisible = true
-    /// The cursor's picture as the PC shows it now (nil: a PC that does not send it; the phone's own arrow then).
+    /// The cursor's picture as the PC shows it now (nil: the phone's own arrow).
     private(set) var cursorShape: CursorShape?
     /// The PC's screen locked: black, its own keyboard and mouse off, the phone still in control.
     private(set) var locked = false
     /// The picture: the link decodes the screen straight into it.
     let layer = AVSampleBufferDisplayLayer()
 
+    /// The PC's Bonjour address now, when the list's search has seen it (else its saved name is resolved).
+    @ObservationIgnored var bonjour: (String) -> NWEndpoint? = { _ in nil }
+    @ObservationIgnored private var saved: SavedPC?
+    @ObservationIgnored private var pairing: RemotePairing?
     @ObservationIgnored private var link: RemoteLink?
+    /// The link whose events are listened to (a closed link's late events are ignored).
+    @ObservationIgnored private var linkID = UUID()
+    @ObservationIgnored private var retry: Task<Void, Never>?
+    @ObservationIgnored private var failures = 0
+    @ObservationIgnored private var everLive = false
+    @ObservationIgnored private var background = false
+    @ObservationIgnored private var monitor: NWPathMonitor?
+    @ObservationIgnored private var observers: [NSObjectProtocol] = []
     /// The finger moved the cursor just now: the PC's (late) positions do not pull it back meanwhile.
     @ObservationIgnored private var movedAt = Date.distantPast
 
-    init(target: RemoteTarget, code: String, key: String? = nil) {
-        self.target = target
-        self.code = code
-        self.key = key
-        name = target.name
+    init(saved: SavedPC) {
+        self.saved = saved
+        pcID = saved.id
+        name = saved.displayName
+        setUpLayer()
+    }
+
+    init(pairing: RemotePairing) {
+        self.pairing = pairing
+        pcID = pairing.pc
+        name = pairing.name
+        setUpLayer()
+    }
+
+    private func setUpLayer() {
         layer.videoGravity = .resizeAspect
         layer.backgroundColor = UIColor.black.cgColor
+    }
+
+    var isLive: Bool { phase == .live }
+
+    // ---- the lifecycle ----
+
+    func start() {
+        watch()
         connect()
     }
 
-    func connect() {
-        link?.close()
-        phase = .connecting
-        let link = RemoteLink(
-            target: target, code: code, key: key, device: UIDevice.current.name, renderer: layer.sampleBufferRenderer
-        ) { [weak self] event in
-            guard let self else { return }
-            Task { @MainActor in self.handle(event) }
+    /// The user left (or chose another PC): the PC is told, and nothing reconnects.
+    func stop() {
+        end(.byUser)
+        link?.close(sayBye: true)
+        link = nil
+    }
+
+    /// "Kết nối lại" after a stop.
+    func retryNow() {
+        failures = 0
+        phase = everLive ? .reconnecting : .connecting
+        if monitor == nil { watch() }
+        connect()
+    }
+
+    private func end(_ stop: Stop) {
+        retry?.cancel()
+        retry = nil
+        locked = false
+        phase = .stopped(stop)
+        monitor?.cancel()
+        monitor = nil
+        for observer in observers { NotificationCenter.default.removeObserver(observer) }
+        observers = []
+    }
+
+    /// The network and the app's state, to reconnect at the right moments.
+    private func watch() {
+        let monitor = NWPathMonitor(prohibitedInterfaceTypes: [.cellular])
+        monitor.pathUpdateHandler = { [weak self] path in
+            guard path.status == .satisfied else { return }
+            MainActor.assumeIsolated { self?.networkBack() }
+        }
+        monitor.start(queue: .main)
+        self.monitor = monitor
+        let center = NotificationCenter.default
+        observers = [
+            center.addObserver(forName: UIApplication.didEnterBackgroundNotification, object: nil, queue: .main) {
+                [weak self] _ in MainActor.assumeIsolated { self?.enterBackground() }
+            },
+            center.addObserver(forName: UIApplication.willEnterForegroundNotification, object: nil, queue: .main) {
+                [weak self] _ in MainActor.assumeIsolated { self?.enterForeground() }
+            },
+        ]
+    }
+
+    /// The phone locked or the app left the front: the PC lets go now instead of waiting for the silence.
+    private func enterBackground() {
+        background = true
+        retry?.cancel()
+        retry = nil
+        link?.close(sayBye: true)
+        link = nil
+        if phase == .live { phase = .reconnecting }
+    }
+
+    private func enterForeground() {
+        background = false
+        switch phase {
+        case .stopped(.localNetworkDenied):
+            // the setting may have been turned on meanwhile
+            retryNow()
+        case .stopped:
+            break
+        default:
+            failures = 0
+            connect()
+        }
+    }
+
+    /// The Wi-Fi is back (or changed): a waiting retry goes at once.
+    private func networkBack() {
+        guard retry != nil else { return }
+        connect()
+    }
+
+    // ---- connecting ----
+
+    private func connect() {
+        retry?.cancel()
+        retry = nil
+        link?.close(sayBye: false)
+        link = nil
+        guard !background, let plan = plan() else { return }
+        let id = UUID()
+        linkID = id
+        let link = RemoteLink(plan: plan, renderer: layer.sampleBufferRenderer) { [weak self] event in
+            Task { @MainActor in self?.handle(event, from: id) }
         }
         self.link = link
         link.start()
     }
 
-    private func handle(_ event: RemoteLink.Event) {
+    private func plan() -> RemoteLink.Plan? {
+        guard let pc = Data(hex: pcID) else { return nil }
+        let device = RemoteStore.deviceID
+        if let saved, let key = Data(hex: saved.key) {
+            return RemoteLink.Plan(
+                pc: pc, mode: .paired, secret: key, device: device, name: UIDevice.current.name,
+                endpoints: endpoints(hosts: saved.hosts, port: saved.port, name: saved.name))
+        }
+        if let pairing {
+            return RemoteLink.Plan(
+                pc: pc, mode: .pairing, secret: pairing.secret, device: device, name: UIDevice.current.name,
+                endpoints: endpoints(hosts: pairing.hosts, port: pairing.port, name: pairing.name))
+        }
+        return nil
+    }
+
+    /// Its last addresses and its Bonjour service, tried at once.
+    private func endpoints(hosts: [String], port: UInt16, name: String) -> [NWEndpoint] {
+        let port = NWEndpoint.Port(rawValue: port) ?? NWEndpoint.Port(rawValue: RemoteProtocol.port)!
+        var list = hosts.map { NWEndpoint.hostPort(host: NWEndpoint.Host($0), port: port) }
+        list.append(bonjour(pcID)
+            ?? .service(name: name, type: RemoteProtocol.service, domain: "local.", interface: nil))
+        return list
+    }
+
+    /// The next try after a while (shorter at first).
+    private func scheduleRetry() {
+        phase = everLive ? .reconnecting : .searching
+        let delay = Self.backoff[min(failures, Self.backoff.count - 1)]
+        failures += 1
+        retry = Task { [weak self] in
+            try? await Task.sleep(for: delay)
+            guard !Task.isCancelled else { return }
+            self?.connect()
+        }
+    }
+
+    private func handle(_ event: RemoteLink.Event, from id: UUID) {
+        guard id == linkID else { return }
+        if case .stopped = phase { return }
         switch event {
-        case .welcome(let width, let height, let name, let pc, let port, let addresses, let newKey):
-            screen = CGSize(width: max(1, width), height: max(1, height))
-            if !name.isEmpty { self.name = name }
-            // saved (or kept up to date) for one tap next time
-            RemoteSaved.remember(
-                pc: pc, name: self.name, hosts: addresses, port: UInt16(clamping: port), key: newKey)
-            phase = .live
-        case .denied(let reason):
+        case .welcome(let welcome, let host):
+            welcomed(welcome, host: host)
+        case .failed(let failure):
+            link = nil
+            switch failure {
+            case .unreachable: scheduleRetry()
+            case .localNetworkDenied: end(.localNetworkDenied)
+            case .refused(.unsupported): end(.unsupported)
+            case .refused, .rejected: forgotten()
+            }
+        case .lost:
+            link = nil
+            locked = false
+            phase = everLive ? .reconnecting : .searching
+            // at once (most drops are short), then by the backoff
+            connect()
+        case .bye(let reason):
+            link = nil
+            locked = false
             switch reason {
-            case "busy": phase = .busy
-            case "forgotten":
-                if let key { RemoteSaved.forget(key: key) }
-                phase = .forgotten
-            default: phase = .wrongCode
+            case .disconnected: end(.pcDisconnected)
+            case .replaced: end(.replaced)
+            case .forgotten: forgotten()
+            case .quit: scheduleRetry() // the PC's app may be opened again
             }
         case .locked(let on):
             locked = on
@@ -90,39 +269,65 @@ final class RemoteSession: Identifiable {
             if let shape = CursorShape(width: width, height: height, hotX: hotX, hotY: hotY, rgba: rgba) {
                 cursorShape = shape
             }
-        case .ended(let reason):
-            locked = false // the PC unlocks itself when the phone goes away
-            if case .live = phase {
-                phase = .ended(reason)
-            } else if phase == .connecting {
-                phase = .ended(reason)
-            }
         }
     }
 
-    /// Lock or unlock the PC's screen (the PC answers with its state).
-    func setLocked(_ on: Bool) {
-        link?.send(RemoteMessage.frame(RemoteMessage.privacy, Data([on ? 1 : 0])))
+    private func welcomed(_ welcome: RemoteWelcome, host: String?) {
+        screen = CGSize(width: max(1, welcome.width), height: max(1, welcome.height))
+        // the address that worked first, then the PC's own list (a new address is learned here)
+        var hosts = host.map { [$0] } ?? []
+        for address in welcome.addresses where !hosts.contains(address) { hosts.append(address) }
+        if let pairing {
+            guard let key = welcome.key else { return forgotten() }
+            let pc = SavedPC(
+                id: pairing.pc, name: welcome.name, customName: nil, hosts: hosts, port: welcome.port, key: key,
+                lastConnected: .now)
+            RemoteStore.save(pc)
+            saved = pc
+            self.pairing = nil
+            name = pc.displayName
+        } else {
+            RemoteStore.update(pcID) { pc in
+                pc.name = welcome.name
+                if !hosts.isEmpty { pc.hosts = hosts }
+                pc.port = welcome.port
+                pc.lastConnected = .now
+            }
+            saved = RemoteStore.pc(pcID) ?? saved
+        }
+        failures = 0
+        everLive = true
+        phase = .live
     }
 
-    func stop() {
-        link?.close()
-        link = nil
+    /// The PC no longer knows this phone (or the QR code changed): a new pairing is needed.
+    private func forgotten() {
+        if saved != nil {
+            RemoteStore.forget(pcID)
+            end(.forgotten)
+        } else {
+            end(.qrExpired)
+        }
     }
 
     // ---- the mouse and keys ----
 
+    /// Lock or unlock the PC's screen (the PC answers with its state).
+    func setLocked(_ on: Bool) {
+        link?.send(RemoteProtocol.privacy, Data([on ? 1 : 0]))
+    }
+
     /// The cursor moved by (dx, dy) of the PC's pixels.
     func move(dx: CGFloat, dy: CGFloat) {
-        guard phase == .live, dx != 0 || dy != 0 else { return }
+        guard isLive, dx != 0 || dy != 0 else { return }
         movedAt = .now
         cursor = CGPoint(
             x: min(1, max(0, cursor.x + dx / screen.width)), y: min(1, max(0, cursor.y + dy / screen.height)))
-        link?.send(RemoteMessage.frame(RemoteMessage.move, RemoteMessage.floats(Float(dx), Float(dy))))
+        link?.send(RemoteProtocol.move, RemoteProtocol.floats(Float(dx), Float(dy)))
     }
 
     func button(right: Bool, down: Bool) {
-        link?.send(RemoteMessage.frame(RemoteMessage.button, Data([right ? 1 : 0, down ? 1 : 0])))
+        link?.send(RemoteProtocol.button, Data([right ? 1 : 0, down ? 1 : 0]))
     }
 
     func click(right: Bool = false) {
@@ -134,17 +339,17 @@ final class RemoteSession: Identifiable {
     func scroll(_ amount: Int) {
         guard amount != 0 else { return }
         let value = UInt16(bitPattern: Int16(clamping: amount))
-        link?.send(RemoteMessage.frame(RemoteMessage.scroll, Data([UInt8(value >> 8), UInt8(value & 0xFF)])))
+        link?.send(RemoteProtocol.scroll, Data([UInt8(value >> 8), UInt8(value & 0xFF)]))
     }
 
     func type(_ text: String) {
         guard !text.isEmpty else { return }
-        link?.send(RemoteMessage.frame(RemoteMessage.text, Data(text.utf8)))
+        link?.send(RemoteProtocol.text, Data(text.utf8))
     }
 
     /// enter, backspace, escape, tab, left, right, up, down, delete, home, end
     func key(_ name: String) {
-        link?.send(RemoteMessage.frame(RemoteMessage.key, Data(name.utf8)))
+        link?.send(RemoteProtocol.key, Data(name.utf8))
     }
 }
 

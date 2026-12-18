@@ -59,11 +59,14 @@ Extension/
                              Rubik). Sau này Cube4/, Cube5/ theo cùng cách.
                              Timer/: bấm giờ giải (SolveClock: giữ 0,5 giây rồi thả để bắt đầu, chạm hoặc Space để dừng; các
                              lượt, xoá từng lượt, trung bình, bỏ lượt nhanh/chậm nhất), như web. RubikCard: thẻ dùng chung.
-    Remote/                  Điều khiển máy tính: tìm máy (Bonjour) / quét QR / nhập mã (RemoteConnectScreen),
-                             máy đã lưu (RemoteSaved: khoá máy tính cấp sau lần nhập mã đầu,
-                             trong Keychain; chạm là vào), kết nối + giải mã H.264 (RemoteLink), phiên (RemoteSession), màn ngang cố định có
-                             chuột / zoom / nút trái phải / cuộn / bàn phím / khoá màn hình máy tính (RemoteScreen, RemoteSurface). App phía
-                             Windows: D:\Tool\ExtensionRemote (Extension Remote)
+    Remote/                  Điều khiển máy tính (giao thức v2, mã hoá; mô tả: D:\Tool\ExtensionRemote\PROTOCOL.md):
+                             danh sách máy đã lưu, trực tuyến / ngoại tuyến, đổi tên, quên, quét QR một lần để ghép đôi,
+                             tự kết nối máy dùng gần nhất (RemoteConnectScreen, RemoteFinder: Bonjour theo id máy,
+                             RemoteQRScanner), máy đã lưu + id của điện thoại trong Keychain (RemoteStore), bắt tay và mã
+                             hoá (RemoteProtocol, RemoteCrypto), kết nối: thử mọi địa chỉ cùng lúc, ping mỗi giây
+                             (RemoteLink), tự kết nối lại khi rớt mạng / khoá máy / về nền (RemoteSession), giải mã H.264
+                             (RemoteVideo), màn ngang có chuột / zoom / nút trái phải / cuộn / bàn phím / khoá màn hình
+                             máy tính (RemoteScreen, RemoteSurface). App phía Windows (Rust): D:\Tool\ExtensionRemote
     IPA/                     Ứng dụng IPA: cài, mở, cập nhật, ký lại, gỡ ứng dụng từ tệp .ipa, chạy bằng bộ chạy
                              zContainer có trong app (IPARuntime: gọi EXIPABridge; IPAPackage: đọc và kiểm tra gói;
                              IPALibrary: thư viện, ghim, tên riêng, chế độ mở; IPARenewal: hạn của Extension, Gia hạn

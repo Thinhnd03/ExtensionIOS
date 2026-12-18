@@ -5,9 +5,12 @@ import UIKit
 /// hidden), the picture in the PC's own shape, as tall as the phone and in the middle; in the black band on the
 /// right, the left and right buttons, the wheel and the keyboard (over the picture's edge when the band is narrow);
 /// "Trang chủ" in the band on the left, level with the lock on the right (the two bands are as wide), after a
-/// question. The screen stays on.
+/// question (or, with several saved PCs, another PC). The screen stays on. While the connection is made again, a small
+/// line says so at the top and everything stays in place.
 struct RemoteScreen: View {
     let session: RemoteSession
+    /// Other saved PCs: "Đổi máy tính" goes back to the list.
+    let canSwitch: Bool
     /// "Trang chủ": back to Tiện ích.
     let goHome: () -> Void
     @Environment(\.dismiss) private var dismiss
@@ -68,6 +71,12 @@ struct RemoteScreen: View {
                 goHome()
                 dismiss()
             }
+            if canSwitch {
+                Button("Đổi máy tính") {
+                    session.stop()
+                    dismiss()
+                }
+            }
             Button("Ở lại", role: .cancel) {}
         } message: {
             Text("Máy tính sẽ được ngắt kết nối.")
@@ -108,8 +117,8 @@ struct RemoteScreen: View {
             }
         }
         .foregroundStyle(.white)
-        .disabled(session.phase != .live)
-        .opacity(session.phase == .live ? 1 : 0.4)
+        .disabled(!session.isLive)
+        .opacity(session.isLive ? 1 : 0.4)
     }
 
     /// A mouse button: down while the finger is on it (with the other hand on the picture: a drag).
@@ -169,28 +178,38 @@ struct RemoteScreen: View {
         .accessibilityLabel(Text("Trang chủ"))
     }
 
-    // ---- connecting, over ----
+    // ---- connecting, stopped ----
 
     @ViewBuilder private var state: some View {
         switch session.phase {
         case .live:
             EmptyView()
-        case .connecting:
-            VStack(spacing: Space.m) {
-                ProgressView().controlSize(.large)
-                Text("Đang kết nối tới \(session.name)…")
+        case .connecting, .searching, .reconnecting:
+            // small, at the top: the picture and the controls stay as they are
+            HStack(spacing: Space.s) {
+                ProgressView()
+                    .tint(.white)
+                Text(waitingText)
             }
+            .font(.subheadline.weight(.semibold))
             .foregroundStyle(.white)
-            .padding(Space.xl)
-            .glassEffect(.regular, in: .rect(cornerRadius: Radius.card))
-        case .ended, .wrongCode, .busy, .forgotten:
+            .padding(.horizontal, Space.l)
+            .padding(.vertical, Space.s)
+            .glassEffect(.regular, in: .capsule)
+            .frame(maxHeight: .infinity, alignment: .top)
+            .padding(.top, Space.l)
+        case .stopped(let stop):
             VStack(spacing: Space.l) {
-                Text(endedText)
+                Text(stoppedText(stop))
                     .multilineTextAlignment(.center)
                     .foregroundStyle(.white)
                 HStack(spacing: Space.m) {
-                    if case .ended = session.phase {
-                        Button("Kết nối lại", systemImage: "arrow.clockwise") { session.connect() }
+                    if stop.canRetry {
+                        Button("Kết nối lại", systemImage: "arrow.clockwise") { session.retryNow() }
+                            .buttonStyle(.glassProminent)
+                    } else {
+                        // back to the list, where the QR code is scanned again
+                        Button("Quét lại mã QR", systemImage: "qrcode.viewfinder") { dismiss() }
                             .buttonStyle(.glassProminent)
                     }
                     Button("Về trang chủ", systemImage: "house") {
@@ -207,20 +226,40 @@ struct RemoteScreen: View {
         }
     }
 
-    private var endedText: String {
+    private var waitingText: String {
         switch session.phase {
-        case .wrongCode:
-            String(localized: "Mã không đúng. Xem lại mã 6 số trên màn hình máy tính.", bundle: .app)
-        case .busy:
-            String(localized: "Máy tính đang được một điện thoại khác điều khiển.", bundle: .app)
-        case .forgotten:
-            String(localized: "Máy tính đã quên điện thoại này. Quét mã QR hoặc nhập mã 6 số để lưu lại.", bundle: .app)
-        case .ended(let reason) where reason == "bye":
+        case .reconnecting: String(localized: "Đang kết nối lại…", bundle: .app)
+        case .searching: String(localized: "Đang tìm \(session.name)…", bundle: .app)
+        default: String(localized: "Đang kết nối tới \(session.name)…", bundle: .app)
+        }
+    }
+
+    private func stoppedText(_ stop: RemoteSession.Stop) -> String {
+        switch stop {
+        case .byUser:
+            String(localized: "Đã ngắt kết nối.", bundle: .app)
+        case .pcDisconnected:
             String(localized: "Máy tính đã ngắt kết nối.", bundle: .app)
-        case .ended(let reason?):
-            String(localized: "Mất kết nối với máy tính: \(reason)", bundle: .app)
-        default:
-            String(localized: "Mất kết nối với máy tính.", bundle: .app)
+        case .replaced:
+            String(localized: "Một kết nối khác vừa điều khiển máy tính này.", bundle: .app)
+        case .forgotten:
+            String(localized: "Máy tính đã quên iPhone này. Quét lại mã QR trên máy tính để ghép đôi.", bundle: .app)
+        case .qrExpired:
+            String(localized: "Mã QR đã đổi. Quét mã QR đang hiện trên máy tính.", bundle: .app)
+        case .unsupported:
+            String(localized: "Extension Remote trên máy tính khác phiên bản: hãy cập nhật cả hai app.", bundle: .app)
+        case .localNetworkDenied:
+            String(localized: "Extension chưa được phép dùng mạng cục bộ: Cài đặt → Extension → bật Mạng cục bộ.", bundle: .app)
+        }
+    }
+}
+
+private extension RemoteSession.Stop {
+    /// Worth trying again from here (the others need the QR code, an update, or nothing).
+    var canRetry: Bool {
+        switch self {
+        case .byUser, .pcDisconnected, .replaced, .localNetworkDenied: true
+        case .forgotten, .qrExpired, .unsupported: false
         }
     }
 }

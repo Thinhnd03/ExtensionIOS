@@ -1,49 +1,74 @@
 @preconcurrency import AVFoundation
-import CoreMedia
 import Foundation
 @preconcurrency import Network
 
-/// The connection with the PC, on a queue of its own: sends the phone's mouse and keys, reads the PC's messages and
-/// decodes its screen (H.264) straight into the picture's renderer, and tells the session the rest (`Event`).
+/// One connection to the PC, on a queue of its own (PROTOCOL.md, "Handshake"):
+///
+/// - every address of the PC is tried at once (its last addresses and its Bonjour name): the first to finish the
+///   handshake wins and the others are cancelled, so an old address never makes the phone wait;
+/// - each try says hello, checks it reached the right PC (its id), derives the keys and waits for WELCOME;
+/// - live: the phone's mouse and keys are sealed and sent, the PC's messages opened; the screen (H.264) is decoded
+///   straight into the picture's renderer; the rest goes to the session (`Event`);
+/// - a ping every second; nothing heard for `silence` (out of range, the PC asleep): lost.
+///
+/// A link is used once: the session makes a new one to reconnect.
 nonisolated final class RemoteLink: @unchecked Sendable {
+    struct Plan: Sendable {
+        /// The PC's id: a try that reaches another PC (an old address now someone else's) is dropped.
+        let pc: Data
+        let mode: RemoteProtocol.Mode
+        /// The phone's key (paired) or the QR code's secret (pairing).
+        let secret: Data
+        let device: Data
+        /// This phone's name, shown on the PC.
+        let name: String
+        let endpoints: [NWEndpoint]
+    }
+
+    enum Failure: Equatable, Sendable {
+        /// No address answered in time (the PC off, asleep, or on another network).
+        case unreachable
+        /// iOS does not let the app reach the local network (Settings → Extension → Local Network).
+        case localNetworkDenied
+        case refused(RemoteProtocol.Status)
+        /// The PC closed during the handshake: the secret is wrong (an old QR code, a key the PC no longer has).
+        case rejected
+    }
+
     enum Event: Sendable {
-        /// `pc`, `port`, `addresses`: who the PC is and where (to save it); `key`: given after the code, to come back
-        /// without it.
-        case welcome(width: Int, height: Int, name: String, pc: String, port: Int, addresses: [String], key: String?)
-        case denied(String)
+        /// In; `host`: the address that worked (kept first for next time).
+        case welcome(RemoteWelcome, host: String?)
+        case failed(Failure)
         case cursor(x: Double, y: Double, visible: Bool)
         /// The cursor's picture: its size and hot spot in the PC's pixels, RGBA rows (straight alpha).
         case shape(width: Int, height: Int, hotX: Int, hotY: Int, rgba: Data)
         case locked(Bool)
-        case ended(String?)
+        case bye(RemoteProtocol.ByeReason)
+        /// The live connection was lost (silence, the network changed, closed).
+        case lost
     }
 
+    private static let attemptTimeout: TimeInterval = 4
+    private static let silence: TimeInterval = 4
+    /// No picture shown for this long: a fresh stream is asked for (at most this often).
+    private static let pictureTimeout: TimeInterval = 3
+
     private let queue = DispatchQueue(label: "vn.id.thinhnd.extension.remote", qos: .userInteractive)
-    private let endpoints: [NWEndpoint]
-    /// The addresses being tried, at once; the first ready one becomes `connection`.
-    private var tries: [NWConnection] = []
-    private var failedTries = 0
-    private var connection: NWConnection?
-    private let hello: Data
+    private let plan: Plan
     private let video: VideoStream
     private let onEvent: @Sendable (Event) -> Void
-    private var buffer: [UInt8] = []
-    private var head = 0
+    private var attempts: [Attempt] = []
+    private var live: Attempt?
     private var ended = false
-    private var pinger: DispatchSourceTimer?
-    /// Seconds since the connection was made (on the queue's timer), and when a fresh stream was last asked for.
-    private var ticks = 0
+    /// What the tries ran into (for the failure reported when none got in).
+    private var denied = false
+    private var rejected = false
+    private var timer: DispatchSourceTimer?
+    private var heardAt = Date()
     private var keyAskedAt = Date.distantPast
 
-    init(
-        target: RemoteTarget, code: String, key: String?, device: String, renderer: AVSampleBufferVideoRenderer,
-        onEvent: @escaping @Sendable (Event) -> Void
-    ) {
-        endpoints = target.endpoints
-        // a saved PC: its key instead of the code
-        let greeting = key.map { ["key": $0, "name": device] } ?? ["code": code, "name": device]
-        let json = (try? JSONSerialization.data(withJSONObject: greeting)) ?? Data()
-        hello = RemoteMessage.frame(RemoteMessage.hello, json)
+    init(plan: Plan, renderer: AVSampleBufferVideoRenderer, onEvent: @escaping @Sendable (Event) -> Void) {
+        self.plan = plan
         video = VideoStream(renderer: renderer)
         self.onEvent = onEvent
     }
@@ -51,350 +76,288 @@ nonisolated final class RemoteLink: @unchecked Sendable {
     private static func parameters() -> NWParameters {
         let tcp = NWProtocolTCP.Options()
         tcp.noDelay = true
-        tcp.enableKeepalive = true
-        tcp.connectionTimeout = 8
-        return NWParameters(tls: nil, tcp: tcp)
+        tcp.connectionTimeout = Int(attemptTimeout)
+        let parameters = NWParameters(tls: nil, tcp: tcp)
+        // the PC is on the local network: never tried over cellular
+        parameters.prohibitedInterfaceTypes = [.cellular]
+        parameters.serviceClass = .interactiveVideo
+        return parameters
     }
 
-    /// Every address at once (the Wi-Fi one and Tailscale's); 10 seconds without an answer: over.
     func start() {
         queue.async { [self] in
-            for endpoint in endpoints {
-                let attempt = NWConnection(to: endpoint, using: Self.parameters())
-                attempt.stateUpdateHandler = { [weak self] state in self?.tried(attempt, state) }
-                tries.append(attempt)
-                attempt.start(queue: queue)
+            for endpoint in plan.endpoints {
+                let attempt = Attempt(NWConnection(to: endpoint, using: Self.parameters()))
+                attempt.connection.stateUpdateHandler = { [weak self, weak attempt] state in
+                    guard let self, let attempt else { return }
+                    self.changed(attempt, state)
+                }
+                attempts.append(attempt)
+                attempt.connection.start(queue: queue)
             }
-            if tries.isEmpty { finish(nil) }
-            queue.asyncAfter(deadline: .now() + 10) { [weak self] in
-                guard let self, self.connection == nil else { return }
-                self.finish(String(localized: "Máy tính không trả lời.", bundle: .app))
+            if attempts.isEmpty { fail(.unreachable) }
+            queue.asyncAfter(deadline: .now() + Self.attemptTimeout) { [weak self] in
+                guard let self, self.live == nil, !self.ended else { return }
+                self.fail(self.failure)
             }
         }
     }
 
-    func close() {
+    /// One message to the PC (dropped when not connected: nothing piles up).
+    func send(_ kind: UInt8, _ payload: Data = Data()) {
         queue.async { [self] in
-            finish(nil)
+            guard let live, !ended, let sealed = try? live.outbound?.seal(RemoteProtocol.message(kind, payload))
+            else { return }
+            live.connection.send(content: RemoteProtocol.record(sealed), completion: .idempotent)
         }
     }
 
-    // ---- the phone's ----
-
-    func send(_ data: Data) {
+    /// Closed here, without an event; `sayBye`: the PC is told first, so it lets go of the mouse at once.
+    func close(sayBye: Bool) {
         queue.async { [self] in
-            connection?.send(content: data, completion: .contentProcessed { _ in })
+            guard !ended else { return }
+            ended = true
+            if sayBye, let live, let sealed = try? live.outbound?.seal(RemoteProtocol.message(RemoteProtocol.bye)) {
+                live.connection.send(
+                    content: RemoteProtocol.record(sealed),
+                    completion: .contentProcessed { [weak self] _ in self?.teardown() })
+                // the BYE gets a moment, not more
+                queue.asyncAfter(deadline: .now() + 0.5) { [weak self] in self?.teardown() }
+            } else {
+                teardown()
+            }
         }
     }
 
-    // ---- the connection ----
+    // ---- the tries ----
 
-    private func tried(_ attempt: NWConnection, _ state: NWConnection.State) {
-        guard connection == nil, !ended else { return }
+    private var failure: Failure {
+        rejected ? .rejected : denied ? .localNetworkDenied : .unreachable
+    }
+
+    private func changed(_ attempt: Attempt, _ state: NWConnection.State) {
+        guard !ended else { return }
         switch state {
-        case .ready:
-            connection = attempt
-            for other in tries where other !== attempt {
-                other.stateUpdateHandler = nil
-                other.cancel()
-            }
-            tries = []
-            attempt.stateUpdateHandler = { [weak self] state in self?.changed(state) }
-            ready()
-        case .failed(let error), .waiting(let error):
-            attempt.stateUpdateHandler = nil
-            attempt.cancel()
-            failedTries += 1
-            if failedTries >= tries.count { finish(error.localizedDescription) }
+        case .ready where attempt.stage == .hello && !attempt.started:
+            attempt.started = true
+            let hello = RemoteProtocol.clientHello(mode: plan.mode, device: plan.device, nonce: attempt.nonce)
+            attempt.connection.send(content: RemoteProtocol.record(hello), completion: .idempotent)
+            receive(attempt)
+        case .waiting:
+            // Network keeps trying by itself (the Wi-Fi may come back); only the reason is noted
+            if attempt.connection.currentPath?.unsatisfiedReason == .localNetworkDenied { denied = true }
+            if attempt === live { lose() }
+        case .failed:
+            if attempt === live { lose() } else { drop(attempt) }
         default:
             break
         }
     }
 
-    private func ready() {
-        guard let connection else { return }
-        connection.send(content: hello, completion: .contentProcessed { _ in })
-        receive()
-        // every second: a ping every 5, and a fresh stream asked for when no picture was shown for 3 seconds (else
-        // the picture stays black while the cursor still moves)
+    private func receive(_ attempt: Attempt) {
+        attempt.connection.receive(minimumIncompleteLength: 1, maximumLength: 256 * 1024) {
+            [weak self, weak attempt] data, _, complete, error in
+            guard let self, let attempt, !self.ended else { return }
+            if let data, !data.isEmpty {
+                attempt.buffer.append(contentsOf: data)
+                self.process(attempt)
+            }
+            guard !self.ended, attempt.connection.state != .cancelled else { return }
+            if error != nil || complete {
+                self.closed(attempt)
+            } else {
+                self.receive(attempt)
+            }
+        }
+    }
+
+    /// Every whole record received.
+    private func process(_ attempt: Attempt) {
+        while !ended, attempt.connection.state != .cancelled {
+            guard let record = attempt.nextRecord() else { return }
+            switch attempt.stage {
+            case .hello: serverHello(record, attempt)
+            case .welcome: welcome(record, attempt)
+            case .live: message(record, attempt)
+            }
+        }
+    }
+
+    private func serverHello(_ record: Data, _ attempt: Attempt) {
+        guard let hello = RemoteServerHello(record) else { return drop(attempt) }
+        guard hello.status == .ok else { return fail(.refused(hello.status)) }
+        // an address that is now another PC's: not this one
+        guard hello.pc == plan.pc else { return drop(attempt) }
+        let keys = RemoteKeys(
+            secret: plan.secret, phoneNonce: attempt.nonce, pcNonce: hello.nonce, device: plan.device, pc: hello.pc)
+        attempt.outbound = RemoteCipher(keys.phoneToPC)
+        attempt.inbound = RemoteCipher(keys.pcToPhone)
+        attempt.stage = .welcome
+        let body = (try? JSONEncoder().encode(["name": plan.name])) ?? Data()
+        guard let sealed = try? attempt.outbound?.seal(RemoteProtocol.message(RemoteProtocol.hello, body)) else {
+            return drop(attempt)
+        }
+        attempt.connection.send(content: RemoteProtocol.record(sealed), completion: .idempotent)
+    }
+
+    private func welcome(_ record: Data, _ attempt: Attempt) {
+        guard let plain = try? attempt.inbound?.open(record), plain.first == RemoteProtocol.welcome,
+              let welcome = try? JSONDecoder().decode(RemoteWelcome.self, from: plain.dropFirst())
+        else {
+            rejected = true
+            return drop(attempt)
+        }
+        guard live == nil else { return drop(attempt) }
+        // in: the other tries are dropped
+        attempt.stage = .live
+        live = attempt
+        for other in attempts where other !== attempt { cancel(other) }
+        attempts = [attempt]
+        heardAt = Date()
         video.shownAt = Date()
+        startTimer()
+        onEvent(.welcome(welcome, host: Self.host(of: attempt.connection)))
+    }
+
+    private func message(_ record: Data, _ attempt: Attempt) {
+        guard let plain = try? attempt.inbound?.open(record), let kind = plain.first else { return lose() }
+        heardAt = Date()
+        let payload = plain.dropFirst()
+        switch kind {
+        case RemoteProtocol.video:
+            video.feed(payload)
+        case RemoteProtocol.cursor where payload.count >= 9:
+            onEvent(.cursor(
+                x: Double(RemoteProtocol.float(payload, at: 0)), y: Double(RemoteProtocol.float(payload, at: 4)),
+                visible: payload[payload.startIndex + 8] != 0))
+        case RemoteProtocol.shape where payload.count >= 8:
+            let start = payload.startIndex
+            let number = { (at: Int) in Int(payload[start + at]) << 8 | Int(payload[start + at + 1]) }
+            let (width, height) = (number(0), number(2))
+            guard width > 0, height > 0, payload.count == 8 + width * height * 4 else { return }
+            onEvent(.shape(width: width, height: height, hotX: number(4), hotY: number(6),
+                           rgba: Data(payload.dropFirst(8))))
+        case RemoteProtocol.locked where !payload.isEmpty:
+            onEvent(.locked(payload[payload.startIndex] != 0))
+        case RemoteProtocol.pcBye:
+            let reason = payload.first.flatMap { RemoteProtocol.ByeReason(rawValue: $0) } ?? .disconnected
+            ended = true
+            teardown()
+            onEvent(.bye(reason))
+        default:
+            break // PONG (heard: enough), or a newer message this version does not know
+        }
+    }
+
+    /// The other side closed or the receive failed.
+    private func closed(_ attempt: Attempt) {
+        if attempt === live {
+            lose()
+        } else {
+            // closed after our hello was sealed: the PC could not open it (a wrong secret)
+            if attempt.stage == .welcome { rejected = true }
+            drop(attempt)
+        }
+    }
+
+    /// Every second while live: a ping, the silence watch, and a fresh stream when the picture stopped.
+    private func startTimer() {
         let timer = DispatchSource.makeTimerSource(queue: queue)
         timer.schedule(deadline: .now() + 1, repeating: 1)
         timer.setEventHandler { [weak self] in
-            guard let self else { return }
-            self.ticks += 1
-            if self.ticks % 5 == 0 { self.send(RemoteMessage.frame(RemoteMessage.ping)) }
+            guard let self, !self.ended else { return }
             let now = Date()
-            if now.timeIntervalSince(self.video.shownAt) > 3, now.timeIntervalSince(self.keyAskedAt) > 3 {
+            if now.timeIntervalSince(self.heardAt) > Self.silence { return self.lose() }
+            self.send(RemoteProtocol.ping)
+            if now.timeIntervalSince(self.video.shownAt) > Self.pictureTimeout,
+               now.timeIntervalSince(self.keyAskedAt) > Self.pictureTimeout {
                 self.keyAskedAt = now
-                self.send(RemoteMessage.frame(RemoteMessage.keyframe))
+                self.send(RemoteProtocol.keyframe)
             }
         }
         timer.resume()
-        pinger = timer
+        self.timer = timer
     }
 
-    private func changed(_ state: NWConnection.State) {
-        switch state {
-        case .failed(let error), .waiting(let error):
-            finish(error.localizedDescription)
-        case .cancelled:
-            finish(nil)
-        default:
-            break
-        }
+    // ---- the end ----
+
+    private func drop(_ attempt: Attempt) {
+        cancel(attempt)
+        attempts.removeAll { $0 === attempt }
+        if attempts.isEmpty, live == nil, !ended { fail(failure) }
     }
 
-    private func receive() {
-        connection?.receive(minimumIncompleteLength: 1, maximumLength: 256 * 1024) { [weak self] data, _, complete, error in
-            guard let self, !self.ended else { return }
-            if let data, !data.isEmpty {
-                self.buffer.append(contentsOf: data)
-                self.parse()
-            }
-            if let error {
-                self.finish(error.localizedDescription)
-            } else if complete {
-                self.finish(nil)
-            } else {
-                self.receive()
-            }
-        }
+    private func cancel(_ attempt: Attempt) {
+        attempt.connection.stateUpdateHandler = nil
+        attempt.connection.cancel()
     }
 
-    /// Every whole message in the buffer.
-    private func parse() {
-        while buffer.count - head >= 5 {
-            let kind = buffer[head]
-            let length = Int(buffer[head + 1]) << 24 | Int(buffer[head + 2]) << 16 | Int(buffer[head + 3]) << 8
-                | Int(buffer[head + 4])
-            guard buffer.count - head - 5 >= length else { break }
-            let payload = buffer[(head + 5)..<(head + 5 + length)]
-            head += 5 + length
-            handle(kind, payload)
-            if ended { return }
-        }
-        if head > 0, head == buffer.count || head > 1 << 20 {
-            buffer.removeFirst(head)
-            head = 0
-        }
-    }
-
-    private func handle(_ kind: UInt8, _ payload: ArraySlice<UInt8>) {
-        switch kind {
-        case RemoteMessage.video:
-            video.feed(payload)
-        case RemoteMessage.cursor where payload.count >= 9:
-            let x = Double(RemoteMessage.float(payload, at: 0))
-            let y = Double(RemoteMessage.float(payload, at: 4))
-            onEvent(.cursor(x: x, y: y, visible: payload[payload.startIndex + 8] != 0))
-        case RemoteMessage.shape where payload.count >= 8:
-            let start = payload.startIndex
-            let number = { (at: Int) in Int(payload[start + at]) << 8 | Int(payload[start + at + 1]) }
-            let width = number(0)
-            let height = number(2)
-            guard width > 0, height > 0, payload.count == 8 + width * height * 4 else { break }
-            onEvent(.shape(width: width, height: height, hotX: number(4), hotY: number(6),
-                           rgba: Data(payload[(start + 8)...])))
-        case RemoteMessage.welcome:
-            let value = (try? JSONSerialization.jsonObject(with: Data(payload))) as? [String: Any] ?? [:]
-            onEvent(.welcome(
-                width: value["width"] as? Int ?? 1920, height: value["height"] as? Int ?? 1080,
-                name: value["name"] as? String ?? "", pc: value["pc"] as? String ?? "",
-                port: value["port"] as? Int ?? Int(RemoteMessage.port),
-                addresses: value["addresses"] as? [String] ?? [], key: value["key"] as? String))
-        case RemoteMessage.denied:
-            let value = (try? JSONSerialization.jsonObject(with: Data(payload))) as? [String: Any] ?? [:]
-            onEvent(.denied(value["reason"] as? String ?? ""))
-            finish(nil, silent: true)
-        case RemoteMessage.locked where !payload.isEmpty:
-            onEvent(.locked(payload[payload.startIndex] != 0))
-        case RemoteMessage.bye:
-            finish("bye")
-        default:
-            break
-        }
-    }
-
-    private func finish(_ reason: String?, silent: Bool = false) {
+    private func fail(_ failure: Failure) {
         guard !ended else { return }
         ended = true
-        pinger?.cancel()
-        pinger = nil
-        for attempt in tries {
-            attempt.stateUpdateHandler = nil
-            attempt.cancel()
+        teardown()
+        onEvent(.failed(failure))
+    }
+
+    private func lose() {
+        guard !ended else { return }
+        ended = true
+        teardown()
+        onEvent(.lost)
+    }
+
+    private func teardown() {
+        timer?.cancel()
+        timer = nil
+        for attempt in attempts { cancel(attempt) }
+        attempts = []
+        live = nil
+    }
+
+    /// The address a connection reached (an IP; a link-local one is left out: it needs its interface).
+    private static func host(of connection: NWConnection) -> String? {
+        guard case .hostPort(let host, _) = connection.currentPath?.remoteEndpoint else { return nil }
+        switch host {
+        case .ipv4(let address): return "\(address)"
+        case .ipv6(let address) where !address.isLinkLocal: return "\(address)"
+        default: return nil
         }
-        tries = []
-        connection?.stateUpdateHandler = nil
-        connection?.cancel()
-        if !silent { onEvent(.ended(reason)) }
     }
 }
 
-/// The PC's screen as H.264 (Annex B, cut anywhere): split into NAL units, gathered into frames, each frame shown at
-/// once (no clock: the newest picture is always the one on screen). Lives on the link's queue.
-nonisolated final class VideoStream {
-    private let renderer: AVSampleBufferVideoRenderer
-    private var pending: [UInt8] = []
-    /// Where the NAL being read starts in `pending` (after its start code).
-    private var nalStart: Int?
-    private var scanFrom = 0
-    private var sps: [UInt8]?
-    private var pps: [UInt8]?
-    private var format: CMVideoFormatDescription?
-    /// The slices of the frame being gathered.
-    private var slices: [[UInt8]] = []
-    private var sliceIsKey = false
-    /// After a new format or a decoder reset: nothing is shown until a key frame.
-    private var needsKey = true
-    /// When a picture was last given to the screen.
-    var shownAt = Date()
+/// One try at one address: its connection, what it received, its stage and, once the PC answered, its ciphers.
+private nonisolated final class Attempt: @unchecked Sendable {
+    enum Stage { case hello, welcome, live }
 
-    init(renderer: AVSampleBufferVideoRenderer) {
-        self.renderer = renderer
+    let connection: NWConnection
+    let nonce = remoteRandom(RemoteProtocol.nonceLength)
+    var stage = Stage.hello
+    var started = false
+    var outbound: RemoteCipher?
+    var inbound: RemoteCipher?
+    var buffer: [UInt8] = []
+    private var head = 0
+
+    init(_ connection: NWConnection) {
+        self.connection = connection
     }
 
-    func feed(_ bytes: ArraySlice<UInt8>) {
-        pending.append(contentsOf: bytes)
-        let count = pending.count
-        var found: [(start: Int, code: Int)] = []
-        pending.withUnsafeBufferPointer { p in
-            var i = scanFrom
-            while i + 2 < count {
-                if p[i + 2] > 1 {
-                    i += 3
-                } else if p[i] == 0, p[i + 1] == 0, p[i + 2] == 1 {
-                    found.append((i + 3, i))
-                    i += 3
-                } else {
-                    i += 1
-                }
-            }
+    /// The next whole record, if received (a record bigger than the protocol allows ends the connection).
+    func nextRecord() -> Data? {
+        guard buffer.count - head >= 4 else { return nil }
+        let length = Int(buffer[head]) << 24 | Int(buffer[head + 1]) << 16 | Int(buffer[head + 2]) << 8
+            | Int(buffer[head + 3])
+        guard length <= RemoteProtocol.maxRecord else {
+            connection.cancel()
+            return nil
         }
-        for mark in found {
-            if let start = nalStart {
-                var end = mark.code
-                while end > start, pending[end - 1] == 0 { end -= 1 }
-                if end > start { nal(Array(pending[start..<end])) }
-            }
-            nalStart = mark.start
+        guard buffer.count - head - 4 >= length else { return nil }
+        let record = Data(buffer[(head + 4)..<(head + 4 + length)])
+        head += 4 + length
+        if head == buffer.count || head > 1 << 20 {
+            buffer.removeFirst(head)
+            head = 0
         }
-        scanFrom = max(count - 2, nalStart ?? 0)
-        // keep only the NAL still being read
-        let keep = nalStart ?? max(0, count - 2)
-        if keep > 0 {
-            pending.removeFirst(keep)
-            scanFrom -= keep
-            if nalStart != nil { nalStart = 0 }
-        }
-    }
-
-    private func nal(_ unit: [UInt8]) {
-        guard let header = unit.first else { return }
-        switch header & 0x1F {
-        case 7:
-            flush()
-            if sps != unit {
-                sps = unit
-                format = nil
-            }
-        case 8:
-            flush()
-            if pps != unit {
-                pps = unit
-                format = nil
-            }
-        case 1, 5:
-            // first_mb_in_slice == 0 (its ue(v) is the bit 1): a new frame starts
-            if unit.count > 1, unit[1] & 0x80 != 0 { flush() }
-            slices.append(unit)
-            if header & 0x1F == 5 { sliceIsKey = true }
-        default:
-            flush() // access unit delimiter, SEI, filler: the frame before is whole
-        }
-    }
-
-    /// The frame gathered, to the screen.
-    private func flush() {
-        guard !slices.isEmpty else { return }
-        defer {
-            slices = []
-            sliceIsKey = false
-        }
-        if format == nil {
-            format = Self.format(sps: sps, pps: pps)
-            needsKey = true
-        }
-        guard let format else { return }
-        if needsKey {
-            guard sliceIsKey else { return }
-            needsKey = false
-        }
-        if renderer.status == .failed || renderer.requiresFlushToResumeDecoding {
-            renderer.flush()
-            if !sliceIsKey {
-                needsKey = true
-                return
-            }
-        }
-        guard let sample = Self.sample(slices, format: format) else { return }
-        renderer.enqueue(sample)
-        shownAt = Date()
-    }
-
-    private static func format(sps: [UInt8]?, pps: [UInt8]?) -> CMVideoFormatDescription? {
-        guard let sps, let pps else { return nil }
-        var description: CMFormatDescription?
-        let status = sps.withUnsafeBufferPointer { s in
-            pps.withUnsafeBufferPointer { p -> OSStatus in
-                guard let spsBase = s.baseAddress, let ppsBase = p.baseAddress else { return -1 }
-                let pointers: [UnsafePointer<UInt8>] = [spsBase, ppsBase]
-                let sizes = [s.count, p.count]
-                return CMVideoFormatDescriptionCreateFromH264ParameterSets(
-                    allocator: kCFAllocatorDefault, parameterSetCount: 2, parameterSetPointers: pointers,
-                    parameterSetSizes: sizes, nalUnitHeaderLength: 4, formatDescriptionOut: &description)
-            }
-        }
-        return status == noErr ? description : nil
-    }
-
-    /// The slices as one sample (each with its 4-byte length), shown as soon as it is decoded.
-    private static func sample(_ slices: [[UInt8]], format: CMVideoFormatDescription) -> CMSampleBuffer? {
-        var bytes: [UInt8] = []
-        bytes.reserveCapacity(slices.reduce(0) { $0 + $1.count + 4 })
-        for slice in slices {
-            let length = UInt32(slice.count)
-            bytes.append(contentsOf: [UInt8(length >> 24 & 0xFF), UInt8(length >> 16 & 0xFF),
-                                      UInt8(length >> 8 & 0xFF), UInt8(length & 0xFF)])
-            bytes.append(contentsOf: slice)
-        }
-        var block: CMBlockBuffer?
-        guard CMBlockBufferCreateWithMemoryBlock(
-            allocator: kCFAllocatorDefault, memoryBlock: nil, blockLength: bytes.count,
-            blockAllocator: kCFAllocatorDefault, customBlockSource: nil, offsetToData: 0, dataLength: bytes.count,
-            flags: kCMBlockBufferAssureMemoryNowFlag, blockBufferOut: &block) == noErr, let block
-        else { return nil }
-        let copied = bytes.withUnsafeBytes { raw -> OSStatus in
-            guard let base = raw.baseAddress else { return -1 }
-            return CMBlockBufferReplaceDataBytes(
-                with: base, blockBuffer: block, offsetIntoDestination: 0, dataLength: bytes.count)
-        }
-        guard copied == noErr else { return nil }
-        var sample: CMSampleBuffer?
-        var size = bytes.count
-        guard CMSampleBufferCreateReady(
-            allocator: kCFAllocatorDefault, dataBuffer: block, formatDescription: format, sampleCount: 1,
-            sampleTimingEntryCount: 0, sampleTimingArray: nil, sampleSizeEntryCount: 1, sampleSizeArray: &size,
-            sampleBufferOut: &sample) == noErr, let sample
-        else { return nil }
-        if let attachments = CMSampleBufferGetSampleAttachmentsArray(sample, createIfNecessary: true),
-           CFArrayGetCount(attachments) > 0 {
-            let dictionary = unsafeBitCast(CFArrayGetValueAtIndex(attachments, 0), to: CFMutableDictionary.self)
-            CFDictionarySetValue(
-                dictionary, Unmanaged.passUnretained(kCMSampleAttachmentKey_DisplayImmediately).toOpaque(),
-                Unmanaged.passUnretained(kCFBooleanTrue).toOpaque())
-        }
-        return sample
+        return record
     }
 }

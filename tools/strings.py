@@ -524,49 +524,6 @@ TEXTS = {
     "ĐÃ GIẢI XONG": ("SOLVED", "已完成"),
     "SAU NƯỚC \\(step) / \\(last)": ("SAU NƯỚC %lld / %lld", "AFTER MOVE %lld / %lld", "第 %lld / %lld 步之后"),
     "Sau nước \\(move.number): \\(move.name)": ("Sau nước %lld: %@", "After move %lld: %@", "第 %lld 步之后：%@"),
-    "Khoá màn hình máy tính": ("Lock the computer's screen", "锁定电脑屏幕"),
-    "Mở khoá màn hình máy tính": ("Unlock the computer's screen", "解锁电脑屏幕"),
-    "Máy tính không trả lời.": ("The computer doesn't answer.", "电脑没有响应。"),
-    "Mở Extension Remote trên laptop Windows: máy tính hiện mã QR và mã 6 số. Cùng Wi-Fi thì quét là vào; ở xa (4G, 5G, Wi-Fi khác) thì bật Tailscale trên cả laptop và điện thoại, cùng một tài khoản. Kết nối một lần là máy được lưu, lần sau chạm tên máy là vào.": (
-        "Open Extension Remote on the Windows laptop: it shows a QR code and a 6-digit code. On the same Wi-Fi, scan and you're in; from elsewhere (4G, 5G, another Wi-Fi), turn on Tailscale on both the laptop and the phone, with the same account. Once connected, the computer is saved: next time, tap its name.",
-        "在 Windows 笔记本上打开 Extension Remote：电脑会显示二维码和 6 位代码。同一 Wi-Fi 下扫码即可连接；在别处（4G、5G 或其他 Wi-Fi）时，请在笔记本和手机上用同一账户开启 Tailscale。连接一次后电脑会被保存，下次点按名称即可连接。"),
-    "Máy tính đã lưu": ("Saved computers", "已保存的电脑"),
-    "Chạm để kết nối, không cần mã. Ở xa (4G, 5G, Wi-Fi khác) thì cần bật Tailscale trên cả hai máy.": (
-        "Tap to connect, no code needed. From elsewhere (4G, 5G, another Wi-Fi), Tailscale must be on on both devices.",
-        "点按即可连接，无需代码。在别处（4G、5G 或其他 Wi-Fi）时，需要在两台设备上都开启 Tailscale。"),
-    "Máy tính đã quên điện thoại này. Quét mã QR hoặc nhập mã 6 số để lưu lại.": (
-        "The computer forgot this phone. Scan the QR code or enter the 6-digit code to save it again.",
-        "电脑已忘记这部手机。请扫描二维码或输入 6 位代码以重新保存。"),
-    "Nhập địa chỉ máy tính": ("Enter the computer's address", "输入电脑地址"),
-    "Địa chỉ (VD 100.101.102.103)": ("Address (e.g. 100.101.102.103)", "地址（例如 100.101.102.103）"),
-    "Địa chỉ Wi-Fi hoặc Tailscale hiện trên cửa sổ Extension Remote.": ("The Wi-Fi or Tailscale address shown in the Extension Remote window.", "Extension Remote 窗口中显示的 Wi-Fi 或 Tailscale 地址。"),
-    "Địa chỉ không đúng: nhập dạng 100.101.102.103 hoặc 192.168.1.5.": ("Invalid address: type it like 100.101.102.103 or 192.168.1.5.", "地址无效：请按 100.101.102.103 或 192.168.1.5 的格式输入。"),
-    "Bàn phím": ("Keyboard", "键盘"),
-    "Chuột phải": ("Right click", "右键"),
-    "Chuột trái": ("Left click", "左键"),
-    "Cuộn": ("Scroll", "滚动"),
-    "Kết nối lại": ("Reconnect", "重新连接"),
-    "Máy này không quét được mã QR: hãy chọn máy tính ở dưới và nhập mã.": ("This phone can't scan QR codes: pick the computer below and type its code.", "此设备无法扫描二维码：请在下方选择电脑并输入代码。"),
-    "Máy tính sẽ được ngắt kết nối.": ("The computer will be disconnected.", "将断开与电脑的连接。"),
-    "Máy tính trong mạng": ("Computers on this network", "此网络中的电脑"),
-    "Máy tính đang được một điện thoại khác điều khiển.": ("The computer is being controlled from another phone.", "电脑正被另一部手机控制。"),
-    "Máy tính đã ngắt kết nối.": ("The computer ended the connection.", "电脑已断开连接。"),
-    "Mã 6 số": ("6-digit code", "6 位代码"),
-    "Mã QR này không phải của Extension Remote.": ("This QR code isn't from Extension Remote.", "此二维码不是 Extension Remote 的。"),
-    "Mã gồm 6 số, hiện trên màn hình máy tính.": ("The code has 6 digits, shown on the computer's screen.", "代码为 6 位数字，显示在电脑屏幕上。"),
-    "Mã không đúng. Xem lại mã 6 số trên màn hình máy tính.": ("Wrong code. Check the 6-digit code on the computer's screen.", "代码错误。请核对电脑屏幕上的 6 位代码。"),
-    "Mất kết nối với máy tính.": ("Lost the connection to the computer.", "与电脑的连接已断开。"),
-    "Nhập mã trên máy tính": ("Enter the code shown on the computer", "输入电脑上显示的代码"),
-    "Phải": ("Right", "右"),
-    "Quét mã QR": ("Scan QR Code", "扫描二维码"),
-    "Quét mã QR trên máy tính": ("Scan the QR code on the computer", "扫描电脑上的二维码"),
-    "Thoát điều khiển máy tính?": ("Stop controlling the computer?", "退出电脑控制？"),
-    "Trái": ("Left", "左"),
-    "Đang tìm máy tính trong mạng…": ("Looking for computers on the network…", "正在查找网络中的电脑…"),
-    "Điều khiển máy tính": ("Remote Computer", "远程控制电脑"),
-    "Điện thoại làm chuột và bàn phím cho laptop Windows cùng Wi-Fi.": ("Your phone as the mouse and keyboard of a Windows laptop on the same Wi-Fi.", "用手机作为同一 Wi-Fi 下 Windows 笔记本的鼠标和键盘。"),
-    "Mất kết nối với máy tính: \\(reason)": ("Mất kết nối với máy tính: %@", "Lost the connection to the computer: %@", "与电脑的连接已断开：%@"),
-    "Đang kết nối tới \\(session.name)…": ("Đang kết nối tới %@…", "Connecting to %@…", "正在连接 %@…"),
     "Khoá chức năng": ("Feature lock", "功能锁"),
     "Đổi khoá chức năng": ("Change the feature lock", "更改功能锁"),
     "Khi bật, mở chức năng phải qua Face ID hoặc mật mã máy; khoá lại khi app vào nền hoặc về Trang chủ. Bật, tắt cũng cần xác thực.": (
@@ -657,8 +614,10 @@ APP_ERRORS = {
 }
 
 from strings_ipa import IPA_TEXTS
+from strings_remote import REMOTE_TEXTS
 
 TEXTS.update(IPA_TEXTS)
+TEXTS.update(REMOTE_TEXTS)
 
 INFO_PLIST = {
     "NSCameraUsageDescription": (

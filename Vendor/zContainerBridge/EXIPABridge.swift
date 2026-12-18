@@ -47,7 +47,7 @@ public final class EXIPABridge: NSObject {
                     // reuse the model already made for this folder, so a launch in progress keeps its state
                     if let old = (model.apps + model.hiddenApps).first(where: { $0.appInfo.relativeBundlePath == name && $0.appInfo.isShared == shared }),
                        old.appInfo.bundlePath() == folder.appendingPathComponent(name).path {
-                        (old.appInfo.isHidden ? hidden : apps).append(old)
+                        if old.appInfo.isHidden { hidden.append(old) } else { apps.append(old) }
                         if old.appInfo.is32bitEmulator { emulators.append(old) }
                         continue
                     }
@@ -55,7 +55,7 @@ public final class EXIPABridge: NSObject {
                     info.relativeBundlePath = name
                     info.isShared = shared
                     let app = LCAppModel(appInfo: info)
-                    (info.isHidden ? hidden : apps).append(app)
+                    if info.isHidden { hidden.append(app) } else { apps.append(app) }
                     if info.is32bitEmulator { emulators.append(app) }
                 }
             }

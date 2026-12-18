@@ -1,14 +1,13 @@
 # Builds the app on GitHub's Mac (Xcode 27, Apple Silicon): runs the tests on the simulator, builds zContainer's IPA
 # runtime (Vendor/zContainer, pinned; tools/runtime/README.md) and puts it inside the app, then makes the IPA (arm64,
 # ad hoc signed like zContainer's own) to install with Zeus, which signs it with the person's certificate.
-# Runs when a tag v<version> is pushed, on the ipa-runtime branch, or by hand (Actions → Build IPA → Run workflow).
+# Runs when a tag v<version> is pushed, or by hand (Actions → Build IPA → Run workflow).
 # macOS minutes count 10 x on a private repo: it does not run on every push to main.
 name: Build IPA
 
 on:
   push:
     tags: ["v*"]
-    branches: ["ipa-runtime"]
   workflow_dispatch:
 
 concurrency:

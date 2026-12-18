@@ -206,8 +206,7 @@ struct IPALibraryScreen: View {
     }
 
     private func open(_ app: IPAInstalledApp, mode: IPAOpenMode?) async {
-        let result = await library.open(app, mode: mode)
-        if let error = result.error { message = error }
+        if let error = await library.open(app, mode: mode) { message = error }
     }
 }
 
@@ -270,7 +269,7 @@ struct IPAHostStatusRow: View {
 struct IPAIcon: View {
     let image: UIImage?
     let name: String
-    var size: CGFloat = 44
+    var size: CGFloat = Size.rowAvatar
 
     var body: some View {
         Group {
@@ -337,7 +336,7 @@ struct IPAAppRow: View {
                 Button { openAs(.window) } label: { Label("Mở trong cửa sổ", systemImage: "macwindow") }
             }
             Button { library.togglePin(app) } label: {
-                Label(library.prefs[app.id]?.pinnedAt == nil ? "Ghim" : "Bỏ ghim", systemImage: "pin")
+                Label(library.prefs[app.id]?.pinnedAt == nil ? LocalizedStringKey("Ghim") : "Bỏ ghim", systemImage: "pin")
             }
         }
     }
@@ -359,14 +358,14 @@ struct IPAGrid: View {
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        let width: CGFloat = typeSize.isAccessibilitySize ? 120 : 76
+        let width = typeSize.isAccessibilitySize ? Size.gridCellLarge : Size.gridCell
         LazyVGrid(columns: [GridItem(.adaptive(minimum: width), spacing: Space.l, alignment: .top)], spacing: Space.l) {
             ForEach(apps) { app in
                 Button {
                     open(app)
                 } label: {
                     VStack(spacing: Space.xs) {
-                        IPAIcon(image: library.icons[app.id], name: library.name(of: app), size: 60)
+                        IPAIcon(image: library.icons[app.id], name: library.name(of: app), size: Size.appIcon)
                             .overlay(alignment: .topTrailing) {
                                 if library.status(of: app) != nil {
                                     Image(systemName: "exclamationmark.circle.fill")
@@ -391,7 +390,7 @@ struct IPAGrid: View {
                     Button { IPANavigation.shared.push(.app(app.id)) } label: { Label("Chi tiết", systemImage: "info.circle") }
                     Button { open(app) } label: { Label("Mở", systemImage: "play.fill") }
                     Button { library.togglePin(app) } label: {
-                        Label(library.prefs[app.id]?.pinnedAt == nil ? "Ghim" : "Bỏ ghim", systemImage: "pin")
+                        Label(library.prefs[app.id]?.pinnedAt == nil ? LocalizedStringKey("Ghim") : "Bỏ ghim", systemImage: "pin")
                     }
                 }
             }

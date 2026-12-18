@@ -46,6 +46,12 @@ nonisolated enum Size {
     static let swatch: CGFloat = 36
     /// A chart in a card (spending per day, each category's share).
     static let chart: CGFloat = 220
+    /// An app's icon in a grid and in the install preview (Ứng dụng IPA), and on its own page.
+    static let appIcon: CGFloat = 60
+    static let appIconLarge: CGFloat = 72
+    /// The narrowest cell of an icon grid; with the largest text sizes, the wider one.
+    static let gridCell: CGFloat = 76
+    static let gridCellLarge: CGFloat = 120
 }
 
 /// Corner radii. Nested shapes are concentric: inner radius = outer radius - the padding between them.

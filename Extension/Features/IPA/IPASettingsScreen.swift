@@ -146,11 +146,7 @@ struct IPASettingsScreen: View {
             Text("Mật khẩu của tệp .p12, không phải mật khẩu Apple ID.")
         }
         .errorAlert($message)
-        .alert("Xong", isPresented: Binding(get: { notice != nil }, set: { if !$0 { notice = nil } })) {
-            Button("OK", role: .cancel) {}
-        } message: {
-            Text(notice ?? "")
-        }
+        .noticeAlert($notice)
     }
 }
 

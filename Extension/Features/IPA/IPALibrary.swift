@@ -193,11 +193,14 @@ final class IPALibrary {
         return await body()
     }
 
+    /// Said when an action is asked for while another runs.
+    static var busyMessage: String { String(localized: "Đang có thao tác khác (cài, ký hoặc mở ứng dụng). Hãy thử lại sau.") }
+
     /// Opens the app (after Face ID when it is locked). Full screen ends this process: what the library showed is saved
-    /// first, so it comes back as it was. nil when it opened, or when Face ID was cancelled (`cancelled` true).
-    func open(_ app: IPAInstalledApp, mode: IPAOpenMode? = nil, scrollTo: String? = nil) async -> (error: String?, cancelled: Bool) {
+    /// first, so it comes back as it was. The error to show, or nil (it opened, or Face ID was cancelled).
+    func open(_ app: IPAInstalledApp, mode: IPAOpenMode? = nil, scrollTo: String? = nil) async -> String? {
         if prefs[app.id]?.locked == true {
-            guard await DeviceLock.unlock(reason: String(localized: "Mở \(name(of: app))")) else { return (nil, true) }
+            guard await DeviceLock.unlock(reason: String(localized: "Mở \(name(of: app))")) else { return nil }
         }
         let mode = mode ?? openMode(of: app)
         let result = await exclusive("open") { () async -> String? in
@@ -208,9 +211,9 @@ final class IPALibrary {
             if error != nil { IPAReturnState.clear() }
             return error
         }
-        guard let result else { return (String(localized: "Đang có thao tác khác (cài, ký hoặc mở ứng dụng). Hãy thử lại sau."), false) }
+        guard let result else { return Self.busyMessage }
         await reload()
-        return (result, false)
+        return result
     }
 
     // MARK: sizes

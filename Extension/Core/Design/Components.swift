@@ -124,6 +124,17 @@ extension View {
 }
 
 extension View {
+    /// A finished action's message ("Xong"), cleared when closed.
+    func noticeAlert(_ text: Binding<String?>) -> some View {
+        alert(
+            "Xong",
+            isPresented: Binding(get: { text.wrappedValue != nil }, set: { if !$0 { text.wrappedValue = nil } }),
+            actions: { Button("OK", role: .cancel) {} },
+            message: { Text(text.wrappedValue ?? "") })
+    }
+}
+
+extension View {
     /// A drawn block in a list's card (the balance, a chart, a grid): the same room on every side, lined up with the
     /// system's rows (`Space.row`).
     func cardInsets() -> some View {

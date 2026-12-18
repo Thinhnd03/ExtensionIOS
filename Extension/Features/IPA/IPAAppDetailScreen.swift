@@ -25,11 +25,7 @@ struct IPAAppDetailScreen: View {
         }
         .navigationBarTitleDisplayMode(.inline)
         .errorAlert($message)
-        .alert("Xong", isPresented: Binding(get: { notice != nil }, set: { if !$0 { notice = nil } })) {
-            Button("OK", role: .cancel) {}
-        } message: {
-            Text(notice ?? "")
-        }
+        .noticeAlert($notice)
         .task { if !library.loadedOnce { await library.reload() } }
     }
 
@@ -39,7 +35,7 @@ struct IPAAppDetailScreen: View {
         return List {
             Section {
                 HStack(spacing: Space.l) {
-                    IPAIcon(image: library.icons[app.id], name: name, size: 72)
+                    IPAIcon(image: library.icons[app.id], name: name, size: Size.appIconLarge)
                     VStack(alignment: .leading, spacing: Space.xs) {
                         Text(name).font(.title2.bold())
                         if name != app.name { Text(app.name).foregroundStyle(.secondary) }
@@ -109,7 +105,7 @@ struct IPAAppDetailScreen: View {
                         HStack {
                             Text("Đang ký…")
                             Spacer()
-                            ProgressView(value: signProgress).frame(width: 80)
+                            ProgressView(value: signProgress).frame(width: Size.gridCell)
                         }
                     } else {
                         Label("Ký lại", systemImage: "signature")
@@ -155,7 +151,7 @@ struct IPAAppDetailScreen: View {
                 Button {
                     library.togglePin(app)
                 } label: {
-                    Label(prefs.pinnedAt == nil ? "Ghim" : "Bỏ ghim", systemImage: prefs.pinnedAt == nil ? "pin" : "pin.slash")
+                    Label(prefs.pinnedAt == nil ? LocalizedStringKey("Ghim") : "Bỏ ghim", systemImage: prefs.pinnedAt == nil ? "pin" : "pin.slash")
                 }
                 Button {
                     newName = prefs.customName ?? ""
@@ -221,8 +217,7 @@ struct IPAAppDetailScreen: View {
     }
 
     private func open(_ app: IPAInstalledApp, _ mode: IPAOpenMode?) async {
-        let result = await library.open(app, mode: mode)
-        if let error = result.error { message = error }
+        if let error = await library.open(app, mode: mode) { message = error }
     }
 
     private func resign(_ app: IPAInstalledApp) async {
@@ -234,7 +229,7 @@ struct IPAAppDetailScreen: View {
         }
         await library.reload()
         switch result {
-        case nil: message = String(localized: "Đang có thao tác khác (cài, ký hoặc mở ứng dụng). Hãy thử lại sau.")
+        case nil: message = IPALibrary.busyMessage
         case .some(nil): notice = String(localized: "Đã ký lại và iOS chấp nhận chữ ký.")
         case .some(.some(let error)): message = error
         }
@@ -246,7 +241,7 @@ struct IPAAppDetailScreen: View {
         }
         await library.reload()
         switch result {
-        case nil: message = String(localized: "Đang có thao tác khác (cài, ký hoặc mở ứng dụng). Hãy thử lại sau.")
+        case nil: message = IPALibrary.busyMessage
         case .some(nil): dismiss()
         case .some(.some(let error)): message = error
         }

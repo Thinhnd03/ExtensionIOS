@@ -7,7 +7,9 @@ Cài đặt → Trang mặc định; nút Trang chủ của Chat (chạm rồi x
 Tiện ích.
 App dùng chung tài khoản và API với web
 (`D:\Tool\ExtensionApi`, gọi qua `https://thinhnd.id.vn/api`). App không lên App Store: GitHub Actions build ra
-file IPA **chưa ký**, rồi cài bằng SideStore (hoặc app sideload khác), app đó ký bằng Apple ID miễn phí của người cài.
+file `ExtensionIOS.ipa` (ký ad hoc), rồi cài bằng Zeus (hoặc app sideload khác), app đó ký lại bằng chứng chỉ của
+người cài. Tiện ích → Ứng dụng IPA chạy được app từ tệp `.ipa` ngay trong Extension (bộ chạy zContainer, AGPL-3.0:
+`tools/runtime/README.md`).
 
 - Swift 6, SwiftUI, iOS 26 trở lên, build bằng Xcode 27 (giao diện Liquid Glass của iOS 27). Không WebView, không
   thư viện ngoài.
@@ -112,11 +114,11 @@ Workflow không tự chạy mỗi lần push, vì repo private tính phút macOS
 
 ## Cài lên iPhone
 
-1. Cài SideStore theo hướng dẫn của SideStore (cần máy tính một lần để ghép đôi).
-2. Mở file `.ipa` bằng SideStore (Chia sẻ → SideStore, hoặc My Apps → +).
-3. Apple ID miễn phí: app phải được làm mới 7 ngày một lần (SideStore tự làm khi bật Background Refresh) và mỗi Apple
-   ID chạy tối đa 3 app sideload.
-4. Cài bản mới đè lên bản cũ vẫn giữ đăng nhập (cùng bundle id `vn.id.thinhnd.extension`).
+1. Cài `ExtensionIOS.ipa` bằng Zeus. Nếu Zeus hỏi có giữ extension không, chọn giữ (LiveProcess cần cho chế độ mở
+   ứng dụng trong cửa sổ).
+2. Gia hạn trong Zeus (Library → Refresh All), hoặc trong app: Tiện ích → Ứng dụng IPA → Gia hạn toàn bộ (chạy
+   Phím tắt của bạn).
+3. Cài bản mới đè lên bản cũ vẫn giữ đăng nhập và dữ liệu, vì cùng bundle id `vn.id.thinhnd.extension`.
 
 ## Kiểm tra trước khi phát hành
 
@@ -127,4 +129,5 @@ Workflow không tự chạy mỗi lần push, vì repo private tính phút macOS
   - Gửi chữ, ảnh và tệp.
   - Kết nối Telegram, Zalo (QR) và Facebook Page (người dùng phải có trong danh sách thử nghiệm của app Meta).
   - Tải TikTok rồi lưu vào Ảnh.
+  - Ứng dụng IPA: Kiểm tra thiết lập; cài `Counter-1.0.ipa`, mở, về thư viện; cập nhật lên 2.0 vẫn giữ bộ đếm.
   - Giao diện sáng và tối, chữ to (Dynamic Type), iPad.

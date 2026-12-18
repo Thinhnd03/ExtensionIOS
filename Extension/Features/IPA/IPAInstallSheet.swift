@@ -170,7 +170,7 @@ final class IPAInstallFlow: Identifiable {
             }
             cleanUp()
             guard let result else {
-                fail(String(localized: "Đang có thao tác khác (cài, ký hoặc mở ứng dụng). Hãy thử lại sau."), canRetry: false)
+                fail(IPALibrary.busyMessage, canRetry: false)
                 return
             }
             guard let app = result.app else {
@@ -247,7 +247,7 @@ struct IPAInstallSheet: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     if flow.canCancel {
-                        Button(isDone ? "Xong" : "Huỷ") {
+                        Button(isDone ? LocalizedStringKey("Xong") : "Huỷ") {
                             flow.cancel()
                             finish(nil)
                         }
@@ -280,7 +280,7 @@ struct IPAInstallSheet: View {
             List {
                 Section {
                     HStack(spacing: Space.m) {
-                        IPAIcon(image: package.iconData.flatMap(UIImage.init(data:)), name: package.name, size: 60)
+                        IPAIcon(image: package.iconData.flatMap(UIImage.init(data:)), name: package.name, size: Size.appIcon)
                         VStack(alignment: .leading, spacing: Space.xxs) {
                             Text(package.name).font(.title3.weight(.semibold))
                             Text(package.versionText).foregroundStyle(.secondary)
@@ -352,7 +352,7 @@ struct IPAInstallSheet: View {
                     Button {
                         flow.install()
                     } label: {
-                        Text(flow.target == nil ? "Cài đặt" : "Cập nhật")
+                        Text(flow.target == nil ? LocalizedStringKey("Cài đặt") : "Cập nhật")
                             .font(.body.weight(.semibold))
                             .frame(maxWidth: .infinity, minHeight: Size.control)
                     }
@@ -381,7 +381,7 @@ struct IPAInstallSheet: View {
 
     private func done(_ app: IPAInstalledApp, warning: String?) -> some View {
         VStack(spacing: Space.xl) {
-            IPAIcon(image: flow.library.icons[app.id], name: app.name, size: 72)
+            IPAIcon(image: flow.library.icons[app.id], name: app.name, size: Size.appIconLarge)
             VStack(spacing: Space.s) {
                 Text("Đã cài \(app.name)").font(.title2.bold())
                 Text(app.versionText).foregroundStyle(.secondary)

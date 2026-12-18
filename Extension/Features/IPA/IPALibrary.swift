@@ -120,10 +120,10 @@ final class IPALibrary {
 
     /// The status a row shows, only when something needs doing.
     func status(of app: IPAInstalledApp) -> String? {
-        if app.executableProblem != nil { return "Không chạy được" }
+        if app.executableProblem != nil { return String(localized: "Không chạy được") }
         switch signStates[app.id] {
-        case .needsSigning: return "Cần ký lại"
-        case .noCertificate: return "Thiếu chứng chỉ"
+        case .needsSigning: return String(localized: "Cần ký lại")
+        case .noCertificate: return String(localized: "Thiếu chứng chỉ")
         default: return nil
         }
     }
@@ -161,7 +161,7 @@ final class IPALibrary {
 
     /// Lowercase, without Vietnamese marks ("Đường" → "duong").
     nonisolated static func fold(_ text: String) -> String {
-        text.replacingOccurrences(of: "đ", with: "d").replacingOccurrences(of: "Đ", with: "d")
+        text.replacingOccurrences(of: "\u{0111}", with: "d").replacingOccurrences(of: "\u{0110}", with: "d")
             .folding(options: [.diacriticInsensitive, .caseInsensitive, .widthInsensitive], locale: Locale(identifier: "vi"))
             .lowercased()
     }
@@ -197,7 +197,7 @@ final class IPALibrary {
     /// first, so it comes back as it was. nil when it opened, or when Face ID was cancelled (`cancelled` true).
     func open(_ app: IPAInstalledApp, mode: IPAOpenMode? = nil, scrollTo: String? = nil) async -> (error: String?, cancelled: Bool) {
         if prefs[app.id]?.locked == true {
-            guard await DeviceLock.unlock(reason: "Mở \(name(of: app))") else { return (nil, true) }
+            guard await DeviceLock.unlock(reason: String(localized: "Mở \(name(of: app))")) else { return (nil, true) }
         }
         let mode = mode ?? openMode(of: app)
         let result = await exclusive("open") { () async -> String? in
@@ -208,7 +208,7 @@ final class IPALibrary {
             if error != nil { IPAReturnState.clear() }
             return error
         }
-        guard let result else { return ("Đang có thao tác khác (cài, ký hoặc mở ứng dụng). Hãy thử lại sau.", false) }
+        guard let result else { return (String(localized: "Đang có thao tác khác (cài, ký hoặc mở ứng dụng). Hãy thử lại sau."), false) }
         await reload()
         return (result, false)
     }

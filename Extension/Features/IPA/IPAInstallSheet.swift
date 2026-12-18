@@ -104,7 +104,7 @@ final class IPAInstallFlow: Identifiable {
             fail(error.localizedDescription, canRetry: false)
         case .success(let package):
             if let expecting, expecting.bundleID != package.bundleID {
-                fail("Tệp này là \(package.name) (\(package.bundleID)), không phải bản của \(expecting.name) (\(expecting.bundleID)).", canRetry: false)
+                fail(String(localized: "Tệp này là \(package.name) (\(package.bundleID)), không phải bản của \(expecting.name) (\(expecting.bundleID))."), canRetry: false)
                 return
             }
             self.package = package
@@ -170,16 +170,16 @@ final class IPAInstallFlow: Identifiable {
             }
             cleanUp()
             guard let result else {
-                fail("Đang có thao tác khác (cài, ký hoặc mở ứng dụng). Hãy thử lại sau.", canRetry: false)
+                fail(String(localized: "Đang có thao tác khác (cài, ký hoặc mở ứng dụng). Hãy thử lại sau."), canRetry: false)
                 return
             }
             guard let app = result.app else {
-                fail(result.error ?? "Không cài được ứng dụng.", canRetry: false)
+                fail(result.error ?? String(localized: "Không cài được ứng dụng."), canRetry: false)
                 return
             }
             var warning = result.warning
             if let reuse, let error = library.runtime.attachData(reuse, to: app.id) {
-                warning = [warning, "Không dùng lại được dữ liệu cũ: \(error)"].compactMap { $0 }.joined(separator: "\n")
+                warning = [warning, String(localized: "Không dùng lại được dữ liệu cũ: \(error)")].compactMap { $0 }.joined(separator: "\n")
             }
             await library.reload()
             phase = .done(library.app(app.id) ?? app, warning: warning)

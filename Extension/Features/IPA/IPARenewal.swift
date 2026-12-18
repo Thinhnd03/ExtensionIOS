@@ -201,7 +201,7 @@ final class IPARenewal {
         let opened = await UIApplication.shared.open(url)
         if !opened {
             Pending.clear()
-            outcome = .failed("Không mở được Phím tắt.")
+            outcome = .failed(String(localized: "Không mở được Phím tắt."))
         }
         return opened
     }
@@ -217,7 +217,7 @@ final class IPARenewal {
         case "error":
             Pending.clear()
             let message = items.first { $0.name == "errorMessage" }?.value
-            outcome = .failed(message.map { "Phím tắt báo lỗi: \($0)" } ?? "Phím tắt báo lỗi.")
+            outcome = .failed(message.map { String(localized: "Phím tắt báo lỗi: \($0)") } ?? String(localized: "Phím tắt báo lỗi."))
         default:
             if var pending = Pending.load() {
                 pending.answered = true
@@ -343,9 +343,9 @@ final class IPAResignRun: Identifiable {
         if let problem = app.executableProblem { return .skipped(problem) }
         switch await library.runtime.signatureState(of: app.id) {
         case .valid: return .valid
-        case .notSigned: return .skipped("Ứng dụng không dùng chữ ký (32-bit hoặc đặt không ký).")
-        case .noCertificate: return .failed("Chưa có chứng chỉ để ký.")
-        case .unknown: return .failed("Không đọc được chữ ký.")
+        case .notSigned: return .skipped(String(localized: "Ứng dụng không dùng chữ ký (32-bit hoặc đặt không ký)."))
+        case .noCertificate: return .failed(String(localized: "Chưa có chứng chỉ để ký."))
+        case .unknown: return .failed(String(localized: "Không đọc được chữ ký."))
         case .needsSigning:
             let outcome = await library.exclusive("sign") { () async -> String? in
                 await library.runtime.resign(app.id, progress: { _ in })
@@ -353,7 +353,7 @@ final class IPAResignRun: Identifiable {
             guard let outcome else { return .busy }
             if let error = outcome { return .failed(error) }
             // the signer may return early while the app runs: check what iOS thinks now
-            return await library.runtime.signatureState(of: app.id) == .valid ? .signed : .failed("Đã ký nhưng iOS chưa chấp nhận chữ ký.")
+            return await library.runtime.signatureState(of: app.id) == .valid ? .signed : .failed(String(localized: "Đã ký nhưng iOS chưa chấp nhận chữ ký."))
         }
     }
 }

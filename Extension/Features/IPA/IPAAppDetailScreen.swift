@@ -137,7 +137,7 @@ struct IPAAppDetailScreen: View {
                     set: { on in
                         Task {
                             // turning the lock off asks Face ID too
-                            if !on, !(await DeviceLock.unlock(reason: "Bỏ khoá \(name)")) { return }
+                            if !on, !(await DeviceLock.unlock(reason: String(localized: "Bỏ khoá \(name)"))) { return }
                             library.update(app.id) { $0.locked = on }
                         }
                     }))

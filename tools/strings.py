@@ -656,6 +656,10 @@ APP_ERRORS = {
         "连接已过期（主页失去权限，或 Telegram / Zalo 账户已退出此设备）。请在“连接渠道”中重新连接。"),
 }
 
+from strings_ipa import IPA_TEXTS
+
+TEXTS.update(IPA_TEXTS)
+
 INFO_PLIST = {
     "NSCameraUsageDescription": (
         "Quét mã QR trên máy tính để điều khiển nó.", "Scans the QR code on a computer to control it.",

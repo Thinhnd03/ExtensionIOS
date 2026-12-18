@@ -268,5 +268,5 @@ final class IPARuntime {
 
     func useZeusCertificate() -> Bool { bridge?.useZeusCertificate() ?? false }
 
-    nonisolated static let missing = "Bản Extension này không có bộ chạy IPA. Hãy cài bản IPA đầy đủ (build từ GitHub Actions) qua Zeus."
+    nonisolated static let missing = String(localized: "Bản Extension này không có bộ chạy IPA. Hãy cài bản IPA đầy đủ (build từ GitHub Actions) qua Zeus.")
 }

@@ -51,6 +51,31 @@ index c5946eb..30bff75 100644
      }
      
      // check if the keychain access group is available
+diff --git a/LiveContainer/utils.h b/LiveContainer/utils.h
+index b4475a5..ee724e3 100644
+--- a/LiveContainer/utils.h
++++ b/LiveContainer/utils.h
+@@ -15,10 +15,16 @@ int _NSGetExecutablePath(char* buf, uint32_t* bufsize);
+ int csops_audittoken(pid_t pid, unsigned int ops, void * useraddr, size_t usersize, audit_token_t * token);
+ #define CS_DEBUGGED 0x10000000
+ int csops(pid_t pid, unsigned int ops, void *useraddr, size_t usersize);
+-void os_unfair_recursive_lock_lock_with_options(void* lock, uint32_t options);
+-void os_unfair_recursive_lock_unlock(void* lock);
+-bool os_unfair_recursive_lock_trylock(void* lock);
+-bool os_unfair_recursive_lock_tryunlock4objc(void* lock);
++// ExtensionIOS: the iOS 27 SDK declares these in <os/lock.h> with its own types, so they are reached under
++// names of our own, bound to the same symbols.
++void lc_os_unfair_recursive_lock_lock_with_options(void* lock, uint32_t options) __asm__("_os_unfair_recursive_lock_lock_with_options");
++void lc_os_unfair_recursive_lock_unlock(void* lock) __asm__("_os_unfair_recursive_lock_unlock");
++bool lc_os_unfair_recursive_lock_trylock(void* lock) __asm__("_os_unfair_recursive_lock_trylock");
++bool lc_os_unfair_recursive_lock_tryunlock4objc(void* lock) __asm__("_os_unfair_recursive_lock_tryunlock4objc");
++#define os_unfair_recursive_lock_lock_with_options lc_os_unfair_recursive_lock_lock_with_options
++#define os_unfair_recursive_lock_unlock lc_os_unfair_recursive_lock_unlock
++#define os_unfair_recursive_lock_trylock lc_os_unfair_recursive_lock_trylock
++#define os_unfair_recursive_lock_tryunlock4objc lc_os_unfair_recursive_lock_tryunlock4objc
+ 
+ struct dyld_all_image_infos *_alt_dyld_get_all_image_infos(void);
+ void *getDyldBase(void);
 diff --git a/LiveContainerSwiftUI/AppLaunch/AppInstallPolicy.swift b/LiveContainerSwiftUI/AppLaunch/AppInstallPolicy.swift
 index 9f586e4..505321f 100644
 --- a/LiveContainerSwiftUI/AppLaunch/AppInstallPolicy.swift

@@ -77,7 +77,7 @@ struct IPATests {
 
         library.onlyNeedsAction = true
         #expect(library.visibleApps.map(\.id) == ["b.app"])
-        #expect(library.status(of: b) == "Cần ký lại")
+        #expect(library.status(of: b) == String(localized: "Cần ký lại"))
         library.onlyNeedsAction = false
         library.togglePin(c)
         UserDefaults.standard.removeObject(forKey: IPALibrary.prefsKey)

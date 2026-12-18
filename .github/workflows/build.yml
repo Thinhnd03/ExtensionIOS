@@ -99,7 +99,6 @@ jobs:
           lipo -info "$APP/Extension"
           # the entry point (-e _ExtensionMainC: the symbol itself is stripped in Release) hands over to zContainer's
           # launcher, which must export LCSetHostUIMain; the bridge is inside LiveContainerSwiftUI
-          grep -c "_ExtensionMainC" build/device/Build/Intermediates.noindex/Extension.build/Release-iphoneos/Extension.build/Objects-normal/arm64/Extension.LinkFileList >/dev/null 2>&1 || true
           otool -l "$APP/Extension" | grep -A3 LC_MAIN
           nm -gU "$APP/Frameworks/LiveContainerShared.framework/LiveContainerShared" | grep _LCSetHostUIMain
           strings "$APP/Frameworks/LiveContainerSwiftUI.framework/LiveContainerSwiftUI" | grep -m1 EXIPABridge

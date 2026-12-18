@@ -25,7 +25,7 @@ Không cần cài zContainer riêng.
 | `PlugIns/LiveProcess.appex` | zContainer | Mở app trong cửa sổ. |
 | `Extension/Features/IPA/` | Extension | Giao diện: thư viện, cài đặt, chi tiết, gia hạn, Cài đặt IPA. |
 
-Những chỗ đã sửa trong zContainer nằm trong `tools/runtime/zContainer.patch` (6 tệp, khoảng 60 dòng):
+Những chỗ đã sửa trong zContainer nằm trong `tools/runtime/zContainer.patch` (7 tệp, khoảng 70 dòng):
 
 1. `LCBootstrap.m`: thêm `LCSetHostUIMain`, để chạy giao diện của app chủ thay cho giao diện zContainer.
 2. `AppInstallPolicy` và `AppLaunchCoordinator.installIpaFile`: thêm `.preset`, cài theo lựa chọn đã chọn ở màn
@@ -33,6 +33,7 @@ Những chỗ đã sửa trong zContainer nằm trong `tools/runtime/zContainer.
 3. `Shared.swift` (`String.loc`): chữ của zContainer đọc từ bảng riêng `zContainer.strings`.
 4. `Tweaks/SecItem.m`: nhóm keychain của app con đặt theo bundle ID của Extension, không dùng danh tính zContainer.
 5. `utils.h`: SDK iOS 27 đã tự khai báo `os_unfair_recursive_lock_*`, nên zContainer gọi chúng qua tên riêng (cùng ký hiệu).
+6. `ZSign/common/mach-o.h`: bỏ định nghĩa `CPU_TYPE_*` của SDK trước khi ZSign định nghĩa lại (hết cảnh báo macro redefined).
 
 Ngoài ra `assemble.sh` còn làm các việc sau:
 

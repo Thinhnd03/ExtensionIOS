@@ -140,3 +140,35 @@ index a3527a5..816a67a 100644
              return forcedString
          }else {
              return self
+diff --git a/ZSign/common/mach-o.h b/ZSign/common/mach-o.h
+index c024c11..80525c9 100644
+--- a/ZSign/common/mach-o.h
++++ b/ZSign/common/mach-o.h
+@@ -14,17 +14,27 @@ typedef int	vm_prot_t;
+ /*
+  *	Machine types known by all.
+  */
++#undef CPU_TYPE_ANY /* ExtensionIOS: the SDK's <mach/machine.h> defines it too */
+ #define CPU_TYPE_ANY				 -1
++#undef CPU_TYPE_VAX /* ExtensionIOS: the SDK's <mach/machine.h> defines it too */
+ #define CPU_TYPE_VAX				 1
++#undef CPU_TYPE_MC680x0 /* ExtensionIOS: the SDK's <mach/machine.h> defines it too */
+ #define	CPU_TYPE_MC680x0			 6
++#undef CPU_TYPE_X86 /* ExtensionIOS: the SDK's <mach/machine.h> defines it too */
+ #define	CPU_TYPE_X86				 7
+ #define CPU_TYPE_I386				CPU_TYPE_X86		/* compatibility */
+ #define CPU_TYPE_MIPS				 8
++#undef CPU_TYPE_MC98000 /* ExtensionIOS: the SDK's <mach/machine.h> defines it too */
+ #define CPU_TYPE_MC98000			 10
++#undef CPU_TYPE_HPPA /* ExtensionIOS: the SDK's <mach/machine.h> defines it too */
+ #define CPU_TYPE_HPPA       		 11
++#undef CPU_TYPE_ARM /* ExtensionIOS: the SDK's <mach/machine.h> defines it too */
+ #define CPU_TYPE_ARM				 12
++#undef CPU_TYPE_MC88000 /* ExtensionIOS: the SDK's <mach/machine.h> defines it too */
+ #define CPU_TYPE_MC88000			 13
++#undef CPU_TYPE_SPARC /* ExtensionIOS: the SDK's <mach/machine.h> defines it too */
+ #define CPU_TYPE_SPARC				 14
++#undef CPU_TYPE_I860 /* ExtensionIOS: the SDK's <mach/machine.h> defines it too */
+ #define CPU_TYPE_I860				 15
+ #define CPU_TYPE_ALPHA				 16
+ #define CPU_TYPE_POWERPC			 18

@@ -1,13 +1,17 @@
 import SwiftUI
 
 /// Tiện ích, the app's first page: Chat and Chi tiêu cá nhân (each opens a menu of its own, and needs an account),
-/// then the tools free for everyone (Rubik, TikTok, Facebook videos). More will be added here, like on the web's /extension.
+/// then the tools free for everyone (Rubik, TikTok, Facebook videos, apps from IPA files). More will be added here,
+/// like on the web's /extension. Ứng dụng IPA is pushed by value (`IPANavigation`), so the app comes back to it after
+/// an app opened full screen.
 struct ToolsScreen: View {
     @Environment(AppRouter.self) private var router
     @Environment(AuthStore.self) private var auth
+    @State private var ipa = IPANavigation.shared
 
     var body: some View {
-        NavigationStack {
+        @Bindable var ipa = ipa
+        NavigationStack(path: $ipa.path) {
             List {
                 Section {
                     MenuOpener {
@@ -46,11 +50,16 @@ struct ToolsScreen: View {
                         ToolRow(symbol: "arrow.down.circle", color: .blue, title: "Tải video Facebook",
                                 text: "Video, reel công khai từ link chia sẻ, lưu vào Ảnh hoặc Tệp.")
                     }
+                    NavigationLink(value: IPARoute.library) {
+                        ToolRow(symbol: "square.stack.3d.up.fill", color: .teal, title: "Ứng dụng IPA",
+                                text: "Cài, mở và quản lý ứng dụng từ tệp IPA.")
+                    }
                 } footer: {
                     Text("Các tiện ích mới sẽ được thêm vào đây.")
                 }
             }
             .navigationTitle("Tiện ích")
+            .ipaDestinations()
         }
     }
 }

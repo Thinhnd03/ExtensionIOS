@@ -49,6 +49,11 @@ struct RootView: View {
         .sheet(isPresented: $router.signingIn) { AuthView() }
         .task {
             router.start(signedIn: auth.phase == .signedIn || app.api.hasSignIn)
+            // back from an app opened full screen from Ứng dụng IPA (it ended this process): the library again
+            if IPAReturnState.isPending {
+                router.goHome()
+                IPANavigation.shared.path = [.library]
+            }
             await app.enterForeground()
         }
         .onChange(of: auth.phase) { old, new in
@@ -79,6 +84,10 @@ struct RootView: View {
             let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
             if url.host() == "open", let id = items.first(where: { $0.name == "conversation" })?.value {
                 router.open(conversation: id)
+            }
+            // vtkext://ipa-renew?result=…: Shortcuts answering "Gia hạn toàn bộ"
+            if url.host() == "ipa-renew" {
+                Task { await IPARenewal.shared.handleCallback(url) }
             }
         }
     }

@@ -62,6 +62,10 @@ Extension/
                              trong Keychain; chạm là vào), kết nối + giải mã H.264 (RemoteLink), phiên (RemoteSession), màn ngang cố định có
                              chuột / zoom / nút trái phải / cuộn / bàn phím / khoá màn hình máy tính (RemoteScreen, RemoteSurface). App phía
                              Windows: D:\Tool\ExtensionRemote (Extension Remote)
+    IPA/                     Ứng dụng IPA: cài, mở, cập nhật, ký lại, gỡ ứng dụng từ tệp .ipa, chạy bằng bộ chạy
+                             zContainer có trong app (IPARuntime: gọi EXIPABridge; IPAPackage: đọc và kiểm tra gói;
+                             IPALibrary: thư viện, ghim, tên riêng, chế độ mở; IPARenewal: hạn của Extension, Gia hạn
+                             toàn bộ qua Phím tắt, ký lại app con). Chi tiết: tools/runtime/README.md
     Tools/                   Tiện ích (trang đầu), tải video TikTok / Facebook (Download/)
     Settings/                cài đặt, tài khoản, giao diện, menu, khoá chức năng, hình nền
   Localizable.xcstrings      chữ 3 thứ tiếng (sinh bằng tools/strings.py, đừng sửa tay)
@@ -71,6 +75,11 @@ tools/
   strings.py                 sinh 2 file .xcstrings; dừng lại nếu có chữ trong code chưa có bản dịch
   extract.py                 liệt kê chữ trong code (strings.py dùng)
   make_icon.py               vẽ biểu tượng app 1024 px từ logo Extension
+  runtime/                   bộ chạy IPA: patch zContainer, ghép vào app, entitlements, hướng dẫn (README.md)
+  fixture/                   app thử "Bộ đếm" 1.0 / 2.0 cho Ứng dụng IPA
+Vendor/
+  zContainer/                submodule zContainer (ghim commit d166a95, AGPL-3.0)
+  zContainerBridge/          EXIPABridge: cửa duy nhất từ giao diện Extension vào bộ chạy
 ```
 
 ## Thêm hoặc sửa chữ
@@ -93,8 +102,11 @@ Repo phải là **private**, vì mã nguồn không được công khai.
 2. Chọn một trong hai cách:
    - Vào Actions → **Build IPA** → Run workflow.
    - Push một tag, ví dụ `git tag v1.0.0`, rồi `git push origin v1.0.0`. Số phiên bản lấy từ tag.
-3. Khoảng 10–15 phút sau, tải `Extension-<phiên bản>-unsigned-ipa` ở phần Artifacts của lần chạy đó. File được giữ 30
-   ngày.
+3. Khoảng 15–25 phút sau, tải `ExtensionIOS-<phiên bản>` ở phần Artifacts của lần chạy đó. File được giữ 30 ngày.
+   Trong đó là `ExtensionIOS.ipa`, có sẵn bộ chạy IPA và đã ký ad hoc như zContainer. Zeus sẽ ký lại khi cài.
+   Lần chạy này cũng build ra app thử `Counter-test-apps-<phiên bản>`.
+
+Lấy mã về phải kèm submodule (`git clone --recursive`, hoặc chạy `git submodule update --init --recursive`).
 
 Workflow không tự chạy mỗi lần push, vì repo private tính phút macOS gấp 10 lần.
 

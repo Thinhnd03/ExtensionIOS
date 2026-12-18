@@ -37,6 +37,9 @@ targets:
         CODE_SIGNING_ALLOWED: NO
         CODE_SIGNING_REQUIRED: NO
         CODE_SIGN_IDENTITY: ""
+        # the entry point is ExtensionMainC (App/RuntimeEntry.c): it hands over to the IPA runtime when it is inside
+        # the app (tools/runtime), which runs Extension's own UI (Swift's main) or an app opened full screen
+        OTHER_LDFLAGS: ["$(inherited)", "-e", "_ExtensionMainC"]
   ExtensionTests:
     type: bundle.unit-test
     platform: iOS

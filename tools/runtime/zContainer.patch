@@ -1,0 +1,117 @@
+diff --git a/LiveContainer/LCBootstrap.m b/LiveContainer/LCBootstrap.m
+index 64168b1..270eb45 100644
+--- a/LiveContainer/LCBootstrap.m
++++ b/LiveContainer/LCBootstrap.m
+@@ -33,6 +33,15 @@ NSString* lcLaunchURL;
+ bool isLiveProcess = false;
+ bool isSharedBundle = false;
+ 
++// ExtensionIOS: the host app's own UI, given by its entry point (ExtensionMainC) before
++// LiveContainerMain runs. When set, it runs in place of LiveContainerSwiftUI's when no
++// guest app is selected; LiveContainerSwiftUI is still loaded, for the bridge the host
++// talks to (EXIPABridge).
++static int (*lcHostUIMain)(int argc, char *argv[]) = NULL;
++__attribute__((visibility("default"))) void LCSetHostUIMain(int (*hostMain)(int argc, char *argv[])) {
++    lcHostUIMain = hostMain;
++}
++
+ @implementation NSUserDefaults(LiveContainer)
+ + (instancetype)lcUserDefaults {
+     return lcUserDefaults;
+@@ -836,6 +845,9 @@ int LiveContainerMain(int argc, char *argv[]) {
+         dlopen("@executable_path/Frameworks/TweakLoader.dylib", RTLD_LAZY);
+     }
+ 
++    if (lcHostUIMain) {
++        return lcHostUIMain(argc, argv);
++    }
+     int (*LiveContainerSwiftUIMain)(void) = dlsym(LiveContainerSwiftUIHandle, "main");
+     return LiveContainerSwiftUIMain();
+ 
+diff --git a/LiveContainer/Tweaks/SecItem.m b/LiveContainer/Tweaks/SecItem.m
+index c5946eb..30bff75 100644
+--- a/LiveContainer/Tweaks/SecItem.m
++++ b/LiveContainer/Tweaks/SecItem.m
+@@ -121,10 +121,16 @@ void SecItemGuestHooksInit(void)  {
+     NSDictionary* infoDict = [NSUserDefaults guestContainerInfo];
+     int keychainGroupId = [infoDict[@"keychainGroupId"] intValue];
+     NSString* groupId = [LCSharedUtils teamIdentifier];
++    // ExtensionIOS: the keychain groups are named after the host app's own bundle ID
++    // (<team>.<bundle ID>.shared and .1 to .127), not zContainer's.
++    NSString* hostBundleId = NSUserDefaults.lcMainBundle.bundleIdentifier ?: @"vn.id.thinhnd.extension";
++    if([hostBundleId hasSuffix:@".LiveProcess"]) {
++        hostBundleId = [hostBundleId stringByDeletingPathExtension];
++    }
+     if(keychainGroupId == 0) {
+-        accessGroup = [NSString stringWithFormat:@"%@.app.reiko.zcontainer.shared", groupId];
++        accessGroup = [NSString stringWithFormat:@"%@.%@.shared", groupId, hostBundleId];
+     } else {
+-        accessGroup = [NSString stringWithFormat:@"%@.app.reiko.zcontainer.shared.%d", groupId, keychainGroupId];
++        accessGroup = [NSString stringWithFormat:@"%@.%@.shared.%d", groupId, hostBundleId, keychainGroupId];
+     }
+     
+     // check if the keychain access group is available
+diff --git a/LiveContainerSwiftUI/AppLaunch/AppInstallPolicy.swift b/LiveContainerSwiftUI/AppLaunch/AppInstallPolicy.swift
+index 9f586e4..505321f 100644
+--- a/LiveContainerSwiftUI/AppLaunch/AppInstallPolicy.swift
++++ b/LiveContainerSwiftUI/AppLaunch/AppInstallPolicy.swift
+@@ -18,4 +18,11 @@ enum AppInstallPolicy: Equatable, Sendable {
+     /// other is turned away. `replacesFolder` is the folder of the copy to
+     /// replace, when Zeus knows it.
+     case fromZeus(bundleIdentifier: String, replacesFolder: String?)
++
++    /// ExtensionIOS: the person already chose in the host's own preview sheet,
++    /// so nothing is asked here. `bundleIdentifier` is the app the preview
++    /// showed, and an IPA holding any other is turned away. `replacesFolder`
++    /// is the installed copy to replace, keeping its data, or nil to install
++    /// a new app.
++    case preset(bundleIdentifier: String, replacesFolder: String?)
+ }
+diff --git a/LiveContainerSwiftUI/AppLaunch/AppLaunchCoordinator.swift b/LiveContainerSwiftUI/AppLaunch/AppLaunchCoordinator.swift
+index cd1aaa3..7e4a8aa 100644
+--- a/LiveContainerSwiftUI/AppLaunch/AppLaunchCoordinator.swift
++++ b/LiveContainerSwiftUI/AppLaunch/AppLaunchCoordinator.swift
+@@ -458,6 +458,19 @@ final class AppLaunchCoordinator {
+         switch policy {
+         case .ask:
+             choice = try await askWhereToInstall(newAppInfo, bundleIdentifier: bundleIdentifier, folderStem: folderStem)
++        case let .preset(expected, replacesFolder):
++            guard bundleIdentifier == expected else {
++                throw AppInstallError.bundleMismatch(expected: expected, found: bundleIdentifier)
++            }
++            if let replacesFolder {
++                guard let target = (sharedModel.apps + sharedModel.hiddenApps).first(where: { $0.appInfo.relativeBundlePath == replacesFolder }) else {
++                    throw "lc.appList.bundleNotFondError".loc
++                }
++                try checkNotRunning(target)
++                choice = AppReplaceOption(isReplace: true, nameOfFolderToInstall: replacesFolder, appToReplace: target)
++            } else {
++                choice = AppReplaceOption(isReplace: false, nameOfFolderToInstall: newAppFolderName(for: folderStem))
++            }
+         case let .fromZeus(expected, replacesFolder):
+             guard bundleIdentifier == expected else {
+                 throw AppInstallError.bundleMismatch(expected: expected, found: bundleIdentifier)
+diff --git a/LiveContainerSwiftUI/Utilities/Shared.swift b/LiveContainerSwiftUI/Utilities/Shared.swift
+index a3527a5..816a67a 100644
+--- a/LiveContainerSwiftUI/Utilities/Shared.swift
++++ b/LiveContainerSwiftUI/Utilities/Shared.swift
+@@ -157,13 +157,17 @@ extension String: @retroactive LocalizedError {
+         return bundle
+     }()
+     
++    /// ExtensionIOS: zContainer's texts are kept in their own table
++    /// (zContainer.strings), beside the host app's Localizable.strings.
++    static let zcTable = Bundle.main.path(forResource: "zContainer", ofType: "strings", inDirectory: nil, forLocalization: "en") != nil ? "zContainer" : nil
++
+     var loc: String {
+-        let message = NSLocalizedString(self, comment: "")
++        let message = NSLocalizedString(self, tableName: String.zcTable, comment: "")
+         if message != self {
+             return message
+         }
+ 
+-        if let forcedString = String.enBundle?.localizedString(forKey: self, value: nil, table: nil){
++        if let forcedString = String.enBundle?.localizedString(forKey: self, value: nil, table: String.zcTable){
+             return forcedString
+         }else {
+             return self

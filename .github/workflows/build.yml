@@ -1,12 +1,14 @@
-# Builds the app on GitHub's Mac (Xcode 27, Apple Silicon): runs the tests on the simulator, then makes an UNSIGNED
-# IPA (arm64) to install with SideStore or another sideloading app, which signs it with the person's own Apple ID.
-# Runs when a tag v<version> is pushed, or by hand (Actions → Build IPA → Run workflow). macOS minutes count 10 x on
-# a private repo: it does not run on every push.
+# Builds the app on GitHub's Mac (Xcode 27, Apple Silicon): runs the tests on the simulator, builds zContainer's IPA
+# runtime (Vendor/zContainer, pinned; tools/runtime/README.md) and puts it inside the app, then makes the IPA (arm64,
+# ad hoc signed like zContainer's own) to install with Zeus, which signs it with the person's certificate.
+# Runs when a tag v<version> is pushed, on the ipa-runtime branch, or by hand (Actions → Build IPA → Run workflow).
+# macOS minutes count 10 x on a private repo: it does not run on every push to main.
 name: Build IPA
 
 on:
   push:
     tags: ["v*"]
+    branches: ["ipa-runtime"]
   workflow_dispatch:
 
 concurrency:
@@ -16,11 +18,15 @@ concurrency:
 jobs:
   build:
     runs-on: xcode-27
-    timeout-minutes: 40
+    timeout-minutes: 60
     env:
       XCODE: /Applications/Xcode_27.2.1.app
+      BUNDLE_ID: vn.id.thinhnd.extension
+      APP_GROUP: group.vn.id.thinhnd.extension
     steps:
       - uses: actions/checkout@v5
+        with:
+          submodules: recursive
 
       - name: Xcode
         run: |
@@ -33,6 +39,7 @@ jobs:
           fi
           sudo xcode-select -s "$XCODE"
           xcodebuild -version
+          xcodebuild -showsdks | grep -i iphoneos
           swift --version
 
       - name: Project (XcodeGen)
@@ -58,7 +65,22 @@ jobs:
             -derivedDataPath build/test \
             CODE_SIGNING_ALLOWED=NO | xcbeautify
 
-      - name: Build (iphoneos, arm64, unsigned)
+      - name: IPA runtime (zContainer)
+        run: |
+          set -o pipefail
+          bash tools/runtime/prepare.sh
+          xcodebuild build \
+            -project Vendor/zContainer/LiveContainer.xcodeproj -scheme LiveContainer -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath build/runtime \
+            ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
+            LIVECONTAINER_BUNDLE_IDENTIFIER="$BUNDLE_ID" APP_GROUP="$APP_GROUP" DEVELOPMENT_TEAM="" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" | xcbeautify
+          LC=build/runtime/Build/Products/Release-iphoneos/LiveContainer.app
+          ls "$LC" "$LC/Frameworks" "$LC/PlugIns" || true
+          echo "LC_APP=$LC" >> "$GITHUB_ENV"
+
+      - name: Build (iphoneos, arm64)
         run: |
           set -o pipefail
           xcodebuild build \
@@ -73,15 +95,43 @@ jobs:
         run: |
           APP=build/device/Build/Products/Release-iphoneos/Extension.app
           test -d "$APP"
+          bash tools/runtime/assemble.sh "$APP" "$LC_APP"
           lipo -info "$APP/Extension"
+          # the entry point hands over to zContainer's launcher, and the bridge is inside it
+          nm -gU "$APP/Extension" | grep _ExtensionMainC
+          nm -gU "$APP/Frameworks/LiveContainerShared.framework/LiveContainerShared" | grep _LCSetHostUIMain
+          strings "$APP/Frameworks/LiveContainerSwiftUI.framework/LiveContainerSwiftUI" | grep -m1 EXIPABridge
+          plutil -p "$APP/Info.plist" | grep -E "CFBundleIdentifier|ZeusCompanion|NSCameraUsageDescription" || true
           mkdir -p dist/Payload
           cp -R "$APP" dist/Payload/
-          cd dist && zip -qry "Extension-$VERSION-unsigned.ipa" Payload && rm -rf Payload
+          cd dist && zip -qry "ExtensionIOS.ipa" Payload && rm -rf Payload
           ls -lh
 
       - uses: actions/upload-artifact@v6
         with:
-          name: Extension-${{ env.VERSION }}-unsigned-ipa
-          path: dist/*.ipa
+          name: ExtensionIOS-${{ env.VERSION }}
+          path: dist/ExtensionIOS.ipa
           retention-days: 30
           if-no-files-found: error
+
+      - name: Test app for Ứng dụng IPA (Bộ đếm 1.0 and 2.0)
+        run: |
+          set -o pipefail
+          cd tools/fixture
+          xcodegen generate
+          for V in 1.0 2.0; do
+            xcodebuild build -project Counter.xcodeproj -scheme Counter -configuration Release \
+              -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "build/$V" \
+              ARCHS=arm64 MARKETING_VERSION="$V" CURRENT_PROJECT_VERSION="${V%%.*}" \
+              CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" | xcbeautify
+            mkdir -p "pack/$V/Payload"
+            cp -R "build/$V/Build/Products/Release-iphoneos/Counter.app" "pack/$V/Payload/"
+            (cd "pack/$V" && zip -qry "../../../../dist/Counter-$V.ipa" Payload)
+          done
+          ls -lh ../../dist
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Counter-test-apps-${{ env.VERSION }}
+          path: dist/Counter-*.ipa
+          retention-days: 30

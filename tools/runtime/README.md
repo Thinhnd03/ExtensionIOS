@@ -25,7 +25,7 @@ Không cần cài zContainer riêng.
 | `PlugIns/LiveProcess.appex` | zContainer | Mở app trong cửa sổ. |
 | `Extension/Features/IPA/` | Extension | Giao diện: thư viện, cài đặt, chi tiết, gia hạn, Cài đặt IPA. |
 
-Những chỗ đã sửa trong zContainer nằm trong `tools/runtime/zContainer.patch` (7 tệp, khoảng 70 dòng):
+Những chỗ đã sửa trong zContainer nằm trong `tools/runtime/zContainer.patch` (9 tệp):
 
 1. `LCBootstrap.m`: thêm `LCSetHostUIMain`, để chạy giao diện của app chủ thay cho giao diện zContainer.
 2. `AppInstallPolicy` và `AppLaunchCoordinator.installIpaFile`: thêm `.preset`, cài theo lựa chọn đã chọn ở màn
@@ -33,7 +33,11 @@ Những chỗ đã sửa trong zContainer nằm trong `tools/runtime/zContainer.
 3. `Shared.swift` (`String.loc`): chữ của zContainer đọc từ bảng riêng `zContainer.strings`.
 4. `Tweaks/SecItem.m`: nhóm keychain của app con đặt theo bundle ID của Extension, không dùng danh tính zContainer.
 5. `utils.h`: SDK iOS 27 đã tự khai báo `os_unfair_recursive_lock_*`, nên zContainer gọi chúng qua tên riêng (cùng ký hiệu).
-6. `ZSign/common/mach-o.h`: `#undef` mọi hằng trước khi ZSign định nghĩa lại (SDK cũng định nghĩa nhiều hằng như `CPU_TYPE_*`, `CPU_SUBTYPE_*`), nên hết cảnh báo macro redefined.
+6. `ZSign/common/mach-o.h`: `#undef` mọi hằng và macro (cả dạng hàm như `CPU_SUBTYPE_INTEL(f, m)`) trước khi ZSign
+   định nghĩa lại (SDK cũng định nghĩa nhiều cái như `CPU_TYPE_*`, `CPU_SUBTYPE_*`), nên hết cảnh báo macro redefined.
+7. `ZSign/openssl.cpp`: bỏ biến `code` không dùng.
+8. `Models/LCAppInfo.h`: một hàm đánh dấu `nullable`, các con trỏ khác để trống như bản gốc: tắt cảnh báo
+   nullability-completeness cho riêng tệp này (không đổi kiểu khi Swift dùng).
 
 Ngoài ra `assemble.sh` còn làm các việc sau:
 

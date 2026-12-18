@@ -116,6 +116,28 @@ index cd1aaa3..7e4a8aa 100644
          case let .fromZeus(expected, replacesFolder):
              guard bundleIdentifier == expected else {
                  throw AppInstallError.bundleMismatch(expected: expected, found: bundleIdentifier)
+diff --git a/LiveContainerSwiftUI/Models/LCAppInfo.h b/LiveContainerSwiftUI/Models/LCAppInfo.h
+index 08620b1..e66b806 100644
+--- a/LiveContainerSwiftUI/Models/LCAppInfo.h
++++ b/LiveContainerSwiftUI/Models/LCAppInfo.h
+@@ -2,6 +2,11 @@
+ #import <UIKit/UIKit.h>
+ #import "LCUtils.h"
+ 
++// ExtensionIOS: one method below is marked nullable, the rest are left unannotated (as upstream means them):
++// clang's nullability-completeness warning is off for this header only.
++#pragma clang diagnostic push
++#pragma clang diagnostic ignored "-Wnullability-completeness"
++
+ typedef NS_ENUM(NSInteger, LCOrientationLock){
+     Disabled = 0,
+     Landscape = 1,
+@@ -91,3 +96,5 @@ typedef NS_ENUM(NSInteger, MultitaskSpecified){
+ - (void)save;
+ - (void)patchExecAndSignIfNeedWithCompletionHandler:(void(^)(bool success, NSString* errorInfo))completetionHandler progressHandler:(void(^)(NSProgress* progress))progressHandler  forceSign:(BOOL)forceSign;
+ @end
++
++#pragma clang diagnostic pop
 diff --git a/LiveContainerSwiftUI/Utilities/Shared.swift b/LiveContainerSwiftUI/Utilities/Shared.swift
 index a3527a5..816a67a 100644
 --- a/LiveContainerSwiftUI/Utilities/Shared.swift
@@ -141,7 +163,7 @@ index a3527a5..816a67a 100644
          }else {
              return self
 diff --git a/ZSign/common/mach-o.h b/ZSign/common/mach-o.h
-index c024c11..0dd7a73 100644
+index c024c11..799f703 100644
 --- a/ZSign/common/mach-o.h
 +++ b/ZSign/common/mach-o.h
 @@ -1,5 +1,8 @@
@@ -215,7 +237,7 @@ index c024c11..0dd7a73 100644
  #define CPU_SUBTYPE_LIB64	0x80000000	/* 64 bit libraries */
  
  /*
-@@ -56,8 +82,11 @@ typedef int	vm_prot_t;
+@@ -56,233 +82,417 @@ typedef int	vm_prot_t;
   *	It is the responsibility of the implementor to make sure the
   *	software handles unsupported implementations elegantly.
   */
@@ -227,8 +249,10 @@ index c024c11..0dd7a73 100644
  #define CPU_SUBTYPE_BIG_ENDIAN			 1
  
  /*
-@@ -66,223 +95,401 @@ typedef int	vm_prot_t;
+  *	I386 subtypes
+  */
  
++#undef CPU_SUBTYPE_INTEL
  #define CPU_SUBTYPE_INTEL(f, m)			((f) + ((m) << 4))
  
 +#undef CPU_SUBTYPE_I386_ALL
@@ -274,10 +298,12 @@ index c024c11..0dd7a73 100644
 +#undef CPU_SUBTYPE_XEON_MP
  #define CPU_SUBTYPE_XEON_MP				CPU_SUBTYPE_INTEL(12, 1)
  
++#undef CPU_SUBTYPE_INTEL_FAMILY
  #define CPU_SUBTYPE_INTEL_FAMILY(x)	((x) & 15)
 +#undef CPU_SUBTYPE_INTEL_FAMILY_MAX
  #define CPU_SUBTYPE_INTEL_FAMILY_MAX	15
  
++#undef CPU_SUBTYPE_INTEL_MODEL
  #define CPU_SUBTYPE_INTEL_MODEL(x)	((x) >> 4)
 +#undef CPU_SUBTYPE_INTEL_MODEL_ALL
  #define CPU_SUBTYPE_INTEL_MODEL_ALL	0
@@ -629,3 +655,16 @@ index c024c11..0dd7a73 100644
  #define S_ATTR_LOC_RELOC            0x00000100  // Has local relocations
  
  
+diff --git a/ZSign/openssl.cpp b/ZSign/openssl.cpp
+index 0da92a8..94cb81a 100644
+--- a/ZSign/openssl.cpp
++++ b/ZSign/openssl.cpp
+@@ -119,7 +119,7 @@ void* ZSignAsset::GenerateASN1Type(const string& value)
+ 		BIO_free(ldapbio);
+ 	}
+ 	string a = "asn1=SEQUENCE:A\n[A]\nC=OBJECT:sha256\nB=FORMAT:HEX,OCT:" + value + "\n";
+-	int code = BIO_puts(ldapbio, a.c_str());
++	BIO_puts(ldapbio, a.c_str());
+ 	if (NCONF_load_bio(cnf, ldapbio, &errline) <= 0) {
+ 		BIO_free(ldapbio);
+ 		NCONF_free(cnf);

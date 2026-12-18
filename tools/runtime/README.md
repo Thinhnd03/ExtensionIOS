@@ -33,7 +33,7 @@ Những chỗ đã sửa trong zContainer nằm trong `tools/runtime/zContainer.
 3. `Shared.swift` (`String.loc`): chữ của zContainer đọc từ bảng riêng `zContainer.strings`.
 4. `Tweaks/SecItem.m`: nhóm keychain của app con đặt theo bundle ID của Extension, không dùng danh tính zContainer.
 5. `utils.h`: SDK iOS 27 đã tự khai báo `os_unfair_recursive_lock_*`, nên zContainer gọi chúng qua tên riêng (cùng ký hiệu).
-6. `ZSign/common/mach-o.h`: bỏ định nghĩa `CPU_TYPE_*` của SDK trước khi ZSign định nghĩa lại (hết cảnh báo macro redefined).
+6. `ZSign/common/mach-o.h`: `#undef` mọi hằng trước khi ZSign định nghĩa lại (SDK cũng định nghĩa nhiều hằng như `CPU_TYPE_*`, `CPU_SUBTYPE_*`), nên hết cảnh báo macro redefined.
 
 Ngoài ra `assemble.sh` còn làm các việc sau:
 

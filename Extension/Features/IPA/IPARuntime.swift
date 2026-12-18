@@ -38,13 +38,8 @@ nonisolated struct IPAInstalledApp: Identifiable, Hashable, Sendable {
     var bundleID: String
     var version: String
     var build: String
-    var minimumOS: String
     var bundlePath: String
     var dataPaths: [String]
-    var isShared: Bool
-    var is32bit: Bool
-    var needsJIT: Bool
-    var dontSign: Bool
     var running: Bool
     var signing: Bool
     var lastLaunched: Date?
@@ -61,13 +56,8 @@ nonisolated struct IPAInstalledApp: Identifiable, Hashable, Sendable {
         bundleID = d["bundleId"] as? String ?? ""
         version = d["version"] as? String ?? ""
         build = d["build"] as? String ?? ""
-        minimumOS = d["minimumOS"] as? String ?? ""
         bundlePath = d["bundlePath"] as? String ?? ""
         dataPaths = d["dataPaths"] as? [String] ?? []
-        isShared = d["isShared"] as? Bool ?? false
-        is32bit = d["is32bit"] as? Bool ?? false
-        needsJIT = d["needsJIT"] as? Bool ?? false
-        dontSign = d["dontSign"] as? Bool ?? false
         running = d["running"] as? Bool ?? false
         signing = d["signing"] as? Bool ?? false
         lastLaunched = d["lastLaunched"] as? Date
@@ -81,13 +71,8 @@ nonisolated struct IPAInstalledApp: Identifiable, Hashable, Sendable {
         self.bundleID = bundleID
         self.version = version
         self.build = build
-        minimumOS = ""
         bundlePath = ""
         dataPaths = []
-        isShared = false
-        is32bit = false
-        needsJIT = false
-        dontSign = false
         running = false
         signing = false
     }

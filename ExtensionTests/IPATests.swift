@@ -18,7 +18,6 @@ struct IPATests {
         #expect(package.build == "34")
         #expect(package.versionText == "1.2 (34)")
         #expect(package.architectures == ["arm64"])
-        #expect(!package.isEncrypted)
         #expect(package.entryCount == 2)
     }
 
@@ -105,7 +104,7 @@ struct IPATests {
     @Test func returnStateIsUsedOnce() {
         let library = IPALibrary()
         library.query = "map"
-        IPAReturnState.save(library: library, appID: "b.app", scrollTo: "b.app")
+        IPAReturnState.save(library: library, scrollTo: "b.app")
         #expect(IPAReturnState.isPending)
         let state = IPAReturnState.take()
         #expect(state?.query == "map")

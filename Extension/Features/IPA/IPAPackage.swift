@@ -14,17 +14,12 @@ nonisolated struct IPAPackage: Sendable {
     var executable: String
     /// The CPU types of the executable ("arm64", "arm64e", "armv7"…).
     var architectures: [String]
-    /// The executable is encrypted (an App Store copy): it cannot run here.
-    var isEncrypted: Bool
     /// The size of the .ipa, and of everything in it once unpacked.
     var fileSize: Int64
     var unpackedSize: Int64
     var entryCount: Int
     /// The app's icon when the package carries it as a PNG (most do, beside Assets.car).
     var iconData: Data?
-
-    /// iPhone / iPad only, per UIDeviceFamily (empty: iPhone).
-    var deviceFamilies: [Int]
 
     /// The version people see, "1.2 (34)".
     var versionText: String { build.isEmpty || build == version ? version : "\(version) (\(build))" }
@@ -143,10 +138,9 @@ nonisolated extension IPAPackage {
             version: plist["CFBundleShortVersionString"] as? String ?? (plist["CFBundleVersion"] as? String ?? "?"),
             build: plist["CFBundleVersion"] as? String ?? "",
             minimumOS: minimumOS, executable: executable,
-            architectures: machO.architectures, isEncrypted: machO.encrypted == true,
+            architectures: machO.architectures,
             fileSize: size, unpackedSize: unpacked, entryCount: entries.count,
-            iconData: icon(in: zip, root: root, plist: plist),
-            deviceFamilies: plist["UIDeviceFamily"] as? [Int] ?? [])
+            iconData: icon(in: zip, root: root, plist: plist))
     }
 
     /// The largest PNG the Info.plist names as the app's icon (CFBundleIcons…), or a common icon file name.

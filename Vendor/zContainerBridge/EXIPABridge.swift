@@ -111,13 +111,8 @@ public final class EXIPABridge: NSObject {
             "bundleId": info.bundleIdentifier() ?? "",
             "version": info.version() ?? "",
             "build": plist?["CFBundleVersion"] as? String ?? "",
-            "minimumOS": plist?["MinimumOSVersion"] as? String ?? "",
             "bundlePath": bundlePath,
             "dataPaths": info.containers.map { $0.containerURL.path },
-            "isShared": info.isShared,
-            "is32bit": info.is32bit,
-            "needsJIT": info.isJITNeeded,
-            "dontSign": info.dontSign,
             "running": app.isAppRunning,
             "signing": app.isSigningInProgress,
         ]

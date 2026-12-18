@@ -157,7 +157,6 @@ final class IPAInstallFlow: Identifiable {
             fail(IPAPackageError.notEnoughSpace(need).localizedDescription, canRetry: false)
             return
         }
-        UserDefaults.standard.set(true, forKey: IPALibrary.trustKey)
         phase = .installing
         progress = 0
         let replacing = target?.id

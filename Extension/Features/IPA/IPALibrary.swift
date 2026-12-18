@@ -54,7 +54,6 @@ final class IPALibrary {
     static let layoutKey = "ipa.layout"
     static let filterKey = "ipa.needsAction"
     static let openModeKey = "ipa.openMode"
-    static let trustKey = "ipa.trustShown"
 
     init() {
         let defaults = UserDefaults.standard
@@ -198,14 +197,14 @@ final class IPALibrary {
 
     /// Opens the app (after Face ID when it is locked). Full screen ends this process: what the library showed is saved
     /// first, so it comes back as it was. The error to show, or nil (it opened, or Face ID was cancelled).
-    func open(_ app: IPAInstalledApp, mode: IPAOpenMode? = nil, scrollTo: String? = nil) async -> String? {
+    func open(_ app: IPAInstalledApp, mode: IPAOpenMode? = nil) async -> String? {
         if prefs[app.id]?.locked == true {
             guard await DeviceLock.unlock(reason: String(localized: "Mở \(name(of: app))")) else { return nil }
         }
         let mode = mode ?? openMode(of: app)
         let result = await exclusive("open") { () async -> String? in
             if mode == .fullScreen {
-                IPAReturnState.save(library: self, appID: app.id, scrollTo: scrollTo ?? app.id)
+                IPAReturnState.save(library: self, scrollTo: app.id)
             }
             let error = await runtime.open(app.id, window: mode == .window)
             if error != nil { IPAReturnState.clear() }
@@ -235,15 +234,14 @@ final class IPALibrary {
 /// What the library showed when an app opened full screen (which ends this process): the next launch opens Tiện ích
 /// → Ứng dụng IPA again with the same search, filter and place in the list. Used once.
 nonisolated struct IPAReturnState: Codable, Sendable {
-    var appID: String
     var at: Date
     var query: String
     var scrollTo: String?
 
     static let key = "ipa.return"
 
-    @MainActor static func save(library: IPALibrary, appID: String, scrollTo: String?) {
-        let state = IPAReturnState(appID: appID, at: .now, query: library.query, scrollTo: scrollTo)
+    @MainActor static func save(library: IPALibrary, scrollTo: String?) {
+        let state = IPAReturnState(at: .now, query: library.query, scrollTo: scrollTo)
         if let data = try? JSONEncoder().encode(state) { UserDefaults.standard.set(data, forKey: key) }
     }
 

@@ -594,6 +594,7 @@ APP_ERRORS = {
         "This category has spending in it, so it can't be deleted. You can rename it or change its color.",
         "此类别中有支出，无法删除。可以重命名或更改颜色。"),
     "TOO_MANY_CATEGORIES": ("Đã đủ 50 danh mục.", "You already have 50 categories.", "类别已达 50 个上限。"),
+    "YEAR_TAKEN": ("Đã có năm này.", "This year is already there.", "该年份已存在。"),
     "TOO_MANY_ENTRIES": (
         "Chu kỳ đã đủ 5.000 giao dịch. Hãy mở chu kỳ mới.",
         "This period has reached 5,000 transactions. Start a new period.",
@@ -614,9 +615,11 @@ APP_ERRORS = {
 
 from strings_ipa import IPA_TEXTS
 from strings_remote import REMOTE_TEXTS
+from strings_salary import SALARY_TEXTS
 
 TEXTS.update(IPA_TEXTS)
 TEXTS.update(REMOTE_TEXTS)
+TEXTS.update(SALARY_TEXTS)
 
 INFO_PLIST = {
     "NSCameraUsageDescription": (

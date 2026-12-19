@@ -2,12 +2,12 @@ import SwiftUI
 
 /// The tabs of Chi tiêu's own menu.
 nonisolated enum ExpenseTab: Hashable, Sendable {
-    case entry, history, report, cycles
+    case entry, history, report, cycles, extended
 }
 
-/// Chi tiêu cá nhân as an app of its own: its menu (Ghi chi, Khoản chi, Báo cáo, Chu kỳ); "Trang chủ" at the top
-/// left of each tab goes back to Tiện ích. Needs an account (else its sign-in); locked in Cài đặt → Khoá chức năng,
-/// it shows only after Face ID / the passcode.
+/// Chi tiêu cá nhân as an app of its own: its menu (Ghi chi, Khoản chi, Báo cáo, Chu kỳ, and Mở rộng: Quản lý lương,
+/// behind Face ID of its own); "Trang chủ" at the top left of each tab goes back to Tiện ích. Needs an account (else
+/// its sign-in); locked in Cài đặt → Khoá chức năng, it shows only after Face ID / the passcode.
 struct ExpenseTabs: View {
     @Environment(AppRouter.self) private var router
     @Environment(AuthStore.self) private var auth
@@ -33,6 +33,9 @@ struct ExpenseTabs: View {
                     }
                     Tab("Chu kỳ", systemImage: "calendar", value: ExpenseTab.cycles) {
                         NavigationStack { CyclesScreen().homeButton("Thoát Chi tiêu?") }
+                    }
+                    Tab("Mở rộng", systemImage: "lock.rectangle.stack", value: ExpenseTab.extended) {
+                        ExtendedTab()
                     }
                 }
                 .tabBarMinimizeBehavior(.onScrollDown)

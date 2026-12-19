@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import Extension
 
-/// Ứng dụng IPA: reading packages (metadata, broken and unsafe ones), the library's search, pins and lock on actions,
+/// Ứng dụng IPA: reading packages (metadata, broken and unsafe ones), the library's search, order set by hand and lock on actions,
 /// the return to the library after an app opened full screen, the host's profile and the renewal Shortcut. The
 /// runtime itself (install, sign, open) needs a device: see tools/runtime/README.md.
 @MainActor

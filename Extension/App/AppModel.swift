@@ -10,6 +10,7 @@ final class AppModel {
     let auth: AuthStore
     let chat: ChatStore
     let expenses: ExpenseStore
+    let salary: SalaryStore
     let router = AppRouter()
     let notifier = Notifier()
 
@@ -20,6 +21,7 @@ final class AppModel {
         auth = AuthStore(api: api)
         chat = ChatStore(api: api)
         expenses = ExpenseStore(api: api)
+        salary = SalaryStore(api: api)
         notifier.onOpen = { [router] id in router.open(conversation: id) }
         chat.onIncoming = { [notifier, chat] c, m in
             notifier.post(c, m, channel: chat.channel(c.channelId)) // not when Chat's alerts are off
@@ -48,6 +50,7 @@ final class AppModel {
     func signedOut() {
         chat.reset()
         expenses.reset()
+        salary.reset()
         router.signedOut()
         notifier.setBadge(0)
     }

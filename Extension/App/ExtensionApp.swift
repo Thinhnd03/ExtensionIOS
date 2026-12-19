@@ -18,6 +18,7 @@ struct ExtensionApp: App {
                 .environment(app.auth)
                 .environment(app.chat)
                 .environment(app.expenses)
+                .environment(app.salary)
                 .environment(app.router)
         }
         .backgroundTask(.appRefresh(BackgroundRefresh.id)) {

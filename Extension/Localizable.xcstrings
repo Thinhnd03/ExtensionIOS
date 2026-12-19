@@ -47,6 +47,52 @@
         }
       }
     },
+    "%@ năm %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ năm %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ 年 %1$@"
+          }
+        }
+      }
+    },
+    "%@ so với %@: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ vs %2$@: %3$@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ so với %@: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ 与 %2$@ 相比：%3$@"
+          }
+        }
+      }
+    },
     "%@ đã quét mã. Bấm Đăng nhập trên điện thoại để hoàn tất.": {
       "extractionState": "manual",
       "localizations": {
@@ -1519,6 +1565,29 @@
         }
       }
     },
+    "Chưa có năm nào": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Years Yet"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa có năm nào"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还没有年份"
+          }
+        }
+      }
+    },
     "Chưa có tag nào.": {
       "extractionState": "manual",
       "localizations": {
@@ -1561,6 +1630,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "还没有标签。标签可用于给客户分类：已下单、需回电…"
+          }
+        }
+      }
+    },
+    "Chưa có tháng nào được nhập.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No month entered yet."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa có tháng nào được nhập."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还没有输入任何月份。"
           }
         }
       }
@@ -1699,6 +1791,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "从未打开"
+          }
+        }
+      }
+    },
+    "Chưa nhập": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not entered"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa nhập"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未输入"
           }
         }
       }
@@ -2090,6 +2205,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "仅用于回复客户，不要群发消息或给陌生人发消息。"
+          }
+        }
+      }
+    },
+    "Chỉ mở được bằng Face ID hoặc mật mã, và tự khoá lại khi rời ứng dụng.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens only with Face ID or the passcode, and locks again when you leave the app."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chỉ mở được bằng Face ID hoặc mật mã, và tự khoá lại khi rời ứng dụng."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只能通过面容 ID 或密码打开，离开应用后会自动重新锁定。"
           }
         }
       }
@@ -2826,6 +2964,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "其他设备将被退出登录。"
+          }
+        }
+      }
+    },
+    "Các tháng": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Months"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Các tháng"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "各月"
           }
         }
       }
@@ -4647,6 +4808,52 @@
         }
       }
     },
+    "Gửi về nhà": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sent Home"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gửi về nhà"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "寄回家"
+          }
+        }
+      }
+    },
+    "Gửi về nhà: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sent home: %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gửi về nhà: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "寄回家：%@"
+          }
+        }
+      }
+    },
     "Gửi ảnh hoặc video": {
       "extractionState": "manual",
       "localizations": {
@@ -4758,6 +4965,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "显示余额"
+          }
+        }
+      }
+    },
+    "Hiện số tiền": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show Amounts"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiện số tiền"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示金额"
           }
         }
       }
@@ -5655,6 +5885,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "可选"
+          }
+        }
+      }
+    },
+    "Không bắt buộc. Được thống kê riêng, không trừ vào tiền lương.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional. Counted on its own, not taken from the salary."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không bắt buộc. Được thống kê riêng, không trừ vào tiền lương."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可不填。单独统计，不从工资中扣除。"
           }
         }
       }
@@ -6901,6 +7154,29 @@
         }
       }
     },
+    "Loại": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kind"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loại"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "类型"
+          }
+        }
+      }
+    },
     "Luyện %@": {
       "extractionState": "manual",
       "localizations": {
@@ -7058,6 +7334,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "存储到照片"
+          }
+        }
+      }
+    },
+    "Lương và tiền gửi về nhà theo từng tháng, từng năm.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salary and money sent home, month by month, year by year."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lương và tiền gửi về nhà theo từng tháng, từng năm."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按月、按年记录工资和寄回家的钱。"
+          }
+        }
+      }
+    },
+    "Lương đã nhận": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salary"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lương đã nhận"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "工资"
           }
         }
       }
@@ -7752,6 +8074,29 @@
         }
       }
     },
+    "Mọi tháng đã nhập trong năm này sẽ bị xoá và không khôi phục được.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every month entered in this year will be deleted and can't be recovered."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mọi tháng đã nhập trong năm này sẽ bị xoá và không khôi phục được."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "该年已输入的所有月份都将被删除，且无法恢复。"
+          }
+        }
+      }
+    },
     "Mỗi gói kết nối tối đa %lld kênh (Page, tài khoản Telegram và Zalo tính chung).": {
       "extractionState": "manual",
       "localizations": {
@@ -7932,6 +8277,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "在 Windows 电脑上打开 Extension Remote，然后扫描其窗口中的二维码。只需扫描一次。"
+          }
+        }
+      }
+    },
+    "Mở Quản lý mở rộng": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open More Tools"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở Quản lý mở rộng"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开更多工具"
           }
         }
       }
@@ -8139,6 +8507,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "重新连接"
+          }
+        }
+      }
+    },
+    "Mở rộng": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở rộng"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更多"
           }
         }
       }
@@ -8465,6 +8856,29 @@
         }
       }
     },
+    "Nhập lương tháng này": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter this month's salary"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhập lương tháng này"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入本月工资"
+          }
+        }
+      }
+    },
     "Nhập lại mật khẩu": {
       "extractionState": "manual",
       "localizations": {
@@ -8576,6 +8990,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "联系 VideoToolkit 主页"
+          }
+        }
+      }
+    },
+    "Năm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Year"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Năm"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "年份"
+          }
+        }
+      }
+    },
+    "Năm này đã bị xoá": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This Year Was Deleted"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Năm này đã bị xoá"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "该年份已被删除"
           }
         }
       }
@@ -8990,6 +9450,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "管理"
+          }
+        }
+      }
+    },
+    "Quản lý lương": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salary"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quản lý lương"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "工资管理"
+          }
+        }
+      }
+    },
+    "Quản lý mở rộng": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More Tools"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quản lý mở rộng"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更多工具"
           }
         }
       }
@@ -9500,6 +10006,29 @@
         }
       }
     },
+    "Sửa lương tháng này": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit this month's salary"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sửa lương tháng này"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "修改本月工资"
+          }
+        }
+      }
+    },
     "Sửa tag": {
       "extractionState": "manual",
       "localizations": {
@@ -9799,6 +10328,52 @@
         }
       }
     },
+    "Tháng": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Month"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tháng"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "月份"
+          }
+        }
+      }
+    },
+    "Tháng này sẽ trở về “Chưa nhập”.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This month goes back to “Not entered”."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tháng này sẽ trở về “Chưa nhập”."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本月将恢复为“未输入”。"
+          }
+        }
+      }
+    },
     "Thêm": {
       "extractionState": "manual",
       "localizations": {
@@ -9864,6 +10439,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "添加渠道"
+          }
+        }
+      }
+    },
+    "Thêm một năm rồi nhập lương từng tháng để theo dõi thu nhập và tiền gửi về nhà.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a year, then enter each month's salary to follow your income and the money sent home."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thêm một năm rồi nhập lương từng tháng để theo dõi thu nhập và tiền gửi về nhà."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加一个年份，然后输入每月工资，跟踪收入和寄回家的钱。"
+          }
+        }
+      }
+    },
+    "Thêm năm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Year"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thêm năm"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加年份"
           }
         }
       }
@@ -10370,6 +10991,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "追加金额"
+          }
+        }
+      }
+    },
+    "Tiền gửi về nhà": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Money Sent Home"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiền gửi về nhà"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "寄回家的钱"
+          }
+        }
+      }
+    },
+    "Tiền lương đã nhận": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salary Received"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiền lương đã nhận"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已收到的工资"
           }
         }
       }
@@ -11156,6 +11823,29 @@
         }
       }
     },
+    "Tăng trưởng": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Growth"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tăng trưởng"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "增长"
+          }
+        }
+      }
+    },
     "Tạm chặn trả lời": {
       "extractionState": "manual",
       "localizations": {
@@ -11658,6 +12348,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "深色"
+          }
+        }
+      }
+    },
+    "Tổng lương đã nhận": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salary Received"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tổng lương đã nhận"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已收到的工资"
           }
         }
       }
@@ -12513,6 +13226,52 @@
         }
       }
     },
+    "Xoá dữ liệu %@?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete %@'s data?"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xoá dữ liệu %@?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除 %@ 的数据？"
+          }
+        }
+      }
+    },
+    "Xoá dữ liệu tháng này": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete This Month's Data"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xoá dữ liệu tháng này"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除本月数据"
+          }
+        }
+      }
+    },
     "Xoá link": {
       "extractionState": "manual",
       "localizations": {
@@ -12555,6 +13314,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "删除成绩"
+          }
+        }
+      }
+    },
+    "Xoá năm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete Year"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xoá năm"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除年份"
+          }
+        }
+      }
+    },
+    "Xoá năm %@?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete %@?"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xoá năm %@?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除 %@ 年？"
           }
         }
       }
@@ -14031,6 +14836,29 @@
         }
       }
     },
+    "error.YEAR_TAKEN": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This year is already there."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã có năm này."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "该年份已存在。"
+          }
+        }
+      }
+    },
     "error.ZALO_AGREE": {
       "extractionState": "manual",
       "localizations": {
@@ -14238,6 +15066,29 @@
         }
       }
     },
+    "giảm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "down"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "giảm"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "减少"
+          }
+        }
+      }
+    },
     "iOS tối thiểu": {
       "extractionState": "manual",
       "localizations": {
@@ -14257,6 +15108,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "最低 iOS 版本"
+          }
+        }
+      }
+    },
+    "không đổi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no change"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "không đổi"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不变"
+          }
+        }
+      }
+    },
+    "tăng": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "up"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tăng"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "增加"
           }
         }
       }
@@ -15177,6 +16074,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "已安装此应用"
+          }
+        }
+      }
+    },
+    "Đã có năm %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is already there."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã có năm %@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已有 %@ 年。"
           }
         }
       }
@@ -16442,6 +17362,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "隐藏余额"
+          }
+        }
+      }
+    },
+    "Ẩn số tiền": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide Amounts"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ẩn số tiền"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐藏金额"
           }
         }
       }

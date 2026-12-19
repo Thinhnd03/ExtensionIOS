@@ -57,10 +57,8 @@ GitHub Actions (`.github/workflows/build.yml`) chạy trên máy Mac Xcode 27 kh
    `LIVECONTAINER_BUNDLE_IDENTIFIER=vn.id.thinhnd.extension` và `APP_GROUP=group.vn.id.thinhnd.extension`.
 4. Build Extension.
 5. `bash tools/runtime/assemble.sh <Extension.app> <LiveContainer.app>`, rồi nén thành `ExtensionIOS.ipa`.
-6. Build app thử `tools/fixture` thành `Counter-1.0.ipa` và `Counter-2.0.ipa`. Hai bản cùng bundle ID; dùng để thử
-   cập nhật mà vẫn giữ dữ liệu.
 
-Kết quả: artifact `ExtensionIOS-<phiên bản>` và `Counter-test-apps-<phiên bản>`.
+Kết quả: artifact `ExtensionIOS-<phiên bản>`.
 
 **Cập nhật zContainer lên commit mới:**
 
@@ -92,7 +90,8 @@ Sau đó đối chiếu lại các hàm mà bridge gọi: `installIpaFile`, `ope
   đọc được thì ghi "Chưa xác định". Hạn chứng chỉ ký là một mục riêng. Chữ ký của từng app con cũng riêng: iOS chấp
   nhận hay không.
 - **Gia hạn toàn bộ** (Cài đặt IPA, dòng Extension ở đầu) chạy Phím tắt của bạn qua
-  `shortcuts://x-callback-url/run-shortcut`. Cách tạo Phím tắt: mở Phím tắt → tạo mới → thêm tác vụ **Refresh All Apps** của Zeus → đặt tên "Gia hạn Zeus" (tên lưu trong Cài đặt IPA).
+  `shortcuts://x-callback-url/run-shortcut`. Cách tạo Phím tắt: mở Phím tắt → tạo mới → thêm tác vụ **Refresh All
+  Apps** của Zeus → đặt đúng tên "Gia hạn Zeus" (tên cố định, không đổi trong app).
   Chỉ khi đọc được hạn mới, muộn hơn hạn cũ, thì mới báo "Đã gia hạn". Nếu không đọc được hạn mới thì báo "Chưa xác
   nhận được gia hạn".
 - Không dùng Phím tắt thì làm tay: Zeus → Library → Refresh All.
@@ -101,11 +100,11 @@ Sau đó đối chiếu lại các hàm mà bridge gọi: `installIpaFile`, `ope
 - **Kiểm tra và ký lại app cần thiết** (trong menu ⋯ và trong sheet gia hạn): ký lại những app iOS không còn chấp nhận,
   bỏ qua app còn hợp lệ, để sau app đang chạy.
 
-## Thử trên iPhone (chưa làm, cần máy thật)
+## Thử trên iPhone
 
-1. Cài `Counter-1.0.ipa`, tăng bộ đếm vài lần, về thư viện, mở lại: số vẫn còn.
-2. Cập nhật từ `Counter-2.0.ipa` (chọn "Cập nhật và giữ dữ liệu"): màn hình hiện "Phiên bản 2.0" và số vẫn còn.
-3. Cập nhật bằng một tệp hỏng, ví dụ đổi tên một tệp `.zip` thành `.ipa`: bị từ chối, bản 2.0 vẫn mở được.
+1. Cài một IPA, dùng vài thao tác, quay lại thư viện, mở lại: dữ liệu vẫn còn.
+2. Cập nhật bằng bản mới của chính app đó (chọn "Cập nhật và giữ dữ liệu"): phiên bản mới hiện ra, dữ liệu vẫn còn.
+3. Cập nhật bằng một tệp hỏng, ví dụ đổi tên một tệp `.zip` thành `.ipa`: bị từ chối, bản đang cài vẫn mở được.
 4. Khoá Face ID, gỡ và giữ dữ liệu, cài lại và dùng lại dữ liệu cũ, rồi xoá
    cả ứng dụng và dữ liệu.
 5. Gia hạn qua Phím tắt: lần lượt bấm huỷ, làm thành công, và trường hợp hạn không đổi.

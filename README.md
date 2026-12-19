@@ -69,7 +69,7 @@ Extension/
                              máy tính (RemoteScreen, RemoteSurface). App phía Windows (Rust): D:\Tool\ExtensionRemote
     IPA/                     Ứng dụng IPA: cài, mở, cập nhật, ký lại, gỡ ứng dụng từ tệp .ipa, chạy bằng bộ chạy
                              zContainer có trong app (IPARuntime: gọi EXIPABridge; IPAPackage: đọc và kiểm tra gói;
-                             IPALibrary: thư viện (chạm dòng để mở app, ⓘ để xem chi tiết), ghim (trong Cài đặt IPA),
+                             IPALibrary: thư viện (chạm dòng để mở app, ⓘ để xem chi tiết), thứ tự tự sắp (Cài đặt IPA),
                              tên riêng, khoá Face ID; IPARenewal: hạn của Extension, Gia hạn toàn bộ qua Phím tắt, ký lại
                              app con). Chi tiết: tools/runtime/README.md
     Tools/                   Tiện ích (trang đầu), tải video TikTok / Facebook (Download/)
@@ -82,7 +82,6 @@ tools/
   extract.py                 liệt kê chữ trong code (strings.py dùng)
   make_icon.py               vẽ biểu tượng app 1024 px từ logo Extension
   runtime/                   bộ chạy IPA: patch zContainer, ghép vào app, entitlements, hướng dẫn (README.md)
-  fixture/                   app thử "Bộ đếm" 1.0 / 2.0 cho Ứng dụng IPA
 Vendor/
   zContainer/                submodule zContainer (ghim commit d166a95, AGPL-3.0)
   zContainerBridge/          EXIPABridge: cửa duy nhất từ giao diện Extension vào bộ chạy
@@ -110,7 +109,6 @@ Repo phải là **private**, vì mã nguồn không được công khai.
    - Push một tag, ví dụ `git tag v1.0.0`, rồi `git push origin v1.0.0`. Số phiên bản lấy từ tag.
 3. Khoảng 15–25 phút sau, tải `ExtensionIOS-<phiên bản>` ở phần Artifacts của lần chạy đó. File được giữ 30 ngày.
    Trong đó là `ExtensionIOS.ipa`, có sẵn bộ chạy IPA và đã ký ad hoc như zContainer. Zeus sẽ ký lại khi cài.
-   Lần chạy này cũng build ra app thử `Counter-test-apps-<phiên bản>`.
 
 Lấy mã về phải kèm submodule (`git clone --recursive`, hoặc chạy `git submodule update --init --recursive`).
 
@@ -132,5 +130,5 @@ Workflow không tự chạy mỗi lần push, vì repo private tính phút macOS
   - Gửi chữ, ảnh và tệp.
   - Kết nối Telegram, Zalo (QR) và Facebook Page (người dùng phải có trong danh sách thử nghiệm của app Meta).
   - Tải TikTok rồi lưu vào Ảnh.
-  - Ứng dụng IPA: Kiểm tra thiết lập; cài `Counter-1.0.ipa`, mở, về thư viện; cập nhật lên 2.0 vẫn giữ bộ đếm.
+  - Ứng dụng IPA: Kiểm tra thiết lập; cài một IPA, mở, quay lại thư viện; cập nhật bản mới vẫn giữ dữ liệu.
   - Giao diện sáng và tối, chữ to (Dynamic Type), iPad.

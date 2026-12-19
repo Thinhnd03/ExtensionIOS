@@ -4,14 +4,14 @@ import SwiftUI
 /// What the library keeps of its own about each installed app (the runtime keeps the app itself), keyed by the app's
 /// folder (`IPAInstalledApp.id`), in this app's UserDefaults. Nothing secret.
 nonisolated struct IPAAppPrefs: Codable, Hashable, Sendable {
-    var pinnedAt: Date?
     var customName: String?
     /// Face ID / the passcode before it opens.
     var locked = false
 }
 
 nonisolated enum IPASort: String, CaseIterable, Sendable {
-    case recent, name, size
+    /// `custom`: the order set by hand in Cài đặt IPA → Thứ tự ứng dụng.
+    case recent, name, size, custom
 }
 
 /// The library: the installed apps (from the runtime, never a list of its own), what it keeps about them, their
@@ -34,8 +34,11 @@ final class IPALibrary {
     var query = ""
     var sort: IPASort { didSet { UserDefaults.standard.set(sort.rawValue, forKey: Self.sortKey) } }
     var onlyNeedsAction: Bool { didSet { UserDefaults.standard.set(onlyNeedsAction, forKey: Self.filterKey) } }
+    /// The apps' ids in the order set by hand (apps not in it come after, by name).
+    private(set) var order: [String] { didSet { UserDefaults.standard.set(order, forKey: Self.orderKey) } }
 
     static let prefsKey = "ipa.prefs"
+    static let orderKey = "ipa.order"
     static let sortKey = "ipa.sort"
     static let filterKey = "ipa.needsAction"
 
@@ -43,6 +46,7 @@ final class IPALibrary {
         let defaults = UserDefaults.standard
         sort = IPASort(rawValue: defaults.string(forKey: Self.sortKey) ?? "") ?? .recent
         onlyNeedsAction = defaults.bool(forKey: Self.filterKey)
+        order = defaults.stringArray(forKey: Self.orderKey) ?? []
         if let data = defaults.data(forKey: Self.prefsKey),
            let stored = try? JSONDecoder().decode([String: IPAAppPrefs].self, from: data) {
             prefs = stored
@@ -61,6 +65,7 @@ final class IPALibrary {
             prefs = prefs.filter { ids.contains($0.key) }
             savePrefs()
         }
+        if order.contains(where: { !ids.contains($0) }) { order = order.filter { ids.contains($0) } }
         sizes = sizes.filter { ids.contains($0.key) }
         icons = icons.filter { ids.contains($0.key) }
         for app in apps {
@@ -104,8 +109,8 @@ final class IPALibrary {
         }
     }
 
-    /// What the list shows: the search (name or bundle ID, with or without Vietnamese marks), the filter, then pinned
-    /// apps first (in the order pinned), then the rest by the sort chosen.
+    /// What the list shows: the search (name or bundle ID, with or without Vietnamese marks), the filter, then the
+    /// sort chosen.
     var visibleApps: [IPAInstalledApp] {
         let words = Self.fold(query).split(separator: " ").map(String.init)
         let found = apps.filter { app in
@@ -114,15 +119,34 @@ final class IPALibrary {
             let text = Self.fold(name(of: app) + " " + app.name + " " + app.bundleID)
             return words.allSatisfy { text.contains($0) }
         }
-        let pinned = found.filter { prefs[$0.id]?.pinnedAt != nil }
-            .sorted { (prefs[$0.id]?.pinnedAt ?? .distantPast) < (prefs[$1.id]?.pinnedAt ?? .distantPast) }
-        let rest = found.filter { prefs[$0.id]?.pinnedAt == nil }.sorted(by: order)
-        return pinned + rest
+        guard sort == .custom else { return found.sorted(by: comesBefore) }
+        let place = Dictionary(uniqueKeysWithValues: arranged.enumerated().map { ($1.id, $0) })
+        return found.sorted { (place[$0.id] ?? .max) < (place[$1.id] ?? .max) }
+    }
+
+    /// Every app in the order set by hand: the ones placed first, then the others by name.
+    var arranged: [IPAInstalledApp] {
+        apps.sorted { a, b in
+            switch (order.firstIndex(of: a.id), order.firstIndex(of: b.id)) {
+            case let (x?, y?): x < y
+            case (.some, nil): true
+            case (nil, .some): false
+            case (nil, nil): name(of: a).localizedStandardCompare(name(of: b)) == .orderedAscending
+            }
+        }
+    }
+
+    /// Moves apps in the order set by hand (Thứ tự ứng dụng), which the list then follows.
+    func move(from source: IndexSet, to destination: Int) {
+        var ids = arranged.map(\.id)
+        ids.move(fromOffsets: source, toOffset: destination)
+        order = ids
+        sort = .custom
     }
 
     var isFiltering: Bool { onlyNeedsAction || !query.trimmingCharacters(in: .whitespaces).isEmpty }
 
-    private func order(_ a: IPAInstalledApp, _ b: IPAInstalledApp) -> Bool {
+    private func comesBefore(_ a: IPAInstalledApp, _ b: IPAInstalledApp) -> Bool {
         switch sort {
         case .recent:
             let x = a.lastLaunched ?? a.installed ?? .distantPast, y = b.lastLaunched ?? b.installed ?? .distantPast
@@ -132,6 +156,8 @@ final class IPALibrary {
         case .size:
             let x = (sizes[a.id]?.app ?? 0) + (sizes[a.id]?.data ?? 0), y = (sizes[b.id]?.app ?? 0) + (sizes[b.id]?.data ?? 0)
             return x > y
+        case .custom:
+            return false // sorted by `arranged` in visibleApps
         }
     }
 
@@ -149,10 +175,6 @@ final class IPALibrary {
         change(&p)
         prefs[id] = p
         savePrefs()
-    }
-
-    func togglePin(_ app: IPAInstalledApp) {
-        update(app.id) { $0.pinnedAt = $0.pinnedAt == nil ? .now : nil }
     }
 
     private func savePrefs() {

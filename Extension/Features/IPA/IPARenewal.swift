@@ -120,13 +120,11 @@ final class IPARenewal {
         case failed(String)
     }
 
-    var shortcutName: String {
-        didSet { UserDefaults.standard.set(shortcutName, forKey: Self.shortcutKey) }
-    }
+    /// The Shortcut "Gia hạn toàn bộ" runs (the person makes it once, with Zeus's "Refresh All Apps").
+    var shortcutName = IPARenewal.defaultShortcut
     /// A local notification 24 hours before the profile ends.
     private(set) var remind: Bool
 
-    static let shortcutKey = "ipa.shortcut"
     static let remindKey = "ipa.remind"
     static let remindedForKey = "ipa.remindedFor"
     static let pendingKey = "ipa.renewPending"
@@ -135,7 +133,6 @@ final class IPARenewal {
 
     init() {
         let defaults = UserDefaults.standard
-        shortcutName = defaults.string(forKey: Self.shortcutKey) ?? Self.defaultShortcut
         remind = defaults.bool(forKey: Self.remindKey)
     }
 

@@ -115,25 +115,3 @@ jobs:
           path: dist/ExtensionIOS.ipa
           retention-days: 30
           if-no-files-found: error
-
-      - name: Test app for Ứng dụng IPA (Bộ đếm 1.0 and 2.0)
-        run: |
-          set -o pipefail
-          cd tools/fixture
-          xcodegen generate
-          for V in 1.0 2.0; do
-            xcodebuild build -project Counter.xcodeproj -scheme Counter -configuration Release \
-              -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "build/$V" \
-              ARCHS=arm64 MARKETING_VERSION="$V" CURRENT_PROJECT_VERSION="${V%%.*}" \
-              CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" | xcbeautify
-            mkdir -p "pack/$V/Payload"
-            cp -R "build/$V/Build/Products/Release-iphoneos/Counter.app" "pack/$V/Payload/"
-            (cd "pack/$V" && zip -qry "../../../../dist/Counter-$V.ipa" Payload)
-          done
-          ls -lh ../../dist
-
-      - uses: actions/upload-artifact@v6
-        with:
-          name: Counter-test-apps-${{ env.VERSION }}
-          path: dist/Counter-*.ipa
-          retention-days: 30

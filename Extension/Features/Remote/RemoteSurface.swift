@@ -364,8 +364,9 @@ private struct KeyBar: View {
                 icon("arrow.right", "right")
             }
             .font(.body.weight(.semibold))
-            // in line with the keyboard's keys (they keep clear of the notch and the rounded corners)
-            .padding(.horizontal, Space.row)
+            // in line with the keyboard's first and last letters (Q, P), which sit further in than the safe area,
+            // so the outer keys stay clear of the buttons on both sides of the picture
+            .padding(.horizontal, Space.row + Space.m)
             .padding(.vertical, Space.s)
         }
     }

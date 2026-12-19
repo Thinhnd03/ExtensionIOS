@@ -69,7 +69,7 @@ struct IPARenewSheet: View {
                     } header: {
                         Text("Gia hạn Extension")
                     } footer: {
-                        Text("Phím tắt chạy “Refresh All Apps” của Zeus. Extension đọc lại hạn khi bạn quay lại.")
+                        Text("Phím tắt “\(IPARenewal.defaultShortcut)” (tạo trong ứng dụng Phím tắt) chạy tác vụ “Refresh All Apps” của Zeus. Extension đọc lại hạn khi bạn quay lại.")
                     }
                 }
 

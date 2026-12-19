@@ -56,7 +56,7 @@ struct IPATests {
 
     // MARK: library
 
-    @Test func searchesWithoutMarksAndPinsFirst() {
+    @Test func searchesWithoutMarksAndKeepsTheOrderSetByHand() {
         let library = IPALibrary()
         let a = IPAInstalledApp(id: "a.app", name: "Đường đi", bundleID: "vn.test.duong", version: "1")
         let b = IPAInstalledApp(id: "b.app", name: "Bản đồ", bundleID: "vn.test.map", version: "1")
@@ -70,16 +70,19 @@ struct IPATests {
         #expect(library.visibleApps.map(\.id) == ["b.app"])
         library.query = ""
 
-        library.togglePin(c)
-        #expect(library.visibleApps.first?.id == "c.app")
-        #expect(library.visibleApps.count == 3)
+        #expect(library.visibleApps.map(\.id) == ["c.app", "b.app", "a.app"])
+        // "Ảnh" dragged to the end: the list follows, sorted by hand from now on
+        library.move(from: [0], to: 3)
+        #expect(library.sort == .custom)
+        #expect(library.visibleApps.map(\.id) == ["b.app", "a.app", "c.app"])
 
         library.onlyNeedsAction = true
         #expect(library.visibleApps.map(\.id) == ["b.app"])
         #expect(library.status(of: b) == String(localized: "Cần ký lại"))
         library.onlyNeedsAction = false
-        library.togglePin(c)
-        UserDefaults.standard.removeObject(forKey: IPALibrary.prefsKey)
+        for key in [IPALibrary.prefsKey, IPALibrary.orderKey, IPALibrary.sortKey] {
+            UserDefaults.standard.removeObject(forKey: key)
+        }
     }
 
     @Test func oneActionAtATime() async {
@@ -162,7 +165,6 @@ struct IPATests {
         #expect(items.first { $0.name == "x-cancel" }?.value == "vtkext://ipa-renew?result=cancel")
         renewal.shortcutName = "   "
         #expect(renewal.shortcutURL() == nil)
-        UserDefaults.standard.removeObject(forKey: IPARenewal.shortcutKey)
     }
 
     @Test func cancelledShortcutIsReported() async {

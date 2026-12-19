@@ -1,9 +1,8 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// Cài đặt IPA: Extension's own expiry with "Gia hạn toàn bộ", which apps are pinned, the Shortcut that renews
-/// Extension through Zeus and the reminder, the signing certificate, and the runtime's licenses (zContainer /
-/// LiveContainer, AGPL-3.0).
+/// Cài đặt IPA: Extension's own expiry with "Gia hạn toàn bộ" and the reminder, the apps' order, the signing
+/// certificate, and the runtime's licenses (zContainer / LiveContainer, AGPL-3.0).
 struct IPASettingsScreen: View {
     @State private var library = IPALibrary.shared
     @State private var renewal = IPARenewal.shared
@@ -17,44 +16,9 @@ struct IPASettingsScreen: View {
     @State private var signingDetails = false
 
     var body: some View {
-        @Bindable var renewal = renewal
         List {
             Section {
                 IPAHostStatusRow(renewal: renewal) { signingDetails = true } renew: { renewing = true }
-            }
-
-            if !library.apps.isEmpty {
-                Section {
-                    ForEach(pinOrder) { app in
-                        Toggle(isOn: Binding(
-                            get: { library.prefs[app.id]?.pinnedAt != nil },
-                            set: { on in if on != (library.prefs[app.id]?.pinnedAt != nil) { library.togglePin(app) } })) {
-                            HStack(spacing: Space.m) {
-                                IPAIcon(image: library.icons[app.id], name: library.name(of: app), size: Size.appIconSmall)
-                                Text(library.name(of: app)).lineLimit(1)
-                            }
-                        }
-                    }
-                } header: {
-                    Text("Ghim")
-                } footer: {
-                    Text("Ứng dụng đã ghim luôn ở đầu danh sách, theo thứ tự ghim.")
-                }
-            }
-
-            Section {
-                LabeledContent("Phím tắt") {
-                    TextField(IPARenewal.defaultShortcut, text: $renewal.shortcutName)
-                        .multilineTextAlignment(.trailing)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-                }
-                Button {
-                    Task { _ = await renewal.runShortcut() }
-                } label: {
-                    Label("Chạy thử", systemImage: "play.fill")
-                }
-                .disabled(renewal.shortcutURL() == nil)
                 Toggle("Nhắc trước hạn 24 giờ", isOn: Binding(
                     get: { renewal.remind },
                     set: { on in
@@ -64,10 +28,16 @@ struct IPASettingsScreen: View {
                             }
                         }
                     }))
-            } header: {
-                Text("Gia hạn qua Zeus")
-            } footer: {
-                Text("Tạo phím tắt trong ứng dụng Phím tắt với tác vụ “Refresh All Apps” của Zeus, đặt đúng tên ở trên.")
+            }
+
+            if !library.apps.isEmpty {
+                Section {
+                    NavigationLink {
+                        IPAOrderScreen()
+                    } label: {
+                        Label("Thứ tự ứng dụng", systemImage: "arrow.up.arrow.down")
+                    }
+                }
             }
 
             Section {
@@ -160,11 +130,6 @@ struct IPASettingsScreen: View {
         .errorAlert($message)
         .noticeAlert($notice)
     }
-
-    /// Every app by name: the rows stay in place while pins are switched (the library shows pinned apps first).
-    private var pinOrder: [IPAInstalledApp] {
-        library.apps.sorted { library.name(of: $0).localizedStandardCompare(library.name(of: $1)) == .orderedAscending }
-    }
 }
 
 /// ExtensionIOS's own signing: when it stops opening (exact and relative; a tap shows the details), and "Gia hạn toàn
@@ -202,6 +167,7 @@ struct IPAHostStatusRow: View {
                 renewButton
             }
         }
+        // the same room above the text and under the button
         .padding(.vertical, Space.xs)
     }
 
@@ -209,7 +175,30 @@ struct IPAHostStatusRow: View {
         Button("Gia hạn toàn bộ", action: renew)
             .buttonStyle(.glass)
             .controlSize(.regular)
-            .frame(minHeight: Size.control)
+    }
+}
+
+/// Thứ tự ứng dụng: every app, dragged into the order the library shows (its sort becomes "Tự sắp xếp").
+struct IPAOrderScreen: View {
+    @State private var library = IPALibrary.shared
+
+    var body: some View {
+        List {
+            Section {
+                ForEach(library.arranged) { app in
+                    HStack(spacing: Space.m) {
+                        IPAIcon(image: library.icons[app.id], name: library.name(of: app), size: Size.appIconSmall)
+                        Text(library.name(of: app)).lineLimit(1)
+                    }
+                }
+                .onMove { library.move(from: $0, to: $1) }
+            } footer: {
+                Text("Kéo để sắp xếp. Danh sách ứng dụng sẽ theo thứ tự này.")
+            }
+        }
+        .environment(\.editMode, .constant(.active))
+        .navigationTitle("Thứ tự ứng dụng")
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 

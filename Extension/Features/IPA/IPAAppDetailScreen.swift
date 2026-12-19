@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// One installed app: what it is, its signature, the Face ID lock, and managing it (name, update, re-sign, remove).
-/// Pinning lives in Cài đặt IPA.
+/// The apps' order is set in Cài đặt IPA → Thứ tự ứng dụng.
 struct IPAAppDetailScreen: View {
     let appID: String
     @State private var library = IPALibrary.shared

@@ -34,7 +34,6 @@ IPA_TEXTS = {
         "Notifications are not allowed. Turn on notifications for Extension in the iPhone's Settings.",
         "未允许发送通知。请在 iPhone 的“设置”中为 Extension 开启通知。"),
     "Chạy phím tắt “\\(renewal.shortcutName)”": ("Chạy phím tắt “%@”", "Run Shortcut “%@”", "运行快捷指令“%@”"),
-    "Chạy thử": ("Test Run", "试运行"),
     "Chỉ app cần xử lý": ("Only Apps Needing Attention", "仅需要处理的应用"),
     "Chỉ cài IPA mà bạn tin cậy. Ứng dụng chạy trong cùng môi trường có thể truy cập dữ liệu dùng chung. Một số tính năng như thông báo đẩy hoặc tiện ích mở rộng có thể không hoạt động.": (
         "Only install IPAs you trust. Apps run in the same environment and can reach shared data. Some features, such as push notifications or app extensions, may not work.",
@@ -94,7 +93,6 @@ IPA_TEXTS = {
     "Extension sắp hết hạn": ("Extension Expires Soon", "Extension 即将到期"),
     "Gia hạn Extension": ("Renew Extension", "续期 Extension"),
     "Gia hạn Zeus": ("Renew Zeus", "Zeus 续期"),
-    "Gia hạn qua Zeus": ("Renewing with Zeus", "通过 Zeus 续期"),
     "Gia hạn toàn bộ": ("Renew All", "全部续期"),
     "Giấy phép": ("License", "许可证"),
     "Giữ dữ liệu: khi cài lại ứng dụng này, bạn có thể dùng lại dữ liệu cũ.": (
@@ -219,12 +217,10 @@ IPA_TEXTS = {
     "Đang kiểm tra…": ("Checking…", "正在检查…"),
     "Đang ký…": ("Signing…", "正在签名…"),
     "Đang đọc tệp…": ("Reading the file…", "正在读取文件…"),
-    "Đã cài (\\(library.apps.count))": ("Đã cài (%lld)", "Installed (%lld)", "已安装（%lld）"),
     "Đã cài \\(app.name)": ("Đã cài %@", "%@ Installed", "已安装 %@"),
     "Đã cài ứng dụng này": ("This App Is Installed", "已安装此应用"),
     "Đã dùng lại chứng chỉ Zeus gửi kèm Extension.": (
         "The certificate Zeus included with Extension is in use again.", "已重新使用 Zeus 随 Extension 附带的证书。"),
-    "Đã ghim": ("Pinned", "已置顶"),
     "Đã gia hạn tới \\(date.formatted(date: .abbreviated, time: .shortened)).": (
         "Đã gia hạn tới %@.", "Renewed until %@.", "已续期至 %@。"),
     "Đã gia hạn.": ("Renewed.", "已续期。"),
@@ -264,17 +260,16 @@ IPA_TEXTS = {
         "Signs with the certificate stored in Extension; Extension's expiry stays the same.",
         "使用 Extension 中保存的证书签名；不会改变 Extension 的到期时间。"),
     "Mở \\(name)": ("Mở %@", "Open %@", "打开 %@"),
-    "Phím tắt": ("Shortcut", "快捷指令"),
-    "Phím tắt chạy “Refresh All Apps” của Zeus. Extension đọc lại hạn khi bạn quay lại.": (
-        "The shortcut runs Zeus's “Refresh All Apps”. Extension reads its expiry again when you come back.",
-        "快捷指令会运行 Zeus 的“Refresh All Apps”。你返回时 Extension 会重新读取到期时间。"),
     "Trạng thái": ("Status", "状态"),
-    "Tạo phím tắt trong ứng dụng Phím tắt với tác vụ “Refresh All Apps” của Zeus, đặt đúng tên ở trên.": (
-        "Make a shortcut in the Shortcuts app with Zeus's “Refresh All Apps” action, named as above.",
-        "在“快捷指令”应用中用 Zeus 的“Refresh All Apps”操作创建快捷指令，并使用上方的名称。"),
     "Zeus làm mới mọi ứng dụng nó quản lý, không chỉ Extension.": (
         "Zeus refreshes every app it manages, not only Extension.", "Zeus 会刷新它管理的所有应用，而不只是 Extension。"),
-    "Ứng dụng đã ghim luôn ở đầu danh sách, theo thứ tự ghim.": (
-        "Pinned apps stay at the top of the list, in the order pinned.", "已置顶的应用按置顶顺序始终显示在列表顶部。"),
     "Không có.": ("None.", "没有。"),
+    "Kéo để sắp xếp. Danh sách ứng dụng sẽ theo thứ tự này.": (
+        "Drag to arrange. The app list follows this order.", "拖动以排列。应用列表将按此顺序显示。"),
+    "Phím tắt “\\(IPARenewal.defaultShortcut)” (tạo trong ứng dụng Phím tắt) chạy tác vụ “Refresh All Apps” của Zeus. Extension đọc lại hạn khi bạn quay lại.": (
+        "Phím tắt “%@” (tạo trong ứng dụng Phím tắt) chạy tác vụ “Refresh All Apps” của Zeus. Extension đọc lại hạn khi bạn quay lại.",
+        "The shortcut “%@” (made in the Shortcuts app) runs Zeus's “Refresh All Apps” action. Extension reads its expiry again when you come back.",
+        "快捷指令“%@”（在“快捷指令”应用中创建）会运行 Zeus 的“Refresh All Apps”操作。你返回时 Extension 会重新读取到期时间。"),
+    "Thứ tự ứng dụng": ("App Order", "应用顺序"),
+    "Tự sắp xếp": ("Custom", "自定义"),
 }

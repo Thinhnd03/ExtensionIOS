@@ -110,15 +110,11 @@ struct IPALibraryScreen: View {
         } else {
             ScrollViewReader { proxy in
                 List {
-                    Section {
-                        ForEach(visible) { app in
-                            IPAAppRow(app: app, library: library) {
-                                Task { await open(app) }
-                            }
-                            .id(app.id)
+                    ForEach(visible) { app in
+                        IPAAppRow(app: app, library: library) {
+                            Task { await open(app) }
                         }
-                    } header: {
-                        if library.loadedOnce { Text("Đã cài (\(library.apps.count))") }
+                        .id(app.id)
                     }
                 }
                 .refreshable {
@@ -170,6 +166,7 @@ struct IPALibraryScreen: View {
                 Text("Mở gần đây").tag(IPASort.recent)
                 Text("Tên").tag(IPASort.name)
                 Text("Dung lượng").tag(IPASort.size)
+                Text("Tự sắp xếp").tag(IPASort.custom)
             }
             Toggle(isOn: $library.onlyNeedsAction) {
                 Label("Chỉ app cần xử lý", systemImage: "exclamationmark.triangle")
@@ -245,10 +242,6 @@ struct IPAAppRow: View {
                     IPAIcon(image: library.icons[app.id], name: name)
                     VStack(alignment: .leading, spacing: Space.xxs) {
                         HStack(spacing: Space.xs) {
-                            if library.prefs[app.id]?.pinnedAt != nil {
-                                Image(systemName: "pin.fill").font(.caption2).foregroundStyle(.secondary)
-                                    .accessibilityLabel("Đã ghim")
-                            }
                             if library.prefs[app.id]?.locked == true {
                                 Image(systemName: "lock.fill").font(.caption2).foregroundStyle(.secondary)
                                     .accessibilityLabel("Đã khoá")

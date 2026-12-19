@@ -70,7 +70,6 @@ TEXTS = {
         "The same account as Extension on thinhnd.id.vn.", "与 thinhnd.id.vn 上的 Extension 使用同一账户。"),
     "Email": ("Email", "邮箱"),
     "Extension trên web": ("Extension on the Web", "网页版 Extension"),
-    "Ghim": ("Pin", "置顶"),
     "Giao diện": ("Appearance", "外观"),
     "Menu": ("Menu", "菜单"),
     "Tải video Facebook": ("Facebook Video Download", "下载 Facebook 视频"),

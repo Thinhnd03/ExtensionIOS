@@ -1979,29 +1979,6 @@
         }
       }
     },
-    "Chạy thử": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Test Run"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chạy thử"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "试运行"
-          }
-        }
-      }
-    },
     "Chặn trả lời giúp tránh gửi nhầm. Hội thoại bị ẩn sẽ hiện lại khi khách nhắn, trừ khi đã tắt thông báo.": {
       "extractionState": "manual",
       "localizations": {
@@ -4114,29 +4091,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zeus 续期"
-          }
-        }
-      }
-    },
-    "Gia hạn qua Zeus": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Renewing with Zeus"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gia hạn qua Zeus"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "通过 Zeus 续期"
           }
         }
       }
@@ -6510,6 +6464,29 @@
         }
       }
     },
+    "Kéo để sắp xếp. Danh sách ứng dụng sẽ theo thứ tự này.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag to arrange. The app list follows this order."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kéo để sắp xếp. Danh sách ứng dụng sẽ theo thứ tự này."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拖动以排列。应用列表将按此顺序显示。"
+          }
+        }
+      }
+    },
     "Kéo để đổi thứ tự. Tối đa %lld mục; Cài đặt luôn hiện và nằm cuối.": {
       "extractionState": "manual",
       "localizations": {
@@ -8695,29 +8672,6 @@
         }
       }
     },
-    "Phím tắt": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Shortcut"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Phím tắt"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "快捷指令"
-          }
-        }
-      }
-    },
     "Phím tắt báo lỗi.": {
       "extractionState": "manual",
       "localizations": {
@@ -8764,29 +8718,6 @@
         }
       }
     },
-    "Phím tắt chạy “Refresh All Apps” của Zeus. Extension đọc lại hạn khi bạn quay lại.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The shortcut runs Zeus's “Refresh All Apps”. Extension reads its expiry again when you come back."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Phím tắt chạy “Refresh All Apps” của Zeus. Extension đọc lại hạn khi bạn quay lại."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "快捷指令会运行 Zeus 的“Refresh All Apps”。你返回时 Extension 会重新读取到期时间。"
-          }
-        }
-      }
-    },
     "Phím tắt đã bị huỷ, chưa gia hạn gì.": {
       "extractionState": "manual",
       "localizations": {
@@ -8806,6 +8737,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "快捷指令已取消，未进行任何续期。"
+          }
+        }
+      }
+    },
+    "Phím tắt “%@” (tạo trong ứng dụng Phím tắt) chạy tác vụ “Refresh All Apps” của Zeus. Extension đọc lại hạn khi bạn quay lại.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The shortcut “%@” (made in the Shortcuts app) runs Zeus's “Refresh All Apps” action. Extension reads its expiry again when you come back."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phím tắt “%@” (tạo trong ứng dụng Phím tắt) chạy tác vụ “Refresh All Apps” của Zeus. Extension đọc lại hạn khi bạn quay lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快捷指令“%@”（在“快捷指令”应用中创建）会运行 Zeus 的“Refresh All Apps”操作。你返回时 Extension 会重新读取到期时间。"
           }
         }
       }
@@ -10098,6 +10052,29 @@
         }
       }
     },
+    "Thứ tự ứng dụng": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Order"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thứ tự ứng dụng"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "应用顺序"
+          }
+        }
+      }
+    },
     "Thử lại": {
       "extractionState": "manual",
       "localizations": {
@@ -11317,29 +11294,6 @@
         }
       }
     },
-    "Tạo phím tắt trong ứng dụng Phím tắt với tác vụ “Refresh All Apps” của Zeus, đặt đúng tên ở trên.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Make a shortcut in the Shortcuts app with Zeus's “Refresh All Apps” action, named as above."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tạo phím tắt trong ứng dụng Phím tắt với tác vụ “Refresh All Apps” của Zeus, đặt đúng tên ở trên."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在“快捷指令”应用中用 Zeus 的“Refresh All Apps”操作创建快捷指令，并使用上方的名称。"
-          }
-        }
-      }
-    },
     "Tạo thế này từ khối đã giải": {
       "extractionState": "manual",
       "localizations": {
@@ -11796,6 +11750,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "自动连接最近使用的电脑"
+          }
+        }
+      }
+    },
+    "Tự sắp xếp": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tự sắp xếp"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自定义"
           }
         }
       }
@@ -15181,29 +15158,6 @@
         }
       }
     },
-    "Đã cài (%lld)": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Installed (%lld)"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Đã cài (%lld)"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已安装（%lld）"
-          }
-        }
-      }
-    },
     "Đã cài ứng dụng này": {
       "extractionState": "manual",
       "localizations": {
@@ -15292,29 +15246,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "结束时实际持有 %@，作为下一周期的期初金额。"
-          }
-        }
-      }
-    },
-    "Đã ghim": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pinned"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Đã ghim"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已置顶"
           }
         }
       }
@@ -16741,29 +16672,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "该应用已加密（来自 App Store 的版本），无法运行。请使用你自己构建的 IPA。"
-          }
-        }
-      }
-    },
-    "Ứng dụng đã ghim luôn ở đầu danh sách, theo thứ tự ghim.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pinned apps stay at the top of the list, in the order pinned."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ứng dụng đã ghim luôn ở đầu danh sách, theo thứ tự ghim."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已置顶的应用按置顶顺序始终显示在列表顶部。"
           }
         }
       }

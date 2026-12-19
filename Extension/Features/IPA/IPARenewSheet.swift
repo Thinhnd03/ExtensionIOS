@@ -14,7 +14,7 @@ struct IPARenewSheet: View {
         NavigationStack {
             List {
                 Section {
-                    LabeledContent("Extension hết hạn") {
+                    LabeledContent("Hết hạn") {
                         if let expires = renewal.signing.expires {
                             VStack(alignment: .trailing, spacing: Space.xxs) {
                                 Text(expires.formatted(date: .abbreviated, time: .shortened))
@@ -29,7 +29,7 @@ struct IPARenewSheet: View {
                             .foregroundStyle(.orange)
                     }
                 } footer: {
-                    Text("Zeus có thể làm mới tất cả ứng dụng do Zeus quản lý, kể cả các ứng dụng khác ngoài Extension.")
+                    Text("Zeus làm mới mọi ứng dụng nó quản lý, không chỉ Extension.")
                 }
 
                 if let outcome = renewal.outcome {
@@ -39,29 +39,38 @@ struct IPARenewSheet: View {
                     }
                 }
 
-                Section {
-                    if renewal.shortcutURL() != nil {
-                        Button {
-                            Task { _ = await renewal.runShortcut() }
-                        } label: {
-                            Label("Chạy phím tắt “\(renewal.shortcutName)”", systemImage: "bolt.fill")
-                                .frame(maxWidth: .infinity, minHeight: Size.control)
+                if renewal.shortcutURL() != nil || renewal.canOpenZeus {
+                    Section {
+                        VStack(spacing: Space.s) {
+                            if renewal.shortcutURL() != nil {
+                                Button {
+                                    Task { _ = await renewal.runShortcut() }
+                                } label: {
+                                    Label("Chạy phím tắt “\(renewal.shortcutName)”", systemImage: "bolt.fill")
+                                        .font(.body.weight(.semibold))
+                                        .lineLimit(1)
+                                        .frame(maxWidth: .infinity, minHeight: Size.control)
+                                }
+                                .buttonStyle(.glassProminent)
+                            }
+                            if renewal.canOpenZeus {
+                                Button {
+                                    Task { await renewal.openZeus() }
+                                } label: {
+                                    Label("Mở Zeus", systemImage: "arrow.up.forward.app")
+                                        .font(.body.weight(.semibold))
+                                        .frame(maxWidth: .infinity, minHeight: Size.control)
+                                }
+                                .buttonStyle(.glass)
+                            }
                         }
-                        .buttonStyle(.glassProminent)
                         .listRowBackground(Color.clear)
                         .listRowInsets(EdgeInsets())
+                    } header: {
+                        Text("Gia hạn Extension")
+                    } footer: {
+                        Text("Phím tắt chạy “Refresh All Apps” của Zeus. Extension đọc lại hạn khi bạn quay lại.")
                     }
-                    if renewal.canOpenZeus {
-                        Button {
-                            Task { await renewal.openZeus() }
-                        } label: {
-                            Label("Mở Zeus", systemImage: "arrow.up.forward.app")
-                        }
-                    }
-                } header: {
-                    Text("Gia hạn Extension")
-                } footer: {
-                    Text("Phím tắt cần tác vụ “Refresh All Apps” của Zeus (thiết lập trong Cài đặt IPA). Nếu chưa có, mở Zeus → Library → Refresh All. Mở được Phím tắt chưa có nghĩa là đã gia hạn: Extension sẽ đọc lại hạn khi bạn quay lại.")
                 }
 
                 Section {
@@ -79,7 +88,7 @@ struct IPARenewSheet: View {
                 } header: {
                     Text("Ứng dụng trong Extension")
                 } footer: {
-                    Text("Sau khi Zeus gia hạn, hãy kiểm tra lại trước khi ký. Ứng dụng còn hợp lệ được bỏ qua; ký lại ứng dụng không đổi hạn của Extension.")
+                    Text("Chạy sau khi Zeus gia hạn. Ứng dụng còn hợp lệ được bỏ qua.")
                 }
             }
             .navigationTitle("Gia hạn toàn bộ")

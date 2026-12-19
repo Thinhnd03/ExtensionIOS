@@ -119,7 +119,7 @@ struct IPATests {
         let result = await runtime.install(ipa: URL(fileURLWithPath: "/tmp/x.ipa"), bundleID: "x", replacing: nil) { _ in }
         #expect(result.app == nil)
         #expect(result.error == IPARuntime.missing)
-        #expect(await runtime.open("x", window: false) == IPARuntime.missing)
+        #expect(await runtime.open("x") == IPARuntime.missing)
     }
 
     // MARK: signing and renewal

@@ -363,16 +363,41 @@ struct IPAInstallSheet: View {
         }
     }
 
+    /// The app being installed, large in the middle; the stage and the progress bar at the bottom.
     private var installing: some View {
-        VStack(spacing: Space.l) {
-            ProgressView(value: flow.progress) {
-                Text(flow.stage)
-            } currentValueLabel: {
-                Text(flow.progress, format: .percent.precision(.fractionLength(0)))
+        VStack(spacing: Space.xl) {
+            Spacer(minLength: 0)
+            VStack(spacing: Space.l) {
+                if let package = flow.package {
+                    IPAIcon(image: package.iconData.flatMap(UIImage.init(data:)), name: package.name, size: Size.appIconHero)
+                        .shadow(color: .black.opacity(0.15), radius: Space.m, y: Space.xs)
+                    VStack(spacing: Space.xs) {
+                        Text(package.name).font(.title2.bold()).multilineTextAlignment(.center).lineLimit(2)
+                        Text(package.versionText).foregroundStyle(.secondary)
+                    }
+                } else {
+                    Image(systemName: "shippingbox.fill")
+                        .font(.system(size: Size.appIconHero * 0.6))
+                        .foregroundStyle(.tint)
+                        .frame(width: Size.appIconHero, height: Size.appIconHero)
+                        .accessibilityHidden(true)
+                }
             }
-            Text("Đừng thoát Extension cho tới khi xong.")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
+            Spacer(minLength: 0)
+            VStack(alignment: .leading, spacing: Space.s) {
+                HStack {
+                    Text(flow.stage).font(.subheadline.weight(.medium))
+                    Spacer(minLength: Space.s)
+                    Text(flow.progress, format: .percent.precision(.fractionLength(0)))
+                        .font(.subheadline.monospacedDigit())
+                        .foregroundStyle(.secondary)
+                }
+                ProgressView(value: flow.progress)
+                Text("Đừng thoát Extension cho tới khi xong.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+            .accessibilityElement(children: .combine)
         }
         .padding(Space.xl)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -380,7 +405,7 @@ struct IPAInstallSheet: View {
 
     private func done(_ app: IPAInstalledApp, warning: String?) -> some View {
         VStack(spacing: Space.xl) {
-            IPAIcon(image: flow.library.icons[app.id], name: app.name, size: Size.appIconLarge)
+            IPAIcon(image: flow.library.icons[app.id], name: app.name, size: Size.appIconHero)
             VStack(spacing: Space.s) {
                 Text("Đã cài \(app.name)").font(.title2.bold())
                 Text(app.versionText).foregroundStyle(.secondary)

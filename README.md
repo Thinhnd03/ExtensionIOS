@@ -69,8 +69,9 @@ Extension/
                              máy tính (RemoteScreen, RemoteSurface). App phía Windows (Rust): D:\Tool\ExtensionRemote
     IPA/                     Ứng dụng IPA: cài, mở, cập nhật, ký lại, gỡ ứng dụng từ tệp .ipa, chạy bằng bộ chạy
                              zContainer có trong app (IPARuntime: gọi EXIPABridge; IPAPackage: đọc và kiểm tra gói;
-                             IPALibrary: thư viện, ghim, tên riêng, chế độ mở; IPARenewal: hạn của Extension, Gia hạn
-                             toàn bộ qua Phím tắt, ký lại app con). Chi tiết: tools/runtime/README.md
+                             IPALibrary: thư viện (chạm dòng để mở app, ⓘ để xem chi tiết), ghim (trong Cài đặt IPA),
+                             tên riêng, khoá Face ID; IPARenewal: hạn của Extension, Gia hạn toàn bộ qua Phím tắt, ký lại
+                             app con). Chi tiết: tools/runtime/README.md
     Tools/                   Tiện ích (trang đầu), tải video TikTok / Facebook (Download/)
     Settings/                cài đặt, tài khoản, giao diện, menu, khoá chức năng, hình nền
   Localizable.xcstrings      chữ 3 thứ tiếng (sinh bằng tools/strings.py, đừng sửa tay)
@@ -117,10 +118,9 @@ Workflow không tự chạy mỗi lần push, vì repo private tính phút macOS
 
 ## Cài lên iPhone
 
-1. Cài `ExtensionIOS.ipa` bằng Zeus. Nếu Zeus hỏi có giữ extension không, chọn giữ (LiveProcess cần cho chế độ mở
-   ứng dụng trong cửa sổ).
-2. Gia hạn trong Zeus (Library → Refresh All), hoặc trong app: Tiện ích → Ứng dụng IPA → Gia hạn toàn bộ (chạy
-   Phím tắt của bạn).
+1. Cài `ExtensionIOS.ipa` bằng Zeus.
+2. Gia hạn trong Zeus (Library → Refresh All), hoặc trong app: Tiện ích → Ứng dụng IPA → ⋯ → Cài đặt IPA → Gia hạn
+   toàn bộ (chạy Phím tắt của bạn).
 3. Cài bản mới đè lên bản cũ vẫn giữ đăng nhập và dữ liệu, vì cùng bundle id `vn.id.thinhnd.extension`.
 
 ## Kiểm tra trước khi phát hành

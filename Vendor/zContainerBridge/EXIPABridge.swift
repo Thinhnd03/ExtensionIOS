@@ -194,31 +194,18 @@ public final class EXIPABridge: NSObject {
 
     // MARK: Opening
 
-    /// Whether multitasking windows can open here: the LiveProcess extension is inside this app and iOS allows it.
-    @objc(supportsWindows)
-    public func supportsWindows() -> Bool {
-        if #available(iOS 16.0, *) {
-            return LCUtils.liveProcessBundleIdentifier() != nil
-        }
-        return false
-    }
-
-    /// Opens the app: signs it first if iOS no longer accepts its signature, then either relaunches this app as the
-    /// guest app (full screen; this process ends) or opens it in a multitasking window. `completion` gets nil when it
-    /// opened (only reached in window mode, or when it was already open), else the error.
-    @objc(openApp:window:completion:)
-    public func openApp(_ id: String, window: Bool, completion: @escaping (String?) -> Void) {
+    /// Opens the app full screen: signs it first if iOS no longer accepts its signature, then relaunches this app as
+    /// the guest app (this process ends). `completion` gets the error, or nil when it opened (only reached when the
+    /// app was already open).
+    @objc(openApp:completion:)
+    public func openApp(_ id: String, completion: @escaping (String?) -> Void) {
         guard let app = app(id) else { completion("Không tìm thấy ứng dụng."); return }
         MainActor.assumeIsolated {
-            if window, !supportsWindows() {
-                completion("Bản Extension này không có phần mở rộng LiveProcess nên không mở được trong cửa sổ.")
-                return
-            }
             // the host keeps its own lock (Face ID per app); zContainer's would ask again
             if app.appInfo.isLocked { app.appInfo.isLocked = false }
             coordinator.errorMessage = nil
             Task { @MainActor in
-                let opened = await self.coordinator.open(app, forceJIT: false, multitask: window)
+                let opened = await self.coordinator.open(app, forceJIT: false, multitask: false)
                 let error = self.coordinator.errorMessage
                 self.coordinator.errorMessage = nil
                 completion(opened ? nil : (error ?? "Không mở được ứng dụng."))

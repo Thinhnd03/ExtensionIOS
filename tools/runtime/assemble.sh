@@ -2,11 +2,10 @@
 # Puts zContainer's runtime, as built by its own Xcode project (LiveContainer.app), inside Extension.app:
 #   Frameworks/  LiveContainerShared (the launcher, loaded by Extension's ExtensionMainC), LiveContainerSwiftUI (install,
 #                sign, open: Extension talks to it through EXIPABridge), ZSign, TweakLoader, CydiaSubstrate, OpenSSL
-#   PlugIns/     LiveProcess.appex (apps in windows)
-#   Licenses/    the license texts (Cài đặt IPA → Giới thiệu)
+#   Licenses/    the license texts (Cài đặt IPA → Giấy phép mã nguồn mở)
 #   <lang>.lproj/zContainer.strings   zContainer's own texts (errors), beside Extension's Localizable.strings
-# then signs everything ad hoc with the entitlements (as zContainer's official IPA): Zeus signs it again when it
-# installs it.
+# (not zContainer's LiveProcess extension: apps open full screen only), then signs everything ad hoc with the
+# entitlements (as zContainer's official IPA): Zeus signs it again when it installs it.
 #
 #   tools/runtime/assemble.sh <Extension.app> <LiveContainer.app>
 set -euo pipefail
@@ -16,7 +15,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 test -x "$APP/Extension" || { echo "no Extension.app at $APP"; exit 1; }
 test -d "$LC/Frameworks/LiveContainerShared.framework" || { echo "no LiveContainerShared.framework in $LC"; exit 1; }
 
-mkdir -p "$APP/Frameworks" "$APP/PlugIns"
+mkdir -p "$APP/Frameworks"
 for item in "$LC/Frameworks/"*; do
     name="$(basename "$item")"
     if [ -e "$APP/Frameworks/$name" ]; then
@@ -26,12 +25,6 @@ for item in "$LC/Frameworks/"*; do
         echo "Frameworks/$name"
     fi
 done
-if [ -d "$LC/PlugIns/LiveProcess.appex" ]; then
-    cp -R "$LC/PlugIns/LiveProcess.appex" "$APP/PlugIns/"
-    echo "PlugIns/LiveProcess.appex"
-else
-    echo "warning: no LiveProcess.appex: apps open full screen only"
-fi
 if [ -d "$LC/Licenses" ]; then
     rm -rf "$APP/Licenses"
     cp -R "$LC/Licenses" "$APP/Licenses"
@@ -53,18 +46,10 @@ for pair in "vi:vi" "en:en" "zh-Hans:zh-Hans" "zh-Hans:zh_CN"; do
 done
 test -f "$APP/en.lproj/zContainer.strings" || echo "warning: no English zContainer.strings: its errors show as keys"
 
-# the LiveProcess extension carries the host's bundle ID and app group
-if [ -d "$APP/PlugIns/LiveProcess.appex" ]; then
-    /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$APP/PlugIns/LiveProcess.appex/Info.plist"
-fi
-
-# ad hoc signatures, inside out: frameworks and dylibs, the extension, then the app
+# ad hoc signatures, inside out: frameworks and dylibs, then the app
 find "$APP/Frameworks" -maxdepth 1 \( -name "*.framework" -o -name "*.dylib" \) -print0 | while IFS= read -r -d '' item; do
     codesign --force --sign - --timestamp=none "$item"
 done
-if [ -d "$APP/PlugIns/LiveProcess.appex" ]; then
-    codesign --force --sign - --timestamp=none --entitlements "$HERE/LiveProcess.entitlements" "$APP/PlugIns/LiveProcess.appex"
-fi
 codesign --force --sign - --timestamp=none --entitlements "$HERE/Extension.entitlements" "$APP"
 codesign --verify --deep --verbose=1 "$APP" || true
 codesign -d --entitlements - --xml "$APP" | head -c 400; echo

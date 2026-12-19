@@ -32,16 +32,13 @@ diff --git a/LiveContainer/Tweaks/SecItem.m b/LiveContainer/Tweaks/SecItem.m
 index c5946eb..30bff75 100644
 --- a/LiveContainer/Tweaks/SecItem.m
 +++ b/LiveContainer/Tweaks/SecItem.m
-@@ -121,10 +121,16 @@ void SecItemGuestHooksInit(void)  {
+@@ -121,10 +121,13 @@ void SecItemGuestHooksInit(void)  {
      NSDictionary* infoDict = [NSUserDefaults guestContainerInfo];
      int keychainGroupId = [infoDict[@"keychainGroupId"] intValue];
      NSString* groupId = [LCSharedUtils teamIdentifier];
 +    // ExtensionIOS: the keychain groups are named after the host app's own bundle ID
 +    // (<team>.<bundle ID>.shared and .1 to .127), not zContainer's.
 +    NSString* hostBundleId = NSUserDefaults.lcMainBundle.bundleIdentifier ?: @"vn.id.thinhnd.extension";
-+    if([hostBundleId hasSuffix:@".LiveProcess"]) {
-+        hostBundleId = [hostBundleId stringByDeletingPathExtension];
-+    }
      if(keychainGroupId == 0) {
 -        accessGroup = [NSString stringWithFormat:@"%@.app.reiko.zcontainer.shared", groupId];
 +        accessGroup = [NSString stringWithFormat:@"%@.%@.shared", groupId, hostBundleId];

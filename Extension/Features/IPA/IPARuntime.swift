@@ -13,8 +13,7 @@ import UIKit
     func installIPA(_ ipaPath: String, bundleIdentifier: String, replacing: String?,
                     progress: @escaping (Double) -> Void,
                     completion: @escaping ([String: Any]?, String?, String?) -> Void)
-    @objc(supportsWindows) func supportsWindows() -> Bool
-    @objc(openApp:window:completion:) func openApp(_ id: String, window: Bool, completion: @escaping (String?) -> Void)
+    @objc(openApp:completion:) func openApp(_ id: String, completion: @escaping (String?) -> Void)
     @objc(signatureStateOf:completion:) func signatureState(of id: String, completion: @escaping (Int) -> Void)
     @objc(resignApp:progress:completion:)
     func resignApp(_ id: String, progress: @escaping (Double) -> Void, completion: @escaping (String?) -> Void)
@@ -136,8 +135,6 @@ final class IPARuntime {
     }
 
     var isBusy: Bool { bridge?.isBusy() ?? false }
-    var supportsWindows: Bool { bridge?.supportsWindows() ?? false }
-
     func icon(for id: String, dark: Bool) async -> UIImage? {
         guard let bridge else { return nil }
         return await withCheckedContinuation { c in
@@ -169,11 +166,12 @@ final class IPARuntime {
         }
     }
 
-    /// nil when it opened. Full screen: this process ends right after (the runtime relaunches the app as the guest).
-    func open(_ id: String, window: Bool) async -> String? {
+    /// Opens the app full screen: this process ends right after (the runtime relaunches this app as the guest app).
+    /// The error, or nil when it opened.
+    func open(_ id: String) async -> String? {
         guard let bridge else { return IPARuntime.missing }
         return await withCheckedContinuation { c in
-            bridge.openApp(id, window: window) { c.resume(returning: $0) }
+            bridge.openApp(id) { c.resume(returning: $0) }
         }
     }
 

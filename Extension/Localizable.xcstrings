@@ -162,29 +162,6 @@
         }
       }
     },
-    "1. Mở ứng dụng Phím tắt, chạm + để tạo phím tắt mới.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "1. Open the Shortcuts app and tap + to make a new shortcut."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "1. Mở ứng dụng Phím tắt, chạm + để tạo phím tắt mới."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "1. 打开“快捷指令”应用，点击 + 新建快捷指令。"
-          }
-        }
-      }
-    },
     "180° (nửa vòng).": {
       "extractionState": "manual",
       "localizations": {
@@ -204,52 +181,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "转 180°（半圈）。"
-          }
-        }
-      }
-    },
-    "2. Thêm tác vụ của Zeus: “Refresh All Apps”.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "2. Add Zeus's action “Refresh All Apps”."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "2. Thêm tác vụ của Zeus: “Refresh All Apps”."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "2. 添加 Zeus 的操作“Refresh All Apps”。"
-          }
-        }
-      }
-    },
-    "3. Đặt tên “%@” (hoặc tên bạn nhập ở trên) rồi lưu.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "3. Name it “%@” (or the name you typed above) and save it."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "3. Đặt tên “%@” (hoặc tên bạn nhập ở trên) rồi lưu."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "3. 将其命名为“%@”（或你在上方输入的名称）并保存。"
           }
         }
       }
@@ -526,29 +457,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "此 Extension 版本不含 IPA 运行环境。请用 Zeus 安装完整的 IPA（由 GitHub Actions 构建）。"
-          }
-        }
-      }
-    },
-    "Bản Extension này không có phần mở rộng để mở ứng dụng trong cửa sổ, nên chỉ mở toàn màn hình.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This Extension build has no extension to open apps in a window, so apps open full screen only."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bản Extension này không có phần mở rộng để mở ứng dụng trong cửa sổ, nên chỉ mở toàn màn hình."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "此 Extension 版本没有在窗口中打开应用的扩展，因此只能全屏打开。"
           }
         }
       }
@@ -944,25 +852,25 @@
         }
       }
     },
-    "Bộ chạy IPA dùng mã nguồn zContainer (bản LiveContainer chỉnh cho Zeus), nhánh zcontainer, commit d166a95.": {
+    "Bộ chạy IPA dùng mã nguồn zContainer và LiveContainer, theo giấy phép GNU AGPL-3.0.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The IPA runtime uses zContainer's source code (LiveContainer adapted for Zeus), branch zcontainer, commit d166a95."
+            "value": "The IPA runtime uses the source of zContainer and LiveContainer, under the GNU AGPL-3.0 license."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bộ chạy IPA dùng mã nguồn zContainer (bản LiveContainer chỉnh cho Zeus), nhánh zcontainer, commit d166a95."
+            "value": "Bộ chạy IPA dùng mã nguồn zContainer và LiveContainer, theo giấy phép GNU AGPL-3.0."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "IPA 运行环境使用 zContainer 的源代码（为 Zeus 修改的 LiveContainer），zcontainer 分支，提交 d166a95。"
+            "value": "IPA 运行环境使用 zContainer 和 LiveContainer 的源代码，遵循 GNU AGPL-3.0 许可证。"
           }
         }
       }
@@ -1082,25 +990,25 @@
         }
       }
     },
-    "Chi tiết": {
+    "Chi tiết %@": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Details"
+            "value": "%@ Details"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chi tiết"
+            "value": "Chi tiết %@"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "详情"
+            "value": "%@ 详情"
           }
         }
       }
@@ -2048,6 +1956,29 @@
         }
       }
     },
+    "Chạy sau khi Zeus gia hạn. Ứng dụng còn hợp lệ được bỏ qua.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run it after Zeus renews. Apps that are still valid are skipped."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chạy sau khi Zeus gia hạn. Ứng dụng còn hợp lệ được bỏ qua."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在 Zeus 续期后运行。仍然有效的应用会被跳过。"
+          }
+        }
+      }
+    },
     "Chạy thử": {
       "extractionState": "manual",
       "localizations": {
@@ -2113,29 +2044,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "模式"
-          }
-        }
-      }
-    },
-    "Chế độ mở": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open Mode"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chế độ mở"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "打开方式"
           }
         }
       }
@@ -2209,25 +2117,25 @@
         }
       }
     },
-    "Chỉ nhập chứng chỉ chính đã ký Extension (cùng team), khi Zeus không gửi kèm. Mật khẩu chỉ dùng trên máy này; Extension không hỏi mật khẩu Apple ID và không tạo hay thu hồi chứng chỉ.": {
+    "Chỉ nhập chứng chỉ đã ký Extension (cùng team) khi Zeus không gửi kèm. Mật khẩu chỉ dùng trên máy này.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Only import the very certificate that signed Extension (same team), when Zeus did not include it. The password stays on this device; Extension never asks for your Apple ID password and never creates or revokes certificates."
+            "value": "Import only the certificate that signed Extension (same team), when Zeus did not include it. The password stays on this device."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chỉ nhập chứng chỉ chính đã ký Extension (cùng team), khi Zeus không gửi kèm. Mật khẩu chỉ dùng trên máy này; Extension không hỏi mật khẩu Apple ID và không tạo hay thu hồi chứng chỉ."
+            "value": "Chỉ nhập chứng chỉ đã ký Extension (cùng team) khi Zeus không gửi kèm. Mật khẩu chỉ dùng trên máy này."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "仅在 Zeus 未附带证书时，导入签署 Extension 的同一证书（同一团队）。密码只在本机使用；Extension 不会询问 Apple ID 密码，也不会创建或吊销证书。"
+            "value": "仅在 Zeus 未附带时，导入签名 Extension 的证书（同一团队）。密码只在本机使用。"
           }
         }
       }
@@ -2784,52 +2692,6 @@
         }
       }
     },
-    "Cài tệp IPA": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Install an IPA File"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cài tệp IPA"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "安装 IPA 文件"
-          }
-        }
-      }
-    },
-    "Cài từ màn xem trước của Extension (không hỏi lại), chuỗi chữ của zContainer nằm trong bảng riêng, nhóm keychain theo Bundle ID của Extension.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Installs from Extension's own preview (no second question), keeps zContainer's texts in a table of their own, and names the keychain groups after Extension's bundle ID."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cài từ màn xem trước của Extension (không hỏi lại), chuỗi chữ của zContainer nằm trong bảng riêng, nhóm keychain theo Bundle ID của Extension."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "从 Extension 自己的预览界面安装（不再重复询问），zContainer 的文字存放在单独的表中，钥匙串组按 Extension 的 Bundle ID 命名。"
-          }
-        }
-      }
-    },
     "Cài đặt": {
       "extractionState": "manual",
       "localizations": {
@@ -3037,29 +2899,6 @@
         }
       }
     },
-    "Cách tạo phím tắt": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "How to Make the Shortcut"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cách tạo phím tắt"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "如何创建快捷指令"
-          }
-        }
-      }
-    },
     "Còn 24 giờ. Mở Extension → Tiện ích → Ứng dụng IPA → Gia hạn toàn bộ.": {
       "extractionState": "manual",
       "localizations": {
@@ -3221,29 +3060,6 @@
         }
       }
     },
-    "Có phần mở rộng LiveProcess.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The LiveProcess extension is there."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Có phần mở rộng LiveProcess."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "有 LiveProcess 扩展。"
-          }
-        }
-      }
-    },
     "Có thể thêm": {
       "extractionState": "manual",
       "localizations": {
@@ -3309,29 +3125,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "科技"
-          }
-        }
-      }
-    },
-    "Công sức chính thuộc về các tác giả LiveContainer và zContainer. zContainer không do LiveContainer phát hành hay hỗ trợ.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The credit goes to the authors of LiveContainer and zContainer. zContainer is not made or supported by the LiveContainer project."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Công sức chính thuộc về các tác giả LiveContainer và zContainer. zContainer không do LiveContainer phát hành hay hỗ trợ."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "主要功劳归于 LiveContainer 和 zContainer 的作者。zContainer 并非由 LiveContainer 项目发布或支持。"
           }
         }
       }
@@ -3700,29 +3493,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "有支出的类别无法删除；可以重命名或更改颜色。"
-          }
-        }
-      }
-    },
-    "Danh sách": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "List"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Danh sách"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "列表"
           }
         }
       }
@@ -4141,29 +3911,6 @@
         }
       }
     },
-    "Extension hết hạn": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Extension Expires"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Extension hết hạn"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Extension 到期"
-          }
-        }
-      }
-    },
     "Extension sắp hết hạn": {
       "extractionState": "manual",
       "localizations": {
@@ -4440,29 +4187,6 @@
         }
       }
     },
-    "Giao diện của Extension chạy thay giao diện zContainer; khởi động, ký và chạy ứng dụng giữ nguyên.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Extension's own interface runs instead of zContainer's; starting, signing and running apps are unchanged."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Giao diện của Extension chạy thay giao diện zContainer; khởi động, ký và chạy ứng dụng giữ nguyên."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "运行的是 Extension 自己的界面，而不是 zContainer 的界面；启动、签名和运行应用的方式保持不变。"
-          }
-        }
-      }
-    },
     "Giải trí": {
       "extractionState": "manual",
       "localizations": {
@@ -4509,48 +4233,25 @@
         }
       }
     },
-    "Giới thiệu": {
+    "Giấy phép mã nguồn mở": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "About"
+            "value": "Open Source Licenses"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Giới thiệu"
+            "value": "Giấy phép mã nguồn mở"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "关于"
-          }
-        }
-      }
-    },
-    "Giới thiệu bộ chạy IPA": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "About the IPA Runtime"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Giới thiệu bộ chạy IPA"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "关于 IPA 运行环境"
+            "value": "开源许可"
           }
         }
       }
@@ -6165,29 +5866,6 @@
         }
       }
     },
-    "Không có phần mở rộng LiveProcess: chỉ mở toàn màn hình.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No LiveProcess extension: apps open full screen only."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Không có phần mở rộng LiveProcess: chỉ mở toàn màn hình."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "没有 LiveProcess 扩展：只能全屏打开。"
-          }
-        }
-      }
-    },
     "Không có ứng dụng nào cần ký lại.": {
       "extractionState": "manual",
       "localizations": {
@@ -6234,48 +5912,25 @@
         }
       }
     },
-    "Không có: ứng dụng vẫn chạy, nhưng không mở được trong cửa sổ.": {
+    "Không có.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "None: apps still run, but cannot open in a window."
+            "value": "None."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Không có: ứng dụng vẫn chạy, nhưng không mở được trong cửa sổ."
+            "value": "Không có."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "无：应用仍可运行，但不能在窗口中打开。"
-          }
-        }
-      }
-    },
-    "Không cần phím tắt để cài hay mở ứng dụng; nếu không dùng, mở Zeus → Library → Refresh All.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The shortcut is not needed to install or open apps; without it, open Zeus → Library → Refresh All."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Không cần phím tắt để cài hay mở ứng dụng; nếu không dùng, mở Zeus → Library → Refresh All."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "安装或打开应用不需要快捷指令；不使用时，请打开 Zeus → Library → Refresh All。"
+            "value": "没有。"
           }
         }
       }
@@ -6970,6 +6625,29 @@
         }
       }
     },
+    "Ký bằng chứng chỉ đã lưu trong Extension; không đổi hạn của Extension.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signs with the certificate stored in Extension; Extension's expiry stays the same."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ký bằng chứng chỉ đã lưu trong Extension; không đổi hạn của Extension."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 Extension 中保存的证书签名；不会改变 Extension 的到期时间。"
+          }
+        }
+      }
+    },
     "Ký không cần JIT": {
       "extractionState": "manual",
       "localizations": {
@@ -7403,29 +7081,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "存储到照片"
-          }
-        }
-      }
-    },
-    "Lưới": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Grid"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lưới"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "网格"
           }
         }
       }
@@ -8074,29 +7729,6 @@
         }
       }
     },
-    "Mặc định": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Default"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mặc định"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "默认"
-          }
-        }
-      }
-    },
     "Mọi hội thoại và tin nhắn của kênh này trong Extension sẽ bị xoá.": {
       "extractionState": "manual",
       "localizations": {
@@ -8185,29 +7817,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "另一个连接刚刚接管了这台电脑。"
-          }
-        }
-      }
-    },
-    "Một thông báo trên iPhone này, 24 giờ trước khi Extension hết hạn. Lịch nhắc tự đổi khi hạn đổi.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "One notification on this iPhone, 24 hours before Extension expires. It moves by itself when the date changes."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Một thông báo trên iPhone này, 24 giờ trước khi Extension hết hạn. Lịch nhắc tự đổi khi hạn đổi."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在 Extension 到期前 24 小时，在此 iPhone 上发送一条通知。到期时间改变时，提醒会自动调整。"
           }
         }
       }
@@ -8557,75 +8166,6 @@
         }
       }
     },
-    "Mở toàn màn hình": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open Full Screen"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mở toàn màn hình"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "全屏打开"
-          }
-        }
-      }
-    },
-    "Mở trong cửa sổ": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open in a Window"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mở trong cửa sổ"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在窗口中打开"
-          }
-        }
-      }
-    },
-    "Mở ứng dụng": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Opening Apps"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mở ứng dụng"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "打开应用"
-          }
-        }
-      }
-    },
     "Mở ứng dụng ngân hàng, quét mã QR (hoặc nhập đúng số tài khoản, số tiền và nội dung). Giữ nguyên nội dung để admin biết là tài khoản của bạn.": {
       "extractionState": "manual",
       "localizations": {
@@ -8668,29 +8208,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "离线"
-          }
-        }
-      }
-    },
-    "Nguồn": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Source"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nguồn"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "来源"
           }
         }
       }
@@ -9178,6 +8695,29 @@
         }
       }
     },
+    "Phím tắt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shortcut"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phím tắt"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快捷指令"
+          }
+        }
+      }
+    },
     "Phím tắt báo lỗi.": {
       "extractionState": "manual",
       "localizations": {
@@ -9224,25 +8764,25 @@
         }
       }
     },
-    "Phím tắt cần tác vụ “Refresh All Apps” của Zeus (thiết lập trong Cài đặt IPA). Nếu chưa có, mở Zeus → Library → Refresh All. Mở được Phím tắt chưa có nghĩa là đã gia hạn: Extension sẽ đọc lại hạn khi bạn quay lại.": {
+    "Phím tắt chạy “Refresh All Apps” của Zeus. Extension đọc lại hạn khi bạn quay lại.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The shortcut needs Zeus's “Refresh All Apps” action (set up in IPA Settings). Without it, open Zeus → Library → Refresh All. Opening Shortcuts does not mean it renewed: Extension reads the date again when you come back."
+            "value": "The shortcut runs Zeus's “Refresh All Apps”. Extension reads its expiry again when you come back."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Phím tắt cần tác vụ “Refresh All Apps” của Zeus (thiết lập trong Cài đặt IPA). Nếu chưa có, mở Zeus → Library → Refresh All. Mở được Phím tắt chưa có nghĩa là đã gia hạn: Extension sẽ đọc lại hạn khi bạn quay lại."
+            "value": "Phím tắt chạy “Refresh All Apps” của Zeus. Extension đọc lại hạn khi bạn quay lại."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "快捷指令需要 Zeus 的“Refresh All Apps”操作（在 IPA 设置中设置）。如果还没有，请打开 Zeus → Library → Refresh All。打开快捷指令并不代表已续期：回来时 Extension 会重新读取到期时间。"
+            "value": "快捷指令会运行 Zeus 的“Refresh All Apps”。你返回时 Extension 会重新读取到期时间。"
           }
         }
       }
@@ -9657,29 +9197,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "拷贝备注"
-          }
-        }
-      }
-    },
-    "Sau khi Zeus gia hạn, hãy kiểm tra lại trước khi ký. Ứng dụng còn hợp lệ được bỏ qua; ký lại ứng dụng không đổi hạn của Extension.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "After Zeus renews, check again before signing. Valid apps are skipped; signing apps does not change Extension's expiry."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sau khi Zeus gia hạn, hãy kiểm tra lại trước khi ký. Ứng dụng còn hợp lệ được bỏ qua; ký lại ứng dụng không đổi hạn của Extension."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zeus 续期后，请在签名前重新检查。仍有效的应用会被跳过；为应用重新签名不会改变 Extension 的到期时间。"
           }
         }
       }
@@ -10121,52 +9638,6 @@
         }
       }
     },
-    "Thay đổi trong Extension": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Changes in Extension"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Thay đổi trong Extension"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Extension 中的更改"
-          }
-        }
-      }
-    },
-    "Theo mặc định": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Default"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Theo mặc định"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "默认"
-          }
-        }
-      }
-    },
     "Theo ngôn ngữ của iPhone": {
       "extractionState": "manual",
       "localizations": {
@@ -10508,6 +9979,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "添加到菜单"
+          }
+        }
+      }
+    },
+    "Thêm ứng dụng": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add App"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thêm ứng dụng"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加应用"
           }
         }
       }
@@ -10949,52 +10443,6 @@
         }
       }
     },
-    "Toàn màn hình": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Full Screen"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toàn màn hình"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "全屏"
-          }
-        }
-      }
-    },
-    "Toàn màn hình: ứng dụng chiếm cả màn hình như một ứng dụng thường; dùng nút nổi Trang chủ để quay về thư viện. Mỗi ứng dụng có thể chọn riêng trong phần chi tiết.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Full screen: the app fills the screen like any app; use its floating Home button to come back to the library. Each app can have its own choice in its details."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toàn màn hình: ứng dụng chiếm cả màn hình như một ứng dụng thường; dùng nút nổi Trang chủ để quay về thư viện. Mỗi ứng dụng có thể chọn riêng trong phần chi tiết."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "全屏：应用像普通应用一样占满屏幕；使用浮动的主页按钮返回资料库。每个应用都可以在详情中单独选择。"
-          }
-        }
-      }
-    },
     "Trang chủ": {
       "extractionState": "manual",
       "localizations": {
@@ -11087,29 +10535,6 @@
         }
       }
     },
-    "Trong cửa sổ": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In a Window"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trong cửa sổ"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在窗口中"
-          }
-        }
-      }
-    },
     "Trung bình:": {
       "extractionState": "manual",
       "localizations": {
@@ -11175,6 +10600,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "菜单中"
+          }
+        }
+      }
+    },
+    "Trạng thái": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trạng thái"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "状态"
           }
         }
       }
@@ -11570,29 +11018,6 @@
         }
       }
     },
-    "Tên phím tắt": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Shortcut Name"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tên phím tắt"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "快捷指令名称"
-          }
-        }
-      }
-    },
     "Tên tag": {
       "extractionState": "manual",
       "localizations": {
@@ -11888,6 +11313,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "生成新二维码"
+          }
+        }
+      }
+    },
+    "Tạo phím tắt trong ứng dụng Phím tắt với tác vụ “Refresh All Apps” của Zeus, đặt đúng tên ở trên.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make a shortcut in the Shortcuts app with Zeus's “Refresh All Apps” action, named as above."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tạo phím tắt trong ứng dụng Phím tắt với tác vụ “Refresh All Apps” của Zeus, đặt đúng tên ở trên."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在“快捷指令”应用中用 Zeus 的“Refresh All Apps”操作创建快捷指令，并使用上方的名称。"
           }
         }
       }
@@ -13341,25 +12789,25 @@
         }
       }
     },
-    "Zeus có thể làm mới tất cả ứng dụng do Zeus quản lý, kể cả các ứng dụng khác ngoài Extension.": {
+    "Zeus làm mới mọi ứng dụng nó quản lý, không chỉ Extension.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zeus may refresh every app it manages, including apps other than Extension."
+            "value": "Zeus refreshes every app it manages, not only Extension."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zeus có thể làm mới tất cả ứng dụng do Zeus quản lý, kể cả các ứng dụng khác ngoài Extension."
+            "value": "Zeus làm mới mọi ứng dụng nó quản lý, không chỉ Extension."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zeus 可能会刷新它管理的所有应用，包括 Extension 以外的其他应用。"
+            "value": "Zeus 会刷新它管理的所有应用，而不只是 Extension。"
           }
         }
       }
@@ -14832,29 +14280,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "最低 iOS 版本"
-          }
-        }
-      }
-    },
-    "zContainer và LiveContainer phát hành theo GNU Affero General Public License v3.0. Bản Extension có bộ chạy này cũng theo giấy phép đó; mã nguồn đầy đủ được giữ cùng bản build. Phần mềm không kèm bảo hành.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "zContainer and LiveContainer are released under the GNU Affero General Public License v3.0. An Extension build with this runtime is under that license too; its complete source code is kept with the build. The software comes with no warranty."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "zContainer và LiveContainer phát hành theo GNU Affero General Public License v3.0. Bản Extension có bộ chạy này cũng theo giấy phép đó; mã nguồn đầy đủ được giữ cùng bản build. Phần mềm không kèm bảo hành."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "zContainer 和 LiveContainer 依据 GNU Affero 通用公共许可证 v3.0 发布。包含此运行环境的 Extension 版本同样遵循该许可证；完整源代码与构建一同保存。本软件不提供任何担保。"
           }
         }
       }
@@ -17320,6 +16745,29 @@
         }
       }
     },
+    "Ứng dụng đã ghim luôn ở đầu danh sách, theo thứ tự ghim.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pinned apps stay at the top of the list, in the order pinned."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ứng dụng đã ghim luôn ở đầu danh sách, theo thứ tự ghim."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已置顶的应用按置顶顺序始终显示在列表顶部。"
+          }
+        }
+      }
+    },
     "Ứng dụng đã được gỡ": {
       "extractionState": "manual",
       "localizations": {
@@ -17339,29 +16787,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "应用已被移除"
-          }
-        }
-      }
-    },
-    "Ứng dụng được ký bằng chứng chỉ đã lưu trong Extension. Ký lại không đổi hạn của Extension: hạn đó do Zeus gia hạn.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apps are signed with the certificate stored in Extension. Signing again does not change Extension's expiry: Zeus renews that."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ứng dụng được ký bằng chứng chỉ đã lưu trong Extension. Ký lại không đổi hạn của Extension: hạn đó do Zeus gia hạn."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "应用使用 Extension 中保存的证书签名。重新签名不会改变 Extension 的到期时间：该时间由 Zeus 续期。"
           }
         }
       }

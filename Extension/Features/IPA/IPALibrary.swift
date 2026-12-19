@@ -1,27 +1,17 @@
 import Foundation
 import SwiftUI
 
-/// How an app opens: the app's own choice, else the default in Cài đặt IPA (full screen unless changed).
-nonisolated enum IPAOpenMode: String, Codable, CaseIterable, Sendable {
-    case fullScreen, window
-}
-
 /// What the library keeps of its own about each installed app (the runtime keeps the app itself), keyed by the app's
 /// folder (`IPAInstalledApp.id`), in this app's UserDefaults. Nothing secret.
 nonisolated struct IPAAppPrefs: Codable, Hashable, Sendable {
     var pinnedAt: Date?
     var customName: String?
-    var openMode: IPAOpenMode?
     /// Face ID / the passcode before it opens.
     var locked = false
 }
 
 nonisolated enum IPASort: String, CaseIterable, Sendable {
     case recent, name, size
-}
-
-nonisolated enum IPALayout: String, Sendable {
-    case list, grid
 }
 
 /// The library: the installed apps (from the runtime, never a list of its own), what it keeps about them, their
@@ -43,24 +33,16 @@ final class IPALibrary {
 
     var query = ""
     var sort: IPASort { didSet { UserDefaults.standard.set(sort.rawValue, forKey: Self.sortKey) } }
-    var layout: IPALayout { didSet { UserDefaults.standard.set(layout.rawValue, forKey: Self.layoutKey) } }
     var onlyNeedsAction: Bool { didSet { UserDefaults.standard.set(onlyNeedsAction, forKey: Self.filterKey) } }
-    var defaultOpenMode: IPAOpenMode {
-        didSet { UserDefaults.standard.set(defaultOpenMode.rawValue, forKey: Self.openModeKey) }
-    }
 
     static let prefsKey = "ipa.prefs"
     static let sortKey = "ipa.sort"
-    static let layoutKey = "ipa.layout"
     static let filterKey = "ipa.needsAction"
-    static let openModeKey = "ipa.openMode"
 
     init() {
         let defaults = UserDefaults.standard
         sort = IPASort(rawValue: defaults.string(forKey: Self.sortKey) ?? "") ?? .recent
-        layout = IPALayout(rawValue: defaults.string(forKey: Self.layoutKey) ?? "") ?? .list
         onlyNeedsAction = defaults.bool(forKey: Self.filterKey)
-        defaultOpenMode = IPAOpenMode(rawValue: defaults.string(forKey: Self.openModeKey) ?? "") ?? .fullScreen
         if let data = defaults.data(forKey: Self.prefsKey),
            let stored = try? JSONDecoder().decode([String: IPAAppPrefs].self, from: data) {
             prefs = stored
@@ -106,11 +88,6 @@ final class IPALibrary {
 
     func name(of app: IPAInstalledApp) -> String {
         prefs[app.id]?.customName.flatMap { $0.isEmpty ? nil : $0 } ?? app.name
-    }
-
-    func openMode(of app: IPAInstalledApp) -> IPAOpenMode {
-        let mode = prefs[app.id]?.openMode ?? defaultOpenMode
-        return mode == .window && !runtime.supportsWindows ? .fullScreen : mode
     }
 
     func needsAction(_ app: IPAInstalledApp) -> Bool {
@@ -195,18 +172,15 @@ final class IPALibrary {
     /// Said when an action is asked for while another runs.
     static var busyMessage: String { String(localized: "Đang có thao tác khác (cài, ký hoặc mở ứng dụng). Hãy thử lại sau.") }
 
-    /// Opens the app (after Face ID when it is locked). Full screen ends this process: what the library showed is saved
-    /// first, so it comes back as it was. The error to show, or nil (it opened, or Face ID was cancelled).
-    func open(_ app: IPAInstalledApp, mode: IPAOpenMode? = nil) async -> String? {
+    /// Opens the app full screen (after Face ID when it is locked), which ends this process: what the library showed is
+    /// saved first, so it comes back as it was. The error to show, or nil (it opened, or Face ID was cancelled).
+    func open(_ app: IPAInstalledApp) async -> String? {
         if prefs[app.id]?.locked == true {
             guard await DeviceLock.unlock(reason: String(localized: "Mở \(name(of: app))")) else { return nil }
         }
-        let mode = mode ?? openMode(of: app)
         let result = await exclusive("open") { () async -> String? in
-            if mode == .fullScreen {
-                IPAReturnState.save(library: self, scrollTo: app.id)
-            }
-            let error = await runtime.open(app.id, window: mode == .window)
+            IPAReturnState.save(library: self, scrollTo: app.id)
+            let error = await runtime.open(app.id)
             if error != nil { IPAReturnState.clear() }
             return error
         }

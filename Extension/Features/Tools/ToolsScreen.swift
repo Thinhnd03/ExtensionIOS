@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Tiện ích, the app's first page: Chat and Chi tiêu cá nhân (each opens a menu of its own, and needs an account),
-/// then the tools free for everyone (Rubik, TikTok, Facebook videos, apps from IPA files). More will be added here,
+/// Tiện ích, the app's first page: Chi tiêu cá nhân and Chat (each opens a menu of its own, and needs an account),
+/// then the tools free for everyone (apps from IPA files, the computer remote, Rubik, TikTok and Facebook videos). More will be added here,
 /// like on the web's /extension. Ứng dụng IPA is pushed by value (`IPANavigation`), so the app comes back to it after
 /// an app opened full screen.
 struct ToolsScreen: View {
@@ -15,28 +15,32 @@ struct ToolsScreen: View {
             List {
                 Section {
                     MenuOpener {
-                        router.openChat(signedIn: auth.phase == .signedIn)
-                    } label: {
-                        ToolRow(symbol: "bubble.left.and.bubble.right.fill", color: .green, title: "Chat",
-                                text: "Tin nhắn Facebook Page, Telegram và Zalo trong một hộp thư.")
-                    }
-                    MenuOpener {
                         router.openExpenses(signedIn: auth.phase == .signedIn)
                     } label: {
                         ToolRow(symbol: "chart.pie.fill", color: .orange, title: "Chi tiêu cá nhân",
                                 text: "Ghi tiền vào, tiền chi theo chu kỳ; xem chi mỗi ngày và theo danh mục.")
                     }
-                    NavigationLink {
-                        RubikScreen()
+                    MenuOpener {
+                        router.openChat(signedIn: auth.phase == .signedIn)
                     } label: {
-                        ToolRow(symbol: "square.grid.3x3.fill", color: .purple, title: "Rubik",
-                                text: "Học giải Rubik theo nhiều phương pháp và bấm giờ khi giải.")
+                        ToolRow(symbol: "bubble.left.and.bubble.right.fill", color: .green, title: "Chat",
+                                text: "Tin nhắn Facebook Page, Telegram và Zalo trong một hộp thư.")
+                    }
+                    NavigationLink(value: IPARoute.library) {
+                        ToolRow(symbol: "square.stack.3d.up.fill", color: .teal, title: "Ứng dụng IPA",
+                                text: "Cài, mở và quản lý ứng dụng từ tệp IPA.")
                     }
                     NavigationLink {
                         RemoteConnectScreen()
                     } label: {
                         ToolRow(symbol: "laptopcomputer", color: .indigo, title: "Điều khiển máy tính",
                                 text: "Điện thoại làm chuột và bàn phím cho laptop Windows cùng Wi-Fi.")
+                    }
+                    NavigationLink {
+                        RubikScreen()
+                    } label: {
+                        ToolRow(symbol: "square.grid.3x3.fill", color: .purple, title: "Rubik",
+                                text: "Học giải Rubik theo nhiều phương pháp và bấm giờ khi giải.")
                     }
                     NavigationLink {
                         DownloadScreen(platform: .tiktok)
@@ -49,10 +53,6 @@ struct ToolsScreen: View {
                     } label: {
                         ToolRow(symbol: "arrow.down.circle", color: .blue, title: "Tải video Facebook",
                                 text: "Video, reel công khai từ link chia sẻ, lưu vào Ảnh hoặc Tệp.")
-                    }
-                    NavigationLink(value: IPARoute.library) {
-                        ToolRow(symbol: "square.stack.3d.up.fill", color: .teal, title: "Ứng dụng IPA",
-                                text: "Cài, mở và quản lý ứng dụng từ tệp IPA.")
                     }
                 } footer: {
                     Text("Các tiện ích mới sẽ được thêm vào đây.")

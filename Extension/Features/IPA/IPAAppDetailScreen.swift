@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// One installed app: what it is, its signature, how it opens, and managing it (pin, name, update, re-sign, remove).
+/// One installed app: what it is, its signature, the Face ID lock, and managing it (name, update, re-sign, remove).
+/// Pinning lives in Cài đặt IPA.
 struct IPAAppDetailScreen: View {
     let appID: String
     @State private var library = IPALibrary.shared
@@ -34,34 +35,25 @@ struct IPAAppDetailScreen: View {
         let name = library.name(of: app)
         return List {
             Section {
-                HStack(spacing: Space.l) {
-                    IPAIcon(image: library.icons[app.id], name: name, size: Size.appIconLarge)
-                    VStack(alignment: .leading, spacing: Space.xs) {
-                        Text(name).font(.title2.bold())
-                        if name != app.name { Text(app.name).foregroundStyle(.secondary) }
-                        Text(app.versionText).foregroundStyle(.secondary)
+                VStack(alignment: .leading, spacing: Space.l) {
+                    HStack(spacing: Space.l) {
+                        IPAIcon(image: library.icons[app.id], name: name, size: Size.appIconLarge)
+                        VStack(alignment: .leading, spacing: Space.xxs) {
+                            Text(name).font(.title2.bold()).lineLimit(2)
+                            if name != app.name { Text(app.name).foregroundStyle(.secondary).lineLimit(1) }
+                            Text(app.versionText).foregroundStyle(.secondary).lineLimit(1)
+                        }
                     }
-                }
-                .padding(.vertical, Space.xs)
-                HStack(spacing: Space.s) {
                     Button {
-                        Task { await open(app, .fullScreen) }
+                        Task { await open(app) }
                     } label: {
-                        Label("Mở toàn màn hình", systemImage: "arrow.up.left.and.arrow.down.right")
+                        Label("Mở", systemImage: "play.fill")
+                            .font(.body.weight(.semibold))
                             .frame(maxWidth: .infinity, minHeight: Size.control)
                     }
                     .buttonStyle(.glassProminent)
-                    if library.runtime.supportsWindows {
-                        Button {
-                            Task { await open(app, .window) }
-                        } label: {
-                            Label("Mở trong cửa sổ", systemImage: "macwindow")
-                                .frame(maxWidth: .infinity, minHeight: Size.control)
-                        }
-                        .buttonStyle(.glass)
-                    }
+                    .disabled(library.busy != nil || app.executableProblem != nil)
                 }
-                .disabled(library.busy != nil || app.executableProblem != nil)
                 .listRowBackground(Color.clear)
                 .listRowInsets(EdgeInsets())
             }
@@ -91,7 +83,7 @@ struct IPAAppDetailScreen: View {
             }
 
             Section {
-                LabeledContent("Chữ ký") {
+                LabeledContent("Trạng thái") {
                     Text(signText(library.signStates[app.id]))
                         .foregroundStyle(library.signStates[app.id]?.needsAction == true ? .orange : .secondary)
                 }
@@ -105,7 +97,7 @@ struct IPAAppDetailScreen: View {
                         HStack {
                             Text("Đang ký…")
                             Spacer()
-                            ProgressView(value: signProgress).frame(width: Size.gridCell)
+                            ProgressView(value: signProgress).frame(width: Size.rowProgress)
                         }
                     } else {
                         Label("Ký lại", systemImage: "signature")
@@ -115,19 +107,10 @@ struct IPAAppDetailScreen: View {
             } header: {
                 Text("Chữ ký")
             } footer: {
-                Text("Ứng dụng được ký bằng chứng chỉ đã lưu trong Extension. Ký lại không đổi hạn của Extension: hạn đó do Zeus gia hạn.")
+                Text("Ký bằng chứng chỉ đã lưu trong Extension; không đổi hạn của Extension.")
             }
 
             Section {
-                Picker("Chế độ mở", selection: Binding(
-                    get: { prefs.openMode },
-                    set: { mode in library.update(app.id) { $0.openMode = mode } })) {
-                    Text("Theo mặc định").tag(IPAOpenMode?.none)
-                    Text("Toàn màn hình").tag(Optional(IPAOpenMode.fullScreen))
-                    if library.runtime.supportsWindows {
-                        Text("Trong cửa sổ").tag(Optional(IPAOpenMode.window))
-                    }
-                }
                 Toggle("Khoá bằng Face ID", isOn: Binding(
                     get: { prefs.locked },
                     set: { on in
@@ -137,22 +120,11 @@ struct IPAAppDetailScreen: View {
                             library.update(app.id) { $0.locked = on }
                         }
                     }))
-            } header: {
-                Text("Mở")
             } footer: {
-                if !library.runtime.supportsWindows {
-                    Text("Bản Extension này không có phần mở rộng để mở ứng dụng trong cửa sổ, nên chỉ mở toàn màn hình.")
-                } else {
-                    Text("Khoá chỉ hỏi Face ID trước khi mở; ứng dụng không được cách ly như một ứng dụng cài riêng.")
-                }
+                Text("Khoá chỉ hỏi Face ID trước khi mở; ứng dụng không được cách ly như một ứng dụng cài riêng.")
             }
 
             Section("Quản lý") {
-                Button {
-                    library.togglePin(app)
-                } label: {
-                    Label(prefs.pinnedAt == nil ? LocalizedStringKey("Ghim") : "Bỏ ghim", systemImage: prefs.pinnedAt == nil ? "pin" : "pin.slash")
-                }
                 Button {
                     newName = prefs.customName ?? ""
                     renaming = true
@@ -201,7 +173,7 @@ struct IPAAppDetailScreen: View {
         .sheet(item: $install) { flow in
             IPAInstallSheet(flow: flow) { opened in
                 install = nil
-                if let opened { Task { await open(opened, nil) } }
+                if let opened { Task { await open(opened) } }
             }
         }
     }
@@ -216,8 +188,8 @@ struct IPAAppDetailScreen: View {
         }
     }
 
-    private func open(_ app: IPAInstalledApp, _ mode: IPAOpenMode?) async {
-        if let error = await library.open(app, mode: mode) { message = error }
+    private func open(_ app: IPAInstalledApp) async {
+        if let error = await library.open(app) { message = error }
     }
 
     private func resign(_ app: IPAInstalledApp) async {

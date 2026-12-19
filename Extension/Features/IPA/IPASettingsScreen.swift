@@ -1,8 +1,9 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// Cài đặt IPA: the Shortcut that renews Extension through Zeus, the reminder, how apps open by default, the signing
-/// certificate, and where the runtime comes from (zContainer / LiveContainer, AGPL-3.0).
+/// Cài đặt IPA: Extension's own expiry with "Gia hạn toàn bộ", which apps are pinned, the Shortcut that renews
+/// Extension through Zeus and the reminder, the signing certificate, and the runtime's licenses (zContainer /
+/// LiveContainer, AGPL-3.0).
 struct IPASettingsScreen: View {
     @State private var library = IPALibrary.shared
     @State private var renewal = IPARenewal.shared
@@ -12,36 +13,48 @@ struct IPASettingsScreen: View {
     @State private var password = ""
     @State private var message: String?
     @State private var notice: String?
+    @State private var renewing = false
+    @State private var signingDetails = false
 
     var body: some View {
-        @Bindable var library = library
         @Bindable var renewal = renewal
         List {
             Section {
-                TextField("Tên phím tắt", text: $renewal.shortcutName)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
+                IPAHostStatusRow(renewal: renewal) { signingDetails = true } renew: { renewing = true }
+            }
+
+            if !library.apps.isEmpty {
+                Section {
+                    ForEach(pinOrder) { app in
+                        Toggle(isOn: Binding(
+                            get: { library.prefs[app.id]?.pinnedAt != nil },
+                            set: { on in if on != (library.prefs[app.id]?.pinnedAt != nil) { library.togglePin(app) } })) {
+                            HStack(spacing: Space.m) {
+                                IPAIcon(image: library.icons[app.id], name: library.name(of: app), size: Size.appIconSmall)
+                                Text(library.name(of: app)).lineLimit(1)
+                            }
+                        }
+                    }
+                } header: {
+                    Text("Ghim")
+                } footer: {
+                    Text("Ứng dụng đã ghim luôn ở đầu danh sách, theo thứ tự ghim.")
+                }
+            }
+
+            Section {
+                LabeledContent("Phím tắt") {
+                    TextField(IPARenewal.defaultShortcut, text: $renewal.shortcutName)
+                        .multilineTextAlignment(.trailing)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                }
                 Button {
                     Task { _ = await renewal.runShortcut() }
                 } label: {
                     Label("Chạy thử", systemImage: "play.fill")
                 }
                 .disabled(renewal.shortcutURL() == nil)
-                VStack(alignment: .leading, spacing: Space.s) {
-                    Text("Cách tạo phím tắt").font(.subheadline.weight(.semibold))
-                    Text("1. Mở ứng dụng Phím tắt, chạm + để tạo phím tắt mới.")
-                    Text("2. Thêm tác vụ của Zeus: “Refresh All Apps”.")
-                    Text("3. Đặt tên “\(IPARenewal.defaultShortcut)” (hoặc tên bạn nhập ở trên) rồi lưu.")
-                    Text("Không cần phím tắt để cài hay mở ứng dụng; nếu không dùng, mở Zeus → Library → Refresh All.")
-                        .foregroundStyle(.secondary)
-                }
-                .font(.footnote)
-                .padding(.vertical, Space.xs)
-            } header: {
-                Text("Gia hạn qua Zeus")
-            }
-
-            Section {
                 Toggle("Nhắc trước hạn 24 giờ", isOn: Binding(
                     get: { renewal.remind },
                     set: { on in
@@ -51,21 +64,10 @@ struct IPASettingsScreen: View {
                             }
                         }
                     }))
-            } footer: {
-                Text("Một thông báo trên iPhone này, 24 giờ trước khi Extension hết hạn. Lịch nhắc tự đổi khi hạn đổi.")
-            }
-
-            Section {
-                Picker("Mặc định", selection: $library.defaultOpenMode) {
-                    Text("Toàn màn hình").tag(IPAOpenMode.fullScreen)
-                    if library.runtime.supportsWindows {
-                        Text("Trong cửa sổ").tag(IPAOpenMode.window)
-                    }
-                }
             } header: {
-                Text("Mở ứng dụng")
+                Text("Gia hạn qua Zeus")
             } footer: {
-                Text("Toàn màn hình: ứng dụng chiếm cả màn hình như một ứng dụng thường; dùng nút nổi Trang chủ để quay về thư viện. Mỗi ứng dụng có thể chọn riêng trong phần chi tiết.")
+                Text("Tạo phím tắt trong ứng dụng Phím tắt với tác vụ “Refresh All Apps” của Zeus, đặt đúng tên ở trên.")
             }
 
             Section {
@@ -100,20 +102,30 @@ struct IPASettingsScreen: View {
             } header: {
                 Text("Chứng chỉ ký ứng dụng")
             } footer: {
-                Text("Chỉ nhập chứng chỉ chính đã ký Extension (cùng team), khi Zeus không gửi kèm. Mật khẩu chỉ dùng trên máy này; Extension không hỏi mật khẩu Apple ID và không tạo hay thu hồi chứng chỉ.")
+                Text("Chỉ nhập chứng chỉ đã ký Extension (cùng team) khi Zeus không gửi kèm. Mật khẩu chỉ dùng trên máy này.")
             }
             .disabled(!library.runtime.isAvailable)
 
             Section {
                 NavigationLink {
-                    IPAAboutScreen()
+                    IPALicensesScreen()
                 } label: {
-                    Label("Giới thiệu bộ chạy IPA", systemImage: "info.circle")
+                    Label("Giấy phép mã nguồn mở", systemImage: "doc.text")
                 }
             }
         }
         .navigationTitle("Cài đặt IPA")
         .onAppear { summary = library.runtime.certificateSummary() }
+        .task {
+            if !library.loadedOnce { await library.reload() }
+            await renewal.refresh()
+        }
+        .sheet(isPresented: $renewing) {
+            IPARenewSheet(library: library, renewal: renewal)
+        }
+        .sheet(isPresented: $signingDetails) {
+            IPAHostSigningSheet(signing: renewal.signing)
+        }
         .fileImporter(isPresented: $importing, allowedContentTypes: [UTType(filenameExtension: "p12") ?? .data, .pkcs12]) { result in
             guard case .success(let url) = result else { return }
             let scoped = url.startAccessingSecurityScopedResource()
@@ -147,6 +159,57 @@ struct IPASettingsScreen: View {
         }
         .errorAlert($message)
         .noticeAlert($notice)
+    }
+
+    /// Every app by name: the rows stay in place while pins are switched (the library shows pinned apps first).
+    private var pinOrder: [IPAInstalledApp] {
+        library.apps.sorted { library.name(of: $0).localizedStandardCompare(library.name(of: $1)) == .orderedAscending }
+    }
+}
+
+/// ExtensionIOS's own signing: when it stops opening (exact and relative; a tap shows the details), and "Gia hạn toàn
+/// bộ" under it, lined up with the text.
+struct IPAHostStatusRow: View {
+    let renewal: IPARenewal
+    let details: () -> Void
+    let renew: () -> Void
+
+    var body: some View {
+        HStack(alignment: .top, spacing: Space.m) {
+            Image(systemName: renewal.isExpiringSoon ? "exclamationmark.shield.fill" : "checkmark.shield.fill")
+                .font(.title2)
+                .foregroundStyle(renewal.signing.expires == nil ? Color.secondary : (renewal.isExpiringSoon ? .orange : .green))
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: Space.m) {
+                Button(action: details) {
+                    VStack(alignment: .leading, spacing: Space.xxs) {
+                        Text("Extension").font(.body.weight(.semibold))
+                        if let expires = renewal.signing.expires {
+                            Text("Hết hạn \(expires.formatted(date: .abbreviated, time: .shortened))")
+                                .font(.footnote)
+                            Text(expires, style: .relative)
+                                .font(.footnote)
+                                .foregroundStyle(renewal.isExpiringSoon ? .orange : .secondary)
+                        } else {
+                            Text("Hạn: Chưa xác định").font(.footnote).foregroundStyle(.secondary)
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .accessibilityHint("Xem chi tiết chữ ký")
+                renewButton
+            }
+        }
+        .padding(.vertical, Space.xs)
+    }
+
+    private var renewButton: some View {
+        Button("Gia hạn toàn bộ", action: renew)
+            .buttonStyle(.glass)
+            .controlSize(.regular)
+            .frame(minHeight: Size.control)
     }
 }
 
@@ -221,11 +284,8 @@ struct IPASetupCheckScreen: View {
         }
         let summary = runtime.certificateSummary()
         set(String(localized: "App Group"), summary.appGroup.isEmpty || summary.appGroup == "Unknown"
-            ? .info(String(localized: "Không có: ứng dụng vẫn chạy, nhưng không mở được trong cửa sổ."))
+            ? .info(String(localized: "Không có."))
             : .passed(summary.appGroup))
-        set(String(localized: "Mở trong cửa sổ"), runtime.supportsWindows
-            ? .passed(String(localized: "Có phần mở rộng LiveProcess."))
-            : .info(String(localized: "Không có phần mở rộng LiveProcess: chỉ mở toàn màn hình.")))
         guard summary.has else {
             set(String(localized: "Chứng chỉ"), .failed(String(localized: "Thiếu chứng chỉ. Zeus chưa gửi kèm chứng chỉ cho bản Extension này: hãy nhập chứng chỉ trong Cài đặt IPA.")))
             return
@@ -251,36 +311,21 @@ struct IPASetupCheckScreen: View {
     }
 }
 
-/// Where the runtime comes from, its license and what ExtensionIOS changed in it.
-struct IPAAboutScreen: View {
+/// The license texts copied into the app with the runtime (Licenses/*.txt).
+struct IPALicensesScreen: View {
     var body: some View {
         List {
             Section {
-                Text("Bộ chạy IPA dùng mã nguồn zContainer (bản LiveContainer chỉnh cho Zeus), nhánh zcontainer, commit d166a95.")
-                Link("github.com/getzeusapp/LiveContainer", destination: URL(string: "https://github.com/getzeusapp/LiveContainer/tree/d166a95d4f2fe1af9f6aa8b8055ffdc4bfd9bfb0")!)
-                Link("LiveContainer", destination: URL(string: "https://github.com/LiveContainer/LiveContainer")!)
-            } header: {
-                Text("Nguồn")
-            } footer: {
-                Text("Công sức chính thuộc về các tác giả LiveContainer và zContainer. zContainer không do LiveContainer phát hành hay hỗ trợ.")
-            }
-            Section("Thay đổi trong Extension") {
-                Text("Giao diện của Extension chạy thay giao diện zContainer; khởi động, ký và chạy ứng dụng giữ nguyên.")
-                Text("Cài từ màn xem trước của Extension (không hỏi lại), chuỗi chữ của zContainer nằm trong bảng riêng, nhóm keychain theo Bundle ID của Extension.")
-            }
-            Section {
-                Text("zContainer và LiveContainer phát hành theo GNU Affero General Public License v3.0. Bản Extension có bộ chạy này cũng theo giấy phép đó; mã nguồn đầy đủ được giữ cùng bản build. Phần mềm không kèm bảo hành.")
-                ForEach(IPAAboutScreen.licenses, id: \.self) { name in
+                ForEach(Self.licenses, id: \.self) { name in
                     NavigationLink(name) { IPALicenseText(file: name) }
                 }
-            } header: {
-                Text("Giấy phép")
+            } footer: {
+                Text("Bộ chạy IPA dùng mã nguồn zContainer và LiveContainer, theo giấy phép GNU AGPL-3.0.")
             }
         }
-        .navigationTitle("Giới thiệu")
+        .navigationTitle("Giấy phép")
     }
 
-    /// The license texts copied into the app with the runtime (Licenses/*.txt).
     static var licenses: [String] {
         guard let folder = Bundle.main.url(forResource: "Licenses", withExtension: nil),
               let files = try? FileManager.default.contentsOfDirectory(atPath: folder.path) else { return [] }

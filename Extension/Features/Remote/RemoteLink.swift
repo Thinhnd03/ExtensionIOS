@@ -4,8 +4,9 @@ import Foundation
 
 /// One connection to the PC, on a queue of its own (PROTOCOL.md, "Handshake"):
 ///
-/// - every address of the PC is tried at once (its last addresses and its Bonjour name): the first to finish the
-///   handshake wins and the others are cancelled, so an old address never makes the phone wait;
+/// - every address of the PC is tried at once (its last addresses and its Bonjour name): the first the PC answers goes
+///   on and the others are cancelled before they say who they are, so an old address never makes the phone wait and
+///   the PC never sees this phone twice (it would let the newest in and drop the first: "replaced");
 /// - each try says hello, checks it reached the right PC (its id), derives the keys and waits for WELCOME;
 /// - live: the phone's mouse and keys are sealed and sent, the PC's messages opened; the screen (H.264) is decoded
 ///   straight into the picture's renderer; the rest goes to the session (`Event`);
@@ -188,6 +189,11 @@ nonisolated final class RemoteLink: @unchecked Sendable {
         guard hello.status == .ok else { return fail(.refused(hello.status)) }
         // an address that is now another PC's: not this one
         guard hello.pc == plan.pc else { return drop(attempt) }
+        // another address got this far first: only one try ever logs in, so the PC never replaces this phone with
+        // itself
+        guard live == nil, !attempts.contains(where: { $0 !== attempt && $0.stage != .hello }) else {
+            return drop(attempt)
+        }
         let keys = RemoteKeys(
             secret: plan.secret, phoneNonce: attempt.nonce, pcNonce: hello.nonce, device: plan.device, pc: hello.pc)
         attempt.outbound = RemoteCipher(keys.phoneToPC)

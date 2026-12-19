@@ -12,7 +12,7 @@ Không cần cài zContainer riêng.
 - Giấy phép GNU AGPL-3.0, giống LiveContainer. Bản Extension có bộ chạy này cũng theo AGPL. Nếu chỉ tự dùng thì
   không phải làm gì thêm. Nếu đưa IPA cho người khác thì phải đưa kèm toàn bộ mã nguồn.
 - Văn bản giấy phép (zContainer, OpenSSL, ElleKit, litehook…) được chép vào `Extension.app/Licenses`. Xem trong
-  Cài đặt IPA → Giới thiệu.
+  Cài đặt IPA → Giấy phép mã nguồn mở.
 
 ## Cách ghép
 
@@ -21,8 +21,7 @@ Không cần cài zContainer riêng.
 | `Extension/App/RuntimeEntry.c` | Extension | Điểm vào (`-e _ExtensionMainC`). Gọi `LiveContainerMain` của zContainer. Không có bộ chạy thì vào thẳng giao diện. |
 | `LiveContainerShared.framework` | zContainer | Bộ khởi động. Nếu có app được chọn mở thì biến tiến trình thành app đó. Nếu không thì gọi lại `ExtensionHostMain`, tức `main` của Swift, nên giao diện Extension chạy như cũ. |
 | `LiveContainerSwiftUI.framework` | zContainer + `Vendor/zContainerBridge` | Cài, ký, mở, gỡ ứng dụng. Extension gọi qua `EXIPABridge`, không dùng giao diện của zContainer. |
-| `ZSign.dylib`, `TweakLoader.dylib`, `CydiaSubstrate`, `OpenSSL` | zContainer | Ký app con và nạp vào app con. Nút nổi "Trang chủ" để quay về cũng nằm ở đây. |
-| `PlugIns/LiveProcess.appex` | zContainer | Mở app trong cửa sổ. |
+| `ZSign.dylib`, `TweakLoader.dylib`, `CydiaSubstrate`, `OpenSSL` | zContainer | Ký app con và nạp vào app con. Nút nổi "Trang chủ" của zContainer cũng nằm ở đây nhưng không hiện (Extension không bật `LCShowHomeButtonInApps`). |
 | `Extension/Features/IPA/` | Extension | Giao diện: thư viện, cài đặt, chi tiết, gia hạn, Cài đặt IPA. |
 
 Những chỗ đã sửa trong zContainer nằm trong `tools/runtime/zContainer.patch` (6 tệp):
@@ -42,7 +41,8 @@ Ngoài ra `assemble.sh` còn làm các việc sau:
 
 - thêm vào Info.plist những quyền app con cần (`merge_info.py`): chữ xin quyền, ATS, Bonjour, chế độ nền;
 - thêm dấu `ZeusCompanion` để Zeus có thể gửi kèm chứng chỉ;
-- ký ad hoc kèm entitlements (`Extension.entitlements`, `LiveProcess.entitlements`), gồm app group
+- không chép `LiveProcess.appex` của zContainer: app con chỉ mở toàn màn hình, không mở trong cửa sổ;
+- ký ad hoc kèm entitlements (`Extension.entitlements`), gồm app group
   `group.vn.id.thinhnd.extension` và keychain `vn.id.thinhnd.extension`, `.shared`, `.shared.1` tới `.127`. Zeus ký lại
   khi cài.
 
@@ -72,27 +72,27 @@ git checkout -- . && rm -rf LiveContainerSwiftUI/ExtensionBridge   # giữ submo
 ```
 
 Sau đó đối chiếu lại các hàm mà bridge gọi: `installIpaFile`, `open`, `uninstall`, `forceResign`,
-`checkCodeSignature`, `validateCertificate`. Đổi commit và SHA trong README này và trong Cài đặt IPA → Giới thiệu.
+`checkCodeSignature`, `validateCertificate`. Đổi commit và SHA trong README này.
 
 ## Cài qua Zeus và dùng lần đầu
 
-1. Cài `ExtensionIOS.ipa` bằng Zeus như bản cũ (cùng bundle ID nên giữ dữ liệu). Giữ lại các extension nếu Zeus
-   hỏi, vì LiveProcess cần cho chế độ cửa sổ.
+1. Cài `ExtensionIOS.ipa` bằng Zeus như bản cũ (cùng bundle ID nên giữ dữ liệu).
 2. Tiện ích → Ứng dụng IPA → ⋯ → Cài đặt IPA → **Kiểm tra thiết lập**. Có hai trường hợp:
    - Zeus đã gửi kèm chứng chỉ (dấu `ZeusCompanion`): mọi dòng đều xanh.
    - Báo "Thiếu chứng chỉ": nhập tệp `.p12` của chính chứng chỉ đã ký Extension (cùng team) cùng mật khẩu của tệp.
      Mật khẩu chỉ dùng trên máy. Extension không hỏi mật khẩu Apple ID.
-3. Chạm **＋ Cài** → chọn tệp `.ipa` → xem trước → **Cài đặt** → **Mở**.
-4. Muốn quay về thư viện thì chạm nút nổi Trang chủ của app con. Extension mở lại đúng thư viện, đúng ô tìm kiếm và
-   vị trí trong danh sách.
+3. Chạm **＋ Cài** → chọn tệp `.ipa` → xem trước → **Cài đặt** → **Mở**. Sau đó chạm vào dòng của app trong thư
+   viện là mở thẳng app đó, toàn màn hình (Extension khởi động lại thành app đó, nên mỗi lúc chỉ chạy một app).
+4. Muốn quay về Extension: vuốt tắt app con trong trình chuyển ứng dụng rồi mở lại Extension. Extension mở lại đúng
+   thư viện, đúng ô tìm kiếm và vị trí trong danh sách.
 
 ## Gia hạn
 
 - Hạn của Extension là ngày hết hạn của hồ sơ cấp phép (`embedded.mobileprovision`), đọc trực tiếp từ app. Khi không
   đọc được thì ghi "Chưa xác định". Hạn chứng chỉ ký là một mục riêng. Chữ ký của từng app con cũng riêng: iOS chấp
   nhận hay không.
-- **Gia hạn toàn bộ** chạy Phím tắt của bạn qua `shortcuts://x-callback-url/run-shortcut`. Cách tạo Phím tắt: mở
-  Phím tắt → tạo mới → thêm tác vụ **Refresh All Apps** của Zeus → đặt tên "Gia hạn Zeus" (tên lưu trong Cài đặt IPA).
+- **Gia hạn toàn bộ** (Cài đặt IPA, dòng Extension ở đầu) chạy Phím tắt của bạn qua
+  `shortcuts://x-callback-url/run-shortcut`. Cách tạo Phím tắt: mở Phím tắt → tạo mới → thêm tác vụ **Refresh All Apps** của Zeus → đặt tên "Gia hạn Zeus" (tên lưu trong Cài đặt IPA).
   Chỉ khi đọc được hạn mới, muộn hơn hạn cũ, thì mới báo "Đã gia hạn". Nếu không đọc được hạn mới thì báo "Chưa xác
   nhận được gia hạn".
 - Không dùng Phím tắt thì làm tay: Zeus → Library → Refresh All.
@@ -106,10 +106,9 @@ Sau đó đối chiếu lại các hàm mà bridge gọi: `installIpaFile`, `ope
 1. Cài `Counter-1.0.ipa`, tăng bộ đếm vài lần, về thư viện, mở lại: số vẫn còn.
 2. Cập nhật từ `Counter-2.0.ipa` (chọn "Cập nhật và giữ dữ liệu"): màn hình hiện "Phiên bản 2.0" và số vẫn còn.
 3. Cập nhật bằng một tệp hỏng, ví dụ đổi tên một tệp `.zip` thành `.ipa`: bị từ chối, bản 2.0 vẫn mở được.
-4. Mở trong cửa sổ (nếu có LiveProcess), khoá Face ID, gỡ và giữ dữ liệu, cài lại và dùng lại dữ liệu cũ, rồi xoá
+4. Khoá Face ID, gỡ và giữ dữ liệu, cài lại và dùng lại dữ liệu cũ, rồi xoá
    cả ứng dụng và dữ liệu.
-5. Gia hạn qua Phím tắt: lần lượt bấm huỷ, làm thành công, và trường hợp hạn không đổi. Thử thêm lúc một app con
-   đang mở trong cửa sổ.
+5. Gia hạn qua Phím tắt: lần lượt bấm huỷ, làm thành công, và trường hợp hạn không đổi.
 
 ## Giới hạn
 

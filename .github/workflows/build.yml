@@ -78,7 +78,7 @@ jobs:
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             SWIFT_SUPPRESS_WARNINGS=YES GCC_WARN_INHIBIT_ALL_WARNINGS=YES | xcbeautify
           LC=build/runtime/Build/Products/Release-iphoneos/LiveContainer.app
-          ls "$LC" "$LC/Frameworks" "$LC/PlugIns" || true
+          ls "$LC" "$LC/Frameworks" || true
           echo "LC_APP=$LC" >> "$GITHUB_ENV"
 
       - name: Build (iphoneos, arm64)

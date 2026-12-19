@@ -49,10 +49,10 @@ Extension/
       Cycles/                danh sách chu kỳ, một chu kỳ, tạo / dừng chu kỳ
       Categories/            danh mục (mở từ Cài đặt)
       Components/            ô số tiền, ống heo, nhãn danh mục, thẻ số dư, lịch sử
-      Salary/                tab Mở rộng (Face ID riêng, tự khoá lại khi rời app hay đổi tab) → Quản lý lương: danh
-                             sách năm, một năm (tổng, biểu đồ 12 tháng, các tháng), nhập / sửa / xoá một tháng; số tiền
-                             ẩn *** tới khi bấm con mắt. SalaryStore, SalaryModels (API /expenses/salary); lương
-                             thống kê riêng, không cộng vào chu kỳ chi tiêu
+      Salary/                tab Mở rộng → Quản lý lương: danh sách năm, một năm (tổng, biểu đồ 12 tháng, các
+                             tháng), nhập / sửa / xoá một tháng (lương, gửi về nhà, tiền thuê nhà); số tiền ẩn *** tới
+                             khi bấm con mắt và quét Face ID, ẩn lại khi app vào nền hay rời tab. SalaryStore,
+                             SalaryModels (API /expenses/salary); thống kê riêng, không cộng vào chu kỳ chi tiêu
     Rubik/                   Rubik (một trang trong Tiện ích như trang tải video, không cần tài khoản): RubikScreen
                              (các loại khối và bấm giờ), mỗi khối một thư mục: Cube3/ (Cube3Screen: các cách giải,
                              CFOP đầu tiên; MethodScreen: các bước của một cách; Cube3Methods: đọc dữ liệu;

@@ -1,8 +1,8 @@
 import Charts
 import SwiftUI
 
-/// The year's growth: per month (1 to 12), the salary and the money sent home side by side in their colors, with a
-/// legend. A tap or a drag shows a month's amounts and how its salary compares with the last month written before it
+/// The year's growth: per month (1 to 12), the salary, the money sent home and the rent side by side in their colors,
+/// with a legend. A tap or a drag shows a month's amounts and how its salary compares with the last month written before it
 /// (months not written are left out of the comparison). While the amounts are hidden, no axis, label or tip shows
 /// them.
 struct SalaryChart: View {
@@ -12,7 +12,7 @@ struct SalaryChart: View {
     @State private var selected: String?
 
     private nonisolated struct Bar: Identifiable, Sendable {
-        enum Kind: Sendable { case salary, home }
+        enum Kind: Sendable { case salary, home, rent }
         var month: Int
         var kind: Kind
         var amount: Int64
@@ -59,6 +59,7 @@ struct SalaryChart: View {
         .chartForegroundStyleScale([
             label(.salary): SalaryColors.salary,
             label(.home): SalaryColors.home,
+            label(.rent): SalaryColors.rent,
         ])
         .chartXScale(domain: (1...12).map(String.init))
         .chartXAxis {
@@ -68,10 +69,13 @@ struct SalaryChart: View {
         }
         .chartYAxis {
             AxisMarks { value in
+                // no line at the top of the scale: the chart's room above and below the bars looks even
+                let top = value.index == value.count - 1
                 AxisGridLine()
+                    .foregroundStyle(top ? Color.clear : Color(uiColor: .separator))
                 AxisValueLabel {
                     // the scale's numbers would tell the amounts: none while hidden
-                    if !hidden, let d = value.as(Double.self) {
+                    if !hidden, !top, let d = value.as(Double.self) {
                         Text(verbatim: Int64(d).formatted(.number.notation(.compactName).locale(locale)))
                     }
                 }
@@ -94,6 +98,10 @@ struct SalaryChart: View {
                     Text(verbatim: Money.shown(home, hidden: hidden, locale))
                         .foregroundStyle(SalaryColors.home)
                 }
+                if let rent = written.rent {
+                    Text(verbatim: Money.shown(rent, hidden: hidden, locale))
+                        .foregroundStyle(SalaryColors.rent)
+                }
                 if let change = year.change(at: month) {
                     ChangeLine(change: change, month: month, hidden: hidden)
                 }
@@ -107,11 +115,13 @@ struct SalaryChart: View {
         .background(.regularMaterial, in: .rect(cornerRadius: Radius.inner(Radius.card, padding: Space.l)))
     }
 
-    /// The salary and, when written, the money sent home of every month written (a month left out has no bar).
+    /// The salary and, when written, the money sent home and the rent of every month written (a month left out has
+    /// no bar).
     private var bars: [Bar] {
         year.months.flatMap { m -> [Bar] in
             var out = [Bar(month: m.month, kind: .salary, amount: m.salary)]
             if let home = m.home { out.append(Bar(month: m.month, kind: .home, amount: home)) }
+            if let rent = m.rent { out.append(Bar(month: m.month, kind: .rent, amount: rent)) }
             return out
         }
     }
@@ -128,6 +138,7 @@ struct SalaryChart: View {
         switch kind {
         case .salary: String(localized: "Lương đã nhận", bundle: .app)
         case .home: String(localized: "Gửi về nhà", bundle: .app)
+        case .rent: String(localized: "Tiền thuê nhà", bundle: .app)
         }
     }
 }

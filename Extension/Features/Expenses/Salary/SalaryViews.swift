@@ -16,42 +16,26 @@ extension Money {
     }
 }
 
-/// The colors of the two amounts, the same everywhere (totals, chart, months).
+/// The colors of the amounts, the same everywhere (totals, chart, months).
 enum SalaryColors {
     static let salary = Color.green
     static let home = Color.orange
+    static let rent = Color.blue
 }
 
-/// The eye that shows or hides every amount of a screen (hidden as *** until tapped).
+/// The eye that shows every amount of the salary screens (after Face ID / the passcode), or hides them again.
 struct AmountsEye: View {
-    @Binding var hidden: Bool
+    @Environment(SalaryStore.self) private var store
 
     var body: some View {
         Button {
-            withAnimation(.smooth) { hidden.toggle() }
+            Task { await store.toggleAmounts() }
         } label: {
             Label(
-                hidden ? LocalizedStringKey("Hiện số tiền") : LocalizedStringKey("Ẩn số tiền"),
-                systemImage: hidden ? "eye.slash" : "eye")
+                store.amountsShown ? LocalizedStringKey("Ẩn số tiền") : LocalizedStringKey("Hiện số tiền"),
+                systemImage: store.amountsShown ? "eye" : "eye.slash")
         }
         .contentTransition(.symbolEffect(.replace))
-    }
-}
-
-extension View {
-    /// Hidden again when the screen closes or the app leaves the foreground (also out of the app switcher's picture).
-    func hidesAmounts(_ hidden: Binding<Bool>) -> some View {
-        modifier(HidesAmounts(hidden: hidden))
-    }
-}
-
-private struct HidesAmounts: ViewModifier {
-    @Binding var hidden: Bool
-    @Environment(\.scenePhase) private var phase
-
-    func body(content: Content) -> some View {
-        content
-            .onChange(of: phase) { if phase != .active { hidden = true } }
-            .onDisappear { hidden = true }
+        .animation(.smooth, value: store.amountsShown)
     }
 }

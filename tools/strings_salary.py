@@ -4,13 +4,10 @@ strings.py. Same shape as TEXTS: code text -> (en, zh), or code text -> (catalog
 SALARY_TEXTS = {
     "Mở rộng": ("More", "更多"),
     "Quản lý mở rộng": ("More Tools", "更多工具"),
-    "Mở Quản lý mở rộng": ("Open More Tools", "打开更多工具"),
-    "Chỉ mở được bằng Face ID hoặc mật mã, và tự khoá lại khi rời ứng dụng.": (
-        "Opens only with Face ID or the passcode, and locks again when you leave the app.",
-        "只能通过面容 ID 或密码打开，离开应用后会自动重新锁定。"),
+    "Hiện số tiền lương": ("Show salary amounts", "显示工资金额"),
     "Quản lý lương": ("Salary", "工资管理"),
-    "Lương và tiền gửi về nhà theo từng tháng, từng năm.": (
-        "Salary and money sent home, month by month, year by year.", "按月、按年记录工资和寄回家的钱。"),
+    "Lương, tiền gửi về nhà và tiền thuê nhà theo từng tháng, từng năm.": (
+        "Salary, money sent home and rent, month by month, year by year.", "按月、按年记录工资、寄回家的钱和房租。"),
     "Chưa có năm nào": ("No Years Yet", "还没有年份"),
     "Thêm một năm rồi nhập lương từng tháng để theo dõi thu nhập và tiền gửi về nhà.": (
         "Add a year, then enter each month's salary to follow your income and the money sent home.",
@@ -26,6 +23,9 @@ SALARY_TEXTS = {
     "Gửi về nhà: \\(Money.shown(year.totalHome, hidden: hidden, locale))": (
         "Gửi về nhà: %@", "Sent home: %@", "寄回家：%@"),
     "Gửi về nhà: \\(Money.shown(home, hidden: hidden, locale))": ("Gửi về nhà: %@", "Sent home: %@", "寄回家：%@"),
+    "Tiền thuê nhà": ("Rent", "房租"),
+    "Tiền thuê nhà: \\(Money.shown(year.totalRent, hidden: hidden, locale))": ("Tiền thuê nhà: %@", "Rent: %@", "房租：%@"),
+    "Tiền thuê nhà: \\(Money.shown(rent, hidden: hidden, locale))": ("Tiền thuê nhà: %@", "Rent: %@", "房租：%@"),
     "Hiện số tiền": ("Show Amounts", "显示金额"),
     "Ẩn số tiền": ("Hide Amounts", "隐藏金额"),
     "Tổng lương đã nhận": ("Salary Received", "已收到的工资"),

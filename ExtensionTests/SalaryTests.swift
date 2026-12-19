@@ -5,7 +5,7 @@ import Testing
 /// Quản lý lương: the totals, the comparison between months, and the API's JSON.
 struct SalaryTests {
     private let year = SalaryYear(year: 2026, months: [
-        SalaryMonth(month: 1, salary: 15_000_000, home: 5_000_000),
+        SalaryMonth(month: 1, salary: 15_000_000, home: 5_000_000, rent: 3_000_000),
         SalaryMonth(month: 2, salary: 16_500_000, home: nil),
         SalaryMonth(month: 3, salary: 18_000_000, home: 6_000_000),
         SalaryMonth(month: 6, salary: 0, home: 0),
@@ -15,9 +15,11 @@ struct SalaryTests {
         #expect(year.totalSalary == 49_500_000)
         // sent home is counted on its own, never taken from the salaries
         #expect(year.totalHome == 11_000_000)
+        #expect(year.totalRent == 3_000_000)
         let empty = SalaryYear(year: 2025, months: [])
         #expect(empty.totalSalary == 0)
         #expect(empty.totalHome == 0)
+        #expect(empty.totalRent == 0)
     }
 
     @Test func monthsWrittenOrNot() {
@@ -52,14 +54,15 @@ struct SalaryTests {
     }
 
     @Test func decodesTheAPI() throws {
-        let json = Data(#"{"year":2026,"months":[{"month":1,"salary":15000000,"home":5000000},{"month":2,"salary":0,"home":null}]}"#.utf8)
+        let json = Data(#"{"year":2026,"months":[{"month":1,"salary":15000000,"home":5000000,"rent":3000000},{"month":2,"salary":0,"home":null,"rent":null}]}"#.utf8)
         let decoded = try JSONDecoder().decode(SalaryYear.self, from: json)
         #expect(decoded.months == [
-            SalaryMonth(month: 1, salary: 15_000_000, home: 5_000_000),
-            SalaryMonth(month: 2, salary: 0, home: nil),
+            SalaryMonth(month: 1, salary: 15_000_000, home: 5_000_000, rent: 3_000_000),
+            SalaryMonth(month: 2, salary: 0, home: nil, rent: nil),
         ])
-        // a month without money sent home is sent without "home" (not written)
+        // a month without money sent home or rent is sent without them (not written)
         let sent = try #require(String(data: JSONEncoder().encode(SalaryMonth(month: 3, salary: 1)), encoding: .utf8))
         #expect(!sent.contains("home"))
+        #expect(!sent.contains("rent"))
     }
 }

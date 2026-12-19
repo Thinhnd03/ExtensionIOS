@@ -1,19 +1,19 @@
 import SwiftUI
 
-/// One salary year: its totals (the eye shows or hides every amount of the screen), the growth chart, then the 12
-/// months, written or not; a tap on a month writes or changes it.
+/// One salary year: its totals (the eye shows every amount of the salary screens, after Face ID), the growth chart,
+/// then the 12 months, written or not; a tap on a month writes or changes it.
 struct SalaryYearScreen: View {
     let year: Int
     @Environment(SalaryStore.self) private var store
-    @State private var hidden = true
     @State private var editing: Int?
 
     var body: some View {
+        let hidden = !store.amountsShown
         Group {
             if let data = store.year(year) {
                 List {
                     Section {
-                        SalaryTotalsCard(year: data, hidden: $hidden)
+                        SalaryTotalsCard(year: data, hidden: hidden)
                             .cardInsets()
                     }
                     Section("Tăng trưởng") {
@@ -25,17 +25,14 @@ struct SalaryYearScreen: View {
                             Button {
                                 editing = month
                             } label: {
-                                MonthRow(year: data, month: month, hidden: hidden, current: isCurrent(month))
+                                MonthRow(year: data, month: month, hidden: hidden)
                             }
                             .buttonStyle(.plain)
-                            .listRowBackground(
-                                isCurrent(month)
-                                    ? SalaryColors.salary.opacity(0.12)
-                                    : Color(uiColor: .secondarySystemGroupedBackground))
                         }
                     }
                 }
                 .animation(.smooth, value: data)
+                .animation(.smooth, value: hidden)
             } else {
                 EmptyState(title: "Năm này đã bị xoá", symbol: "calendar.badge.exclamationmark")
             }
@@ -46,13 +43,6 @@ struct SalaryYearScreen: View {
             SalaryMonthSheet(year: year, month: edited.month)
         }
         .refreshable { try? await store.load() }
-        .hidesAmounts($hidden)
-    }
-
-    /// This month of this year: shown apart.
-    private func isCurrent(_ month: Int) -> Bool {
-        let now = Calendar.current.dateComponents([.year, .month], from: .now)
-        return now.year == year && now.month == month
     }
 
     private struct EditedMonth: Identifiable {
@@ -61,10 +51,12 @@ struct SalaryYearScreen: View {
     }
 }
 
-/// The year's totals: the salaries received, large; the money sent home under them; the eye beside the title.
+/// The year's totals: the salaries received, large, with the eye beside the title; the money sent home and the rent
+/// under them.
 private struct SalaryTotalsCard: View {
     let year: SalaryYear
-    @Binding var hidden: Bool
+    let hidden: Bool
+    @Environment(SalaryStore.self) private var store
     @Environment(\.locale) private var locale
 
     var body: some View {
@@ -75,7 +67,7 @@ private struct SalaryTotalsCard: View {
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                     Button {
-                        withAnimation(.smooth) { hidden.toggle() }
+                        Task { await store.toggleAmounts() }
                     } label: {
                         Image(systemName: hidden ? "eye.slash" : "eye")
                             .font(.subheadline)
@@ -94,49 +86,58 @@ private struct SalaryTotalsCard: View {
                     .minimumScaleFactor(0.5)
                     .contentTransition(.numericText())
             }
-            HStack(spacing: Space.s) {
-                Image(systemName: "house.fill")
-                    .foregroundStyle(SalaryColors.home)
-                    .accessibilityHidden(true)
-                Text("Gửi về nhà")
-                    .foregroundStyle(.secondary)
-                Spacer(minLength: Space.s)
-                Text(verbatim: Money.shown(year.totalHome, hidden: hidden, locale))
-                    .font(.headline.monospacedDigit())
-                    .foregroundStyle(SalaryColors.home)
-                    .contentTransition(.numericText())
+            VStack(spacing: Space.s) {
+                line("Gửi về nhà", "house.fill", SalaryColors.home, year.totalHome)
+                line("Tiền thuê nhà", "key.fill", SalaryColors.rent, year.totalRent)
             }
             .font(.subheadline)
         }
     }
+
+    private func line(_ title: LocalizedStringKey, _ symbol: String, _ color: Color, _ amount: Int64) -> some View {
+        HStack(spacing: Space.s) {
+            Image(systemName: symbol)
+                .foregroundStyle(color)
+                .frame(width: Size.dot * 2)
+                .accessibilityHidden(true)
+            Text(title)
+                .foregroundStyle(.secondary)
+            Spacer(minLength: Space.s)
+            Text(verbatim: Money.shown(amount, hidden: hidden, locale))
+                .font(.headline.monospacedDigit())
+                .foregroundStyle(color)
+                .contentTransition(.numericText())
+        }
+    }
 }
 
-/// A month: its name on the left; on the right its salary (or "Chưa nhập"), and the money sent home under it when
-/// more than 0 was written.
+/// A month: its name on the left; on the right its salary (or "Chưa nhập"), then the money sent home and the rent
+/// under it, each only when more than 0 was written.
 private struct MonthRow: View {
     let year: SalaryYear
     let month: Int
     let hidden: Bool
-    /// This month of this year: its name in bold, on a tinted row.
-    let current: Bool
     @Environment(\.locale) private var locale
 
     var body: some View {
         let written = year.month(month)
-        HStack(alignment: .firstTextBaseline, spacing: Space.m) {
+        // the month's name in the middle of its amounts' height (one line or three)
+        HStack(alignment: .center, spacing: Space.m) {
             Text(verbatim: Money.monthName(month, locale))
-                .font(current ? .body.bold() : .body)
             Spacer(minLength: Space.s)
             VStack(alignment: .trailing, spacing: Space.xxs) {
                 if let written {
                     Text(verbatim: Money.shown(written.salary, hidden: hidden, locale))
                         .font(.headline.monospacedDigit())
-                        .contentTransition(.numericText())
                     if let home = written.home, home > 0 {
                         Text("Gửi về nhà: \(Money.shown(home, hidden: hidden, locale))")
                             .font(.footnote.monospacedDigit())
                             .foregroundStyle(SalaryColors.home)
-                            .contentTransition(.numericText())
+                    }
+                    if let rent = written.rent, rent > 0 {
+                        Text("Tiền thuê nhà: \(Money.shown(rent, hidden: hidden, locale))")
+                            .font(.footnote.monospacedDigit())
+                            .foregroundStyle(SalaryColors.rent)
                     }
                 } else {
                     Text("Chưa nhập")
@@ -145,6 +146,7 @@ private struct MonthRow: View {
             }
             .lineLimit(1)
             .minimumScaleFactor(0.7)
+            .contentTransition(.numericText())
         }
         .padding(.vertical, Space.xs)
         .contentShape(.rect)

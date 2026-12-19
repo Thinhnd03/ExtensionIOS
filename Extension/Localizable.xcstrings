@@ -2209,29 +2209,6 @@
         }
       }
     },
-    "Chỉ mở được bằng Face ID hoặc mật mã, và tự khoá lại khi rời ứng dụng.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Opens only with Face ID or the passcode, and locks again when you leave the app."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chỉ mở được bằng Face ID hoặc mật mã, và tự khoá lại khi rời ứng dụng."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "只能通过面容 ID 或密码打开，离开应用后会自动重新锁定。"
-          }
-        }
-      }
-    },
     "Chỉ nhập chứng chỉ đã ký Extension (cùng team) khi Zeus không gửi kèm. Mật khẩu chỉ dùng trên máy này.": {
       "extractionState": "manual",
       "localizations": {
@@ -4992,6 +4969,29 @@
         }
       }
     },
+    "Hiện số tiền lương": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show salary amounts"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiện số tiền lương"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示工资金额"
+          }
+        }
+      }
+    },
     "Hiện trong hộp thư": {
       "extractionState": "manual",
       "localizations": {
@@ -7338,29 +7338,6 @@
         }
       }
     },
-    "Lương và tiền gửi về nhà theo từng tháng, từng năm.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Salary and money sent home, month by month, year by year."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lương và tiền gửi về nhà theo từng tháng, từng năm."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "按月、按年记录工资和寄回家的钱。"
-          }
-        }
-      }
-    },
     "Lương đã nhận": {
       "extractionState": "manual",
       "localizations": {
@@ -7380,6 +7357,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "工资"
+          }
+        }
+      }
+    },
+    "Lương, tiền gửi về nhà và tiền thuê nhà theo từng tháng, từng năm.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salary, money sent home and rent, month by month, year by year."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lương, tiền gửi về nhà và tiền thuê nhà theo từng tháng, từng năm."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按月、按年记录工资、寄回家的钱和房租。"
           }
         }
       }
@@ -8277,29 +8277,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "在 Windows 电脑上打开 Extension Remote，然后扫描其窗口中的二维码。只需扫描一次。"
-          }
-        }
-      }
-    },
-    "Mở Quản lý mở rộng": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open More Tools"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mở Quản lý mở rộng"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "打开更多工具"
           }
         }
       }
@@ -11037,6 +11014,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "已收到的工资"
+          }
+        }
+      }
+    },
+    "Tiền thuê nhà": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rent"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiền thuê nhà"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "房租"
+          }
+        }
+      }
+    },
+    "Tiền thuê nhà: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rent: %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiền thuê nhà: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "房租：%@"
           }
         }
       }

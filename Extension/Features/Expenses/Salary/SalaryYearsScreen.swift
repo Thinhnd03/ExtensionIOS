@@ -1,11 +1,11 @@
 import SwiftUI
 
-/// Quản lý lương: the years made, newest first, each with its salaries and the money sent home (*** until the eye is
-/// tapped); a tap opens the year, "+" adds one. Saved on the server for the signed-in account.
+/// Quản lý lương: the years made, newest first, each with its salaries, the money sent home and the rent (*** until
+/// the eye is tapped and Face ID said yes); a tap opens the year, "+" adds one. Saved on the server for the signed-in
+/// account.
 struct SalaryYearsScreen: View {
     @Environment(SalaryStore.self) private var store
     @Environment(\.locale) private var locale
-    @State private var hidden = true
     @State private var adding = false
     @State private var deleting: SalaryYear?
     @State private var error: String?
@@ -17,7 +17,7 @@ struct SalaryYearsScreen: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 if !store.years.isEmpty {
-                    ToolbarItem(placement: .topBarTrailing) { AmountsEye(hidden: $hidden) }
+                    ToolbarItem(placement: .topBarTrailing) { AmountsEye() }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Thêm năm", systemImage: "plus") { adding = true }
@@ -39,7 +39,6 @@ struct SalaryYearsScreen: View {
             .refreshable { await load() }
             .task { await load() }
             .errorAlert($error)
-            .hidesAmounts($hidden)
     }
 
     @ViewBuilder private var content: some View {
@@ -58,7 +57,7 @@ struct SalaryYearsScreen: View {
                     NavigationLink {
                         SalaryYearScreen(year: year.year)
                     } label: {
-                        YearRow(year: year, hidden: hidden)
+                        YearRow(year: year, hidden: !store.amountsShown)
                     }
                     .swipeActions {
                         Button("Xoá", systemImage: "trash", role: .destructive) { deleting = year }
@@ -89,29 +88,35 @@ struct SalaryYearsScreen: View {
     }
 }
 
-/// A year in the list: the year, its salaries large, the money sent home under them, smaller.
+/// A year in the list: the year, its salaries under it, then the money sent home and the rent (each when written).
 private struct YearRow: View {
     let year: SalaryYear
     let hidden: Bool
     @Environment(\.locale) private var locale
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: Space.m) {
+        VStack(alignment: .leading, spacing: Space.xs) {
             Text(verbatim: String(year.year))
                 .font(.title3.bold().monospacedDigit())
-            Spacer(minLength: Space.s)
-            VStack(alignment: .trailing, spacing: Space.xxs) {
-                Text(verbatim: Money.shown(year.totalSalary, hidden: hidden, locale))
-                    .font(.headline.monospacedDigit())
-                    .contentTransition(.numericText())
-                Text("Gửi về nhà: \(Money.shown(year.totalHome, hidden: hidden, locale))")
-                    .font(.footnote.monospacedDigit())
-                    .foregroundStyle(SalaryColors.home)
-                    .contentTransition(.numericText())
+            Text(verbatim: Money.shown(year.totalSalary, hidden: hidden, locale))
+                .font(.headline.monospacedDigit())
+                .foregroundStyle(SalaryColors.salary)
+                .contentTransition(.numericText())
+            VStack(alignment: .leading, spacing: Space.xxs) {
+                if year.totalHome > 0 {
+                    Text("Gửi về nhà: \(Money.shown(year.totalHome, hidden: hidden, locale))")
+                        .foregroundStyle(SalaryColors.home)
+                }
+                if year.totalRent > 0 {
+                    Text("Tiền thuê nhà: \(Money.shown(year.totalRent, hidden: hidden, locale))")
+                        .foregroundStyle(SalaryColors.rent)
+                }
             }
-            .lineLimit(1)
-            .minimumScaleFactor(0.7)
+            .font(.footnote.monospacedDigit())
+            .contentTransition(.numericText())
         }
+        .lineLimit(1)
+        .minimumScaleFactor(0.7)
         .padding(.vertical, Space.xs)
         .accessibilityElement(children: .combine)
     }

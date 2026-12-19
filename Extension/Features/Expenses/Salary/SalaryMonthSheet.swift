@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// "Tháng X năm YYYY": the salary received (needed) and the money sent home (may be left empty: not written, unlike
-/// 0), written or changed; a month written can be cleared back to "Chưa nhập", after a confirmation.
+/// "Tháng X năm YYYY": the salary received (needed), the money sent home and the rent (each may be left empty: not
+/// written, unlike 0), written or changed; a month written can be cleared back to "Chưa nhập", after a confirmation.
 struct SalaryMonthSheet: View {
     let year: Int
     let month: Int
@@ -10,6 +10,7 @@ struct SalaryMonthSheet: View {
     @Environment(\.locale) private var locale
     @State private var salary: Int?
     @State private var home: Int?
+    @State private var rent: Int?
     @State private var filled = false
     @State private var clearing = false
     @State private var busy = false
@@ -27,6 +28,11 @@ struct SalaryMonthSheet: View {
                     AmountField(amount: $home)
                 } header: {
                     Text("Tiền gửi về nhà")
+                }
+                Section {
+                    AmountField(amount: $rent)
+                } header: {
+                    Text("Tiền thuê nhà")
                 } footer: {
                     Text("Không bắt buộc. Được thống kê riêng, không trừ vào tiền lương.")
                 }
@@ -66,6 +72,7 @@ struct SalaryMonthSheet: View {
     private var changed: Bool {
         guard let written else { return true }
         return salary.map { Int64($0) } != written.salary || home.map { Int64($0) } != written.home
+            || rent.map { Int64($0) } != written.rent
     }
 
     /// What is saved, once, when the sheet opens.
@@ -75,6 +82,7 @@ struct SalaryMonthSheet: View {
         if let written {
             salary = Int(written.salary)
             home = written.home.map { Int($0) }
+            rent = written.rent.map { Int($0) }
         }
     }
 
@@ -84,7 +92,8 @@ struct SalaryMonthSheet: View {
         Task {
             defer { busy = false }
             do {
-                try await store.saveMonth(month, of: year, salary: Int64(salary), home: home.map { Int64($0) })
+                try await store.saveMonth(
+                    month, of: year, salary: Int64(salary), home: home.map { Int64($0) }, rent: rent.map { Int64($0) })
                 dismiss()
             } catch {
                 self.error = error.shownText

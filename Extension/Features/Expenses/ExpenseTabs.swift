@@ -6,7 +6,7 @@ nonisolated enum ExpenseTab: Hashable, Sendable {
 }
 
 /// Chi tiêu cá nhân as an app of its own: its menu (Ghi chi, Khoản chi, Báo cáo, Chu kỳ, and Mở rộng: Quản lý lương,
-/// behind Face ID of its own); "Trang chủ" at the top left of each tab goes back to Tiện ích. Needs an account (else
+/// its amounts shown after Face ID); "Trang chủ" at the top left of each tab goes back to Tiện ích. Needs an account (else
 /// its sign-in); locked in Cài đặt → Khoá chức năng, it shows only after Face ID / the passcode.
 struct ExpenseTabs: View {
     @Environment(AppRouter.self) private var router

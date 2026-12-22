@@ -9,7 +9,7 @@ nonisolated struct SavedPC: Codable, Hashable, Identifiable, Sendable {
     var name: String
     /// The name given on this phone, if any.
     var customName: String?
-    /// Its addresses on the local network, the one that worked last first.
+    /// Its addresses (on the local network, and Tailscale's), the one that worked last first.
     var hosts: [String]
     var port: UInt16
     /// This phone's key for it (hex).

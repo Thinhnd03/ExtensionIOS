@@ -1772,6 +1772,29 @@
         }
       }
     },
+    "Chưa sẵn sàng": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not ready"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa sẵn sàng"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未就绪"
+          }
+        }
+      }
+    },
     "Chưa xác nhận được gia hạn: hạn của Extension chưa đổi. Hãy mở Zeus → Library → Refresh All rồi quay lại đây.": {
       "extractionState": "manual",
       "localizations": {
@@ -2665,6 +2688,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "安装"
+          }
+        }
+      }
+    },
+    "Cài Tailscale trên máy tính và trên iPhone này.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Install Tailscale on the computer and on this iPhone."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cài Tailscale trên máy tính và trên iPhone này."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在电脑和这部 iPhone 上安装 Tailscale。"
           }
         }
       }
@@ -5360,6 +5406,29 @@
         }
       }
     },
+    "Khi iPhone dùng 4G/5G hoặc Wi-Fi khác với máy tính.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When the iPhone is on 4G/5G, or on another Wi-Fi than the computer."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khi iPhone dùng 4G/5G hoặc Wi-Fi khác với máy tính."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当 iPhone 使用 4G/5G，或与电脑不在同一 Wi-Fi 时。"
+          }
+        }
+      }
+    },
     "Khi mở chat.zalo.me trên trình duyệt, kết nối ở đây tạm dừng; bấm \"Mở lại\" để nhận tin tiếp. Ứng dụng Zalo trên điện thoại vẫn dùng bình thường.": {
       "extractionState": "manual",
       "localizations": {
@@ -6832,6 +6901,52 @@
         }
       }
     },
+    "Kết nối một lần khi iPhone và máy tính cùng Wi-Fi.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect once while the iPhone and the computer are on the same Wi-Fi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kết nối một lần khi iPhone và máy tính cùng Wi-Fi."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 iPhone 和电脑处于同一 Wi-Fi 时连接一次。"
+          }
+        }
+      }
+    },
+    "Kết nối qua Tailscale": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connects through Tailscale"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kết nối qua Tailscale"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通过 Tailscale 连接"
+          }
+        }
+      }
+    },
     "Link không hợp lệ.": {
       "extractionState": "manual",
       "localizations": {
@@ -8028,6 +8143,29 @@
         }
       }
     },
+    "Mở Tailscale trên App Store": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Tailscale in the App Store"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở Tailscale trên App Store"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 App Store 中打开 Tailscale"
+          }
+        }
+      }
+    },
     "Mở Telegram trên máy đang đăng nhập tài khoản này để xem mã (tin từ Telegram).": {
       "extractionState": "manual",
       "localizations": {
@@ -8787,6 +8925,29 @@
         }
       }
     },
+    "Nếu đang khác mạng, hãy bật Tailscale trên iPhone.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On another network? Turn on Tailscale on the iPhone."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nếu đang khác mạng, hãy bật Tailscale trên iPhone."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果不在同一网络，请在 iPhone 上开启 Tailscale。"
+          }
+        }
+      }
+    },
     "Nội dung": {
       "extractionState": "manual",
       "localizations": {
@@ -9473,6 +9634,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "排序"
+          }
+        }
+      }
+    },
+    "Sẵn sàng": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ready"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sẵn sàng"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已就绪"
           }
         }
       }
@@ -12260,6 +12444,29 @@
         }
       }
     },
+    "Từ đó điều khiển được ở bất cứ đâu, cả khi dùng 4G/5G. Máy tính phải đang bật và không ở chế độ ngủ.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After that it works from anywhere, on 4G/5G too. The computer must be on and not asleep."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Từ đó điều khiển được ở bất cứ đâu, cả khi dùng 4G/5G. Máy tính phải đang bật và không ở chế độ ngủ."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "之后在任何地方都能控制，使用 4G/5G 也可以。电脑必须开机，且不能处于睡眠状态。"
+          }
+        }
+      }
+    },
     "Tự chọn": {
       "extractionState": "manual",
       "localizations": {
@@ -14951,6 +15158,29 @@
         }
       }
     },
+    "iPhone này": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This iPhone"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone này"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这部 iPhone"
+          }
+        }
+      }
+    },
     "không đổi": {
       "extractionState": "manual",
       "localizations": {
@@ -15039,6 +15269,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "正忙，稍后处理"
+          }
+        }
+      }
+    },
+    "Đang bật": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang bật"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已开启"
           }
         }
       }
@@ -15595,6 +15848,29 @@
         }
       }
     },
+    "Đang tắt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang tắt"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已关闭"
+          }
+        }
+      }
+    },
     "Đang điều khiển": {
       "extractionState": "manual",
       "localizations": {
@@ -15664,6 +15940,29 @@
         }
       }
     },
+    "Điều khiển khi khác mạng": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Control from Another Network"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Điều khiển khi khác mạng"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在其他网络下控制"
+          }
+        }
+      }
+    },
     "Điều khiển máy tính": {
       "extractionState": "manual",
       "localizations": {
@@ -15687,25 +15986,25 @@
         }
       }
     },
-    "Điện thoại làm chuột và bàn phím cho laptop Windows cùng Wi-Fi.": {
+    "Điện thoại làm màn hình, chuột và bàn phím cho máy tính Windows.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your phone as the mouse and keyboard of a Windows laptop on the same Wi-Fi."
+            "value": "Your phone as the screen, mouse and keyboard of a Windows computer."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Điện thoại làm chuột và bàn phím cho laptop Windows cùng Wi-Fi."
+            "value": "Điện thoại làm màn hình, chuột và bàn phím cho máy tính Windows."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "用手机作为同一 Wi-Fi 下 Windows 笔记本的鼠标和键盘。"
+            "value": "用手机作为 Windows 电脑的屏幕、鼠标和键盘。"
           }
         }
       }
@@ -16557,6 +16856,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "登录"
+          }
+        }
+      }
+    },
+    "Đăng nhập cùng một tài khoản Tailscale trên cả hai.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in to the same Tailscale account on both."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đăng nhập cùng một tài khoản Tailscale trên cả hai."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "两台设备登录同一个 Tailscale 账号。"
           }
         }
       }

@@ -186,16 +186,22 @@ struct RemoteScreen: View {
             EmptyView()
         case .connecting, .searching, .reconnecting:
             // small, at the top: the picture and the controls stay as they are
-            HStack(spacing: Space.s) {
-                ProgressView()
-                    .tint(.white)
-                Text(waitingText)
+            VStack(spacing: Space.xs) {
+                HStack(spacing: Space.s) {
+                    ProgressView()
+                        .tint(.white)
+                    Text(waitingText)
+                }
+                .font(.subheadline.weight(.semibold))
+                if session.needsTailscale {
+                    Text("Nếu đang khác mạng, hãy bật Tailscale trên iPhone.")
+                        .font(.footnote)
+                }
             }
-            .font(.subheadline.weight(.semibold))
             .foregroundStyle(.white)
             .padding(.horizontal, Space.l)
             .padding(.vertical, Space.s)
-            .glassEffect(.regular, in: .capsule)
+            .glassEffect(.regular, in: .rect(cornerRadius: Radius.control))
             .frame(maxHeight: .infinity, alignment: .top)
             .padding(.top, Space.l)
         case .stopped(let stop):

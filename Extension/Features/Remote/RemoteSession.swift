@@ -14,6 +14,8 @@ import UIKit
 /// - it stops for good only when the user leaves, the PC disconnects the phone or forgets it, or another connection
 ///   takes over (never pushed back to the QR code by a drop).
 ///
+/// From another network it goes the same way, through Tailscale when it is on (`RemoteTailscale`).
+///
 /// Pairing (a QR code just scanned) saves the PC once WELCOME brings this phone's key; from then on it is a saved PC.
 @Observable
 final class RemoteSession: Identifiable {
@@ -54,6 +56,8 @@ final class RemoteSession: Identifiable {
     private(set) var cursorShape: CursorShape?
     /// The PC's screen locked: black, its own keyboard and mouse off, the phone still in control.
     private(set) var locked = false
+    /// Not found, and Tailscale, which could reach it from another network, is off on this iPhone.
+    private(set) var needsTailscale = false
     /// The picture: the link decodes the screen straight into it.
     let layer = AVSampleBufferDisplayLayer()
 
@@ -129,7 +133,7 @@ final class RemoteSession: Identifiable {
 
     /// The network and the app's state, to reconnect at the right moments.
     private func watch() {
-        let monitor = NWPathMonitor(prohibitedInterfaceTypes: [.cellular])
+        let monitor = NWPathMonitor()
         monitor.pathUpdateHandler = { [weak self] path in
             guard path.status == .satisfied else { return }
             MainActor.assumeIsolated { self?.networkBack() }
@@ -171,7 +175,7 @@ final class RemoteSession: Identifiable {
         }
     }
 
-    /// The Wi-Fi is back (or changed): a waiting retry goes at once.
+    /// A network is back (or another one, or Tailscale turned on): a waiting retry goes at once.
     private func networkBack() {
         guard retry != nil else { return }
         connect()
@@ -200,28 +204,39 @@ final class RemoteSession: Identifiable {
         if let saved, let key = Data(hex: saved.key) {
             return RemoteLink.Plan(
                 pc: pc, mode: .paired, secret: key, device: device, name: UIDevice.current.name,
-                endpoints: endpoints(hosts: saved.hosts, port: saved.port, name: saved.name))
+                near: near(hosts: saved.hosts, port: saved.port, name: saved.name),
+                away: away(hosts: saved.hosts, port: saved.port))
         }
         if let pairing {
             return RemoteLink.Plan(
                 pc: pc, mode: .pairing, secret: pairing.secret, device: device, name: UIDevice.current.name,
-                endpoints: endpoints(hosts: pairing.hosts, port: pairing.port, name: pairing.name))
+                near: near(hosts: pairing.hosts, port: pairing.port, name: pairing.name),
+                away: away(hosts: pairing.hosts, port: pairing.port))
         }
         return nil
     }
 
-    /// Its last addresses and its Bonjour service, tried at once.
-    private func endpoints(hosts: [String], port: UInt16, name: String) -> [NWEndpoint] {
+    /// On this network: its last addresses and its Bonjour service, tried at once.
+    private func near(hosts: [String], port: UInt16, name: String) -> [NWEndpoint] {
+        let service = bonjour(pcID)
+            ?? .service(name: name, type: RemoteProtocol.service, domain: "local.", interface: nil)
+        return hosts.filter { !Tailscale.owns($0) }.map { endpoint($0, port) } + [service]
+    }
+
+    /// From any network, through Tailscale.
+    private func away(hosts: [String], port: UInt16) -> [NWEndpoint] {
+        hosts.filter(Tailscale.owns).map { endpoint($0, port) }
+    }
+
+    private func endpoint(_ host: String, _ port: UInt16) -> NWEndpoint {
         let port = NWEndpoint.Port(rawValue: port) ?? NWEndpoint.Port(rawValue: RemoteProtocol.port)!
-        var list = hosts.map { NWEndpoint.hostPort(host: NWEndpoint.Host($0), port: port) }
-        list.append(bonjour(pcID)
-            ?? .service(name: name, type: RemoteProtocol.service, domain: "local.", interface: nil))
-        return list
+        return .hostPort(host: NWEndpoint.Host(host), port: port)
     }
 
     /// The next try after a while (shorter at first).
     private func scheduleRetry() {
         phase = everLive ? .reconnecting : .searching
+        needsTailscale = saved?.worksAway == true && !Tailscale.isOn
         let delay = Self.backoff[min(failures, Self.backoff.count - 1)]
         failures += 1
         retry = Task { [weak self] in
@@ -277,6 +292,10 @@ final class RemoteSession: Identifiable {
         // the address that worked first, then the PC's own list (a new address is learned here)
         var hosts = host.map { [$0] } ?? []
         for address in welcome.addresses where !hosts.contains(address) { hosts.append(address) }
+        // its Tailscale address is always the same: kept while Tailscale is off on the PC
+        if !hosts.contains(where: Tailscale.owns), let known = saved?.hosts.first(where: Tailscale.owns) {
+            hosts.append(known)
+        }
         if let pairing {
             guard let key = welcome.key else { return forgotten() }
             let pc = SavedPC(
@@ -297,6 +316,7 @@ final class RemoteSession: Identifiable {
         }
         failures = 0
         everLive = true
+        needsTailscale = false
         phase = .live
     }
 

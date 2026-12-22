@@ -4,9 +4,10 @@ import Foundation
 
 /// One connection to the PC, on a queue of its own (PROTOCOL.md, "Handshake"):
 ///
-/// - every address of the PC is tried at once (its last addresses and its Bonjour name): the first the PC answers goes
-///   on and the others are cancelled before they say who they are, so an old address never makes the phone wait and
-///   the PC never sees this phone twice (it would let the newest in and drop the first: "replaced");
+/// - every address of the PC is tried at once (its last addresses and its Bonjour name; its Tailscale address a moment
+///   later, so on the same network the direct way gets in): the first the PC answers goes on and the others are
+///   cancelled before they say who they are, so an old address never makes the phone wait and the PC never sees this
+///   phone twice (it would let the newest in and drop the first: "replaced");
 /// - each try says hello, checks it reached the right PC (its id), derives the keys and waits for WELCOME;
 /// - live: the phone's mouse and keys are sealed and sent, the PC's messages opened; the screen (H.264) is decoded
 ///   straight into the picture's renderer; the rest goes to the session (`Event`);
@@ -23,7 +24,10 @@ nonisolated final class RemoteLink: @unchecked Sendable {
         let device: Data
         /// This phone's name, shown on the PC.
         let name: String
-        let endpoints: [NWEndpoint]
+        /// Where it may be on this network.
+        let near: [NWEndpoint]
+        /// Its Tailscale address: from any network.
+        let away: [NWEndpoint]
     }
 
     enum Failure: Equatable, Sendable {
@@ -50,6 +54,10 @@ nonisolated final class RemoteLink: @unchecked Sendable {
     }
 
     private static let attemptTimeout: TimeInterval = 4
+    /// Through Tailscale: over 4G/5G the first answer may take a while.
+    private static let awayTimeout: TimeInterval = 6
+    /// The direct ways go first by this much.
+    private static let headStart: TimeInterval = 0.4
     private static let silence: TimeInterval = 4
     /// No picture shown for this long: a fresh stream is asked for (at most this often).
     private static let pictureTimeout: TimeInterval = 3
@@ -74,34 +82,45 @@ nonisolated final class RemoteLink: @unchecked Sendable {
         self.onEvent = onEvent
     }
 
-    private static func parameters() -> NWParameters {
+    private static func parameters(away: Bool) -> NWParameters {
         let tcp = NWProtocolTCP.Options()
         tcp.noDelay = true
-        tcp.connectionTimeout = Int(attemptTimeout)
+        tcp.connectionTimeout = Int(away ? awayTimeout : attemptTimeout)
         let parameters = NWParameters(tls: nil, tcp: tcp)
-        // the PC is on the local network: never tried over cellular
-        parameters.prohibitedInterfaceTypes = [.cellular]
+        // an address of the local network is never tried over cellular; Tailscale's goes over any network
+        if !away { parameters.prohibitedInterfaceTypes = [.cellular] }
         parameters.serviceClass = .interactiveVideo
         return parameters
     }
 
     func start() {
         queue.async { [self] in
-            for endpoint in plan.endpoints {
-                let attempt = Attempt(NWConnection(to: endpoint, using: Self.parameters()))
-                attempt.connection.stateUpdateHandler = { [weak self, weak attempt] state in
-                    guard let self, let attempt else { return }
-                    self.changed(attempt, state)
+            for endpoint in plan.near { add(endpoint, away: false).connection.start(queue: queue) }
+            let away = plan.away.map { add($0, away: true) }
+            if attempts.isEmpty { return fail(.unreachable) }
+            if !away.isEmpty {
+                queue.asyncAfter(deadline: .now() + Self.headStart) { [weak self] in
+                    guard let self, self.live == nil, !self.ended else { return }
+                    for attempt in away { attempt.connection.start(queue: self.queue) }
                 }
-                attempts.append(attempt)
-                attempt.connection.start(queue: queue)
             }
-            if attempts.isEmpty { fail(.unreachable) }
-            queue.asyncAfter(deadline: .now() + Self.attemptTimeout) { [weak self] in
+            queue.asyncAfter(deadline: .now() + (away.isEmpty ? Self.attemptTimeout : Self.awayTimeout)) {
+                [weak self] in
                 guard let self, self.live == nil, !self.ended else { return }
                 self.fail(self.failure)
             }
         }
+    }
+
+    /// A try at *endpoint*, not started yet.
+    private func add(_ endpoint: NWEndpoint, away: Bool) -> Attempt {
+        let attempt = Attempt(NWConnection(to: endpoint, using: Self.parameters(away: away)))
+        attempt.connection.stateUpdateHandler = { [weak self, weak attempt] state in
+            guard let self, let attempt else { return }
+            self.changed(attempt, state)
+        }
+        attempts.append(attempt)
+        return attempt
     }
 
     /// One message to the PC (dropped when not connected: nothing piles up).
@@ -320,14 +339,17 @@ nonisolated final class RemoteLink: @unchecked Sendable {
         live = nil
     }
 
-    /// The address a connection reached (an IP; a link-local one is left out: it needs its interface).
+    /// The address a connection reached: an IP without the interface it went through ("%en0", "%utun4": another one
+    /// next time). A link-local one is left out: it needs its interface.
     private static func host(of connection: NWConnection) -> String? {
         guard case .hostPort(let host, _) = connection.currentPath?.remoteEndpoint else { return nil }
+        let address: String
         switch host {
-        case .ipv4(let address): return "\(address)"
-        case .ipv6(let address) where !address.isLinkLocal: return "\(address)"
+        case .ipv4(let ip): address = "\(ip)"
+        case .ipv6(let ip) where !ip.isLinkLocal: address = "\(ip)"
         default: return nil
         }
+        return String(address.prefix { $0 != "%" })
     }
 }
 

@@ -70,6 +70,13 @@ struct RemoteTests {
         #expect(RemotePairing(qr: link.replacingOccurrences(of: secret, with: "zz")) == nil)
     }
 
+    @Test func knowsTailscalesAddresses() {
+        for host in ["100.64.0.1", "100.101.102.103", "100.127.255.254"] { #expect(Tailscale.owns(host)) }
+        for host in ["100.63.0.1", "100.128.0.1", "192.168.1.5", "100.64.0", "fd7a:115c:a1e0::1", "LAPTOP"] {
+            #expect(!Tailscale.owns(host))
+        }
+    }
+
     @Test func hexRoundTrip() {
         let data = Data([0x00, 0x7F, 0xFF, 0x10])
         #expect(data.hex == "007fff10")

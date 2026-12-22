@@ -17,7 +17,8 @@ REMOTE_TEXTS = {
     "Thoát điều khiển máy tính?": ("Stop controlling the computer?", "退出电脑控制？"),
     "Trái": ("Left", "左"),
     "Điều khiển máy tính": ("Remote Computer", "远程控制电脑"),
-    "Điện thoại làm chuột và bàn phím cho laptop Windows cùng Wi-Fi.": ("Your phone as the mouse and keyboard of a Windows laptop on the same Wi-Fi.", "用手机作为同一 Wi-Fi 下 Windows 笔记本的鼠标和键盘。"),
+    "Điện thoại làm màn hình, chuột và bàn phím cho máy tính Windows.": (
+        "Your phone as the screen, mouse and keyboard of a Windows computer.", "用手机作为 Windows 电脑的屏幕、鼠标和键盘。"),
     "Đang kết nối tới \\(session.name)…": ("Đang kết nối tới %@…", "Connecting to %@…", "正在连接 %@…"),
     "Extension chưa được phép dùng mạng cục bộ nên không thấy máy tính.": (
         "Extension isn't allowed on the local network, so it can't see computers.", "Extension 未获准使用本地网络，因此看不到电脑。"),
@@ -59,4 +60,26 @@ REMOTE_TEXTS = {
     "Extension chưa được phép dùng mạng cục bộ: Cài đặt → Extension → bật Mạng cục bộ.": (
         "Extension isn't allowed on the local network: Settings → Extension → turn on Local Network.",
         "Extension 未获准使用本地网络：设置 → Extension → 打开“本地网络”。"),
+    # Điều khiển khi khác mạng
+    "Điều khiển khi khác mạng": ("Control from Another Network", "在其他网络下控制"),
+    "Khi iPhone dùng 4G/5G hoặc Wi-Fi khác với máy tính.": (
+        "When the iPhone is on 4G/5G, or on another Wi-Fi than the computer.", "当 iPhone 使用 4G/5G，或与电脑不在同一 Wi-Fi 时。"),
+    "Cài Tailscale trên máy tính và trên iPhone này.": (
+        "Install Tailscale on the computer and on this iPhone.", "在电脑和这部 iPhone 上安装 Tailscale。"),
+    "Đăng nhập cùng một tài khoản Tailscale trên cả hai.": (
+        "Sign in to the same Tailscale account on both.", "两台设备登录同一个 Tailscale 账号。"),
+    "Kết nối một lần khi iPhone và máy tính cùng Wi-Fi.": (
+        "Connect once while the iPhone and the computer are on the same Wi-Fi.", "在 iPhone 和电脑处于同一 Wi-Fi 时连接一次。"),
+    "Từ đó điều khiển được ở bất cứ đâu, cả khi dùng 4G/5G. Máy tính phải đang bật và không ở chế độ ngủ.": (
+        "After that it works from anywhere, on 4G/5G too. The computer must be on and not asleep.",
+        "之后在任何地方都能控制，使用 4G/5G 也可以。电脑必须开机，且不能处于睡眠状态。"),
+    "iPhone này": ("This iPhone", "这部 iPhone"),
+    "Đang bật": ("On", "已开启"),
+    "Đang tắt": ("Off", "已关闭"),
+    "Mở Tailscale trên App Store": ("Open Tailscale in the App Store", "在 App Store 中打开 Tailscale"),
+    "Sẵn sàng": ("Ready", "已就绪"),
+    "Chưa sẵn sàng": ("Not ready", "未就绪"),
+    "Kết nối qua Tailscale": ("Connects through Tailscale", "通过 Tailscale 连接"),
+    "Nếu đang khác mạng, hãy bật Tailscale trên iPhone.": (
+        "On another network? Turn on Tailscale on the iPhone.", "如果不在同一网络，请在 iPhone 上开启 Tailscale。"),
 }

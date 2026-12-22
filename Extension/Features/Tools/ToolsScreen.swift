@@ -34,7 +34,7 @@ struct ToolsScreen: View {
                         RemoteConnectScreen()
                     } label: {
                         ToolRow(symbol: "laptopcomputer", color: .indigo, title: "Điều khiển máy tính",
-                                text: "Điện thoại làm chuột và bàn phím cho laptop Windows cùng Wi-Fi.")
+                                text: "Điện thoại làm màn hình, chuột và bàn phím cho máy tính Windows.")
                     }
                     NavigationLink {
                         RubikScreen()

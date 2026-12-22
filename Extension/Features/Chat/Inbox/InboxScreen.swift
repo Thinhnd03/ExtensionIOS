@@ -81,6 +81,7 @@ struct InboxScreen: View {
                 Label("Đang chờ kết nối mạng…", systemImage: "wifi.slash")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
+                    .listRowInsets(EdgeInsets(top: Space.s, leading: Space.l, bottom: Space.s, trailing: Space.l))
                     .listRowSeparator(.hidden)
             }
             let showsHidden = !chat.hidden.isEmpty && !chat.filter.isNarrowed

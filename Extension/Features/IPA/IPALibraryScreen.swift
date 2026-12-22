@@ -149,10 +149,10 @@ struct IPALibraryScreen: View {
             } label: {
                 Label("Thêm ứng dụng", systemImage: "plus")
                     .font(.body.weight(.semibold))
-                    .padding(.horizontal, Space.l)
-                    .frame(minHeight: Size.control)
+                    .padding(.horizontal, Space.s)
             }
             .buttonStyle(.glassProminent)
+            .controlSize(.large)
             .disabled(library.busy != nil)
         }
         .padding(Space.xl)
@@ -273,9 +273,11 @@ struct IPAAppRow: View {
                     .contentShape(.rect)
             }
             .buttonStyle(.borderless)
+            // the ⓘ itself ends where the row does, not its 44 pt target
+            .padding(.trailing, -Space.m)
             .accessibilityLabel("Chi tiết \(name)")
         }
-        .padding(.vertical, Space.xxs)
+        .padding(.vertical, Space.xs)
     }
 
     private var detail: String {

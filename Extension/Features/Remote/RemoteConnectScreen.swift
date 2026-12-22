@@ -132,11 +132,9 @@ struct RemoteConnectScreen: View {
             open(pc)
         } label: {
             HStack(spacing: Space.m) {
-                Image(systemName: "laptopcomputer")
-                    .font(.title3)
-                    .foregroundStyle(.indigo)
+                IconTile(symbol: "laptopcomputer", color: .indigo)
                 VStack(alignment: .leading, spacing: Space.xxs) {
-                    Text(verbatim: pc.displayName)
+                    Text(verbatim: pc.displayName).font(.body.weight(.semibold))
                     Text(verbatim: detail(pc))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
@@ -146,6 +144,7 @@ struct RemoteConnectScreen: View {
                     ProgressView()
                 }
             }
+            .padding(.vertical, Space.xs)
         }
         .tint(.primary)
         .swipeActions {

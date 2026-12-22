@@ -110,7 +110,7 @@ private struct AddRow: View {
 
     var body: some View {
         HStack(spacing: Space.m) {
-            ProviderMark(provider: provider, size: 34)
+            ProviderMark(provider: provider, size: Size.toolTile)
             VStack(alignment: .leading, spacing: Space.xxs) {
                 Text(title).foregroundStyle(.primary).font(.body.weight(.semibold))
                 Text(text).font(.footnote).foregroundStyle(.secondary)
@@ -127,10 +127,10 @@ struct ChannelRow: View {
 
     var body: some View {
         HStack(spacing: Space.m) {
-            Avatar(name: channel.name, url: channel.pictureUrl, size: 40)
+            Avatar(name: channel.name, url: channel.pictureUrl, size: Size.toolTile)
                 .overlay(alignment: .bottomTrailing) { ProviderMark(provider: channel.provider, size: 16, ring: true).offset(x: Space.xxs, y: Space.xxs) }
             VStack(alignment: .leading, spacing: Space.xxs) {
-                Text(channel.name).lineLimit(1)
+                Text(channel.name).font(.body.weight(.semibold)).lineLimit(1)
                 if channel.isActive {
                     Text(channel.isShown ? "Đang nhận tin" : "Đang nhận tin · ẩn khỏi hộp thư")
                         .font(.footnote).foregroundStyle(.secondary)
@@ -142,5 +142,6 @@ struct ChannelRow: View {
                 }
             }
         }
+        .padding(.vertical, Space.xs)
     }
 }

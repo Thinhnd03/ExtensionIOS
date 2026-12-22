@@ -40,9 +40,12 @@ nonisolated enum Size {
     static let rowAvatar: CGFloat = 44
     /// The picture beside group messages.
     static let groupAvatar: CGFloat = 28
-    /// The icon tile of a settings row (the system's own size), and the larger one of a tool.
+    /// The icon tile of a settings row (the system's own size), and the larger one of a tool; also the mark or picture
+    /// at the start of a two-line row, so the texts of every such list start on the same line.
     static let tile: CGFloat = 29
     static let toolTile: CGFloat = 36
+    /// The picture at the top of an account's or a channel's page.
+    static let profile: CGFloat = 56
     /// The logo over the sign-in form.
     static let logo: CGFloat = 84
     /// The color dot of a tag.

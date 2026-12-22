@@ -25,7 +25,7 @@ struct ExpenseCategoriesScreen: View {
                         ForEach(store.categories) { c in
                             Button { editing = c } label: {
                                 HStack(spacing: Space.m) {
-                                    CategoryMark(category: c, size: Size.inner)
+                                    CategoryMark(category: c)
                                     Text(c.name).foregroundStyle(.primary)
                                 }
                             }

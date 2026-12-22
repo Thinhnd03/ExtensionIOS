@@ -127,7 +127,7 @@ struct DownloadScreen: View {
         .font(.subheadline)
         .foregroundStyle(.secondary)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(Space.l)
+        .padding(Space.row)
         .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: Radius.card, style: .continuous))
     }
 
@@ -146,7 +146,7 @@ struct DownloadScreen: View {
                         }
                     }
                 }
-                .clipShape(.rect(cornerRadius: Radius.inner(Radius.card, padding: Space.l), style: .continuous))
+                .clipShape(.rect(cornerRadius: Radius.inner(Radius.card, padding: Space.row), style: .continuous))
                 .overlay(alignment: .bottomLeading) {
                     HStack(spacing: Space.xs) {
                         if v.hd { Text(verbatim: "HD").font(.caption2.bold()) }
@@ -172,7 +172,7 @@ struct DownloadScreen: View {
 
             actions(v)
         }
-        .padding(Space.l)
+        .padding(Space.row)
         .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: Radius.card, style: .continuous))
         .transition(.opacity.combined(with: .scale(scale: 0.97)))
     }

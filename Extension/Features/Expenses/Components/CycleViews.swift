@@ -101,7 +101,7 @@ struct EntryRow: View {
                 .foregroundStyle(entry.kind == .income ? Color.green : Color.primary)
                 .lineLimit(1)
         }
-        .padding(.vertical, Space.xxs)
+        .padding(.vertical, Space.xs)
         .contentShape(.rect)
     }
 

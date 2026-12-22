@@ -86,7 +86,7 @@ struct IconTile: View {
 }
 
 /// The eye beside an amount: shows it, or hides it as ***. Only the eye takes the tap, not the whole row of the list;
-/// its 44 pt target does not make the row taller.
+/// its 44 pt target makes neither the row taller nor the room around the eye wider.
 struct EyeButton: View {
     let hidden: Bool
     let show: LocalizedStringKey
@@ -102,6 +102,7 @@ struct EyeButton: View {
         .buttonStyle(.borderless)
         .foregroundStyle(.secondary)
         .padding(.vertical, -Space.m)
+        .padding(.horizontal, -Space.s)
         .accessibilityLabel(Text(hidden ? show : hide))
     }
 }

@@ -24,19 +24,8 @@ private struct ExtendedScreen: View {
             NavigationLink {
                 SalaryYearsScreen()
             } label: {
-                Label {
-                    VStack(alignment: .leading, spacing: Space.xxs) {
-                        Text("Quản lý lương")
-                        Text("Lương, tiền gửi về nhà và tiền thuê nhà theo từng tháng, từng năm.")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                    }
-                } icon: {
-                    Image(systemName: "banknote.fill")
-                        .foregroundStyle(.white)
-                        .frame(width: Size.swatch, height: Size.swatch)
-                        .background(Color.green.gradient, in: .rect(cornerRadius: Radius.tile(Size.swatch)))
-                }
+                ToolRow(symbol: "banknote.fill", color: .green, title: "Quản lý lương",
+                        text: "Lương, tiền gửi về nhà và tiền thuê nhà theo từng tháng, từng năm.")
             }
         }
         .navigationTitle("Quản lý mở rộng")

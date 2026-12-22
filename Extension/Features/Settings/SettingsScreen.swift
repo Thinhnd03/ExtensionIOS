@@ -19,7 +19,7 @@ struct SettingsScreen: View {
                             AccountScreen()
                         } label: {
                             HStack(spacing: Space.m) {
-                                Avatar(name: user.displayName, url: nil, size: 56)
+                                Avatar(name: user.displayName, url: nil, size: Size.profile)
                                 VStack(alignment: .leading, spacing: Space.xxs) {
                                     Text(user.displayName).font(.title3.weight(.semibold))
                                     Text(user.email).font(.subheadline).foregroundStyle(.secondary)
@@ -34,7 +34,7 @@ struct SettingsScreen: View {
                         Button { app.router.signingIn = true } label: {
                             HStack(spacing: Space.m) {
                                 Image(systemName: "person.crop.circle.fill")
-                                    .font(.system(size: 56))
+                                    .font(.system(size: Size.profile))
                                     .symbolRenderingMode(.hierarchical)
                                     .foregroundStyle(.tint)
                                 VStack(alignment: .leading, spacing: Space.xxs) {

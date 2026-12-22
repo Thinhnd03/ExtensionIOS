@@ -20,8 +20,8 @@ struct ChannelScreen: View {
             List {
                 Section {
                     HStack(spacing: Space.m) {
-                        Avatar(name: ch.name, url: ch.pictureUrl, size: 56)
-                        VStack(alignment: .leading, spacing: Space.xs) {
+                        Avatar(name: ch.name, url: ch.pictureUrl, size: Size.profile)
+                        VStack(alignment: .leading, spacing: Space.xxs) {
                             Text(ch.name).font(.title3.weight(.semibold))
                             Label { Text(verbatim: ch.provider.title) } icon: { ProviderMark(provider: ch.provider, size: 16) }
                                 .font(.subheadline).foregroundStyle(.secondary)

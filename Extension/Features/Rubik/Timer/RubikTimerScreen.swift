@@ -133,6 +133,8 @@ struct RubikTimerScreen: View {
                         }
                     }
                 }
+                // the first and the last row sit on the card's own padding, not on their buttons' 44 pt targets
+                .padding(.vertical, -Space.m)
             }
         }
         .rubikCard()

@@ -53,18 +53,7 @@ struct EntryEditor: View {
                 }
                 if kind == .spending {
                     Section("Danh mục") {
-                        if store.categories.isEmpty {
-                            Text("Chưa có danh mục nào. Tạo danh mục trong Cài đặt → Danh mục chi tiêu.")
-                                .foregroundStyle(.secondary)
-                        } else {
-                            BalancedRows(items: store.categories) { c in
-                                Button { categoryId = c.id } label: {
-                                    CategoryChip(category: c, selected: c.id == categoryId)
-                                }
-                                .buttonStyle(.plain)
-                            }
-                            .cardInsets()
-                        }
+                        CategoryPicker(selection: $categoryId)
                     }
                     Section {
                         DatePicker("Ngày", selection: $day, in: ...Date.now, displayedComponents: .date)

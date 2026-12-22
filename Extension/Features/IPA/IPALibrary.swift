@@ -101,10 +101,10 @@ final class IPALibrary {
 
     /// The status a row shows, only when something needs doing.
     func status(of app: IPAInstalledApp) -> String? {
-        if app.executableProblem != nil { return String(localized: "Không chạy được") }
+        if app.executableProblem != nil { return String(localized: "Không chạy được", bundle: .app) }
         switch signStates[app.id] {
-        case .needsSigning: return String(localized: "Cần ký lại")
-        case .noCertificate: return String(localized: "Thiếu chứng chỉ")
+        case .needsSigning: return String(localized: "Cần ký lại", bundle: .app)
+        case .noCertificate: return String(localized: "Cần chứng chỉ", bundle: .app)
         default: return nil
         }
     }
@@ -192,13 +192,13 @@ final class IPALibrary {
     }
 
     /// Said when an action is asked for while another runs.
-    static var busyMessage: String { String(localized: "Đang có thao tác khác (cài, ký hoặc mở ứng dụng). Hãy thử lại sau.") }
+    static var busyMessage: String { String(localized: "Đang có thao tác khác (cài, ký hoặc mở ứng dụng). Hãy thử lại sau.", bundle: .app) }
 
     /// Opens the app full screen (after Face ID when it is locked), which ends this process: what the library showed is
     /// saved first, so it comes back as it was. The error to show, or nil (it opened, or Face ID was cancelled).
     func open(_ app: IPAInstalledApp) async -> String? {
         if prefs[app.id]?.locked == true {
-            guard await DeviceLock.unlock(reason: String(localized: "Mở \(name(of: app))")) else { return nil }
+            guard await DeviceLock.unlock(reason: String(localized: "Mở \(name(of: app))", bundle: .app)) else { return nil }
         }
         let result = await exclusive("open") { () async -> String? in
             IPAReturnState.save(library: self, scrollTo: app.id)

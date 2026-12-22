@@ -79,7 +79,7 @@ struct IPARenewSheet: View {
                         self.run = run
                         Task { await run.run(library) }
                     } label: {
-                        Label("Kiểm tra và ký lại app cần thiết", systemImage: "signature")
+                        Label("Kiểm tra và ký lại ứng dụng", systemImage: "signature")
                     }
                     .disabled(run?.running == true || library.apps.isEmpty)
                     if let run {
@@ -134,7 +134,7 @@ struct IPAResignResults: View {
 
     var body: some View {
         if run.running {
-            HStack {
+            HStack(spacing: Space.s) {
                 ProgressView()
                 Text("Đang kiểm tra \(run.done + 1)/\(max(run.total, 1))…").foregroundStyle(.secondary)
             }
@@ -188,7 +188,7 @@ struct IPAResignSheet: View {
                 Section {
                     IPAResignResults(run: run, library: library)
                 } footer: {
-                    Text("Duyệt mọi ứng dụng đã cài, kể cả ứng dụng đang bị lọc; chỉ ký những ứng dụng iOS không còn chấp nhận chữ ký.")
+                    Text("Kiểm tra mọi ứng dụng đã cài và chỉ ký lại những ứng dụng cần thiết.")
                 }
             }
             .navigationTitle("Kiểm tra chữ ký")
@@ -201,8 +201,8 @@ struct IPAResignSheet: View {
     }
 }
 
-/// How Extension itself is signed: the profile (when the app stops opening), the certificate, the team. The apps
-/// inside have signatures of their own (their rows say when one needs signing).
+/// How long Extension itself opens (its profile), and the certificate that signed it. The apps inside have signatures of
+/// their own (their rows say when one needs signing).
 struct IPAHostSigningSheet: View {
     let signing: IPAHostSigning
     @Environment(\.dismiss) private var dismiss
@@ -212,29 +212,21 @@ struct IPAHostSigningSheet: View {
             List {
                 if !signing.hasProfile {
                     Section {
-                        Label("Không đọc được hồ sơ cấp phép của Extension (embedded.mobileprovision). Hãy xem hạn trong Zeus.",
+                        Label("Chưa đọc được thời hạn của Extension. Hãy xem thời hạn trong Zeus.",
                               systemImage: "questionmark.circle")
                     }
                 }
                 Section {
                     row("Hết hạn", signing.expires)
-                    row("Tạo lúc", signing.created)
-                    if let name = signing.profileName { LabeledContent("Tên hồ sơ", value: name) }
+                    row("Gia hạn gần nhất", signing.created)
                 } header: {
-                    Text("Hồ sơ cấp phép (Extension)")
+                    Text("Thời hạn sử dụng")
                 } footer: {
-                    Text("Khi hồ sơ hết hạn, iOS không mở Extension nữa cho tới khi Zeus gia hạn.")
+                    Text("Hết hạn thì cần gia hạn bằng Zeus để tiếp tục mở Extension.")
                 }
-                Section("Chứng chỉ ký") {
+                Section("Chứng chỉ") {
                     if let name = signing.certificateName { LabeledContent("Chứng chỉ", value: name) }
                     row("Hết hạn", signing.certificateExpires)
-                    if let team = signing.teamName { LabeledContent("Team", value: team) }
-                    if let id = signing.teamID { LabeledContent("Team ID", value: id) }
-                }
-                Section("Quyền") {
-                    LabeledContent("App Group", value: signing.appGroups.isEmpty ? String(localized: "Không có") : signing.appGroups.joined(separator: "\n"))
-                    LabeledContent("Keychain groups", value: "\(signing.keychainGroupCount)")
-                    LabeledContent("get-task-allow", value: signing.getTaskAllow ? String(localized: "Có") : String(localized: "Không"))
                 }
             }
             .navigationTitle("Chữ ký của Extension")

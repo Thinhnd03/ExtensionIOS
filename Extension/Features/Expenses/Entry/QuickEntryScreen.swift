@@ -52,17 +52,9 @@ struct QuickEntryScreen: View {
                             .contentTransition(.numericText())
                     }
                     Spacer(minLength: Space.s)
-                    Button {
+                    EyeButton(hidden: hidden, show: "Hiện số dư", hide: "Ẩn số dư") {
                         withAnimation(.smooth) { hidden.toggle() }
-                    } label: {
-                        Image(systemName: hidden ? "eye.slash" : "eye")
-                            .frame(width: Size.control, height: Size.control)
-                            .contentShape(.rect)
                     }
-                    .buttonStyle(.borderless)
-                    .foregroundStyle(.secondary)
-                    .padding(.vertical, -Space.m) // a 44 pt target that does not make the card taller
-                    .accessibilityLabel(Text(hidden ? LocalizedStringKey("Hiện số dư") : LocalizedStringKey("Ẩn số dư")))
                     PiggyBank(fraction: cycle.remaining)
                         .frame(width: Size.control)
                 }
@@ -74,18 +66,7 @@ struct QuickEntryScreen: View {
                 AmountField(amount: $amount, autofocus: true)
             }
             Section("Danh mục") {
-                if store.categories.isEmpty {
-                    Text("Chưa có danh mục nào. Tạo danh mục trong Cài đặt → Danh mục chi tiêu.")
-                        .foregroundStyle(.secondary)
-                } else {
-                    BalancedRows(items: store.categories) { c in
-                        Button { categoryId = c.id } label: {
-                            CategoryChip(category: c, selected: c.id == categoryId)
-                        }
-                        .buttonStyle(.plain)
-                    }
-                    .cardInsets()
-                }
+                CategoryPicker(selection: $categoryId)
             }
             Section {
                 DatePicker("Ngày", selection: $day, in: ...Date.now, displayedComponents: .date)

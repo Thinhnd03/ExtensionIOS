@@ -18,7 +18,7 @@ struct ConnectionsScreen: View {
     var body: some View {
         List {
             if chat.channels.isEmpty, !chat.channelsLoaded {
-                HStack { Spacer(); ProgressView(); Spacer() }.listRowBackground(Color.clear)
+                HStack(spacing: Space.s) { Spacer(); ProgressView(); Spacer() }.listRowBackground(Color.clear)
             } else if !chat.channels.isEmpty {
                 Section("Đã kết nối") {
                     ForEach(chat.channels) { ch in
@@ -51,7 +51,7 @@ struct ConnectionsScreen: View {
                 Text("Thêm kênh")
             } footer: {
                 VStack(alignment: .leading, spacing: Space.s) {
-                    Text("Ứng dụng Facebook đang chờ Meta duyệt: trước khi kết nối Page, hãy nhắn cho admin để được thêm vào danh sách thử nghiệm.")
+                    Text("Kết nối Facebook Page hiện được mở theo đăng ký. Hãy nhắn cho chúng tôi để được kích hoạt trước khi kết nối.")
                     Link("Nhắn Page VideoToolkit", destination: facebookPage)
                 }
             }

@@ -14,9 +14,16 @@ struct ConversationLink: View {
                 .contentShape(.rect)
         }
         .buttonStyle(.plain)
-        .listRowInsets(EdgeInsets(top: Space.s + Space.xxs, leading: Space.l, bottom: Space.s + Space.xxs, trailing: Space.l))
-        // a line between conversations, like Messages: from under the name to the edge, not under the picture
-        .alignmentGuide(.listRowSeparatorLeading) { d in d[.leading] + Size.rowAvatar + Space.m }
+        .conversationRowLayout()
+    }
+}
+
+extension View {
+    /// A row of the inbox: the room around it, and the line between two of them from under the name to the edge, not
+    /// under the picture (like Messages).
+    func conversationRowLayout() -> some View {
+        listRowInsets(EdgeInsets(top: Space.s + Space.xxs, leading: Space.l, bottom: Space.s + Space.xxs, trailing: Space.l))
+            .alignmentGuide(.listRowSeparatorLeading) { d in d[.leading] + Size.rowAvatar + Space.m }
     }
 }
 
@@ -59,13 +66,7 @@ struct ConversationRow: View {
                         .lineLimit(2)
                         .frame(maxWidth: .infinity, alignment: .leading)
                     if unread {
-                        Text(c.unread > 99 ? "99+" : "\(c.unread)")
-                            .font(.caption2.weight(.bold))
-                            .monospacedDigit()
-                            .foregroundStyle(.white)
-                            .padding(.horizontal, Space.xs + Space.xxs)
-                            .frame(minWidth: Size.dot + Space.s, minHeight: Size.dot + Space.s)
-                            .background(c.isMuted ? Color.gray : Color.accentColor, in: .capsule)
+                        CountBadge(text: c.unread > 99 ? "99+" : "\(c.unread)", color: c.isMuted ? .gray : .accentColor)
                     }
                 }
                 let tags = c.tagIds.compactMap(chat.tag)

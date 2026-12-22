@@ -30,7 +30,7 @@ extension Color {
 struct Avatar: View {
     let name: String
     let url: String?
-    var size: CGFloat = 44
+    var size: CGFloat = Size.rowAvatar
 
     var body: some View {
         RemoteImage(url: AppConfig.url(url), size: size) { initials }
@@ -61,6 +61,89 @@ struct Avatar: View {
             .map(String.init)
             .joined()
             .uppercased()
+    }
+}
+
+/// A white symbol (or a step's *number*) on a colored rounded square, like the icons of Settings.
+struct IconTile: View {
+    let symbol: String
+    let color: Color
+    var number: Int?
+    var size: CGFloat = Size.toolTile
+
+    var body: some View {
+        Group {
+            if let number {
+                Text(verbatim: "\(number)").font(.system(size: size / 2, weight: .bold, design: .rounded))
+            } else {
+                Image(systemName: symbol).font(.system(size: size / 2, weight: .semibold))
+            }
+        }
+        .foregroundStyle(.white)
+        .frame(width: size, height: size)
+        .background(color.gradient, in: .rect(cornerRadius: Radius.tile(size), style: .continuous))
+    }
+}
+
+/// The eye beside an amount: shows it, or hides it as ***. Only the eye takes the tap, not the whole row of the list;
+/// its 44 pt target does not make the row taller.
+struct EyeButton: View {
+    let hidden: Bool
+    let show: LocalizedStringKey
+    let hide: LocalizedStringKey
+    let toggle: () -> Void
+
+    var body: some View {
+        Button(action: toggle) {
+            Image(systemName: hidden ? "eye.slash" : "eye")
+                .frame(width: Size.control, height: Size.control)
+                .contentShape(.rect)
+        }
+        .buttonStyle(.borderless)
+        .foregroundStyle(.secondary)
+        .padding(.vertical, -Space.m)
+        .accessibilityLabel(Text(hidden ? show : hide))
+    }
+}
+
+/// A number in a small capsule (unread messages, hidden conversations).
+struct CountBadge: View {
+    let text: String
+    let color: Color
+
+    var body: some View {
+        Text(verbatim: text)
+            .font(.caption2.weight(.bold))
+            .monospacedDigit()
+            .foregroundStyle(.white)
+            .padding(.horizontal, Space.xs + Space.xxs)
+            .frame(minWidth: Size.dot + Space.s, minHeight: Size.dot + Space.s)
+            .background(color, in: .capsule)
+    }
+}
+
+/// The colors of the palette to pick one from (a tag's, a category's), in a list's card.
+struct PaletteGrid: View {
+    @Binding var selection: String
+
+    var body: some View {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 5), spacing: Space.m) {
+            ForEach(Palette.colors, id: \.self) { c in
+                Button { selection = c } label: {
+                    Circle()
+                        .fill(Color(hex: c))
+                        .frame(width: Size.swatch, height: Size.swatch)
+                        .overlay {
+                            if c == selection {
+                                Image(systemName: "checkmark").font(.headline).foregroundStyle(Color.readable(onHex: c))
+                            }
+                        }
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(c == selection ? .isSelected : [])
+            }
+        }
+        .cardInsets()
     }
 }
 
@@ -107,7 +190,7 @@ struct EmptyState: View {
             }
         }
         .padding(.horizontal, Space.xl)
-        .frame(maxWidth: 420)
+        .frame(maxWidth: Width.message)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }

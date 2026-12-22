@@ -37,3 +37,24 @@ struct CategoryChip: View {
             .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }
+
+/// The categories to pick one from, in a list's card; with none yet, where to make the first.
+struct CategoryPicker: View {
+    @Binding var selection: String?
+    @Environment(ExpenseStore.self) private var store
+
+    var body: some View {
+        if store.categories.isEmpty {
+            Text("Chưa có danh mục nào. Tạo danh mục trong Cài đặt → Danh mục chi tiêu.")
+                .foregroundStyle(.secondary)
+        } else {
+            BalancedRows(items: store.categories) { c in
+                Button { selection = c.id } label: {
+                    CategoryChip(category: c, selected: c.id == selection)
+                }
+                .buttonStyle(.plain)
+            }
+            .cardInsets()
+        }
+    }
+}

@@ -40,6 +40,11 @@ nonisolated enum Size {
     static let rowAvatar: CGFloat = 44
     /// The picture beside group messages.
     static let groupAvatar: CGFloat = 28
+    /// The icon tile of a settings row (the system's own size), and the larger one of a tool.
+    static let tile: CGFloat = 29
+    static let toolTile: CGFloat = 36
+    /// The logo over the sign-in form.
+    static let logo: CGFloat = 84
     /// The color dot of a tag.
     static let dot: CGFloat = 12
     /// A color to pick (tags, categories) and a category's round mark in a list.
@@ -54,6 +59,18 @@ nonisolated enum Size {
     static let appIconHero: CGFloat = 96
     /// A short progress bar at the end of a row (signing an app).
     static let rowProgress: CGFloat = 76
+}
+
+/// The widest a block gets on an iPad or in landscape, centered on the screen.
+nonisolated enum Width {
+    /// A message in the middle of the screen.
+    static let message: CGFloat = 420
+    /// The sign-in form.
+    static let form: CGFloat = 480
+    /// A tool with a single column (a link to paste, its result).
+    static let tool: CGFloat = 560
+    /// Reading and practice (a Rubik lesson, the timer).
+    static let page: CGFloat = 720
 }
 
 /// Corner radii. Nested shapes are concentric: inner radius = outer radius - the padding between them.

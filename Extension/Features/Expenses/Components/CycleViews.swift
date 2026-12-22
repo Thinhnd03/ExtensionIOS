@@ -15,18 +15,10 @@ struct BalanceCard: View {
                         Text(cycle.active ? LocalizedStringKey("Số dư hiện tại") : LocalizedStringKey("Số dư cuối kỳ"))
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
-                        Button {
+                        EyeButton(hidden: hidden, show: "Hiện số dư", hide: "Ẩn số dư") {
                             withAnimation(.smooth) { hidden.toggle() }
-                        } label: {
-                            Image(systemName: hidden ? "eye.slash" : "eye")
-                                .font(.subheadline)
-                                .frame(width: Size.control, height: Size.control)
-                                .contentShape(.rect)
                         }
-                        .buttonStyle(.borderless) // only the eye, not the whole row of the list
-                        .foregroundStyle(.secondary)
-                        .padding(.vertical, -Space.m)
-                        .accessibilityLabel(Text(hidden ? LocalizedStringKey("Hiện số dư") : LocalizedStringKey("Ẩn số dư")))
+                        .font(.subheadline)
                     }
                     Text(verbatim: amount(cycle.balance))
                         .font(.largeTitle.bold().monospacedDigit())

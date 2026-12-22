@@ -80,10 +80,7 @@ private struct FeatureLockScreen: View {
                 action: EmptyAction(title: "Mở khoá", symbol: "faceid") {
                     Task { await router.unlock(feature) }
                 })
-            Button("Về trang chủ", systemImage: "house") { router.goHome() }
-                .buttonStyle(.glass)
-                .controlSize(.large)
-                .padding(.bottom, Space.xl)
+            BackHomeButton()
         }
     }
 }

@@ -7,7 +7,7 @@ struct LockedView: View {
     var body: some View {
         EmptyState(
             title: "Chưa đăng ký gói Chat", symbol: "bubble.left.and.exclamationmark.bubble.right",
-            text: String(localized: "Gói Chat gộp tin nhắn Facebook Page, Telegram và Zalo vào một hộp thư. Chuyển khoản, admin duyệt là dùng được.", bundle: .app),
+            text: String(localized: "Gói Chat gộp tin nhắn Facebook Page, Telegram và Zalo vào một hộp thư. Dùng được ngay sau khi chuyển khoản được xác nhận.", bundle: .app),
             action: EmptyAction(title: "Xem gói Chat", symbol: "creditcard") { router.chatPath.append(.plan) })
     }
 }
@@ -28,7 +28,7 @@ struct PlanScreen: View {
             if let plan {
                 Section {
                     if plan.admin {
-                        Label("Tài khoản admin: dùng Chat không giới hạn.", systemImage: "checkmark.seal.fill").foregroundStyle(.green)
+                        Label("Tài khoản quản trị: dùng Chat không giới hạn.", systemImage: "checkmark.seal.fill").foregroundStyle(.green)
                     } else if plan.active, let until = plan.until {
                         Label("Đang dùng đến \(until.formatted(date: .long, time: .omitted))", systemImage: "checkmark.seal.fill")
                             .foregroundStyle(.green)
@@ -36,7 +36,7 @@ struct PlanScreen: View {
                         Label("Chưa có gói Chat đang dùng.", systemImage: "seal")
                     }
                     if let r = plan.request {
-                        Label("Đã báo chuyển khoản gói \(r.months) tháng lúc \(r.at.formatted(date: .abbreviated, time: .shortened)). Đang chờ admin duyệt.",
+                        Label("Đã nhận thông báo chuyển khoản gói \(r.months) tháng lúc \(r.at.formatted(date: .abbreviated, time: .shortened)). Đang chờ xác nhận.",
                               systemImage: "clock.fill")
                             .foregroundStyle(.orange)
                     }
@@ -67,7 +67,7 @@ struct PlanScreen: View {
                             LabeledContent("Số tài khoản", value: bank.accountNo)
                             LabeledContent("Chủ tài khoản", value: bank.accountName)
                             LabeledContent("Số tiền", value: money(amount(plan)))
-                            HStack {
+                            HStack(spacing: Space.s) {
                                 LabeledContent("Nội dung", value: plan.note)
                                 Button {
                                     UIPasteboard.general.string = plan.note
@@ -81,7 +81,7 @@ struct PlanScreen: View {
                         } header: {
                             Text("Chuyển khoản")
                         } footer: {
-                            Text("Mở ứng dụng ngân hàng, quét mã QR (hoặc nhập đúng số tài khoản, số tiền và nội dung). Giữ nguyên nội dung để admin biết là tài khoản của bạn.")
+                            Text("Mở ứng dụng ngân hàng, quét mã QR (hoặc nhập đúng số tài khoản, số tiền và nội dung). Giữ nguyên nội dung để tài khoản của bạn được xác nhận nhanh.")
                         }
                     } else {
                         Section {
@@ -92,7 +92,7 @@ struct PlanScreen: View {
 
                     Section {
                         Button(action: request) {
-                            HStack {
+                            HStack(spacing: Space.s) {
                                 Spacer()
                                 if busy { ProgressView() } else { Text("Tôi đã chuyển khoản").bold() }
                                 Spacer()
@@ -102,7 +102,7 @@ struct PlanScreen: View {
                     }
                 }
             } else {
-                HStack { Spacer(); ProgressView(); Spacer() }.listRowBackground(Color.clear)
+                HStack(spacing: Space.s) { Spacer(); ProgressView(); Spacer() }.listRowBackground(Color.clear)
             }
         }
         .navigationTitle("Gói Chat")

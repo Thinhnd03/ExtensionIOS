@@ -91,7 +91,7 @@ struct RemoteConnectScreen: View {
             QRScanSheet { text in
                 scanning = false
                 guard let pairing = RemotePairing(qr: text) else {
-                    message = String(localized: "Mã QR này không phải của Extension Remote (bản mới).", bundle: .app)
+                    message = String(localized: "Mã QR này không phải của Extension Remote.", bundle: .app)
                     return
                 }
                 begin(RemoteSession(pairing: pairing), show: true)

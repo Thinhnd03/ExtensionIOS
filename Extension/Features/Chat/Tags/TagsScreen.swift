@@ -10,14 +10,14 @@ struct TagsScreen: View {
     var body: some View {
         List {
             if chat.tags.isEmpty, !chat.tagsLoaded {
-                HStack { Spacer(); ProgressView(); Spacer() }.listRowBackground(Color.clear)
+                HStack(spacing: Space.s) { Spacer(); ProgressView(); Spacer() }.listRowBackground(Color.clear)
             } else if chat.tags.isEmpty {
                 Text("Chưa có tag nào. Tag giúp phân loại khách: đã chốt đơn, cần gọi lại…")
                     .foregroundStyle(.secondary)
             }
             ForEach(chat.tags) { t in
                 Button { editing = t } label: {
-                    HStack {
+                    HStack(spacing: Space.s) {
                         Circle().fill(Color(hex: t.color)).frame(width: Size.dot, height: Size.dot)
                         Text(t.name).foregroundStyle(.primary)
                         Spacer()
@@ -72,24 +72,10 @@ struct TagEditor: View {
                         .onSubmit(save)
                 }
                 Section("Màu") {
-                    LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 5), spacing: Space.m) {
-                        ForEach(Palette.colors, id: \.self) { c in
-                            Button { color = c } label: {
-                                Circle()
-                                    .fill(Color(hex: c))
-                                    .frame(width: Size.swatch, height: Size.swatch)
-                                    .overlay {
-                                        if c == color { Image(systemName: "checkmark").font(.headline).foregroundStyle(.white) }
-                                    }
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityAddTraits(c == color ? .isSelected : [])
-                        }
-                    }
-                    .cardInsets()
+                    PaletteGrid(selection: $color)
                 }
                 Section {
-                    HStack {
+                    HStack(spacing: Space.s) {
                         Text("Xem trước")
                         Spacer()
                         TagChip(tag: Tag(id: "", name: name.isEmpty ? String(localized: "Tag", bundle: .app) : name, color: color))
@@ -151,7 +137,7 @@ struct TagPickerSheet: View {
         NavigationStack {
             List {
                 if chat.tags.isEmpty, !chat.tagsLoaded {
-                    HStack { Spacer(); ProgressView(); Spacer() }.listRowBackground(Color.clear)
+                    HStack(spacing: Space.s) { Spacer(); ProgressView(); Spacer() }.listRowBackground(Color.clear)
                 } else if chat.tags.isEmpty {
                     Text("Chưa có tag nào.").foregroundStyle(.secondary)
                 }
@@ -159,7 +145,7 @@ struct TagPickerSheet: View {
                     Button {
                         if picked.contains(t.id) { picked.remove(t.id) } else { picked.insert(t.id) }
                     } label: {
-                        HStack {
+                        HStack(spacing: Space.s) {
                             Circle().fill(Color(hex: t.color)).frame(width: Size.dot, height: Size.dot)
                             Text(t.name).foregroundStyle(.primary)
                             Spacer()

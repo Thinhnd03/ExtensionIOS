@@ -12,8 +12,6 @@ nonisolated struct IPAPackage: Sendable {
     var build: String
     var minimumOS: String?
     var executable: String
-    /// The CPU types of the executable ("arm64", "arm64e", "armv7"…).
-    var architectures: [String]
     /// The size of the .ipa, and of everything in it once unpacked.
     var fileSize: Int64
     var unpackedSize: Int64
@@ -48,24 +46,22 @@ nonisolated enum IPAPackageError: LocalizedError, Equatable, Sendable {
 
     var errorDescription: String? {
         switch self {
-        case .unreadable: String(localized: "Không đọc được tệp. Có thể tệp chưa tải xong từ iCloud hoặc đã bị xoá.")
-        case .notZip: String(localized: "Tệp này không phải gói IPA hợp lệ (không phải tệp ZIP).")
-        case .tooLarge: String(localized: "Tệp quá lớn để cài.")
-        case .unsafePath(let path): String(localized: "Gói có đường dẫn không an toàn (\(path)), nên không được cài.")
-        case .link(let path): String(localized: "Gói có liên kết tượng trưng (\(path)), nên không được cài.")
-        case .encryptedZip: String(localized: "Gói bị đặt mật khẩu (ZIP mã hoá), không giải nén được.")
-        case .unsupportedCompression: String(localized: "Gói dùng kiểu nén không hỗ trợ.")
-        case .suspiciousSize: String(localized: "Kích thước sau khi giải nén bất thường, gói có thể bị hỏng hoặc độc hại.")
-        case .noApp: String(localized: "Không thấy ứng dụng trong gói (thiếu Payload/*.app).")
-        case .manyApps: String(localized: "Gói có nhiều ứng dụng trong Payload, không biết cài ứng dụng nào.")
-        case .noInfoPlist: String(localized: "Ứng dụng trong gói thiếu Info.plist.")
-        case .badInfoPlist(let key): String(localized: "Info.plist của ứng dụng không hợp lệ (thiếu \(key)).")
-        case .noExecutable(let name): String(localized: "Gói thiếu tệp chạy \(name).")
-        case .notMachO: String(localized: "Tệp chạy của ứng dụng không phải chương trình iOS.")
-        case .noARM64: String(localized: "Ứng dụng không có bản arm64 nên không chạy được trên iPhone này.")
-        case .encryptedApp: String(localized: "Ứng dụng đã bị mã hoá (bản tải từ App Store), không chạy được. Hãy dùng bản IPA bạn tự build.")
-        case .needsNewerIOS(let v): String(localized: "Ứng dụng cần iOS \(v) trở lên.")
-        case .notEnoughSpace(let need): String(localized: "Không đủ dung lượng trống: cần khoảng \(ByteCountFormatter.string(fromByteCount: need, countStyle: .file)).")
+        case .unreadable: String(localized: "Không đọc được tệp. Hãy đợi tệp tải xong từ iCloud rồi thử lại.", bundle: .app)
+        case .notZip: String(localized: "Tệp này không phải tệp IPA hợp lệ.", bundle: .app)
+        case .tooLarge: String(localized: "Tệp quá lớn để cài.", bundle: .app)
+        case .unsafePath, .link: String(localized: "Tệp IPA này không an toàn nên không được cài.", bundle: .app)
+        case .encryptedZip: String(localized: "Tệp IPA này được đặt mật khẩu nên không cài được.", bundle: .app)
+        case .unsupportedCompression: String(localized: "Định dạng của tệp IPA này chưa được hỗ trợ.", bundle: .app)
+        case .suspiciousSize: String(localized: "Tệp IPA có thể đã bị hỏng hoặc không an toàn.", bundle: .app)
+        case .noApp: String(localized: "Không tìm thấy ứng dụng trong tệp IPA này.", bundle: .app)
+        case .manyApps: String(localized: "Tệp IPA có nhiều ứng dụng. Hãy dùng tệp chỉ chứa một ứng dụng.", bundle: .app)
+        case .noInfoPlist, .badInfoPlist, .noExecutable:
+            String(localized: "Tệp IPA bị thiếu dữ liệu. Hãy tải lại tệp rồi thử lại.", bundle: .app)
+        case .notMachO: String(localized: "Ứng dụng trong tệp này không dành cho iPhone.", bundle: .app)
+        case .noARM64: String(localized: "Ứng dụng này không hỗ trợ iPhone của bạn.", bundle: .app)
+        case .encryptedApp: String(localized: "Đây là bản tải từ App Store, chỉ mở được khi cài từ App Store.", bundle: .app)
+        case .needsNewerIOS(let v): String(localized: "Ứng dụng cần iOS \(v) trở lên.", bundle: .app)
+        case .notEnoughSpace(let need): String(localized: "Không đủ dung lượng trống: cần khoảng \(ByteCountFormatter.string(fromByteCount: need, countStyle: .file)).", bundle: .app)
         }
     }
 }
@@ -138,7 +134,6 @@ nonisolated extension IPAPackage {
             version: plist["CFBundleShortVersionString"] as? String ?? (plist["CFBundleVersion"] as? String ?? "?"),
             build: plist["CFBundleVersion"] as? String ?? "",
             minimumOS: minimumOS, executable: executable,
-            architectures: machO.architectures,
             fileSize: size, unpackedSize: unpacked, entryCount: entries.count,
             iconData: icon(in: zip, root: root, plist: plist))
     }

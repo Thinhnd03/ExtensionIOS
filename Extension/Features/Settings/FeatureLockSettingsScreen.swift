@@ -8,7 +8,7 @@ struct FeatureLockSettingsScreen: View {
             Section {
                 ForEach(LockedFeature.allCases) { LockRow(feature: $0) }
             } footer: {
-                Text("Khi bật, mở chức năng phải qua Face ID hoặc mật mã máy; khoá lại khi app vào nền hoặc về Trang chủ. Bật, tắt cũng cần xác thực.")
+                Text("Hỏi Face ID hoặc mật mã mỗi khi mở. Tự khoá lại khi bạn rời ứng dụng hoặc về Trang chủ.")
             }
         }
         .navigationTitle("Khoá chức năng")

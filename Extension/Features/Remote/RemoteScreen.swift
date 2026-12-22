@@ -221,7 +221,7 @@ struct RemoteScreen: View {
                 .controlSize(.large)
             }
             .padding(Space.xl)
-            .frame(maxWidth: 420)
+            .frame(maxWidth: Width.message)
             .glassEffect(.regular, in: .rect(cornerRadius: Radius.card))
         }
     }
@@ -247,7 +247,7 @@ struct RemoteScreen: View {
         case .qrExpired:
             String(localized: "Mã QR đã đổi. Quét mã QR đang hiện trên máy tính.", bundle: .app)
         case .unsupported:
-            String(localized: "Extension Remote trên máy tính khác phiên bản: hãy cập nhật cả hai app.", bundle: .app)
+            String(localized: "Phiên bản trên máy tính và iPhone không khớp. Hãy cập nhật cả hai ứng dụng.", bundle: .app)
         case .localNetworkDenied:
             String(localized: "Extension chưa được phép dùng mạng cục bộ: Cài đặt → Extension → bật Mạng cục bộ.", bundle: .app)
         }

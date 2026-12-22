@@ -104,7 +104,7 @@ final class IPAInstallFlow: Identifiable {
             fail(error.localizedDescription, canRetry: false)
         case .success(let package):
             if let expecting, expecting.bundleID != package.bundleID {
-                fail(String(localized: "Tệp này là \(package.name) (\(package.bundleID)), không phải bản của \(expecting.name) (\(expecting.bundleID))."), canRetry: false)
+                fail(String(localized: "Tệp này là \(package.name) (\(package.bundleID)), không phải bản của \(expecting.name) (\(expecting.bundleID)).", bundle: .app), canRetry: false)
                 return
             }
             self.package = package
@@ -173,12 +173,12 @@ final class IPAInstallFlow: Identifiable {
                 return
             }
             guard let app = result.app else {
-                fail(result.error ?? String(localized: "Không cài được ứng dụng."), canRetry: false)
+                fail(result.error ?? String(localized: "Không cài được ứng dụng.", bundle: .app), canRetry: false)
                 return
             }
             var warning = result.warning
             if let reuse, let error = library.runtime.attachData(reuse, to: app.id) {
-                warning = [warning, String(localized: "Không dùng lại được dữ liệu cũ: \(error)")].compactMap { $0 }.joined(separator: "\n")
+                warning = [warning, String(localized: "Không dùng lại được dữ liệu cũ: \(error)", bundle: .app)].compactMap { $0 }.joined(separator: "\n")
             }
             await library.reload()
             phase = .done(library.app(app.id) ?? app, warning: warning)
@@ -187,7 +187,7 @@ final class IPAInstallFlow: Identifiable {
 
     /// The step the progress is at: unpacking until 80 %, then signing.
     var stage: String {
-        progress < 0.8 ? String(localized: "Đang giải nén…") : (progress < 1 ? String(localized: "Đang ký…") : String(localized: "Đang hoàn tất…"))
+        progress < 0.8 ? String(localized: "Đang chuẩn bị…", bundle: .app) : (progress < 1 ? String(localized: "Đang ký…", bundle: .app) : String(localized: "Đang hoàn tất…", bundle: .app))
     }
 
     /// Cancel is safe until the runtime starts installing (it then finishes or puts the old copy back).
@@ -286,15 +286,11 @@ struct IPAInstallSheet: View {
                         }
                     }
                     .padding(.vertical, Space.xs)
-                    LabeledContent("Bundle ID") {
-                        Text(package.bundleID).textSelection(.enabled).multilineTextAlignment(.trailing)
-                    }
                     LabeledContent("Dung lượng tệp", value: ByteCountFormatter.string(fromByteCount: package.fileSize, countStyle: .file))
-                    LabeledContent("Sau khi giải nén", value: ByteCountFormatter.string(fromByteCount: package.unpackedSize, countStyle: .file))
+                    LabeledContent("Dung lượng khi cài", value: ByteCountFormatter.string(fromByteCount: package.unpackedSize, countStyle: .file))
                     if let minimum = package.minimumOS {
                         LabeledContent("iOS tối thiểu", value: minimum)
                     }
-                    LabeledContent("Kiến trúc", value: package.architectures.joined(separator: ", "))
                 }
 
                 if !flow.existing.isEmpty {
@@ -323,7 +319,7 @@ struct IPAInstallSheet: View {
                     } header: {
                         Text("Đã cài ứng dụng này")
                     } footer: {
-                        Text("Bản đang chạy và dữ liệu chỉ bị thay sau khi bản mới giải nén và ký xong. Lỗi hoặc huỷ giữa chừng sẽ giữ nguyên bản cũ.")
+                        Text("Bản đang dùng và dữ liệu được giữ nguyên cho tới khi bản mới cài xong.")
                     }
                 } else if !flow.leftData.isEmpty {
                     Section {
@@ -341,7 +337,7 @@ struct IPAInstallSheet: View {
                 }
 
                 Section {
-                    Label("Chỉ cài IPA mà bạn tin cậy. Ứng dụng chạy trong cùng môi trường có thể truy cập dữ liệu dùng chung. Một số tính năng như thông báo đẩy hoặc tiện ích mở rộng có thể không hoạt động.",
+                    Label("Chỉ cài ứng dụng bạn tin cậy: ứng dụng chạy bên trong Extension và có thể đọc dữ liệu dùng chung. Thông báo đẩy và tiện ích mở rộng của ứng dụng có thể không hoạt động.",
                           systemImage: "exclamationmark.shield")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
@@ -385,7 +381,7 @@ struct IPAInstallSheet: View {
             }
             Spacer(minLength: 0)
             VStack(alignment: .leading, spacing: Space.s) {
-                HStack {
+                HStack(spacing: Space.s) {
                     Text(flow.stage).font(.subheadline.weight(.medium))
                     Spacer(minLength: Space.s)
                     Text(flow.progress, format: .percent.precision(.fractionLength(0)))

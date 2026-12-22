@@ -31,8 +31,7 @@ REMOTE_TEXTS = {
         "Open Extension Remote on the Windows computer and scan the QR code in its window. You only scan it once.",
         "在 Windows 电脑上打开 Extension Remote，然后扫描其窗口中的二维码。只需扫描一次。"),
     "Đổi tên máy tính": ("Rename Computer", "重命名电脑"),
-    "Mã QR này không phải của Extension Remote (bản mới).": (
-        "This QR code isn't from Extension Remote (the new version).", "此二维码不是 Extension Remote（新版）的。"),
+    "Mã QR này không phải của Extension Remote.": ("This QR code isn't from Extension Remote.", "此二维码不是 Extension Remote 的。"),
     "Quên": ("Forget", "忘记"),
     "Quên máy tính": ("Forget Computer", "忘记电脑"),
     "Trực tuyến": ("Online", "在线"),
@@ -55,8 +54,8 @@ REMOTE_TEXTS = {
         "电脑已忘记这部 iPhone。请重新扫描电脑上的二维码以配对。"),
     "Mã QR đã đổi. Quét mã QR đang hiện trên máy tính.": (
         "The QR code has changed. Scan the one shown on the computer now.", "二维码已更改。请扫描电脑上当前显示的二维码。"),
-    "Extension Remote trên máy tính khác phiên bản: hãy cập nhật cả hai app.": (
-        "Extension Remote on the computer is a different version: update both apps.", "电脑上的 Extension Remote 版本不同：请更新两个应用。"),
+    "Phiên bản trên máy tính và iPhone không khớp. Hãy cập nhật cả hai ứng dụng.": (
+        "The versions on the computer and the iPhone do not match. Update both apps.", "电脑和 iPhone 上的版本不一致。请更新两个应用。"),
     "Extension chưa được phép dùng mạng cục bộ: Cài đặt → Extension → bật Mạng cục bộ.": (
         "Extension isn't allowed on the local network: Settings → Extension → turn on Local Network.",
         "Extension 未获准使用本地网络：设置 → Extension → 打开“本地网络”。"),

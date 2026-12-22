@@ -52,7 +52,7 @@ struct ZaloConnectSheet: View {
             }
             Section {
                 Button(action: start) {
-                    HStack {
+                    HStack(spacing: Space.s) {
                         Spacer()
                         if busy { ProgressView() } else { Text("Tiếp tục, hiện mã QR").bold() }
                         Spacer()

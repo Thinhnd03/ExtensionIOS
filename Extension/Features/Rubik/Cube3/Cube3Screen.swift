@@ -54,16 +54,7 @@ private struct MethodRow: View {
 
     var body: some View {
         HStack(spacing: Space.m) {
-            Group {
-                if let number {
-                    Text(verbatim: "\(number)").font(.system(size: 17, weight: .bold, design: .rounded))
-                } else {
-                    Image(systemName: "square.grid.3x3.fill").font(.system(size: 17, weight: .semibold))
-                }
-            }
-            .foregroundStyle(.white)
-            .frame(width: 34, height: 34)
-            .background(Color.purple.gradient, in: .rect(cornerRadius: Radius.tile(34), style: .continuous))
+            IconTile(symbol: "square.grid.3x3.fill", color: .purple, number: number)
             VStack(alignment: .leading, spacing: Space.xxs) {
                 HStack(spacing: Space.s) {
                     Text(verbatim: title).font(.body.weight(.semibold))

@@ -300,29 +300,6 @@
         }
       }
     },
-    "Apple xác nhận chứng chỉ": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple's check of the certificate"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple xác nhận chứng chỉ"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple 验证证书"
-          }
-        }
-      }
-    },
     "Biển": {
       "extractionState": "manual",
       "localizations": {
@@ -484,25 +461,25 @@
         }
       }
     },
-    "Bản Extension này không có bộ chạy IPA. Hãy cài bản IPA đầy đủ (build từ GitHub Actions) qua Zeus.": {
+    "Bản Extension đang dùng chưa hỗ trợ ứng dụng IPA. Hãy cài bản Extension đầy đủ.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This Extension build has no IPA runtime. Install the full IPA (built by GitHub Actions) with Zeus."
+            "value": "This version of Extension does not support IPA apps. Install the full version of Extension."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bản Extension này không có bộ chạy IPA. Hãy cài bản IPA đầy đủ (build từ GitHub Actions) qua Zeus."
+            "value": "Bản Extension đang dùng chưa hỗ trợ ứng dụng IPA. Hãy cài bản Extension đầy đủ."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "此 Extension 版本不含 IPA 运行环境。请用 Zeus 安装完整的 IPA（由 GitHub Actions 构建）。"
+            "value": "当前版本的 Extension 不支持 IPA 应用。请安装完整版 Extension。"
           }
         }
       }
@@ -553,25 +530,25 @@
         }
       }
     },
-    "Bản đang chạy và dữ liệu chỉ bị thay sau khi bản mới giải nén và ký xong. Lỗi hoặc huỷ giữa chừng sẽ giữ nguyên bản cũ.": {
+    "Bản đang dùng và dữ liệu được giữ nguyên cho tới khi bản mới cài xong.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The installed copy and its data are replaced only once the new one is unpacked and signed. An error or a cancel midway keeps the old copy."
+            "value": "The copy you use and its data stay as they are until the new one is fully installed."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bản đang chạy và dữ liệu chỉ bị thay sau khi bản mới giải nén và ký xong. Lỗi hoặc huỷ giữa chừng sẽ giữ nguyên bản cũ."
+            "value": "Bản đang dùng và dữ liệu được giữ nguyên cho tới khi bản mới cài xong."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "只有在新版本解压并签名完成后才会替换已安装的版本和数据。中途出错或取消会保留旧版本。"
+            "value": "在新版本安装完成之前，当前版本和数据保持不变。"
           }
         }
       }
@@ -871,52 +848,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "取消回复"
-          }
-        }
-      }
-    },
-    "Bộ chạy IPA": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "IPA Runtime"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bộ chạy IPA"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "IPA 运行环境"
-          }
-        }
-      }
-    },
-    "Bộ chạy IPA dùng mã nguồn zContainer và LiveContainer, theo giấy phép GNU AGPL-3.0.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The IPA runtime uses the source of zContainer and LiveContainer, under the GNU AGPL-3.0 license."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bộ chạy IPA dùng mã nguồn zContainer và LiveContainer, theo giấy phép GNU AGPL-3.0."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "IPA 运行环境使用 zContainer 和 LiveContainer 的源代码，遵循 GNU AGPL-3.0 许可证。"
           }
         }
       }
@@ -1335,29 +1266,6 @@
         }
       }
     },
-    "Chưa có bộ chạy IPA": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No IPA Runtime"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chưa có bộ chạy IPA"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "没有 IPA 运行环境"
-          }
-        }
-      }
-    },
     "Chưa có chu kỳ nào": {
       "extractionState": "manual",
       "localizations": {
@@ -1404,25 +1312,25 @@
         }
       }
     },
-    "Chưa có chứng chỉ để ký.": {
+    "Chưa có chứng chỉ. Hãy nhập chứng chỉ trong Cài đặt IPA.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "There is no certificate to sign with."
+            "value": "No certificate yet. Import one in IPA Settings."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chưa có chứng chỉ để ký."
+            "value": "Chưa có chứng chỉ. Hãy nhập chứng chỉ trong Cài đặt IPA."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "没有可用于签名的证书。"
+            "value": "还没有证书。请在 IPA 设置中导入。"
           }
         }
       }
@@ -1726,6 +1634,29 @@
         }
       }
     },
+    "Chưa hỗ trợ ứng dụng IPA": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IPA Apps Not Supported"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa hỗ trợ ứng dụng IPA"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不支持 IPA 应用"
+          }
+        }
+      }
+    },
     "Chưa kiểm tra được": {
       "extractionState": "manual",
       "localizations": {
@@ -1745,6 +1676,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "尚未能检查"
+          }
+        }
+      }
+    },
+    "Chưa kiểm tra được. Hãy kết nối mạng rồi thử lại.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not checked yet. Connect to the Internet and try again."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa kiểm tra được. Hãy kết nối mạng rồi thử lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂时无法检查。请连接网络后重试。"
           }
         }
       }
@@ -1864,25 +1818,25 @@
         }
       }
     },
-    "Chưa xác định (không đọc được embedded.mobileprovision).": {
+    "Chưa xác định.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unknown (embedded.mobileprovision cannot be read)."
+            "value": "Unknown."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chưa xác định (không đọc được embedded.mobileprovision)."
+            "value": "Chưa xác định."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "未确定（无法读取 embedded.mobileprovision）。"
+            "value": "未确定。"
           }
         }
       }
@@ -1998,6 +1952,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "未读"
+          }
+        }
+      }
+    },
+    "Chưa đọc được thời hạn của Extension. Hãy xem thời hạn trong Zeus.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extension's expiry date could not be read. See it in Zeus."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa đọc được thời hạn của Extension. Hãy xem thời hạn trong Zeus."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取 Extension 的有效期。请在 Zeus 中查看。"
           }
         }
       }
@@ -2140,48 +2117,25 @@
         }
       }
     },
-    "Chỉ app cần xử lý": {
+    "Chỉ cài ứng dụng bạn tin cậy: ứng dụng chạy bên trong Extension và có thể đọc dữ liệu dùng chung. Thông báo đẩy và tiện ích mở rộng của ứng dụng có thể không hoạt động.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Only Apps Needing Attention"
+            "value": "Only install apps you trust: they run inside Extension and can read shared data. Their push notifications and app extensions may not work."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chỉ app cần xử lý"
+            "value": "Chỉ cài ứng dụng bạn tin cậy: ứng dụng chạy bên trong Extension và có thể đọc dữ liệu dùng chung. Thông báo đẩy và tiện ích mở rộng của ứng dụng có thể không hoạt động."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "仅需要处理的应用"
-          }
-        }
-      }
-    },
-    "Chỉ cài IPA mà bạn tin cậy. Ứng dụng chạy trong cùng môi trường có thể truy cập dữ liệu dùng chung. Một số tính năng như thông báo đẩy hoặc tiện ích mở rộng có thể không hoạt động.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Only install IPAs you trust. Apps run in the same environment and can reach shared data. Some features, such as push notifications or app extensions, may not work."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chỉ cài IPA mà bạn tin cậy. Ứng dụng chạy trong cùng môi trường có thể truy cập dữ liệu dùng chung. Một số tính năng như thông báo đẩy hoặc tiện ích mở rộng có thể không hoạt động."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "只安装你信任的 IPA。应用在同一环境中运行，可以访问共享数据。推送通知或应用扩展等部分功能可能无法使用。"
+            "value": "请只安装您信任的应用：它们在 Extension 内运行，可以读取共享数据。应用的推送通知和扩展可能无法使用。"
           }
         }
       }
@@ -2209,29 +2163,6 @@
         }
       }
     },
-    "Chỉ nhập chứng chỉ đã ký Extension (cùng team) khi Zeus không gửi kèm. Mật khẩu chỉ dùng trên máy này.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Import only the certificate that signed Extension (same team), when Zeus did not include it. The password stays on this device."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chỉ nhập chứng chỉ đã ký Extension (cùng team) khi Zeus không gửi kèm. Mật khẩu chỉ dùng trên máy này."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "仅在 Zeus 未附带时，导入签名 Extension 的证书（同一团队）。密码只在本机使用。"
-          }
-        }
-      }
-    },
     "Chỉ trưởng nhóm và phó nhóm được gửi tin nhắn trong nhóm này.": {
       "extractionState": "manual",
       "localizations": {
@@ -2255,25 +2186,25 @@
         }
       }
     },
-    "Chỉ đổi tên trong thư viện này, không đổi ứng dụng.": {
+    "Chỉ ứng dụng cần xử lý": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Only changes the name in this library, not the app."
+            "value": "Only Apps Needing Attention"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chỉ đổi tên trong thư viện này, không đổi ứng dụng."
+            "value": "Chỉ ứng dụng cần xử lý"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "只更改此资料库中的名称，不更改应用本身。"
+            "value": "仅需处理的应用"
           }
         }
       }
@@ -2393,6 +2324,29 @@
         }
       }
     },
+    "Chọn tệp IPA trong Tệp hoặc iCloud Drive để cài ứng dụng đầu tiên.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose an IPA file in Files or iCloud Drive to install your first app."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn tệp IPA trong Tệp hoặc iCloud Drive để cài ứng dụng đầu tiên."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从“文件”或 iCloud 云盘中选择 IPA 文件，安装第一个应用。"
+          }
+        }
+      }
+    },
     "Chọn tệp khác": {
       "extractionState": "manual",
       "localizations": {
@@ -2416,25 +2370,25 @@
         }
       }
     },
-    "Chọn từ 1 đến %lld biểu tượng. Vị trí, cỡ, góc xoay và hướng do app tự xếp ngẫu nhiên.": {
+    "Chọn từ 1 đến %lld biểu tượng, hình nền được xếp ngẫu nhiên cho bạn.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pick 1 to %lld icons. The app places, sizes, turns and flips them at random."
+            "value": "Pick 1 to %lld icons; the wallpaper is arranged at random for you."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chọn từ 1 đến %lld biểu tượng. Vị trí, cỡ, góc xoay và hướng do app tự xếp ngẫu nhiên."
+            "value": "Chọn từ 1 đến %lld biểu tượng, hình nền được xếp ngẫu nhiên cho bạn."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "选择 1 到 %lld 个图标。位置、大小、旋转角度和方向由应用随机排列。"
+            "value": "选择 1 到 %lld 个图标，壁纸会为您随机排列。"
           }
         }
       }
@@ -2508,48 +2462,25 @@
         }
       }
     },
-    "Chứng chỉ không khớp: team %@, còn Extension do team %@ ký.": {
+    "Chứng chỉ không khớp với Extension. Hãy nhập đúng chứng chỉ đã dùng để cài Extension.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Certificate mismatch: it belongs to team %@, but team %@ signed Extension."
+            "value": "The certificate does not match Extension. Import the one Extension was installed with."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chứng chỉ không khớp: team %@, còn Extension do team %@ ký."
+            "value": "Chứng chỉ không khớp với Extension. Hãy nhập đúng chứng chỉ đã dùng để cài Extension."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "证书不匹配：证书属于团队 %@，而 Extension 由团队 %@ 签名。"
-          }
-        }
-      }
-    },
-    "Chứng chỉ ký": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Signing Certificate"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chứng chỉ ký"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "签名证书"
+            "value": "证书与 Extension 不匹配。请导入安装 Extension 时使用的证书。"
           }
         }
       }
@@ -2853,29 +2784,6 @@
         }
       }
     },
-    "Cài ứng dụng bạn tự build hoặc được phép dùng, từ tệp .ipa trong Tệp hoặc iCloud Drive.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Install apps you built yourself or are allowed to use, from .ipa files in Files or iCloud Drive."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cài ứng dụng bạn tự build hoặc được phép dùng, từ tệp .ipa trong Tệp hoặc iCloud Drive."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "从“文件”或 iCloud 云盘中的 .ipa 文件安装你自己构建或获准使用的应用。"
-          }
-        }
-      }
-    },
     "Cài ứng dụng từ tệp IPA": {
       "extractionState": "manual",
       "localizations": {
@@ -2968,29 +2876,6 @@
         }
       }
     },
-    "Các tiện ích mới sẽ được thêm vào đây.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "New tools will be added here."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Các tiện ích mới sẽ được thêm vào đây."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "新工具将添加在这里。"
-          }
-        }
-      }
-    },
     "Cách cầm khối và đọc hình": {
       "extractionState": "manual",
       "localizations": {
@@ -3014,25 +2899,25 @@
         }
       }
     },
-    "Còn 24 giờ. Mở Extension → Tiện ích → Ứng dụng IPA → Gia hạn toàn bộ.": {
+    "Còn 24 giờ. Mở Extension → Tiện ích → Ứng dụng IPA → Cài đặt → Gia hạn toàn bộ.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "24 hours left. Open Extension → Tools → IPA Apps → Renew All."
+            "value": "24 hours left. Open Extension → Tools → IPA Apps → Settings → Renew All."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Còn 24 giờ. Mở Extension → Tiện ích → Ứng dụng IPA → Gia hạn toàn bộ."
+            "value": "Còn 24 giờ. Mở Extension → Tiện ích → Ứng dụng IPA → Cài đặt → Gia hạn toàn bộ."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "还剩 24 小时。打开 Extension → 工具 → IPA 应用 → 全部续期。"
+            "value": "还剩 24 小时。打开 Extension → 工具 → IPA 应用 → 设置 → 全部续期。"
           }
         }
       }
@@ -3152,29 +3037,6 @@
         }
       }
     },
-    "Có": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yes"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Có"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "是"
-          }
-        }
-      }
-    },
     "Có thể thêm": {
       "extractionState": "manual",
       "localizations": {
@@ -3194,29 +3056,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "可添加"
-          }
-        }
-      }
-    },
-    "Có trong bản Extension này.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Included in this Extension build."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Có trong bản Extension này."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "包含在此 Extension 版本中。"
           }
         }
       }
@@ -3313,6 +3152,29 @@
         }
       }
     },
+    "Cần chứng chỉ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Certificate Needed"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cần chứng chỉ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要证书"
+          }
+        }
+      }
+    },
     "Cần ký lại": {
       "extractionState": "manual",
       "localizations": {
@@ -3355,6 +3217,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "需要重新扫描二维码"
+          }
+        }
+      }
+    },
+    "Cần thêm chứng chỉ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Certificate Needed"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cần thêm chứng chỉ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要添加证书"
+          }
+        }
+      }
+    },
+    "Cần thêm chứng chỉ trong Cài đặt IPA.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a certificate in IPA Settings."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cần thêm chứng chỉ trong Cài đặt IPA."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在 IPA 设置中添加证书。"
           }
         }
       }
@@ -3470,29 +3378,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "来自 Zeus"
-          }
-        }
-      }
-    },
-    "Của Zeus.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "From Zeus."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Của Zeus."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "来自 Zeus。"
           }
         }
       }
@@ -3635,6 +3520,29 @@
         }
       }
     },
+    "Dung lượng khi cài": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Size When Installed"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dung lượng khi cài"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安装后大小"
+          }
+        }
+      }
+    },
     "Dung lượng tệp": {
       "extractionState": "manual",
       "localizations": {
@@ -3654,29 +3562,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "文件大小"
-          }
-        }
-      }
-    },
-    "Duyệt mọi ứng dụng đã cài, kể cả ứng dụng đang bị lọc; chỉ ký những ứng dụng iOS không còn chấp nhận chữ ký.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Goes through every installed app, filtered ones included, and only signs the apps whose signature iOS no longer accepts."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Duyệt mọi ứng dụng đã cài, kể cả ứng dụng đang bị lọc; chỉ ký những ứng dụng iOS không còn chấp nhận chữ ký."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "检查所有已安装的应用（包括被筛选掉的），只为 iOS 不再接受签名的应用重新签名。"
           }
         }
       }
@@ -3773,25 +3658,48 @@
         }
       }
     },
-    "Dùng chứng chỉ Zeus gửi kèm": {
+    "Dùng chính chứng chỉ đã cài Extension. Chứng chỉ và mật khẩu chỉ lưu trên iPhone này.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Use the Certificate Zeus Included"
+            "value": "Use the certificate Extension was installed with. The certificate and its password stay on this iPhone."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dùng chứng chỉ Zeus gửi kèm"
+            "value": "Dùng chính chứng chỉ đã cài Extension. Chứng chỉ và mật khẩu chỉ lưu trên iPhone này."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "使用 Zeus 附带的证书"
+            "value": "请使用安装 Extension 时的证书。证书和密码仅保存在此 iPhone 上。"
+          }
+        }
+      }
+    },
+    "Dùng chứng chỉ của Zeus": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use the Zeus Certificate"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dùng chứng chỉ của Zeus"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 Zeus 的证书"
           }
         }
       }
@@ -3953,29 +3861,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "邮箱"
-          }
-        }
-      }
-    },
-    "Extension Remote trên máy tính khác phiên bản: hãy cập nhật cả hai app.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Extension Remote on the computer is a different version: update both apps."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Extension Remote trên máy tính khác phiên bản: hãy cập nhật cả hai app."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "电脑上的 Extension Remote 版本不同：请更新两个应用。"
           }
         }
       }
@@ -4233,6 +4118,29 @@
         }
       }
     },
+    "Gia hạn gần nhất": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last Renewed"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gia hạn gần nhất"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最近续期"
+          }
+        }
+      }
+    },
     "Gia hạn toàn bộ": {
       "extractionState": "manual",
       "localizations": {
@@ -4463,163 +4371,25 @@
         }
       }
     },
-    "Gói Chat gộp tin nhắn Facebook Page, Telegram và Zalo vào một hộp thư. Chuyển khoản, admin duyệt là dùng được.": {
+    "Gói Chat gộp tin nhắn Facebook Page, Telegram và Zalo vào một hộp thư. Dùng được ngay sau khi chuyển khoản được xác nhận.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chat brings Facebook Page, Telegram and Zalo messages into one inbox. Pay by bank transfer; it works once an admin approves."
+            "value": "Chat brings Facebook Page, Telegram and Zalo messages into one inbox. It is ready as soon as your transfer is confirmed."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gói Chat gộp tin nhắn Facebook Page, Telegram và Zalo vào một hộp thư. Chuyển khoản, admin duyệt là dùng được."
+            "value": "Gói Chat gộp tin nhắn Facebook Page, Telegram và Zalo vào một hộp thư. Dùng được ngay sau khi chuyển khoản được xác nhận."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "聊天套餐将 Facebook 主页、Telegram 和 Zalo 的消息汇集到一个收件箱。银行转账，管理员审核后即可使用。"
-          }
-        }
-      }
-    },
-    "Gói bị đặt mật khẩu (ZIP mã hoá), không giải nén được.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The package is password-protected (encrypted ZIP) and cannot be unpacked."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gói bị đặt mật khẩu (ZIP mã hoá), không giải nén được."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "安装包设有密码（加密 ZIP），无法解压。"
-          }
-        }
-      }
-    },
-    "Gói có liên kết tượng trưng (%@), nên không được cài.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The package holds a symbolic link (%@), so it is not installed."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gói có liên kết tượng trưng (%@), nên không được cài."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "安装包含有符号链接（%@），因此不予安装。"
-          }
-        }
-      }
-    },
-    "Gói có nhiều ứng dụng trong Payload, không biết cài ứng dụng nào.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The package holds several apps in Payload, so it is unclear which to install."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gói có nhiều ứng dụng trong Payload, không biết cài ứng dụng nào."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "安装包的 Payload 中有多个应用，无法确定安装哪一个。"
-          }
-        }
-      }
-    },
-    "Gói có đường dẫn không an toàn (%@), nên không được cài.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The package holds an unsafe path (%@), so it is not installed."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gói có đường dẫn không an toàn (%@), nên không được cài."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "安装包含有不安全的路径（%@），因此不予安装。"
-          }
-        }
-      }
-    },
-    "Gói dùng kiểu nén không hỗ trợ.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The package uses an unsupported compression."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gói dùng kiểu nén không hỗ trợ."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "安装包使用了不受支持的压缩方式。"
-          }
-        }
-      }
-    },
-    "Gói thiếu tệp chạy %@.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The package lacks the executable %@."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gói thiếu tệp chạy %@."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "安装包缺少可执行文件 %@。"
+            "value": "聊天套餐将 Facebook 主页、Telegram 和 Zalo 的消息汇集到一个收件箱。转账确认后即可使用。"
           }
         }
       }
@@ -5015,6 +4785,29 @@
         }
       }
     },
+    "Hiệu lực chứng chỉ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Certificate Validity"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiệu lực chứng chỉ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "证书有效性"
+          }
+        }
+      }
+    },
     "Hoàng hôn": {
       "extractionState": "manual",
       "localizations": {
@@ -5057,6 +4850,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "账单"
+          }
+        }
+      }
+    },
+    "Hoạt động bình thường.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Working normally."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoạt động bình thường."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "运行正常。"
           }
         }
       }
@@ -5291,6 +5107,29 @@
         }
       }
     },
+    "Hết hạn thì cần gia hạn bằng Zeus để tiếp tục mở Extension.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Once expired, renew with Zeus to keep opening Extension."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hết hạn thì cần gia hạn bằng Zeus để tiếp tục mở Extension."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "到期后，需要用 Zeus 续期才能继续打开 Extension。"
+          }
+        }
+      }
+    },
     "Học giải Rubik theo nhiều phương pháp và bấm giờ khi giải.": {
       "extractionState": "manual",
       "localizations": {
@@ -5360,48 +5199,48 @@
         }
       }
     },
-    "Hồ sơ cấp phép": {
+    "Hỏi Face ID hoặc mật mã mỗi khi mở ứng dụng này.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Provisioning Profile"
+            "value": "Asks for Face ID or the passcode each time this app opens."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hồ sơ cấp phép"
+            "value": "Hỏi Face ID hoặc mật mã mỗi khi mở ứng dụng này."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "描述文件"
+            "value": "每次打开此应用时需要面容 ID 或密码。"
           }
         }
       }
     },
-    "Hồ sơ cấp phép (Extension)": {
+    "Hỏi Face ID hoặc mật mã mỗi khi mở. Tự khoá lại khi bạn rời ứng dụng hoặc về Trang chủ.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Provisioning Profile (Extension)"
+            "value": "Asks for Face ID or the passcode each time you open it. Locks again when you leave the app or go Home."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hồ sơ cấp phép (Extension)"
+            "value": "Hỏi Face ID hoặc mật mã mỗi khi mở. Tự khoá lại khi bạn rời ứng dụng hoặc về Trang chủ."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "描述文件（Extension）"
+            "value": "每次打开时需要面容 ID 或密码。离开应用或返回首页后会自动重新锁定。"
           }
         }
       }
@@ -5429,25 +5268,25 @@
         }
       }
     },
-    "Hộp thư Facebook Page, Telegram, Zalo và các tiện ích nhỏ.": {
+    "Hộp thư Facebook Page, Telegram, Zalo và những tiện ích dùng mỗi ngày.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "One inbox for Facebook Page, Telegram and Zalo, plus handy tools."
+            "value": "One inbox for Facebook Page, Telegram and Zalo, plus everyday tools."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hộp thư Facebook Page, Telegram, Zalo và các tiện ích nhỏ."
+            "value": "Hộp thư Facebook Page, Telegram, Zalo và những tiện ích dùng mỗi ngày."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Facebook 主页、Telegram、Zalo 收件箱和实用小工具。"
+            "value": "Facebook 主页、Telegram、Zalo 收件箱和日常实用工具。"
           }
         }
       }
@@ -5498,94 +5337,25 @@
         }
       }
     },
-    "Info.plist của ứng dụng không hợp lệ (thiếu %@).": {
+    "Khi bật, bạn không nhận thông báo tin nhắn mới và biểu tượng ứng dụng không hiện số tin chưa đọc.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The app's Info.plist is invalid (%@ is missing)."
+            "value": "When on, you get no new-message notifications and the app icon shows no unread count."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Info.plist của ứng dụng không hợp lệ (thiếu %@)."
+            "value": "Khi bật, bạn không nhận thông báo tin nhắn mới và biểu tượng ứng dụng không hiện số tin chưa đọc."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "应用的 Info.plist 无效（缺少 %@）。"
-          }
-        }
-      }
-    },
-    "Khi bật, mở chức năng phải qua Face ID hoặc mật mã máy; khoá lại khi app vào nền hoặc về Trang chủ. Bật, tắt cũng cần xác thực.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "When on, the feature opens only with Face ID or the passcode, and locks again when the app goes to the background or back Home. Turning it on or off needs them too."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Khi bật, mở chức năng phải qua Face ID hoặc mật mã máy; khoá lại khi app vào nền hoặc về Trang chủ. Bật, tắt cũng cần xác thực."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "开启后，需要面容 ID 或设备密码才能打开该功能；应用进入后台或返回首页时重新锁定。开启或关闭也需要验证。"
-          }
-        }
-      }
-    },
-    "Khi bật: tin nhắn mới không báo ra ngoài app và biểu tượng app không hiện số tin chưa đọc.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "When on: new messages send no alerts outside the app, and the app icon shows no unread count."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Khi bật: tin nhắn mới không báo ra ngoài app và biểu tượng app không hiện số tin chưa đọc."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "开启后：新消息不会在应用外发出通知，应用图标也不显示未读数。"
-          }
-        }
-      }
-    },
-    "Khi hồ sơ hết hạn, iOS không mở Extension nữa cho tới khi Zeus gia hạn.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "When the profile expires, iOS stops opening Extension until Zeus renews it."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Khi hồ sơ hết hạn, iOS không mở Extension nữa cho tới khi Zeus gia hạn."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "描述文件到期后，iOS 将无法打开 Extension，直到 Zeus 为其续期。"
+            "value": "开启后，您不会收到新消息通知，应用图标也不显示未读数。"
           }
         }
       }
@@ -5655,29 +5425,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "使用面容 ID 锁定"
-          }
-        }
-      }
-    },
-    "Khoá chỉ hỏi Face ID trước khi mở; ứng dụng không được cách ly như một ứng dụng cài riêng.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The lock only asks for Face ID before opening; the app is not isolated like a separately installed app."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Khoá chỉ hỏi Face ID trước khi mở; ứng dụng không được cách ly như một ứng dụng cài riêng."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "锁定只会在打开前要求面容 ID；应用不会像单独安装的应用那样被隔离。"
           }
         }
       }
@@ -5839,29 +5586,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "恢复默认"
-          }
-        }
-      }
-    },
-    "Không": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Không"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "否"
           }
         }
       }
@@ -6119,25 +5843,25 @@
         }
       }
     },
-    "Không có.": {
+    "Không dùng chữ ký": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "None."
+            "value": "Not Signed"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Không có."
+            "value": "Không dùng chữ ký"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "没有。"
+            "value": "不使用签名"
           }
         }
       }
@@ -6165,71 +5889,25 @@
         }
       }
     },
-    "Không dùng được chứng chỉ Zeus gửi kèm.": {
+    "Không dùng được chứng chỉ của Zeus.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The certificate Zeus included cannot be used."
+            "value": "The Zeus certificate cannot be used."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Không dùng được chứng chỉ Zeus gửi kèm."
+            "value": "Không dùng được chứng chỉ của Zeus."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "无法使用 Zeus 附带的证书。"
-          }
-        }
-      }
-    },
-    "Không hỏi được Apple (cần mạng).": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple could not be asked (needs a connection)."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Không hỏi được Apple (cần mạng)."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "无法询问 Apple（需要网络）。"
-          }
-        }
-      }
-    },
-    "Không ký (cần JIT)": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Not Signed (needs JIT)"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Không ký (cần JIT)"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "不签名（需要 JIT）"
+            "value": "无法使用 Zeus 的证书。"
           }
         }
       }
@@ -6326,25 +6004,25 @@
         }
       }
     },
-    "Không thấy ứng dụng trong gói (thiếu Payload/*.app).": {
+    "Không mở được ứng dụng. Hãy thử lại.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No app found in the package (Payload/*.app is missing)."
+            "value": "The app could not be opened. Try again."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Không thấy ứng dụng trong gói (thiếu Payload/*.app)."
+            "value": "Không mở được ứng dụng. Hãy thử lại."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "安装包中没有应用（缺少 Payload/*.app）。"
+            "value": "无法打开应用，请重试。"
           }
         }
       }
@@ -6368,6 +6046,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "操作未完成"
+          }
+        }
+      }
+    },
+    "Không tìm thấy dữ liệu cũ.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The earlier data was not found."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không tìm thấy dữ liệu cũ."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未找到之前的数据。"
           }
         }
       }
@@ -6414,6 +6115,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "未找到视频。视频必须是公开的（无需登录 Facebook 即可观看）。"
+          }
+        }
+      }
+    },
+    "Không tìm thấy ứng dụng trong tệp IPA này.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No app was found in this IPA file."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không tìm thấy ứng dụng trong tệp IPA này."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此 IPA 文件中没有应用。"
+          }
+        }
+      }
+    },
+    "Không tìm thấy ứng dụng.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App not found."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không tìm thấy ứng dụng."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未找到应用。"
           }
         }
       }
@@ -6510,29 +6257,6 @@
         }
       }
     },
-    "Không đọc được hồ sơ cấp phép của Extension (embedded.mobileprovision). Hãy xem hạn trong Zeus.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Extension's provisioning profile (embedded.mobileprovision) cannot be read. See the expiry date in Zeus."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Không đọc được hồ sơ cấp phép của Extension (embedded.mobileprovision). Hãy xem hạn trong Zeus."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "无法读取 Extension 的描述文件（embedded.mobileprovision）。请在 Zeus 中查看到期时间。"
-          }
-        }
-      }
-    },
     "Không đọc được tệp chứng chỉ.": {
       "extractionState": "manual",
       "localizations": {
@@ -6556,25 +6280,25 @@
         }
       }
     },
-    "Không đọc được tệp. Có thể tệp chưa tải xong từ iCloud hoặc đã bị xoá.": {
+    "Không đọc được tệp. Hãy đợi tệp tải xong từ iCloud rồi thử lại.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The file cannot be read. It may not be downloaded from iCloud yet, or it was deleted."
+            "value": "The file could not be read. Wait for it to finish downloading from iCloud, then try again."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Không đọc được tệp. Có thể tệp chưa tải xong từ iCloud hoặc đã bị xoá."
+            "value": "Không đọc được tệp. Hãy đợi tệp tải xong từ iCloud rồi thử lại."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "无法读取文件。文件可能尚未从 iCloud 下载完成，或已被删除。"
+            "value": "无法读取文件。请等待文件从 iCloud 下载完成后重试。"
           }
         }
       }
@@ -6598,29 +6322,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "可用空间不足：大约需要 %@。"
-          }
-        }
-      }
-    },
-    "Kiến trúc": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Architecture"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kiến trúc"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "架构"
           }
         }
       }
@@ -6671,6 +6372,29 @@
         }
       }
     },
+    "Kiểm tra mọi ứng dụng đã cài và chỉ ký lại những ứng dụng cần thiết.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checks every installed app and only signs those that need it."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểm tra mọi ứng dụng đã cài và chỉ ký lại những ứng dụng cần thiết."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查所有已安装的应用，只为需要的应用重新签名。"
+          }
+        }
+      }
+    },
     "Kiểm tra thiết lập": {
       "extractionState": "manual",
       "localizations": {
@@ -6694,25 +6418,25 @@
         }
       }
     },
-    "Kiểm tra và ký lại app cần thiết": {
+    "Kiểm tra và ký lại ứng dụng": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check and Sign Apps That Need It"
+            "value": "Check and Re-sign Apps"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kiểm tra và ký lại app cần thiết"
+            "value": "Kiểm tra và ký lại ứng dụng"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "检查并重新签名需要的应用"
+            "value": "检查并重新签名应用"
           }
         }
       }
@@ -6832,71 +6556,25 @@
         }
       }
     },
-    "Kích thước sau khi giải nén bất thường, gói có thể bị hỏng hoặc độc hại.": {
+    "Ký chưa thành công. Hãy thử lại.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The unpacked size is abnormal: the package may be broken or harmful."
+            "value": "Signing did not succeed. Try again."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kích thước sau khi giải nén bất thường, gói có thể bị hỏng hoặc độc hại."
+            "value": "Ký chưa thành công. Hãy thử lại."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "解压后的大小异常，安装包可能已损坏或有害。"
-          }
-        }
-      }
-    },
-    "Ký bằng chứng chỉ đã lưu trong Extension; không đổi hạn của Extension.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Signs with the certificate stored in Extension; Extension's expiry stays the same."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ký bằng chứng chỉ đã lưu trong Extension; không đổi hạn của Extension."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "使用 Extension 中保存的证书签名；不会改变 Extension 的到期时间。"
-          }
-        }
-      }
-    },
-    "Ký không cần JIT": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Signing without JIT"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ký không cần JIT"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "无需 JIT 的签名"
+            "value": "签名未成功，请重试。"
           }
         }
       }
@@ -6924,25 +6602,48 @@
         }
       }
     },
-    "Ký thử thành công, iOS chấp nhận chữ ký.": {
+    "Ký lại giúp ứng dụng tiếp tục mở được trên iPhone này.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The test signing worked and iOS accepts the signature."
+            "value": "Signing again keeps the app opening on this iPhone."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ký thử thành công, iOS chấp nhận chữ ký."
+            "value": "Ký lại giúp ứng dụng tiếp tục mở được trên iPhone này."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "测试签名成功，iOS 接受该签名。"
+            "value": "重新签名可让应用继续在此 iPhone 上打开。"
+          }
+        }
+      }
+    },
+    "Ký ứng dụng": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Signing"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ký ứng dụng"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "应用签名"
           }
         }
       }
@@ -6966,6 +6667,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "连接"
+          }
+        }
+      }
+    },
+    "Kết nối Facebook Page hiện được mở theo đăng ký. Hãy nhắn cho chúng tôi để được kích hoạt trước khi kết nối.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facebook Page connections are currently opened on request. Message us to have yours activated before you connect."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kết nối Facebook Page hiện được mở theo đăng ký. Hãy nhắn cho chúng tôi để được kích hoạt trước khi kết nối."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facebook 主页连接目前按申请开通。连接前请联系我们开通。"
           }
         }
       }
@@ -7775,25 +7499,25 @@
         }
       }
     },
-    "Mã QR này không phải của Extension Remote (bản mới).": {
+    "Mã QR này không phải của Extension Remote.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This QR code isn't from Extension Remote (the new version)."
+            "value": "This QR code isn't from Extension Remote."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mã QR này không phải của Extension Remote (bản mới)."
+            "value": "Mã QR này không phải của Extension Remote."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "此二维码不是 Extension Remote（新版）的。"
+            "value": "此二维码不是 Extension Remote 的。"
           }
         }
       }
@@ -8047,6 +7771,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "Extension 中此渠道的所有会话和消息都将被删除。"
+          }
+        }
+      }
+    },
+    "Mọi mục màu xanh: ứng dụng sẵn sàng để cài và mở.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All green: apps are ready to install and open."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mọi mục màu xanh: ứng dụng sẵn sàng để cài và mở."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部为绿色：可以安装和打开应用。"
           }
         }
       }
@@ -8511,25 +8258,25 @@
         }
       }
     },
-    "Mở ứng dụng ngân hàng, quét mã QR (hoặc nhập đúng số tài khoản, số tiền và nội dung). Giữ nguyên nội dung để admin biết là tài khoản của bạn.": {
+    "Mở ứng dụng ngân hàng, quét mã QR (hoặc nhập đúng số tài khoản, số tiền và nội dung). Giữ nguyên nội dung để tài khoản của bạn được xác nhận nhanh.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open your bank app and scan the QR code (or type the account number, amount and note). Keep the note as it is so the admin knows it is your account."
+            "value": "Open your bank app and scan the QR code (or type the account number, amount and note). Keep the note as it is so your account is confirmed quickly."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mở ứng dụng ngân hàng, quét mã QR (hoặc nhập đúng số tài khoản, số tiền và nội dung). Giữ nguyên nội dung để admin biết là tài khoản của bạn."
+            "value": "Mở ứng dụng ngân hàng, quét mã QR (hoặc nhập đúng số tài khoản, số tiền và nội dung). Giữ nguyên nội dung để tài khoản của bạn được xác nhận nhanh."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "打开银行应用扫描二维码（或准确输入账号、金额和备注）。请保持备注不变，以便管理员识别你的账户。"
+            "value": "打开银行应用扫描二维码（或准确输入账号、金额和备注）。请保持备注不变，以便尽快确认您的账户。"
           }
         }
       }
@@ -9109,6 +8856,29 @@
         }
       }
     },
+    "Phiên bản trên máy tính và iPhone không khớp. Hãy cập nhật cả hai ứng dụng.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The versions on the computer and the iPhone do not match. Update both apps."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phiên bản trên máy tính và iPhone không khớp. Hãy cập nhật cả hai ứng dụng."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "电脑和 iPhone 上的版本不一致。请更新两个应用。"
+          }
+        }
+      }
+    },
     "Phím tắt báo lỗi.": {
       "extractionState": "manual",
       "localizations": {
@@ -9243,29 +9013,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "回到这里，点击“粘贴”。"
-          }
-        }
-      }
-    },
-    "Quyền": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Entitlements"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quyền"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "权限"
           }
         }
       }
@@ -9592,6 +9339,29 @@
         }
       }
     },
+    "Sai mật khẩu hoặc tệp chứng chỉ không hợp lệ.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wrong password, or the certificate file is not valid."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sai mật khẩu hoặc tệp chứng chỉ không hợp lệ."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "密码错误，或证书文件无效。"
+          }
+        }
+      }
+    },
     "Sao chép": {
       "extractionState": "manual",
       "localizations": {
@@ -9634,29 +9404,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "拷贝备注"
-          }
-        }
-      }
-    },
-    "Sau khi giải nén": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unpacked"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sau khi giải nén"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "解压后"
           }
         }
       }
@@ -9726,6 +9473,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "排序"
+          }
+        }
+      }
+    },
+    "Sẵn sàng.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ready."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sẵn sàng."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已就绪。"
           }
         }
       }
@@ -10144,98 +9914,6 @@
         }
       }
     },
-    "Thiếu chứng chỉ": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No Certificate"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Thiếu chứng chỉ"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "缺少证书"
-          }
-        }
-      }
-    },
-    "Thiếu chứng chỉ để ký": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No certificate to sign with"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Thiếu chứng chỉ để ký"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "缺少签名证书"
-          }
-        }
-      }
-    },
-    "Thiếu chứng chỉ. Zeus chưa gửi kèm chứng chỉ cho bản Extension này: hãy nhập chứng chỉ trong Cài đặt IPA.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No certificate. Zeus did not include one with this Extension build: import the certificate in IPA Settings."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Thiếu chứng chỉ. Zeus chưa gửi kèm chứng chỉ cho bản Extension này: hãy nhập chứng chỉ trong Cài đặt IPA."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "缺少证书。Zeus 没有为此 Extension 版本附带证书：请在 IPA 设置中导入证书。"
-          }
-        }
-      }
-    },
-    "Thiếu chứng chỉ: nhập chứng chỉ đã ký Extension trong Cài đặt IPA. Chứng chỉ không khớp team: ứng dụng ký bằng nó sẽ không mở được.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No certificate: import the certificate that signed Extension in IPA Settings. A certificate of another team: apps signed with it will not open."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Thiếu chứng chỉ: nhập chứng chỉ đã ký Extension trong Cài đặt IPA. Chứng chỉ không khớp team: ứng dụng ký bằng nó sẽ không mở được."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "缺少证书：请在 IPA 设置中导入签署 Extension 的证书。证书团队不匹配：用它签名的应用将无法打开。"
-          }
-        }
-      }
-    },
     "Thoát Chat?": {
       "extractionState": "manual",
       "localizations": {
@@ -10650,6 +10328,52 @@
         }
       }
     },
+    "Thời hạn của Extension": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extension's Validity"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thời hạn của Extension"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extension 有效期"
+          }
+        }
+      }
+    },
+    "Thời hạn sử dụng": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Validity"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thời hạn sử dụng"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有效期"
+          }
+        }
+      }
+    },
     "Thứ tự ứng dụng": {
       "extractionState": "manual",
       "localizations": {
@@ -10834,25 +10558,25 @@
         }
       }
     },
-    "Tin nhắn này chưa xem được trong app": {
+    "Tin nhắn này chưa xem được ở đây": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This message can't be shown in the app yet"
+            "value": "This message can't be shown here"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tin nhắn này chưa xem được trong app"
+            "value": "Tin nhắn này chưa xem được ở đây"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "此消息暂时无法在应用中显示"
+            "value": "此消息无法在此显示"
           }
         }
       }
@@ -11478,29 +11202,6 @@
         }
       }
     },
-    "Tài khoản admin: dùng Chat không giới hạn.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Admin account: Chat without limits."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tài khoản admin: dùng Chat không giới hạn."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "管理员账户：无限制使用聊天。"
-          }
-        }
-      }
-    },
     "Tài khoản có bật xác minh 2 bước: nhập mật khẩu đó.": {
       "extractionState": "manual",
       "localizations": {
@@ -11520,6 +11221,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "该账户已开启两步验证：请输入该密码。"
+          }
+        }
+      }
+    },
+    "Tài khoản quản trị: dùng Chat không giới hạn.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Administrator account: Chat without limits."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tài khoản quản trị: dùng Chat không giới hạn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "管理员账户：无限制使用聊天。"
           }
         }
       }
@@ -11639,48 +11363,25 @@
         }
       }
     },
-    "Tên hoặc Bundle ID": {
+    "Tên này chỉ hiện trong thư viện của bạn.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Name or Bundle ID"
+            "value": "This name only shows in your library."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tên hoặc Bundle ID"
+            "value": "Tên này chỉ hiện trong thư viện của bạn."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "名称或 Bundle ID"
-          }
-        }
-      }
-    },
-    "Tên hồ sơ": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Profile Name"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tên hồ sơ"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "描述文件名称"
+            "value": "此名称仅在您的资料库中显示。"
           }
         }
       }
@@ -11796,6 +11497,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "查找视频"
+          }
+        }
+      }
+    },
+    "Tìm ứng dụng": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search Apps"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tìm ứng dụng"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搜索应用"
+          }
+        }
+      }
+    },
+    "Tính năng Ứng dụng IPA sử dụng zContainer và LiveContainer, theo giấy phép GNU AGPL-3.0.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IPA Apps uses zContainer and LiveContainer, under the GNU AGPL-3.0 license."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tính năng Ứng dụng IPA sử dụng zContainer và LiveContainer, theo giấy phép GNU AGPL-3.0."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“IPA 应用”功能使用 zContainer 和 LiveContainer，遵循 GNU AGPL-3.0 许可证。"
           }
         }
       }
@@ -11957,29 +11704,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "用你现在手上的钱创建第一个周期，然后在其中记录支出。"
-          }
-        }
-      }
-    },
-    "Tạo lúc": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Created"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tạo lúc"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "创建时间"
           }
         }
       }
@@ -12237,48 +11961,140 @@
         }
       }
     },
-    "Tệp chạy của ứng dụng không phải chương trình iOS.": {
+    "Tệp IPA bị thiếu dữ liệu. Hãy tải lại tệp rồi thử lại.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The app's executable is not an iOS program."
+            "value": "The IPA file is incomplete. Download it again, then retry."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tệp chạy của ứng dụng không phải chương trình iOS."
+            "value": "Tệp IPA bị thiếu dữ liệu. Hãy tải lại tệp rồi thử lại."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "应用的可执行文件不是 iOS 程序。"
+            "value": "IPA 文件不完整。请重新下载后再试。"
           }
         }
       }
     },
-    "Tệp này không phải gói IPA hợp lệ (không phải tệp ZIP).": {
+    "Tệp IPA có nhiều ứng dụng. Hãy dùng tệp chỉ chứa một ứng dụng.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This file is not a valid IPA package (not a ZIP file)."
+            "value": "The IPA file holds several apps. Use a file with a single app."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tệp này không phải gói IPA hợp lệ (không phải tệp ZIP)."
+            "value": "Tệp IPA có nhiều ứng dụng. Hãy dùng tệp chỉ chứa một ứng dụng."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "此文件不是有效的 IPA 安装包（不是 ZIP 文件）。"
+            "value": "此 IPA 文件包含多个应用。请使用只含一个应用的文件。"
+          }
+        }
+      }
+    },
+    "Tệp IPA có thể đã bị hỏng hoặc không an toàn.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The IPA file may be damaged or unsafe."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tệp IPA có thể đã bị hỏng hoặc không an toàn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IPA 文件可能已损坏或不安全。"
+          }
+        }
+      }
+    },
+    "Tệp IPA này không an toàn nên không được cài.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This IPA file is not safe, so it was not installed."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tệp IPA này không an toàn nên không được cài."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此 IPA 文件不安全，因此未安装。"
+          }
+        }
+      }
+    },
+    "Tệp IPA này được đặt mật khẩu nên không cài được.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This IPA file is password-protected, so it cannot be installed."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tệp IPA này được đặt mật khẩu nên không cài được."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此 IPA 文件设有密码，无法安装。"
+          }
+        }
+      }
+    },
+    "Tệp này không phải tệp IPA hợp lệ.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is not a valid IPA file."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tệp này không phải tệp IPA hợp lệ."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此文件不是有效的 IPA 文件。"
           }
         }
       }
@@ -15227,6 +15043,29 @@
         }
       }
     },
+    "Đang chuẩn bị…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparing…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang chuẩn bị…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在准备…"
+          }
+        }
+      }
+    },
     "Đang chờ kết nối mạng…": {
       "extractionState": "manual",
       "localizations": {
@@ -15319,6 +15158,29 @@
         }
       }
     },
+    "Đang dùng chứng chỉ của Zeus.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now using the Zeus certificate."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang dùng chứng chỉ của Zeus."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在使用 Zeus 的证书。"
+          }
+        }
+      }
+    },
     "Đang dùng đến %@": {
       "extractionState": "manual",
       "localizations": {
@@ -15338,29 +15200,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "有效期至 %@"
-          }
-        }
-      }
-    },
-    "Đang giải nén…": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unpacking…"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Đang giải nén…"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "正在解压…"
           }
         }
       }
@@ -16009,25 +15848,25 @@
         }
       }
     },
-    "Đã báo chuyển khoản gói %lld tháng lúc %@. Đang chờ admin duyệt.": {
+    "Đây là bản tải từ App Store, chỉ mở được khi cài từ App Store.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Transfer for %lld month(s) reported on %@. Waiting for an admin to approve."
+            "value": "This copy comes from the App Store and only opens when installed from there."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Đã báo chuyển khoản gói %lld tháng lúc %@. Đang chờ admin duyệt."
+            "value": "Đây là bản tải từ App Store, chỉ mở được khi cài từ App Store."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已于 %2$@ 报告 %1$lld 个月套餐的转账，等待管理员审核。"
+            "value": "此版本来自 App Store，只能通过 App Store 安装使用。"
           }
         }
       }
@@ -16124,29 +15963,6 @@
         }
       }
     },
-    "Đã dùng lại chứng chỉ Zeus gửi kèm Extension.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The certificate Zeus included with Extension is in use again."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Đã dùng lại chứng chỉ Zeus gửi kèm Extension."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已重新使用 Zeus 随 Extension 附带的证书。"
-          }
-        }
-      }
-    },
     "Đã dừng": {
       "extractionState": "manual",
       "localizations": {
@@ -16235,6 +16051,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "已续期。"
+          }
+        }
+      }
+    },
+    "Đã huỷ.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelled."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã huỷ."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已取消。"
           }
         }
       }
@@ -16331,48 +16170,25 @@
         }
       }
     },
-    "Đã ký lại và iOS chấp nhận chữ ký.": {
+    "Đã ký lại. Ứng dụng sẵn sàng để mở.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Signed again, and iOS accepts the signature."
+            "value": "Signed again. The app is ready to open."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Đã ký lại và iOS chấp nhận chữ ký."
+            "value": "Đã ký lại. Ứng dụng sẵn sàng để mở."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已重新签名，iOS 接受该签名。"
-          }
-        }
-      }
-    },
-    "Đã ký nhưng iOS chưa chấp nhận chữ ký.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Signed, but iOS does not accept the signature yet."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Đã ký nhưng iOS chưa chấp nhận chữ ký."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已签名，但 iOS 尚未接受该签名。"
+            "value": "已重新签名，应用可以打开了。"
           }
         }
       }
@@ -16446,25 +16262,25 @@
         }
       }
     },
-    "Đã lưu chứng chỉ. Hãy chạy Kiểm tra thiết lập.": {
+    "Đã lưu chứng chỉ.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Certificate saved. Run Check Setup."
+            "value": "Certificate saved."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Đã lưu chứng chỉ. Hãy chạy Kiểm tra thiết lập."
+            "value": "Đã lưu chứng chỉ."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "证书已保存。请运行“检查设置”。"
+            "value": "证书已保存。"
           }
         }
       }
@@ -16561,6 +16377,29 @@
         }
       }
     },
+    "Đã nhận thông báo chuyển khoản gói %lld tháng lúc %@. Đang chờ xác nhận.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your transfer for %lld month(s) was reported on %@. Waiting for confirmation."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã nhận thông báo chuyển khoản gói %lld tháng lúc %@. Đang chờ xác nhận."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已于 %2$@ 收到您 %1$lld 个月套餐的转账通知，等待确认。"
+          }
+        }
+      }
+    },
     "Đã nhập": {
       "extractionState": "manual",
       "localizations": {
@@ -16580,29 +16419,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "已导入"
-          }
-        }
-      }
-    },
-    "Đã nhập.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Imported."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Đã nhập."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已导入。"
           }
         }
       }
@@ -16925,6 +16741,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "以使用聊天和个人支出。"
+          }
+        }
+      }
+    },
+    "Định dạng của tệp IPA này chưa được hỗ trợ.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This IPA file's format is not supported."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Định dạng của tệp IPA này chưa được hỗ trợ."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不支持此 IPA 文件的格式。"
           }
         }
       }
@@ -17458,29 +17297,6 @@
         }
       }
     },
-    "Ứng dụng Facebook đang chờ Meta duyệt: trước khi kết nối Page, hãy nhắn cho admin để được thêm vào danh sách thử nghiệm.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The Facebook app is waiting for Meta's review: before connecting a Page, message the admin to be added as a tester."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ứng dụng Facebook đang chờ Meta duyệt: trước khi kết nối Page, hãy nhắn cho admin để được thêm vào danh sách thử nghiệm."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Facebook 应用正在等待 Meta 审核：连接主页前，请先联系管理员将你加入测试人员名单。"
-          }
-        }
-      }
-    },
     "Ứng dụng IPA": {
       "extractionState": "manual",
       "localizations": {
@@ -17527,48 +17343,48 @@
         }
       }
     },
-    "Ứng dụng không có bản arm64 nên không chạy được trên iPhone này.": {
+    "Ứng dụng này không cần ký.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The app has no arm64 build, so it cannot run on this iPhone."
+            "value": "This app does not need signing."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ứng dụng không có bản arm64 nên không chạy được trên iPhone này."
+            "value": "Ứng dụng này không cần ký."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "该应用没有 arm64 版本，无法在此 iPhone 上运行。"
+            "value": "此应用无需签名。"
           }
         }
       }
     },
-    "Ứng dụng không dùng chữ ký (32-bit hoặc đặt không ký).": {
+    "Ứng dụng này không hỗ trợ iPhone của bạn.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The app uses no signature (32-bit, or set not to be signed)."
+            "value": "This app does not support your iPhone."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ứng dụng không dùng chữ ký (32-bit hoặc đặt không ký)."
+            "value": "Ứng dụng này không hỗ trợ iPhone của bạn."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "该应用不使用签名（32 位，或设置为不签名）。"
+            "value": "此应用不支持您的 iPhone。"
           }
         }
       }
@@ -17596,48 +17412,48 @@
         }
       }
     },
-    "Ứng dụng trong gói thiếu Info.plist.": {
+    "Ứng dụng trong tệp này không dành cho iPhone.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The app in the package has no Info.plist."
+            "value": "The app in this file is not made for iPhone."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ứng dụng trong gói thiếu Info.plist."
+            "value": "Ứng dụng trong tệp này không dành cho iPhone."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "安装包中的应用缺少 Info.plist。"
+            "value": "此文件中的应用不适用于 iPhone。"
           }
         }
       }
     },
-    "Ứng dụng đã bị mã hoá (bản tải từ App Store), không chạy được. Hãy dùng bản IPA bạn tự build.": {
+    "Ứng dụng đang được sử dụng. Hãy thử lại sau giây lát.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The app is encrypted (an App Store copy) and cannot run. Use an IPA you built yourself."
+            "value": "The app is in use. Try again in a moment."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ứng dụng đã bị mã hoá (bản tải từ App Store), không chạy được. Hãy dùng bản IPA bạn tự build."
+            "value": "Ứng dụng đang được sử dụng. Hãy thử lại sau giây lát."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "该应用已加密（来自 App Store 的版本），无法运行。请使用你自己构建的 IPA。"
+            "value": "应用正在使用中，请稍后重试。"
           }
         }
       }

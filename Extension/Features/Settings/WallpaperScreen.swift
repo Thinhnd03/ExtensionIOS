@@ -140,7 +140,7 @@ struct WallpaperScreen: View {
         } header: {
             Text("Biểu tượng")
         } footer: {
-            Text("Chọn từ 1 đến \(ChatWallpaper.maxSymbols) biểu tượng. Vị trí, cỡ, góc xoay và hướng do app tự xếp ngẫu nhiên.")
+            Text("Chọn từ 1 đến \(ChatWallpaper.maxSymbols) biểu tượng, hình nền được xếp ngẫu nhiên cho bạn.")
         }
 
         Section {

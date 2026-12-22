@@ -21,6 +21,18 @@ private struct HomeButton: ViewModifier {
     }
 }
 
+/// "Về trang chủ" under a feature's message (locked, signed out): back to Tiện ích at once.
+struct BackHomeButton: View {
+    @Environment(AppRouter.self) private var router
+
+    var body: some View {
+        Button("Về trang chủ", systemImage: "house") { router.goHome() }
+            .buttonStyle(.glass)
+            .controlSize(.large)
+            .padding(.bottom, Space.xl)
+    }
+}
+
 extension View {
     /// The way out of a feature's own menu, asking *question* first.
     func homeButton(_ question: LocalizedStringKey) -> some View { modifier(HomeButton(question: question)) }

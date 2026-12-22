@@ -36,7 +36,7 @@ struct AppearanceScreen: View {
                     Button {
                         language = l
                     } label: {
-                        HStack {
+                        HStack(spacing: Space.s) {
                             if let name = l.nativeName {
                                 Text(verbatim: name)
                             } else {

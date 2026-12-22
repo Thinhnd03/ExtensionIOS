@@ -24,7 +24,7 @@ struct IPASettingsScreen: View {
                     set: { on in
                         Task {
                             if !(await renewal.setRemind(on)) {
-                                message = String(localized: "Chưa được phép gửi thông báo. Hãy bật thông báo cho Extension trong Cài đặt của iPhone.")
+                                message = String(localized: "Chưa được phép gửi thông báo. Hãy bật thông báo cho Extension trong Cài đặt của iPhone.", bundle: .app)
                             }
                         }
                     }))
@@ -42,9 +42,8 @@ struct IPASettingsScreen: View {
 
             Section {
                 LabeledContent("Chứng chỉ") {
-                    Text(summary.has ? (summary.fromZeus ? String(localized: "Của Zeus") : String(localized: "Đã nhập")) : String(localized: "Chưa có"))
+                    Text(summary.has ? (summary.fromZeus ? String(localized: "Của Zeus", bundle: .app) : String(localized: "Đã nhập", bundle: .app)) : String(localized: "Chưa có", bundle: .app))
                 }
-                if let team = summary.team { LabeledContent("Team", value: team) }
                 if let expires = summary.expires {
                     LabeledContent("Hết hạn", value: expires.formatted(date: .abbreviated, time: .shortened))
                 }
@@ -59,11 +58,11 @@ struct IPASettingsScreen: View {
                 if summary.zeusBundled {
                     Button {
                         notice = library.runtime.useZeusCertificate()
-                            ? String(localized: "Đã dùng lại chứng chỉ Zeus gửi kèm Extension.")
-                            : String(localized: "Không dùng được chứng chỉ Zeus gửi kèm.")
+                            ? String(localized: "Đang dùng chứng chỉ của Zeus.", bundle: .app)
+                            : String(localized: "Không dùng được chứng chỉ của Zeus.", bundle: .app)
                         summary = library.runtime.certificateSummary()
                     } label: {
-                        Label("Dùng chứng chỉ Zeus gửi kèm", systemImage: "arrow.uturn.backward")
+                        Label("Dùng chứng chỉ của Zeus", systemImage: "arrow.uturn.backward")
                     }
                 }
                 NavigationLink(value: IPARoute.setupCheck) {
@@ -72,7 +71,7 @@ struct IPASettingsScreen: View {
             } header: {
                 Text("Chứng chỉ ký ứng dụng")
             } footer: {
-                Text("Chỉ nhập chứng chỉ đã ký Extension (cùng team) khi Zeus không gửi kèm. Mật khẩu chỉ dùng trên máy này.")
+                Text("Dùng chính chứng chỉ đã cài Extension. Chứng chỉ và mật khẩu chỉ lưu trên iPhone này.")
             }
             .disabled(!library.runtime.isAvailable)
 
@@ -104,7 +103,7 @@ struct IPASettingsScreen: View {
                 password = ""
                 p12 = data
             } else {
-                message = String(localized: "Không đọc được tệp chứng chỉ.")
+                message = String(localized: "Không đọc được tệp chứng chỉ.", bundle: .app)
             }
         }
         .alert("Mật khẩu chứng chỉ", isPresented: Binding(get: { p12 != nil }, set: { if !$0 { p12 = nil } })) {
@@ -118,7 +117,7 @@ struct IPASettingsScreen: View {
                     if let error = await library.runtime.importCertificate(data, password: pass) {
                         message = error
                     } else {
-                        notice = String(localized: "Đã lưu chứng chỉ. Hãy chạy Kiểm tra thiết lập.")
+                        notice = String(localized: "Đã lưu chứng chỉ.", bundle: .app)
                     }
                     summary = library.runtime.certificateSummary()
                 }
@@ -202,100 +201,124 @@ struct IPAOrderScreen: View {
     }
 }
 
-/// Kiểm tra thiết lập: everything opening apps without JIT needs, checked with this app's real bundle ID.
+/// Kiểm tra thiết lập: everything opening apps needs, tried for real on this iPhone.
 struct IPASetupCheckScreen: View {
-    enum CheckState: Equatable {
-        case checking, passed(String), failed(String), info(String)
+    /// What is checked, in this order.
+    private nonisolated enum Check {
+        case apps, validity, certificate, certificateValidity, signing
+
+        var title: LocalizedStringKey {
+            switch self {
+            case .apps: "Ứng dụng IPA"
+            case .validity: "Thời hạn của Extension"
+            case .certificate: "Chứng chỉ"
+            case .certificateValidity: "Hiệu lực chứng chỉ"
+            case .signing: "Ký ứng dụng"
+            }
+        }
     }
 
-    @State private var rows: [(String, CheckState)] = []
+    private nonisolated enum Outcome {
+        case checking, passed(String), failed(String), unknown(String)
+    }
+
+    private nonisolated struct Row: Identifiable {
+        let check: Check
+        var outcome: Outcome
+        var id: Check { check }
+    }
+
+    @State private var rows: [Row] = []
     @State private var running = false
     private let runtime = IPARuntime.shared
 
     var body: some View {
         List {
             Section {
-                ForEach(rows, id: \.0) { title, state in
+                ForEach(rows) { row in
                     HStack(alignment: .firstTextBaseline, spacing: Space.m) {
-                        icon(state)
+                        icon(row.outcome)
                         VStack(alignment: .leading, spacing: Space.xxs) {
-                            Text(title).font(.body.weight(.semibold))
-                            switch state {
+                            Text(row.check.title).font(.body.weight(.semibold))
+                            switch row.outcome {
                             case .checking: Text("Đang kiểm tra…").foregroundStyle(.secondary)
-                            case .passed(let text), .failed(let text), .info(let text):
+                            case .passed(let text), .failed(let text), .unknown(let text):
                                 Text(text).font(.footnote).foregroundStyle(.secondary).textSelection(.enabled)
                             }
                         }
                     }
                 }
             } footer: {
-                Text("Thiếu chứng chỉ: nhập chứng chỉ đã ký Extension trong Cài đặt IPA. Chứng chỉ không khớp team: ứng dụng ký bằng nó sẽ không mở được.")
+                Text("Mọi mục màu xanh: ứng dụng sẵn sàng để cài và mở.")
             }
             Section {
-                Button("Kiểm tra lại") { Task { await check() } }.disabled(running)
+                Button("Kiểm tra lại") { Task { await run() } }.disabled(running)
             }
         }
         .navigationTitle("Kiểm tra thiết lập")
-        .task { await check() }
+        .task { await run() }
     }
 
-    @ViewBuilder private func icon(_ state: CheckState) -> some View {
-        switch state {
+    @ViewBuilder private func icon(_ outcome: Outcome) -> some View {
+        switch outcome {
         case .checking: ProgressView()
         case .passed: Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
         case .failed: Image(systemName: "xmark.circle.fill").foregroundStyle(.red)
-        case .info: Image(systemName: "info.circle.fill").foregroundStyle(.secondary)
+        case .unknown: Image(systemName: "info.circle.fill").foregroundStyle(.secondary)
         }
     }
 
-    private func set(_ title: String, _ state: CheckState) {
-        if let i = rows.firstIndex(where: { $0.0 == title }) { rows[i].1 = state } else { rows.append((title, state)) }
+    private func set(_ check: Check, _ outcome: Outcome) {
+        if let i = rows.firstIndex(where: { $0.check == check }) { rows[i].outcome = outcome } else { rows.append(Row(check: check, outcome: outcome)) }
     }
 
-    private func check() async {
+    /// Each check once the one before it passed, as far as it can go.
+    private func run() async {
         running = true
         defer { running = false }
         rows = []
-        let bundleID = Bundle.main.bundleIdentifier ?? "?"
-        let signing = IPAHostSigning.current()
-        set(String(localized: "Bundle ID"), .info(bundleID))
         guard runtime.isAvailable else {
-            set(String(localized: "Bộ chạy IPA"), .failed(IPARuntime.missing))
+            set(.apps, .failed(IPARuntime.missing))
             return
         }
-        set(String(localized: "Bộ chạy IPA"), .passed(String(localized: "Có trong bản Extension này.")))
-        if let expires = signing.expires {
-            set(String(localized: "Hồ sơ cấp phép"), expires > .now
-                ? .passed(String(localized: "Hết hạn \(expires.formatted(date: .abbreviated, time: .shortened))"))
-                : .failed(String(localized: "Đã hết hạn.")))
-        } else {
-            set(String(localized: "Hồ sơ cấp phép"), .info(String(localized: "Chưa xác định (không đọc được embedded.mobileprovision).")))
-        }
+        set(.apps, .passed(String(localized: "Sẵn sàng.", bundle: .app)))
+        set(.validity, validity())
         let summary = runtime.certificateSummary()
-        set(String(localized: "App Group"), summary.appGroup.isEmpty || summary.appGroup == "Unknown"
-            ? .info(String(localized: "Không có."))
-            : .passed(summary.appGroup))
         guard summary.has else {
-            set(String(localized: "Chứng chỉ"), .failed(String(localized: "Thiếu chứng chỉ. Zeus chưa gửi kèm chứng chỉ cho bản Extension này: hãy nhập chứng chỉ trong Cài đặt IPA.")))
+            set(.certificate, .failed(String(localized: "Chưa có chứng chỉ. Hãy nhập chứng chỉ trong Cài đặt IPA.", bundle: .app)))
             return
         }
         if let own = summary.teamOfApp, let team = summary.team, own != team {
-            set(String(localized: "Chứng chỉ"), .failed(String(localized: "Chứng chỉ không khớp: team \(team), còn Extension do team \(own) ký.")))
+            set(.certificate, .failed(String(localized: "Chứng chỉ không khớp với Extension. Hãy nhập đúng chứng chỉ đã dùng để cài Extension.", bundle: .app)))
         } else {
-            set(String(localized: "Chứng chỉ"), .passed(summary.fromZeus ? String(localized: "Của Zeus.") : String(localized: "Đã nhập.")))
+            set(.certificate, .passed(summary.fromZeus ? String(localized: "Của Zeus", bundle: .app) : String(localized: "Đã nhập", bundle: .app)))
         }
-        set(String(localized: "Apple xác nhận chứng chỉ"), .checking)
+        set(.certificateValidity, .checking)
+        set(.certificateValidity, await certificateValidity())
+        set(.signing, .checking)
+        if let error = await runtime.checkSigning() {
+            set(.signing, .failed(error))
+        } else {
+            set(.signing, .passed(String(localized: "Hoạt động bình thường.", bundle: .app)))
+        }
+    }
+
+    private func validity() -> Outcome {
+        guard let expires = IPAHostSigning.current().expires else {
+            return .unknown(String(localized: "Chưa xác định.", bundle: .app))
+        }
+        guard expires > .now else { return .failed(String(localized: "Đã hết hạn.", bundle: .app)) }
+        return .passed(String(localized: "Hết hạn \(expires.formatted(date: .abbreviated, time: .shortened))", bundle: .app))
+    }
+
+    private func certificateValidity() async -> Outcome {
         let apple = await runtime.checkCertificate()
         switch apple.status {
-        case 0: set(String(localized: "Apple xác nhận chứng chỉ"), .passed(apple.expires.map { String(localized: "Còn hiệu lực tới \($0.formatted(date: .abbreviated, time: .omitted)).") } ?? String(localized: "Còn hiệu lực.")))
-        case 1: set(String(localized: "Apple xác nhận chứng chỉ"), .failed(String(localized: "Chứng chỉ đã bị thu hồi.")))
-        default: set(String(localized: "Apple xác nhận chứng chỉ"), .info(apple.error ?? String(localized: "Không hỏi được Apple (cần mạng).")))
-        }
-        set(String(localized: "Ký không cần JIT"), .checking)
-        if let error = await runtime.checkSigning() {
-            set(String(localized: "Ký không cần JIT"), .failed(error))
-        } else {
-            set(String(localized: "Ký không cần JIT"), .passed(String(localized: "Ký thử thành công, iOS chấp nhận chữ ký.")))
+        case 0:
+            guard let expires = apple.expires else { return .passed(String(localized: "Còn hiệu lực.", bundle: .app)) }
+            return .passed(String(localized: "Còn hiệu lực tới \(expires.formatted(date: .abbreviated, time: .omitted)).", bundle: .app))
+        case 1: return .failed(String(localized: "Chứng chỉ đã bị thu hồi.", bundle: .app))
+        default: return .unknown(String(localized: "Chưa kiểm tra được. Hãy kết nối mạng rồi thử lại.", bundle: .app))
         }
     }
 }
@@ -309,7 +332,7 @@ struct IPALicensesScreen: View {
                     NavigationLink(name) { IPALicenseText(file: name) }
                 }
             } footer: {
-                Text("Bộ chạy IPA dùng mã nguồn zContainer và LiveContainer, theo giấy phép GNU AGPL-3.0.")
+                Text("Tính năng Ứng dụng IPA sử dụng zContainer và LiveContainer, theo giấy phép GNU AGPL-3.0.")
             }
         }
         .navigationTitle("Giấy phép")

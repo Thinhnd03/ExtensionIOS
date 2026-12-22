@@ -54,8 +54,6 @@ struct ToolsScreen: View {
                         ToolRow(symbol: "arrow.down.circle", color: .blue, title: "Tải video Facebook",
                                 text: "Video, reel công khai từ link chia sẻ, lưu vào Ảnh hoặc Tệp.")
                     }
-                } footer: {
-                    Text("Các tiện ích mới sẽ được thêm vào đây.")
                 }
             }
             .navigationTitle("Tiện ích")
@@ -71,7 +69,7 @@ private struct MenuOpener<RowLabel: View>: View {
 
     var body: some View {
         Button(action: action) {
-            HStack {
+            HStack(spacing: Space.s) {
                 label
                 Spacer(minLength: Space.s)
                 Image(systemName: "chevron.forward")
@@ -93,11 +91,7 @@ struct ToolRow: View {
 
     var body: some View {
         HStack(spacing: Space.m) {
-            Image(systemName: symbol)
-                .font(.system(size: 17, weight: .semibold))
-                .foregroundStyle(.white)
-                .frame(width: 34, height: 34)
-                .background(color.gradient, in: .rect(cornerRadius: Radius.tile(34), style: .continuous))
+            IconTile(symbol: symbol, color: color)
             VStack(alignment: .leading, spacing: Space.xxs) {
                 Text(title).font(.body.weight(.semibold))
                 Text(text).font(.footnote).foregroundStyle(.secondary)

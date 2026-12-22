@@ -66,18 +66,10 @@ private struct SalaryTotalsCard: View {
                     Text("Tổng lương đã nhận")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
-                    Button {
+                    EyeButton(hidden: hidden, show: "Hiện số tiền", hide: "Ẩn số tiền") {
                         Task { await store.toggleAmounts() }
-                    } label: {
-                        Image(systemName: hidden ? "eye.slash" : "eye")
-                            .font(.subheadline)
-                            .frame(width: Size.control, height: Size.control)
-                            .contentShape(.rect)
                     }
-                    .buttonStyle(.borderless) // only the eye, not the whole row of the list
-                    .foregroundStyle(.secondary)
-                    .padding(.vertical, -Space.m)
-                    .accessibilityLabel(Text(hidden ? LocalizedStringKey("Hiện số tiền") : LocalizedStringKey("Ẩn số tiền")))
+                    .font(.subheadline)
                 }
                 Text(verbatim: Money.shown(year.totalSalary, hidden: hidden, locale))
                     .font(.largeTitle.bold().monospacedDigit())

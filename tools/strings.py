@@ -64,7 +64,6 @@ TEXTS = {
     "Chủ tài khoản": ("Account Holder", "账户持有人"),
     "Cài đặt": ("Settings", "设置"),
     "Các thiết bị khác sẽ bị đăng xuất.": ("Your other devices will be signed out.", "其他设备将被退出登录。"),
-    "Các tiện ích mới sẽ được thêm vào đây.": ("New tools will be added here.", "新工具将添加在这里。"),
     "Dán link video TikTok": ("Paste a TikTok video link", "粘贴 TikTok 视频链接"),
     "Dùng chung tài khoản với Extension trên thinhnd.id.vn.": (
         "The same account as Extension on thinhnd.id.vn.", "与 thinhnd.id.vn 上的 Extension 使用同一账户。"),
@@ -118,9 +117,8 @@ TEXTS = {
     "Tiếng Việt": ("Tiếng Việt", "Tiếng Việt"),
     "Ghim lên đầu": ("Pin to Top", "置顶"),
     "Gói Chat": ("Chat Plan", "聊天套餐"),
-    "Gói Chat gộp tin nhắn Facebook Page, Telegram và Zalo vào một hộp thư. Chuyển khoản, admin duyệt là dùng được.": (
-        "Chat brings Facebook Page, Telegram and Zalo messages into one inbox. Pay by bank transfer; it works once an admin approves.",
-        "聊天套餐将 Facebook 主页、Telegram 和 Zalo 的消息汇集到一个收件箱。银行转账，管理员审核后即可使用。"),
+    "Gói Chat gộp tin nhắn Facebook Page, Telegram và Zalo vào một hộp thư. Dùng được ngay sau khi chuyển khoản được xác nhận.": (
+        "Chat brings Facebook Page, Telegram and Zalo messages into one inbox. It is ready as soon as your transfer is confirmed.", "聊天套餐将 Facebook 主页、Telegram 和 Zalo 的消息汇集到一个收件箱。转账确认后即可使用。"),
     "Gắn tag": ("Tags", "加标签"),
     "Gửi": ("Send", "发送"),
     "Gửi lại": ("Send Again", "重新发送"),
@@ -132,8 +130,8 @@ TEXTS = {
     "Hôm nay": ("Today", "今天"),
     "Hôm qua": ("Yesterday", "昨天"),
     "Hội thoại đang tạm chặn trả lời.": ("Replies are blocked in this conversation.", "此会话已暂停回复。"),
-    "Hộp thư Facebook Page, Telegram, Zalo và các tiện ích nhỏ.": (
-        "One inbox for Facebook Page, Telegram and Zalo, plus handy tools.", "Facebook 主页、Telegram、Zalo 收件箱和实用小工具。"),
+    "Hộp thư Facebook Page, Telegram, Zalo và những tiện ích dùng mỗi ngày.": (
+        "One inbox for Facebook Page, Telegram and Zalo, plus everyday tools.", "Facebook 主页、Telegram、Zalo 收件箱和日常实用工具。"),
     "Hộp thư cần hiện ít nhất một kênh.": ("The inbox needs at least one channel.", "收件箱至少需要显示一个渠道。"),
     'Khi mở chat.zalo.me trên trình duyệt, kết nối ở đây tạm dừng; bấm \\"Mở lại\\" để nhận tin tiếp. Ứng dụng Zalo trên điện thoại vẫn dùng bình thường.': (
         'Opening chat.zalo.me in a browser pauses the connection here; tap "Reconnect" to receive messages again. The Zalo app on your phone keeps working.',
@@ -190,14 +188,9 @@ TEXTS = {
         "在已登录此账户的设备上打开 Telegram 查看验证码（来自 Telegram 的消息）。"),
     "Mở Zalo trên điện thoại và bấm đồng ý.": ("Open Zalo on the phone and accept.", "在手机上打开 Zalo 并点击同意。"),
     "Mở lại kết nối": ("Reconnect", "重新连接"),
-    "Mở ứng dụng ngân hàng, quét mã QR (hoặc nhập đúng số tài khoản, số tiền và nội dung). Giữ nguyên nội dung để admin biết là tài khoản của bạn.": (
-        "Open your bank app and scan the QR code (or type the account number, amount and note). Keep the note as it is so the admin knows it is your account.",
-        "打开银行应用扫描二维码（或准确输入账号、金额和备注）。请保持备注不变，以便管理员识别你的账户。"),
+    "Mở ứng dụng ngân hàng, quét mã QR (hoặc nhập đúng số tài khoản, số tiền và nội dung). Giữ nguyên nội dung để tài khoản của bạn được xác nhận nhanh.": (
+        "Open your bank app and scan the QR code (or type the account number, amount and note). Keep the note as it is so your account is confirmed quickly.", "打开银行应用扫描二维码（或准确输入账号、金额和备注）。请保持备注不变，以便尽快确认您的账户。"),
     "Ngân hàng": ("Bank", "银行"),
-    "Ngôn ngữ của app (Tiếng Việt, English, 中文) và quyền thông báo nằm trong Cài đặt của iPhone.": (
-        "The app's language (Tiếng Việt, English, 中文) and its notification permission are in the iPhone's Settings.",
-        "应用语言（Tiếng Việt、English、中文）和通知权限在 iPhone 的设置中。"),
-    "Ngôn ngữ, thông báo, ảnh": ("Language, Notifications, Photos", "语言、通知、照片"),
     "Ngắt kết nối": ("Disconnect", "断开连接"),
     "Ngắt kết nối \\(ch.name)?": ("Ngắt kết nối %@?", "Disconnect %@?", "断开 %@ 的连接？"),
     "Nhãn dán": ("Sticker", "贴纸"),
@@ -231,7 +224,7 @@ TEXTS = {
     "Tin nhắn Messenger của Page bạn quản lý.": ("Messenger messages of a Page you manage.", "你管理的主页的 Messenger 消息。"),
     "Tin nhắn mới của khách sẽ hiện ở đây.": ("New messages from customers will appear here.", "客户的新消息将显示在这里。"),
     "Tin nhắn nhóm được giữ 10 ngày.": ("Group messages are kept for 10 days.", "群组消息保留 10 天。"),
-    "Tin nhắn này chưa xem được trong app": ("This message can't be shown in the app yet", "此消息暂时无法在应用中显示"),
+    "Tin nhắn này chưa xem được ở đây": ("This message can't be shown here", "此消息无法在此显示"),
     "Tin nhắn thoại": ("Voice Message", "语音消息"),
     "Tiếp": ("Next", "下一步"),
     "Tiếp tục, hiện mã QR": ("Continue, Show the QR Code", "继续，显示二维码"),
@@ -244,11 +237,10 @@ TEXTS = {
     "Tài khoản Telegram cá nhân, đăng nhập bằng số điện thoại.": (
         "A personal Telegram account, signed in with its phone number.", "个人 Telegram 账户，用手机号登录。"),
     "Tài khoản Zalo cá nhân, đăng nhập bằng mã QR.": ("A personal Zalo account, signed in with a QR code.", "个人 Zalo 账户，用二维码登录。"),
-    "Tài khoản admin: dùng Chat không giới hạn.": ("Admin account: Chat without limits.", "管理员账户：无限制使用聊天。"),
+    "Tài khoản quản trị: dùng Chat không giới hạn.": ("Administrator account: Chat without limits.", "管理员账户：无限制使用聊天。"),
     "Tài khoản có bật xác minh 2 bước: nhập mật khẩu đó.": (
         "The account has two-step verification: enter that password.", "该账户已开启两步验证：请输入该密码。"),
     "Tên hiển thị": ("Display Name", "显示名称"),
-    "Tên khách, nội dung tin nhắn": ("Customer name, message text", "客户名称、消息内容"),
     "Tên tag": ("Tag Name", "标签名称"),
     "Tìm hội thoại": ("Search Conversations", "搜索会话"),
     "Tìm kiếm": ("Search", "搜索"),
@@ -283,10 +275,8 @@ TEXTS = {
     "Gửi ảnh hoặc video": ("Send Photos or Videos", "发送照片或视频"),
     "Biển": ("Ocean", "海洋"),
     "Biểu tượng": ("Icons", "图标"),
-    "Chọn từ 1 đến \\(ChatWallpaper.maxSymbols) biểu tượng. Vị trí, cỡ, góc xoay và hướng do app tự xếp ngẫu nhiên.": (
-        "Chọn từ 1 đến %lld biểu tượng. Vị trí, cỡ, góc xoay và hướng do app tự xếp ngẫu nhiên.",
-        "Pick 1 to %lld icons. The app places, sizes, turns and flips them at random.",
-        "选择 1 到 %lld 个图标。位置、大小、旋转角度和方向由应用随机排列。"),
+    "Chọn từ 1 đến \\(ChatWallpaper.maxSymbols) biểu tượng, hình nền được xếp ngẫu nhiên cho bạn.": (
+        "Chọn từ 1 đến %lld biểu tượng, hình nền được xếp ngẫu nhiên cho bạn.", "Pick 1 to %lld icons; the wallpaper is arranged at random for you.", "选择 1 到 %lld 个图标，壁纸会为您随机排列。"),
     "Công nghệ": ("Tech", "科技"),
     "Hoàng hôn": ("Sunset", "日落"),
     "Hình nền hiện sau tin nhắn trong mọi hội thoại, tự đổi màu theo chế độ sáng / tối. Chỉ lưu trên iPhone này.": (
@@ -344,10 +334,8 @@ TEXTS = {
     "Đây không phải link TikTok. Hãy dán link video TikTok (Chia sẻ → Sao chép liên kết).": (
         "This is not a TikTok link. Paste a TikTok video link (Share → Copy link).", "这不是 TikTok 链接。请粘贴 TikTok 视频链接（分享 → 复制链接）。"),
     "Đây là bài đăng ảnh, không phải video.": ("This is a photo post, not a video.", "这是图片帖子，不是视频。"),
-    "Đã báo chuyển khoản gói \\(r.months) tháng lúc \\(r.at.formatted(date: .abbreviated, time: .shortened)). Đang chờ admin duyệt.": (
-        "Đã báo chuyển khoản gói %lld tháng lúc %@. Đang chờ admin duyệt.",
-        "Transfer for %lld month(s) reported on %@. Waiting for an admin to approve.",
-        "已于 %2$@ 报告 %1$lld 个月套餐的转账，等待管理员审核。"),
+    "Đã nhận thông báo chuyển khoản gói \\(r.months) tháng lúc \\(r.at.formatted(date: .abbreviated, time: .shortened)). Đang chờ xác nhận.": (
+        "Đã nhận thông báo chuyển khoản gói %lld tháng lúc %@. Đang chờ xác nhận.", "Your transfer for %lld month(s) was reported on %@. Waiting for confirmation.", "已于 %2$@ 收到您 %1$lld 个月套餐的转账通知，等待确认。"),
     "Đã hết thời gian Facebook cho phép trả lời khách này. Khách nhắn lại thì trả lời được tiếp.": (
         "The time Facebook allows to answer this customer is over. You can answer again once they write.",
         "Facebook 允许回复此客户的时间已过。客户再次发消息后即可回复。"),
@@ -365,7 +353,6 @@ TEXTS = {
         "Đã đọc %lld tin nhắn của %lld hội thoại.",
         "Read %lld messages in %lld conversations.",
         "已读取 %2$lld 个会话的 %1$lld 条消息。"),
-    "Đã ẩn": ("Hidden", "已隐藏"),
     "Đăng nhập": ("Sign In", "登录"),
     "Đăng xuất": ("Sign Out", "退出登录"),
     "Đăng xuất khỏi thiết bị này?": ("Sign out of this device?", "在此设备上退出登录？"),
@@ -383,9 +370,8 @@ TEXTS = {
     "Ảnh": ("Photo", "照片"),
     "Ẩn": ("Hide", "隐藏"),
     "Ẩn khỏi hộp thư": ("Hide from Inbox", "从收件箱隐藏"),
-    "Ứng dụng Facebook đang chờ Meta duyệt: trước khi kết nối Page, hãy nhắn cho admin để được thêm vào danh sách thử nghiệm.": (
-        "The Facebook app is waiting for Meta's review: before connecting a Page, message the admin to be added as a tester.",
-        "Facebook 应用正在等待 Meta 审核：连接主页前，请先联系管理员将你加入测试人员名单。"),
+    "Kết nối Facebook Page hiện được mở theo đăng ký. Hãy nhắn cho chúng tôi để được kích hoạt trước khi kết nối.": (
+        "Facebook Page connections are currently opened on request. Message us to have yours activated before you connect.", "Facebook 主页连接目前按申请开通。连接前请联系我们开通。"),
     # ---- Chi tiêu cá nhân ----
     "Bắt buộc: tiền này từ đâu (lương, hoàn tiền đơn hàng…).": (
         "Required: where this money came from (salary, an order refund…).", "必填：这笔钱的来源（工资、订单退款…）。"),
@@ -489,9 +475,8 @@ TEXTS = {
     "Tin nhắn Facebook Page, Telegram và Zalo trong một hộp thư.": (
         "Facebook Page, Telegram and Zalo messages in one inbox.", "在一个收件箱中查看 Facebook 主页、Telegram 和 Zalo 消息。"),
     "Để dùng Chat và Chi tiêu cá nhân.": ("To use Chat and Personal Spending.", "以使用聊天和个人支出。"),
-    "Khi bật: tin nhắn mới không báo ra ngoài app và biểu tượng app không hiện số tin chưa đọc.": (
-        "When on: new messages send no alerts outside the app, and the app icon shows no unread count.",
-        "开启后：新消息不会在应用外发出通知，应用图标也不显示未读数。"),
+    "Khi bật, bạn không nhận thông báo tin nhắn mới và biểu tượng ứng dụng không hiện số tin chưa đọc.": (
+        "When on, you get no new-message notifications and the app icon shows no unread count.", "开启后，您不会收到新消息通知，应用图标也不显示未读数。"),
     "Trang mặc định": ("Start Page", "默认页面"),
     "Thêm \\(n) số 0": ("Thêm %lld số 0", "Add %lld zeros", "添加 %lld 个 0"),
     "Ẩn bàn phím": ("Hide Keyboard", "隐藏键盘"),
@@ -525,9 +510,8 @@ TEXTS = {
     "Sau nước \\(move.number): \\(move.name)": ("Sau nước %lld: %@", "After move %lld: %@", "第 %lld 步之后：%@"),
     "Khoá chức năng": ("Feature lock", "功能锁"),
     "Đổi khoá chức năng": ("Change the feature lock", "更改功能锁"),
-    "Khi bật, mở chức năng phải qua Face ID hoặc mật mã máy; khoá lại khi app vào nền hoặc về Trang chủ. Bật, tắt cũng cần xác thực.": (
-        "When on, the feature opens only with Face ID or the passcode, and locks again when the app goes to the background or back Home. Turning it on or off needs them too.",
-        "开启后，需要面容 ID 或设备密码才能打开该功能；应用进入后台或返回首页时重新锁定。开启或关闭也需要验证。"),
+    "Hỏi Face ID hoặc mật mã mỗi khi mở. Tự khoá lại khi bạn rời ứng dụng hoặc về Trang chủ.": (
+        "Asks for Face ID or the passcode each time you open it. Locks again when you leave the app or go Home.", "每次打开时需要面容 ID 或密码。离开应用或返回首页后会自动重新锁定。"),
     "Mở khoá": ("Unlock", "解锁"),
     "Trang chủ": ("Home", "首页"),
     "Tạo chu kỳ với số tiền đang có để bắt đầu ghi chi tiêu.": (

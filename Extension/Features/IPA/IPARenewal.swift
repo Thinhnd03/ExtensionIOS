@@ -4,20 +4,14 @@ import UIKit
 import UserNotifications
 
 /// How ExtensionIOS itself is signed, read from its own embedded.mobileprovision (what Zeus installed): the date the
-/// profile ends (the app stops opening then), the certificate that signed it, the team. Nothing is guessed: what
-/// cannot be read stays nil ("Chưa xác định").
+/// profile ends (the app stops opening then) and the certificate that signed it. Nothing is guessed: what cannot be
+/// read stays nil ("Chưa xác định").
 nonisolated struct IPAHostSigning: Equatable, Sendable {
     var hasProfile = false
-    var profileName: String?
     var created: Date?
     var expires: Date?
-    var teamName: String?
-    var teamID: String?
     var certificateName: String?
     var certificateExpires: Date?
-    var appGroups: [String] = []
-    var keychainGroupCount = 0
-    var getTaskAllow = false
 
     /// Reads this app's profile (nil fields when it has none, like a simulator build).
     static func current() -> IPAHostSigning {
@@ -33,16 +27,8 @@ nonisolated struct IPAHostSigning: Equatable, Sendable {
               let plist = try? PropertyListSerialization.propertyList(from: data.subdata(in: start.lowerBound ..< end.upperBound), format: nil) as? [String: Any]
         else { return result }
         result.hasProfile = true
-        result.profileName = plist["Name"] as? String
         result.created = plist["CreationDate"] as? Date
         result.expires = plist["ExpirationDate"] as? Date
-        result.teamName = plist["TeamName"] as? String
-        result.teamID = (plist["TeamIdentifier"] as? [String])?.first
-        if let entitlements = plist["Entitlements"] as? [String: Any] {
-            result.appGroups = entitlements["com.apple.security.application-groups"] as? [String] ?? []
-            result.keychainGroupCount = (entitlements["keychain-access-groups"] as? [String])?.count ?? 0
-            result.getTaskAllow = entitlements["get-task-allow"] as? Bool ?? false
-        }
         // the developer certificates the profile allows: the one that ends first is what limits signing
         let certificates = (plist["DeveloperCertificates"] as? [Data] ?? []).compactMap { der -> (String?, Date)? in
             guard let notAfter = DER.notAfter(der) else { return nil }
@@ -198,7 +184,7 @@ final class IPARenewal {
         let opened = await UIApplication.shared.open(url)
         if !opened {
             Pending.clear()
-            outcome = .failed(String(localized: "Không mở được Phím tắt."))
+            outcome = .failed(String(localized: "Không mở được Phím tắt.", bundle: .app))
         }
         return opened
     }
@@ -214,7 +200,7 @@ final class IPARenewal {
         case "error":
             Pending.clear()
             let message = items.first { $0.name == "errorMessage" }?.value
-            outcome = .failed(message.map { String(localized: "Phím tắt báo lỗi: \($0)") } ?? String(localized: "Phím tắt báo lỗi."))
+            outcome = .failed(message.map { String(localized: "Phím tắt báo lỗi: \($0)", bundle: .app) } ?? String(localized: "Phím tắt báo lỗi.", bundle: .app))
         default:
             if var pending = Pending.load() {
                 pending.answered = true
@@ -259,8 +245,8 @@ final class IPARenewal {
         let at = expires.addingTimeInterval(-24 * 3600)
         guard at > .now else { return }
         let content = UNMutableNotificationContent()
-        content.title = String(localized: "Extension sắp hết hạn")
-        content.body = String(localized: "Còn 24 giờ. Mở Extension → Tiện ích → Ứng dụng IPA → Gia hạn toàn bộ.")
+        content.title = String(localized: "Extension sắp hết hạn", bundle: .app)
+        content.body = String(localized: "Còn 24 giờ. Mở Extension → Tiện ích → Ứng dụng IPA → Cài đặt → Gia hạn toàn bộ.", bundle: .app)
         content.sound = .default
         let parts = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: at)
         let request = UNNotificationRequest(identifier: Self.reminderID, content: content,
@@ -287,7 +273,7 @@ final class IPARenewal {
     }
 }
 
-/// "Kiểm tra và ký lại app cần thiết": every installed app in turn (filters ignored): skips those iOS accepts, holds
+/// "Kiểm tra và ký lại ứng dụng": every installed app in turn (filters ignored): skips those iOS accepts, holds
 /// those busy, signs the others and checks the result. One failure does not stop the rest.
 @Observable
 final class IPAResignRun: Identifiable {
@@ -340,9 +326,9 @@ final class IPAResignRun: Identifiable {
         if let problem = app.executableProblem { return .skipped(problem) }
         switch await library.runtime.signatureState(of: app.id) {
         case .valid: return .valid
-        case .notSigned: return .skipped(String(localized: "Ứng dụng không dùng chữ ký (32-bit hoặc đặt không ký)."))
-        case .noCertificate: return .failed(String(localized: "Chưa có chứng chỉ để ký."))
-        case .unknown: return .failed(String(localized: "Không đọc được chữ ký."))
+        case .notSigned: return .skipped(String(localized: "Ứng dụng này không cần ký.", bundle: .app))
+        case .noCertificate: return .failed(String(localized: "Cần thêm chứng chỉ trong Cài đặt IPA.", bundle: .app))
+        case .unknown: return .failed(String(localized: "Không đọc được chữ ký.", bundle: .app))
         case .needsSigning:
             let outcome = await library.exclusive("sign") { () async -> String? in
                 await library.runtime.resign(app.id, progress: { _ in })
@@ -350,7 +336,7 @@ final class IPAResignRun: Identifiable {
             guard let outcome else { return .busy }
             if let error = outcome { return .failed(error) }
             // the signer may return early while the app runs: check what iOS thinks now
-            return await library.runtime.signatureState(of: app.id) == .valid ? .signed : .failed(String(localized: "Đã ký nhưng iOS chưa chấp nhận chữ ký."))
+            return await library.runtime.signatureState(of: app.id) == .valid ? .signed : .failed(String(localized: "Ký chưa thành công. Hãy thử lại.", bundle: .app))
         }
     }
 }

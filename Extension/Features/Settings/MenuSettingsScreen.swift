@@ -84,11 +84,7 @@ struct MenuSettingsScreen: View {
     private func row(_ item: MenuItem, @ViewBuilder accessory: () -> some View) -> some View {
         HStack(spacing: Space.m) {
             accessory()
-            Image(systemName: item.symbol)
-                .font(.system(size: 14, weight: .semibold))
-                .foregroundStyle(.white)
-                .frame(width: 29, height: 29)
-                .background(item.color.gradient, in: .rect(cornerRadius: Radius.tile(29), style: .continuous))
+            IconTile(symbol: item.symbol, color: item.color, size: Size.tile)
             VStack(alignment: .leading, spacing: Space.xxs) {
                 Text(item.title)
                 if item.isTool { Text("Tiện ích").font(.caption).foregroundStyle(.secondary) }

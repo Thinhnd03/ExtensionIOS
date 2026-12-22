@@ -150,7 +150,7 @@ struct MessageBubble: View {
             .buttonStyle(.plain)
             .disabled(a.url == nil)
         case "unsupported":
-            Label("Tin nhắn này chưa xem được trong app", systemImage: "exclamationmark.bubble")
+            Label("Tin nhắn này chưa xem được ở đây", systemImage: "exclamationmark.bubble")
                 .font(.subheadline.italic())
                 .opacity(0.8)
         default:

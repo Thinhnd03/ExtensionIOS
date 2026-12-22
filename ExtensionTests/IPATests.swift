@@ -17,7 +17,6 @@ struct IPATests {
         #expect(package.version == "1.2")
         #expect(package.build == "34")
         #expect(package.versionText == "1.2 (34)")
-        #expect(package.architectures == ["arm64"])
         #expect(package.entryCount == 2)
     }
 
@@ -130,10 +129,7 @@ struct IPATests {
     @Test func readsTheProfile() {
         let expires = Date(timeIntervalSince1970: 1_900_000_000)
         let plist: [String: Any] = [
-            "Name": "Zeus profile", "ExpirationDate": expires, "CreationDate": Date(timeIntervalSince1970: 1_899_000_000),
-            "TeamName": "Team", "TeamIdentifier": ["ABCDE12345"],
-            "Entitlements": ["com.apple.security.application-groups": ["group.vn.id.thinhnd.extension"],
-                             "keychain-access-groups": ["a", "b"], "get-task-allow": true],
+            "ExpirationDate": expires, "CreationDate": Date(timeIntervalSince1970: 1_899_000_000),
             "DeveloperCertificates": [Fixture.certificate(notAfter: "301231235959Z")],
         ]
         var data = Data([0x30, 0x82, 0x01, 0x00])
@@ -142,9 +138,6 @@ struct IPATests {
         let signing = IPAHostSigning.parse(profile: data)
         #expect(signing.hasProfile)
         #expect(signing.expires == expires)
-        #expect(signing.teamID == "ABCDE12345")
-        #expect(signing.appGroups == ["group.vn.id.thinhnd.extension"])
-        #expect(signing.keychainGroupCount == 2)
         let calendar = Calendar(identifier: .gregorian)
         #expect(signing.certificateExpires.map { calendar.dateComponents(in: TimeZone(identifier: "UTC")!, from: $0).year } == 2030)
     }

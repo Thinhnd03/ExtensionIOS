@@ -57,7 +57,7 @@ struct SettingsScreen: View {
                             SettingRow(symbol: "tag.fill", color: .orange, title: "Tag")
                         }
                         NavigationLink(value: ChatRoute.plan) {
-                            HStack {
+                            HStack(spacing: Space.s) {
                                 SettingRow(symbol: "creditcard.fill", color: .green, title: "Gói Chat")
                                 Spacer()
                                 if let user = auth.user { planText(user).foregroundStyle(.secondary) }
@@ -69,7 +69,7 @@ struct SettingsScreen: View {
                     } header: {
                         Text("Chat")
                     } footer: {
-                        Text("Khi bật: tin nhắn mới không báo ra ngoài app và biểu tượng app không hiện số tin chưa đọc.")
+                        Text("Khi bật, bạn không nhận thông báo tin nhắn mới và biểu tượng ứng dụng không hiện số tin chưa đọc.")
                     }
 
                     // the only place the categories are made or changed (the expense forms only pick one)
@@ -86,7 +86,7 @@ struct SettingsScreen: View {
                     NavigationLink {
                         AppearanceScreen()
                     } label: {
-                        HStack {
+                        HStack(spacing: Space.s) {
                             SettingRow(symbol: "paintbrush.fill", color: .indigo, title: "Giao diện")
                             Spacer()
                             Text(verbatim: AppLanguage(rawValue: AppLanguage.current.resolved)?.nativeName ?? "")
@@ -169,11 +169,7 @@ struct SettingRow: View {
         Label {
             Text(title)
         } icon: {
-            Image(systemName: symbol)
-                .font(.system(size: 14, weight: .semibold))
-                .foregroundStyle(.white)
-                .frame(width: 29, height: 29)
-                .background(color.gradient, in: .rect(cornerRadius: Radius.tile(29), style: .continuous))
+            IconTile(symbol: symbol, color: color, size: Size.tile)
         }
     }
 }

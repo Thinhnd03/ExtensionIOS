@@ -160,7 +160,7 @@ public final class EXIPABridge: NSObject {
         ensureLoaded()
         MainActor.assumeIsolated {
             guard !coordinator.isInstalling else {
-                completion(nil, "zc.install.busy".loc, nil)
+                completion(nil, "ext.busy", nil)
                 return
             }
             coordinator.isInstalling = true
@@ -183,7 +183,7 @@ public final class EXIPABridge: NSObject {
                     let warning = coordinator.errorMessage
                     coordinator.errorMessage = nil
                     progress(1)
-                    completion(outcome.app.flatMap { self.describe($0) }, outcome.app == nil ? "Đã huỷ." : nil, warning)
+                    completion(outcome.app.flatMap { self.describe($0) }, outcome.app == nil ? "ext.cancelled" : nil, warning)
                 } catch {
                     coordinator.errorMessage = nil
                     completion(nil, error.localizedDescription, nil)
@@ -199,7 +199,7 @@ public final class EXIPABridge: NSObject {
     /// app was already open).
     @objc(openApp:completion:)
     public func openApp(_ id: String, completion: @escaping (String?) -> Void) {
-        guard let app = app(id) else { completion("Không tìm thấy ứng dụng."); return }
+        guard let app = app(id) else { completion("ext.missingApp"); return }
         MainActor.assumeIsolated {
             // the host keeps its own lock (Face ID per app); zContainer's would ask again
             if app.appInfo.isLocked { app.appInfo.isLocked = false }
@@ -208,7 +208,7 @@ public final class EXIPABridge: NSObject {
                 let opened = await self.coordinator.open(app, forceJIT: false, multitask: false)
                 let error = self.coordinator.errorMessage
                 self.coordinator.errorMessage = nil
-                completion(opened ? nil : (error ?? "Không mở được ứng dụng."))
+                completion(opened ? nil : (error ?? "ext.notOpened"))
             }
         }
     }
@@ -236,10 +236,10 @@ public final class EXIPABridge: NSObject {
     /// Signs the app again with the stored certificate (`forceResign`), then checks iOS accepts it. nil = done.
     @objc(resignApp:progress:completion:)
     public func resignApp(_ id: String, progress: @escaping (Double) -> Void, completion: @escaping (String?) -> Void) {
-        guard let app = app(id) else { completion("Không tìm thấy ứng dụng."); return }
+        guard let app = app(id) else { completion("ext.missingApp"); return }
         MainActor.assumeIsolated {
             if app.isAppRunning || app.isSigningInProgress {
-                completion("Ứng dụng đang bận (đang mở hoặc đang ký).")
+                completion("ext.busy")
                 return
             }
             let watcher = Task { @MainActor in
@@ -253,7 +253,7 @@ public final class EXIPABridge: NSObject {
                 do {
                     try await app.forceResign()
                     self.signatureState(of: id) { state in
-                        completion(state == 0 ? nil : "Đã ký nhưng iOS chưa chấp nhận chữ ký của ứng dụng.")
+                        completion(state == 0 ? nil : "ext.notSigned")
                     }
                 } catch {
                     completion(error.localizedDescription)
@@ -268,10 +268,10 @@ public final class EXIPABridge: NSObject {
     /// install of the same app. nil = done.
     @objc(uninstallApp:deleteData:completion:)
     public func uninstallApp(_ id: String, deleteData: Bool, completion: @escaping (String?) -> Void) {
-        guard let app = app(id) else { completion("Không tìm thấy ứng dụng."); return }
+        guard let app = app(id) else { completion("ext.missingApp"); return }
         MainActor.assumeIsolated {
             if app.isAppRunning || app.isSigningInProgress {
-                completion("Ứng dụng đang bận (đang mở hoặc đang ký).")
+                completion("ext.busy")
                 return
             }
             coordinator.errorMessage = nil
@@ -308,12 +308,12 @@ public final class EXIPABridge: NSObject {
     /// Makes the app use a data folder left by an earlier copy (`leftData(for:)`), as its only one. nil = done.
     @objc(attachData:to:)
     public func attachData(_ folder: String, to id: String) -> String? {
-        guard let app = app(id) else { return "Không tìm thấy ứng dụng." }
+        guard let app = app(id) else { return "ext.missingApp" }
         return MainActor.assumeIsolated {
             guard !folder.isEmpty, !folder.contains("/"), folder != ".", folder != "..",
                   FileManager.default.fileExists(atPath: LCPath.dataPath.appendingPathComponent(folder).path)
-            else { return "Không tìm thấy dữ liệu cũ." }
-            if app.isAppRunning || app.isSigningInProgress { return "Ứng dụng đang bận (đang mở hoặc đang ký)." }
+            else { return "ext.missingData" }
+            if app.isAppRunning || app.isSigningInProgress { return "ext.busy" }
             let container = LCContainer(folderName: folder, name: folder, isShared: app.appInfo.isShared)
             app.appInfo.containers = [container]
             app.appInfo.dataUUID = folder
@@ -328,7 +328,7 @@ public final class EXIPABridge: NSObject {
     // MARK: Certificate
 
     /// What is stored: ["has": Bool, "fromZeus": Bool, "team": String?, "expires": Date?, "zeusBundled": Bool,
-    /// "problem": String?, "appGroup": String, "teamOfApp": String?].
+    /// "problem": String?, "teamOfApp": String?].
     @objc(certificateSummary)
     public func certificateSummary() -> [String: Any] {
         let defaults = LCUtils.appGroupUserDefault
@@ -336,7 +336,6 @@ public final class EXIPABridge: NSObject {
             "has": LCUtils.certificateData() != nil && LCSharedUtils.certificatePassword() != nil,
             "fromZeus": defaults.bool(forKey: LCCertificateFromZeusKey),
             "zeusBundled": LCZeusCertificate.isBundled(),
-            "appGroup": LCSharedUtils.appGroupID() ?? "",
         ]
         if let team = defaults.string(forKey: LCZeusCertificateTeamIDKey) { d["team"] = team }
         if let date = defaults.object(forKey: LCZeusCertificateExpiresAtKey) as? Date { d["expires"] = date }
@@ -360,12 +359,12 @@ public final class EXIPABridge: NSObject {
     @objc(checkSigning:)
     public func checkSigning(_ completion: @escaping (String?) -> Void) {
         guard LCUtils.certificateData() != nil, LCSharedUtils.certificatePassword() != nil else {
-            completion("Chưa có chứng chỉ để ký ứng dụng.")
+            completion("ext.noCertificate")
             return
         }
         LCUtils.validateJITLessSetup { success, error in
             DispatchQueue.main.async {
-                completion(success ? nil : (error?.localizedDescription.loc ?? "Ký thử không thành công."))
+                completion(success ? nil : (error?.localizedDescription.loc ?? "ext.notSigned"))
             }
         }
     }
@@ -376,11 +375,11 @@ public final class EXIPABridge: NSObject {
     public func importCertificate(_ data: Data, password: String, completion: @escaping (String?) -> Void) {
         Task { @MainActor in
             guard let team = await ZeusCertificateImport.teamID(of: data, password: password) else {
-                completion("Không mở được chứng chỉ: sai mật khẩu hoặc tệp không phải .p12.")
+                completion("ext.badCertificate")
                 return
             }
             if let own = LCSharedUtils.teamIdentifier(), own != team {
-                completion("Chứng chỉ thuộc team \(team), khác team \(own) đã ký Extension, nên ứng dụng ký bằng nó sẽ không mở được.")
+                completion("ext.otherCertificate")
                 return
             }
             ZeusCertificateImport.store(data, password: password)

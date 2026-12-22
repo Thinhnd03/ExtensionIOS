@@ -116,23 +116,7 @@ struct CategoryEditor: View {
                     }
                 }
                 Section("Màu") {
-                    LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 5), spacing: Space.m) {
-                        ForEach(Palette.colors, id: \.self) { c in
-                            Button { color = c } label: {
-                                Circle()
-                                    .fill(Color(hex: c))
-                                    .frame(width: Size.swatch, height: Size.swatch)
-                                    .overlay {
-                                        if c == color {
-                                            Image(systemName: "checkmark").font(.headline).foregroundStyle(.white)
-                                        }
-                                    }
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityAddTraits(c == color ? .isSelected : [])
-                        }
-                    }
-                    .cardInsets()
+                    PaletteGrid(selection: $color)
                 }
             }
             .navigationTitle(category == nil ? LocalizedStringKey("Danh mục mới") : LocalizedStringKey("Sửa danh mục"))

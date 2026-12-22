@@ -81,7 +81,7 @@ struct CaseTrainerScreen: View {
                     .id("catalog")
                 }
                 .padding(Space.l)
-                .frame(maxWidth: 720)
+                .frame(maxWidth: Width.page)
                 .frame(maxWidth: .infinity)
             }
         }
@@ -128,7 +128,7 @@ struct CaseTrainerScreen: View {
         toCatalog: @escaping () -> Void
     ) -> some View {
         VStack(alignment: .leading, spacing: Space.m) {
-            HStack {
+            HStack(spacing: Space.s) {
                 Picker("Chọn trường hợp", selection: $id) {
                     ForEach(all) { c in Text(verbatim: caseLabel(text.caseOption, c, text)).tag(c.id) }
                 }

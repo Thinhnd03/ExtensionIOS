@@ -34,7 +34,7 @@ struct DownloadScreen: View {
                 if model.video == nil, model.phase == .idle, model.error == nil { howTo }
             }
             .padding(Space.l)
-            .frame(maxWidth: 560)
+            .frame(maxWidth: Width.tool)
             .frame(maxWidth: .infinity)
         }
         .scrollDismissesKeyboard(.interactively)
@@ -62,7 +62,7 @@ struct DownloadScreen: View {
     private var input: some View {
         GlassEffectContainer(spacing: Space.s) {
             HStack(spacing: Space.s) {
-                HStack {
+                HStack(spacing: Space.s) {
                     Image(systemName: "link").foregroundStyle(.secondary)
                     TextField(platform == .tiktok ? LocalizedStringKey("Dán link video TikTok") : LocalizedStringKey("Dán link video Facebook"),
                               text: $model.link)
@@ -88,35 +88,30 @@ struct DownloadScreen: View {
                     // empty field: the button pastes. Our own button, as big as the search button that replaces it
                     // (the system's paste button cannot be sized); iOS asks "Allow Paste" unless the app is allowed in
                     // Settings → Apps → Extension → Paste from Other Apps.
-                    Button(action: paste) {
-                        Image(systemName: "doc.on.clipboard")
-                            .font(.headline)
-                            .foregroundStyle(.white)
-                            .frame(width: Size.field, height: Size.field)
-                            .contentShape(.circle)
-                    }
-                    .buttonStyle(.plain)
-                    .glassEffect(.regular.tint(.accentColor).interactive(), in: .circle)
-                    .transition(.scale(scale: 0.6).combined(with: .opacity))
-                    .accessibilityLabel(Text("Dán link"))
+                    roundButton("doc.on.clipboard", "Dán link", action: paste)
                 } else {
-                    Button {
+                    roundButton("magnifyingglass", "Tìm video") {
                         focused = false
                         Task { await model.find() }
-                    } label: {
-                        Image(systemName: "magnifyingglass")
-                            .font(.headline)
-                            .foregroundStyle(.white)
-                            .frame(width: Size.field, height: Size.field)
-                            .contentShape(.circle)
                     }
-                    .buttonStyle(.plain)
-                    .glassEffect(.regular.tint(.accentColor).interactive(), in: .circle)
-                    .transition(.scale(scale: 0.6).combined(with: .opacity))
-                    .accessibilityLabel(Text("Tìm video"))
                 }
             }
         }
+    }
+
+    /// The glass button beside the link field, as high as the field.
+    private func roundButton(_ symbol: String, _ label: LocalizedStringKey, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: symbol)
+                .font(.headline)
+                .foregroundStyle(.white)
+                .frame(width: Size.field, height: Size.field)
+                .contentShape(.circle)
+        }
+        .buttonStyle(.plain)
+        .glassEffect(.regular.tint(.accentColor).interactive(), in: .circle)
+        .transition(.scale(scale: 0.6).combined(with: .opacity))
+        .accessibilityLabel(Text(label))
     }
 
     private var howTo: some View {
@@ -187,7 +182,7 @@ struct DownloadScreen: View {
         case .downloading(let part):
             VStack(alignment: .leading, spacing: Space.s) {
                 ProgressView(value: part)
-                HStack {
+                HStack(spacing: Space.s) {
                     Text(progressText).font(.caption).foregroundStyle(.secondary).monospacedDigit()
                     Spacer()
                     Button("Huỷ", role: .cancel) { model.cancel() }.font(.caption)

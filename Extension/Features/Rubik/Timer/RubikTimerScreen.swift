@@ -17,7 +17,7 @@ struct RubikTimerScreen: View {
                 solves
             }
             .padding(Space.l)
-            .frame(maxWidth: 720)
+            .frame(maxWidth: Width.page)
             .frame(maxWidth: .infinity)
         }
         .background(Color(.systemGroupedBackground))

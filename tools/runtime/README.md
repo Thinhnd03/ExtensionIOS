@@ -77,7 +77,7 @@ Sau đó đối chiếu lại các hàm mà bridge gọi: `installIpaFile`, `ope
 1. Cài `ExtensionIOS.ipa` bằng Zeus như bản cũ (cùng bundle ID nên giữ dữ liệu).
 2. Tiện ích → Ứng dụng IPA → ⋯ → Cài đặt IPA → **Kiểm tra thiết lập**. Có hai trường hợp:
    - Zeus đã gửi kèm chứng chỉ (dấu `ZeusCompanion`): mọi dòng đều xanh.
-   - Báo "Thiếu chứng chỉ": nhập tệp `.p12` của chính chứng chỉ đã ký Extension (cùng team) cùng mật khẩu của tệp.
+   - Báo "Chưa có chứng chỉ": nhập tệp `.p12` của chính chứng chỉ đã ký Extension (cùng team) cùng mật khẩu của tệp.
      Mật khẩu chỉ dùng trên máy. Extension không hỏi mật khẩu Apple ID.
 3. Chạm **＋ Cài** → chọn tệp `.ipa` → xem trước → **Cài đặt** → **Mở**. Sau đó chạm vào dòng của app trong thư
    viện là mở thẳng app đó, toàn màn hình (Extension khởi động lại thành app đó, nên mỗi lúc chỉ chạy một app).
@@ -97,7 +97,7 @@ Sau đó đối chiếu lại các hàm mà bridge gọi: `installIpaFile`, `ope
 - Không dùng Phím tắt thì làm tay: Zeus → Library → Refresh All.
 - Nếu Extension đã hết hạn tới mức không mở được, mở Zeus và làm mới Extension ở đó (Library → Refresh All, hoặc cài
   lại `ExtensionIOS.ipa`). Dữ liệu vẫn giữ vì cùng bundle ID.
-- **Kiểm tra và ký lại app cần thiết** (trong menu ⋯ và trong sheet gia hạn): ký lại những app iOS không còn chấp nhận,
+- **Kiểm tra và ký lại ứng dụng** (trong menu ⋯ và trong sheet gia hạn): ký lại những app iOS không còn chấp nhận,
   bỏ qua app còn hợp lệ, để sau app đang chạy.
 
 ## Thử trên iPhone

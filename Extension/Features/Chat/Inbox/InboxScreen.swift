@@ -172,7 +172,7 @@ private struct InboxSkeleton: View {
                     .fill(Color(.systemFill))
                     .frame(width: Size.rowAvatar, height: Size.rowAvatar)
                 VStack(alignment: .leading, spacing: Space.xxs) {
-                    HStack {
+                    HStack(spacing: Space.s) {
                         Text(verbatim: String(repeating: "a", count: rows[i].0)).font(.headline)
                         Spacer()
                         Text(verbatim: "12:00").font(.subheadline)

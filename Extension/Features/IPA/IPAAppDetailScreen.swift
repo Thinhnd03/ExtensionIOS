@@ -59,12 +59,6 @@ struct IPAAppDetailScreen: View {
             }
 
             Section("Thông tin") {
-                LabeledContent("Bundle ID") {
-                    Text(app.bundleID).textSelection(.enabled).multilineTextAlignment(.trailing)
-                }
-                .contextMenu {
-                    Button { UIPasteboard.general.string = app.bundleID } label: { Label("Sao chép", systemImage: "doc.on.doc") }
-                }
                 LabeledContent("Phiên bản", value: app.versionText)
                 if let size = library.sizes[app.id] {
                     LabeledContent("Ứng dụng", value: ByteCountFormatter.string(fromByteCount: size.app, countStyle: .file))
@@ -94,7 +88,7 @@ struct IPAAppDetailScreen: View {
                     Task { await resign(app) }
                 } label: {
                     if signing {
-                        HStack {
+                        HStack(spacing: Space.s) {
                             Text("Đang ký…")
                             Spacer()
                             ProgressView(value: signProgress).frame(width: Size.rowProgress)
@@ -107,7 +101,7 @@ struct IPAAppDetailScreen: View {
             } header: {
                 Text("Chữ ký")
             } footer: {
-                Text("Ký bằng chứng chỉ đã lưu trong Extension; không đổi hạn của Extension.")
+                Text("Ký lại giúp ứng dụng tiếp tục mở được trên iPhone này.")
             }
 
             Section {
@@ -116,12 +110,12 @@ struct IPAAppDetailScreen: View {
                     set: { on in
                         Task {
                             // turning the lock off asks Face ID too
-                            if !on, !(await DeviceLock.unlock(reason: String(localized: "Bỏ khoá \(name)"))) { return }
+                            if !on, !(await DeviceLock.unlock(reason: String(localized: "Bỏ khoá \(name)", bundle: .app))) { return }
                             library.update(app.id) { $0.locked = on }
                         }
                     }))
             } footer: {
-                Text("Khoá chỉ hỏi Face ID trước khi mở; ứng dụng không được cách ly như một ứng dụng cài riêng.")
+                Text("Hỏi Face ID hoặc mật mã mỗi khi mở ứng dụng này.")
             }
 
             Section("Quản lý") {
@@ -154,7 +148,7 @@ struct IPAAppDetailScreen: View {
             }
             Button("Huỷ", role: .cancel) {}
         } message: {
-            Text("Chỉ đổi tên trong thư viện này, không đổi ứng dụng.")
+            Text("Tên này chỉ hiện trong thư viện của bạn.")
         }
         .confirmationDialog("Gỡ \(name)?", isPresented: $removing, titleVisibility: .visible) {
             Button("Gỡ và giữ dữ liệu", role: .destructive) { Task { await remove(app, deleteData: false) } }
@@ -180,11 +174,11 @@ struct IPAAppDetailScreen: View {
 
     private func signText(_ state: IPASignState?) -> String {
         switch state {
-        case .valid: String(localized: "Hợp lệ")
-        case .needsSigning: String(localized: "Cần ký lại")
-        case .noCertificate: String(localized: "Thiếu chứng chỉ để ký")
-        case .notSigned: String(localized: "Không ký (cần JIT)")
-        case .unknown, nil: String(localized: "Chưa kiểm tra được")
+        case .valid: String(localized: "Hợp lệ", bundle: .app)
+        case .needsSigning: String(localized: "Cần ký lại", bundle: .app)
+        case .noCertificate: String(localized: "Cần thêm chứng chỉ", bundle: .app)
+        case .notSigned: String(localized: "Không dùng chữ ký", bundle: .app)
+        case .unknown, nil: String(localized: "Chưa kiểm tra được", bundle: .app)
         }
     }
 
@@ -202,7 +196,7 @@ struct IPAAppDetailScreen: View {
         await library.reload()
         switch result {
         case nil: message = IPALibrary.busyMessage
-        case .some(nil): notice = String(localized: "Đã ký lại và iOS chấp nhận chữ ký.")
+        case .some(nil): notice = String(localized: "Đã ký lại. Ứng dụng sẵn sàng để mở.", bundle: .app)
         case .some(.some(let error)): message = error
         }
     }

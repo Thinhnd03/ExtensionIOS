@@ -47,17 +47,17 @@ struct ChannelScreen: View {
                 Section {
                     if ch.provider == .zalo, !ch.isActive {
                         Button(action: reopen) {
-                            HStack { Label("Mở lại kết nối", systemImage: "arrow.clockwise"); Spacer(); if reopening { ProgressView() } }
+                            HStack(spacing: Space.s) { Label("Mở lại kết nối", systemImage: "arrow.clockwise"); Spacer(); if reopening { ProgressView() } }
                         }
                         .disabled(reopening)
                     }
                     Button(action: sync) {
-                        HStack { Label("Đồng bộ tin mới nhất", systemImage: "arrow.triangle.2.circlepath"); Spacer(); if syncing { ProgressView() } }
+                        HStack(spacing: Space.s) { Label("Đồng bộ tin mới nhất", systemImage: "arrow.triangle.2.circlepath"); Spacer(); if syncing { ProgressView() } }
                     }
                     .disabled(syncing || !ch.isActive)
                     if ch.provider == .zalo {
                         Button(action: askHistory) {
-                            HStack { Label("Lấy tin cũ từ điện thoại", systemImage: "iphone.and.arrow.forward"); Spacer(); if asking { ProgressView() } }
+                            HStack(spacing: Space.s) { Label("Lấy tin cũ từ điện thoại", systemImage: "iphone.and.arrow.forward"); Spacer(); if asking { ProgressView() } }
                         }
                         .disabled(asking || !ch.isActive)
                         if let history { historyLine(history) }

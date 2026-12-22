@@ -30,8 +30,8 @@ Extension/
                              (chức năng nào cần Face ID, màn khoá; thêm chức năng mới = thêm một case)
     Networking/              APIClient (token, tự làm mới), APIError, JSON (ngày giờ), EventStream (SSE)
     Storage/                 Keychain (refresh token), Cache (SwiftData: mở app là thấy ngay)
-    Design/                  Metrics (khoảng cách), Components (avatar, màn trống, lề thẻ), HomeButton (Trang chủ
-                             của menu riêng), FlowLayout (xuống dòng như chữ), Palette (màu cho tag / danh mục),
+    Design/                  Metrics (khoảng cách, kích thước, bề rộng tối đa, bo góc), Components (avatar, ô biểu tượng,
+                             nút con mắt, số đếm, bảng màu, màn trống, lề thẻ), HomeButton (Trang chủ của menu riêng), FlowLayout (xuống dòng như chữ), Palette (màu cho tag / danh mục),
                              Haptics (rung), Appearance (giao diện, ngôn ngữ), ảnh mạng, video, lưu Ảnh
     Support/                 Bundle (chữ theo ngôn ngữ app, số phiên bản)
   Features/                  mỗi tính năng một thư mục
@@ -100,7 +100,8 @@ python tools/strings.py
 ```
 
 Nếu còn chữ chưa có bản dịch, script liệt kê ra. Thêm câu tiếng Anh và tiếng Trung vào `TEXTS` trong `tools/strings.py`
-rồi chạy lại. Chữ có `\(...)` cần ghi kèm khoá: `%@` cho chữ, `%lld` cho số. Thông báo lỗi `error.<MÃ>` lấy từ chữ
+(phần IPA, điều khiển máy tính, lương: `strings_ipa.py`, `strings_remote.py`, `strings_salary.py`) rồi chạy lại. Chữ lấy
+bằng `String(localized:)` luôn kèm `bundle: .app` để theo ngôn ngữ chọn trong app. Chữ có `\(...)` cần ghi kèm khoá: `%@` cho chữ, `%lld` cho số. Thông báo lỗi `error.<MÃ>` lấy từ chữ
 của web (`ext.i18n.ts`, `chat/chat.i18n.ts`), nên web thêm mã lỗi mới thì chỉ cần chạy lại script.
 
 ## Build IPA

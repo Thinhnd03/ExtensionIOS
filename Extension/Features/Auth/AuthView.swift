@@ -89,7 +89,7 @@ struct AuthView: View {
         .padding(.horizontal, Space.l)
         .padding(.top, Space.xl)
         .padding(.bottom, Space.xxl)
-        .frame(maxWidth: 480)
+        .frame(maxWidth: Width.form)
         .frame(maxWidth: .infinity)
         .background(
             Color(.systemGroupedBackground),
@@ -101,24 +101,24 @@ struct AuthView: View {
         VStack(spacing: Space.m) {
             Image("Logo")
                 .resizable()
-                .frame(width: 84, height: 84)
-                .clipShape(.rect(cornerRadius: Radius.tile(84), style: .continuous))
+                .frame(width: Size.logo, height: Size.logo)
+                .clipShape(.rect(cornerRadius: Radius.tile(Size.logo), style: .continuous))
                 // a thin light edge sets the green tile off the green behind it
                 .overlay {
-                    RoundedRectangle(cornerRadius: Radius.tile(84), style: .continuous)
+                    RoundedRectangle(cornerRadius: Radius.tile(Size.logo), style: .continuous)
                         .strokeBorder(.white.opacity(0.35), lineWidth: 1)
                 }
                 .shadow(color: .black.opacity(0.25), radius: Space.l, y: Space.s)
                 .accessibilityHidden(true)
             Text("Extension")
                 .font(.largeTitle.bold())
-            Text("Hộp thư Facebook Page, Telegram, Zalo và các tiện ích nhỏ.")
+            Text("Hộp thư Facebook Page, Telegram, Zalo và những tiện ích dùng mỗi ngày.")
                 .font(.subheadline)
                 .foregroundStyle(.white.opacity(0.85))
                 .multilineTextAlignment(.center)
         }
         .foregroundStyle(.white)
-        .frame(maxWidth: 480)
+        .frame(maxWidth: Width.form)
     }
 
     private var fields: some View {

@@ -19,12 +19,7 @@ struct SignInPrompt: View {
                 EmptyState(
                     title: title, symbol: symbol, text: text,
                     action: EmptyAction(title: "Đăng nhập", symbol: "person.crop.circle") { router.signingIn = true })
-                if showsHome {
-                    Button("Về trang chủ", systemImage: "house") { router.goHome() }
-                        .buttonStyle(.glass)
-                        .controlSize(.large)
-                        .padding(.bottom, Space.xl)
-                }
+                if showsHome { BackHomeButton() }
             }
         }
     }

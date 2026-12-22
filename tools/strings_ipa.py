@@ -2,25 +2,22 @@
 Same shape as TEXTS: code text -> (en, zh), or code text -> (catalog key, en, zh) when it has \\(...)."""
 
 IPA_TEXTS = {
-    "Apple xác nhận chứng chỉ": ("Apple's check of the certificate", "Apple 验证证书"),
-    "Bản Extension này không có bộ chạy IPA. Hãy cài bản IPA đầy đủ (build từ GitHub Actions) qua Zeus.": (
-        "This Extension build has no IPA runtime. Install the full IPA (built by GitHub Actions) with Zeus.",
-        "此 Extension 版本不含 IPA 运行环境。请用 Zeus 安装完整的 IPA（由 GitHub Actions 构建）。"),
+    "Hiệu lực chứng chỉ": ("Certificate Validity", "证书有效性"),
+    "Bản Extension đang dùng chưa hỗ trợ ứng dụng IPA. Hãy cài bản Extension đầy đủ.": (
+        "This version of Extension does not support IPA apps. Install the full version of Extension.", "当前版本的 Extension 不支持 IPA 应用。请安装完整版 Extension。"),
     "Bản mới hơn bản đang cài (\\(target.versionText)).": (
         "Bản mới hơn bản đang cài (%@).", "Newer than the installed version (%@).", "比已安装的版本（%@）更新。"),
     "Bản này cũ hơn bản đang cài (\\(target.versionText)). Hạ cấp có thể làm ứng dụng không đọc được dữ liệu mới.": (
         "Bản này cũ hơn bản đang cài (%@). Hạ cấp có thể làm ứng dụng không đọc được dữ liệu mới.",
         "This is older than the installed version (%@). After a downgrade the app may not read its newer data.",
         "此版本比已安装的版本（%@）更旧。降级后应用可能无法读取较新的数据。"),
-    "Bản đang chạy và dữ liệu chỉ bị thay sau khi bản mới giải nén và ký xong. Lỗi hoặc huỷ giữa chừng sẽ giữ nguyên bản cũ.": (
-        "The installed copy and its data are replaced only once the new one is unpacked and signed. An error or a cancel midway keeps the old copy.",
-        "只有在新版本解压并签名完成后才会替换已安装的版本和数据。中途出错或取消会保留旧版本。"),
+    "Bản đang dùng và dữ liệu được giữ nguyên cho tới khi bản mới cài xong.": (
+        "The copy you use and its data stay as they are until the new one is fully installed.", "在新版本安装完成之前，当前版本和数据保持不变。"),
     "Bắt đầu mới": ("Start Fresh", "全新开始"),
     "Bỏ khoá \\(name)": ("Bỏ khoá %@", "Unlock %@", "解锁 %@"),
-    "Bộ chạy IPA": ("IPA Runtime", "IPA 运行环境"),
     "Chưa có": ("None", "无"),
-    "Chưa có bộ chạy IPA": ("No IPA Runtime", "没有 IPA 运行环境"),
-    "Chưa có chứng chỉ để ký.": ("There is no certificate to sign with.", "没有可用于签名的证书。"),
+    "Chưa hỗ trợ ứng dụng IPA": ("IPA Apps Not Supported", "不支持 IPA 应用"),
+    "Cần thêm chứng chỉ trong Cài đặt IPA.": ("Add a certificate in IPA Settings.", "请在 IPA 设置中添加证书。"),
     "Chưa có ứng dụng IPA": ("No IPA Apps Yet", "还没有 IPA 应用"),
     "Chưa kiểm tra được": ("Not checked yet", "尚未能检查"),
     "Chưa mở": ("Never", "从未打开"),
@@ -28,25 +25,19 @@ IPA_TEXTS = {
         "The renewal is not confirmed: Extension's expiry date has not changed. Open Zeus → Library → Refresh All, then come back here.",
         "无法确认续期：Extension 的到期时间未改变。请打开 Zeus → Library → Refresh All，然后回到这里。"),
     "Chưa xác định": ("Unknown", "未确定"),
-    "Chưa xác định (không đọc được embedded.mobileprovision).": (
-        "Unknown (embedded.mobileprovision cannot be read).", "未确定（无法读取 embedded.mobileprovision）。"),
+    "Chưa xác định.": ("Unknown.", "未确定。"),
     "Chưa được phép gửi thông báo. Hãy bật thông báo cho Extension trong Cài đặt của iPhone.": (
         "Notifications are not allowed. Turn on notifications for Extension in the iPhone's Settings.",
         "未允许发送通知。请在 iPhone 的“设置”中为 Extension 开启通知。"),
     "Chạy phím tắt “\\(renewal.shortcutName)”": ("Chạy phím tắt “%@”", "Run Shortcut “%@”", "运行快捷指令“%@”"),
-    "Chỉ app cần xử lý": ("Only Apps Needing Attention", "仅需要处理的应用"),
-    "Chỉ cài IPA mà bạn tin cậy. Ứng dụng chạy trong cùng môi trường có thể truy cập dữ liệu dùng chung. Một số tính năng như thông báo đẩy hoặc tiện ích mở rộng có thể không hoạt động.": (
-        "Only install IPAs you trust. Apps run in the same environment and can reach shared data. Some features, such as push notifications or app extensions, may not work.",
-        "只安装你信任的 IPA。应用在同一环境中运行，可以访问共享数据。推送通知或应用扩展等部分功能可能无法使用。"),
-    "Chỉ đổi tên trong thư viện này, không đổi ứng dụng.": (
-        "Only changes the name in this library, not the app.", "只更改此资料库中的名称，不更改应用本身。"),
+    "Chỉ ứng dụng cần xử lý": ("Only Apps Needing Attention", "仅需处理的应用"),
+    "Chỉ cài ứng dụng bạn tin cậy: ứng dụng chạy bên trong Extension và có thể đọc dữ liệu dùng chung. Thông báo đẩy và tiện ích mở rộng của ứng dụng có thể không hoạt động.": (
+        "Only install apps you trust: they run inside Extension and can read shared data. Their push notifications and app extensions may not work.", "请只安装您信任的应用：它们在 Extension 内运行，可以读取共享数据。应用的推送通知和扩展可能无法使用。"),
+    "Tên này chỉ hiện trong thư viện của bạn.": ("This name only shows in your library.", "此名称仅在您的资料库中显示。"),
     "Chọn tệp khác": ("Choose Another File", "选择其他文件"),
     "Chứng chỉ": ("Certificate", "证书"),
-    "Chứng chỉ không khớp: team \\(team), còn Extension do team \\(own) ký.": (
-        "Chứng chỉ không khớp: team %@, còn Extension do team %@ ký.",
-        "Certificate mismatch: it belongs to team %@, but team %@ signed Extension.",
-        "证书不匹配：证书属于团队 %@，而 Extension 由团队 %@ 签名。"),
-    "Chứng chỉ ký": ("Signing Certificate", "签名证书"),
+    "Chứng chỉ không khớp với Extension. Hãy nhập đúng chứng chỉ đã dùng để cài Extension.": (
+        "The certificate does not match Extension. Import the one Extension was installed with.", "证书与 Extension 不匹配。请导入安装 Extension 时使用的证书。"),
     "Chứng chỉ ký ứng dụng": ("App Signing Certificate", "应用签名证书"),
     "Chứng chỉ đã bị thu hồi.": ("The certificate has been revoked.", "证书已被吊销。"),
     "Chữ ký": ("Signature", "签名"),
@@ -57,21 +48,17 @@ IPA_TEXTS = {
     "Thêm ứng dụng": ("Add App", "添加应用"),
     "Cài đặt IPA": ("IPA Settings", "IPA 设置"),
     "Cài ứng dụng": ("Install App", "安装应用"),
-    "Cài ứng dụng bạn tự build hoặc được phép dùng, từ tệp .ipa trong Tệp hoặc iCloud Drive.": (
-        "Install apps you built yourself or are allowed to use, from .ipa files in Files or iCloud Drive.",
-        "从“文件”或 iCloud 云盘中的 .ipa 文件安装你自己构建或获准使用的应用。"),
+    "Chọn tệp IPA trong Tệp hoặc iCloud Drive để cài ứng dụng đầu tiên.": (
+        "Choose an IPA file in Files or iCloud Drive to install your first app.", "从“文件”或 iCloud 云盘中选择 IPA 文件，安装第一个应用。"),
     "Cài ứng dụng từ tệp IPA": ("Install an App from an IPA File", "从 IPA 文件安装应用"),
     "Cài, mở và quản lý ứng dụng từ tệp IPA.": ("Install, open and manage apps from IPA files.", "通过 IPA 文件安装、打开和管理应用。"),
-    "Còn 24 giờ. Mở Extension → Tiện ích → Ứng dụng IPA → Gia hạn toàn bộ.": (
-        "24 hours left. Open Extension → Tools → IPA Apps → Renew All.", "还剩 24 小时。打开 Extension → 工具 → IPA 应用 → 全部续期。"),
+    "Còn 24 giờ. Mở Extension → Tiện ích → Ứng dụng IPA → Cài đặt → Gia hạn toàn bộ.": (
+        "24 hours left. Open Extension → Tools → IPA Apps → Settings → Renew All.", "还剩 24 小时。打开 Extension → 工具 → IPA 应用 → 设置 → 全部续期。"),
     "Còn dưới 48 giờ. Hãy gia hạn sớm để Extension không bị khoá.": (
         "Less than 48 hours left. Renew soon so Extension keeps opening.", "剩余不到 48 小时。请尽快续期，以免 Extension 无法打开。"),
-    "Còn hiệu lực tới \\($0.formatted(date: .abbreviated, time: .omitted)).": (
-        "Còn hiệu lực tới %@.", "Valid until %@.", "有效期至 %@。"),
     "Còn hiệu lực.": ("Valid.", "有效。"),
     "Còn hợp lệ": ("Still Valid", "仍然有效"),
-    "Có": ("Yes", "是"),
-    "Có trong bản Extension này.": ("Included in this Extension build.", "包含在此 Extension 版本中。"),
+    "Sẵn sàng.": ("Ready.", "已就绪。"),
     "Cùng phiên bản với bản đang cài: ứng dụng sẽ được cài lại.": (
         "Same version as the installed one: the app will be reinstalled.", "与已安装的版本相同：应用将被重新安装。"),
     "Cần ký lại": ("Needs Signing", "需要重新签名"),
@@ -80,13 +67,11 @@ IPA_TEXTS = {
     "Cập nhật và giữ dữ liệu: \\(app.name) \\(app.versionText)": (
         "Cập nhật và giữ dữ liệu: %@ %@", "Update and keep data: %@ %@", "更新并保留数据：%@ %@"),
     "Của Zeus": ("From Zeus", "来自 Zeus"),
-    "Của Zeus.": ("From Zeus.", "来自 Zeus。"),
     "Dung lượng": ("Size", "大小"),
     "Dung lượng tệp": ("File Size", "文件大小"),
-    "Duyệt mọi ứng dụng đã cài, kể cả ứng dụng đang bị lọc; chỉ ký những ứng dụng iOS không còn chấp nhận chữ ký.": (
-        "Goes through every installed app, filtered ones included, and only signs the apps whose signature iOS no longer accepts.",
-        "检查所有已安装的应用（包括被筛选掉的），只为 iOS 不再接受签名的应用重新签名。"),
-    "Dùng chứng chỉ Zeus gửi kèm": ("Use the Certificate Zeus Included", "使用 Zeus 附带的证书"),
+    "Kiểm tra mọi ứng dụng đã cài và chỉ ký lại những ứng dụng cần thiết.": (
+        "Checks every installed app and only signs those that need it.", "检查所有已安装的应用，只为需要的应用重新签名。"),
+    "Dùng chứng chỉ của Zeus": ("Use the Zeus Certificate", "使用 Zeus 的证书"),
     "Dùng lại dữ liệu cũ (\\(data.name))": ("Dùng lại dữ liệu cũ (%@)", "Use Earlier Data (%@)", "使用之前的数据（%@）"),
     "Dữ liệu": ("Data", "数据"),
     "Dữ liệu từ lần cài trước": ("Data from an Earlier Install", "之前安装留下的数据"),
@@ -97,18 +82,11 @@ IPA_TEXTS = {
     "Giấy phép": ("License", "许可证"),
     "Giữ dữ liệu: khi cài lại ứng dụng này, bạn có thể dùng lại dữ liệu cũ.": (
         "Keeping the data: when you install this app again, you can use its earlier data.", "保留数据：再次安装此应用时，可以继续使用之前的数据。"),
-    "Gói bị đặt mật khẩu (ZIP mã hoá), không giải nén được.": (
-        "The package is password-protected (encrypted ZIP) and cannot be unpacked.", "安装包设有密码（加密 ZIP），无法解压。"),
-    "Gói có liên kết tượng trưng (\\(path)), nên không được cài.": (
-        "Gói có liên kết tượng trưng (%@), nên không được cài.",
-        "The package holds a symbolic link (%@), so it is not installed.", "安装包含有符号链接（%@），因此不予安装。"),
-    "Gói có nhiều ứng dụng trong Payload, không biết cài ứng dụng nào.": (
-        "The package holds several apps in Payload, so it is unclear which to install.", "安装包的 Payload 中有多个应用，无法确定安装哪一个。"),
-    "Gói có đường dẫn không an toàn (\\(path)), nên không được cài.": (
-        "Gói có đường dẫn không an toàn (%@), nên không được cài.",
-        "The package holds an unsafe path (%@), so it is not installed.", "安装包含有不安全的路径（%@），因此不予安装。"),
-    "Gói dùng kiểu nén không hỗ trợ.": ("The package uses an unsupported compression.", "安装包使用了不受支持的压缩方式。"),
-    "Gói thiếu tệp chạy \\(name).": ("Gói thiếu tệp chạy %@.", "The package lacks the executable %@.", "安装包缺少可执行文件 %@。"),
+    "Tệp IPA này được đặt mật khẩu nên không cài được.": ("This IPA file is password-protected, so it cannot be installed.", "此 IPA 文件设有密码，无法安装。"),
+    "Tệp IPA có nhiều ứng dụng. Hãy dùng tệp chỉ chứa một ứng dụng.": (
+        "The IPA file holds several apps. Use a file with a single app.", "此 IPA 文件包含多个应用。请使用只含一个应用的文件。"),
+    "Tệp IPA này không an toàn nên không được cài.": ("This IPA file is not safe, so it was not installed.", "此 IPA 文件不安全，因此未安装。"),
+    "Định dạng của tệp IPA này chưa được hỗ trợ.": ("This IPA file's format is not supported.", "不支持此 IPA 文件的格式。"),
     "Gỡ \\(name)?": ("Gỡ %@?", "Remove %@?", "移除 %@？"),
     "Gỡ và giữ dữ liệu": ("Remove and Keep Data", "移除并保留数据"),
     "Gỡ ứng dụng": ("Remove App", "移除应用"),
@@ -116,20 +94,14 @@ IPA_TEXTS = {
     "Hết hạn": ("Expires", "到期"),
     "Hết hạn \\(expires.formatted(date: .abbreviated, time: .shortened))": (
         "Hết hạn %@", "Expires %@", "到期 %@"),
-    "Hồ sơ cấp phép": ("Provisioning Profile", "描述文件"),
-    "Hồ sơ cấp phép (Extension)": ("Provisioning Profile (Extension)", "描述文件（Extension）"),
+    "Thời hạn của Extension": ("Extension's Validity", "Extension 有效期"),
+    "Thời hạn sử dụng": ("Validity", "有效期"),
     "Hợp lệ": ("Valid", "有效"),
-    "Info.plist của ứng dụng không hợp lệ (thiếu \\(key)).": (
-        "Info.plist của ứng dụng không hợp lệ (thiếu %@).",
-        "The app's Info.plist is invalid (%@ is missing).", "应用的 Info.plist 无效（缺少 %@）。"),
-    "Khi hồ sơ hết hạn, iOS không mở Extension nữa cho tới khi Zeus gia hạn.": (
-        "When the profile expires, iOS stops opening Extension until Zeus renews it.", "描述文件到期后，iOS 将无法打开 Extension，直到 Zeus 为其续期。"),
+    "Hết hạn thì cần gia hạn bằng Zeus để tiếp tục mở Extension.": (
+        "Once expired, renew with Zeus to keep opening Extension.", "到期后，需要用 Zeus 续期才能继续打开 Extension。"),
     "Khi đã có ứng dụng này": ("When This App Is Installed", "已安装此应用时"),
     "Khoá bằng Face ID": ("Lock with Face ID", "使用面容 ID 锁定"),
-    "Khoá chỉ hỏi Face ID trước khi mở; ứng dụng không được cách ly như một ứng dụng cài riêng.": (
-        "The lock only asks for Face ID before opening; the app is not isolated like a separately installed app.",
-        "锁定只会在打开前要求面容 ID；应用不会像单独安装的应用那样被隔离。"),
-    "Không": ("No", "否"),
+    "Hỏi Face ID hoặc mật mã mỗi khi mở ứng dụng này.": ("Asks for Face ID or the passcode each time this app opens.", "每次打开此应用时需要面容 ID 或密码。"),
     "Không chạy được": ("Cannot Run", "无法运行"),
     "Không cài được": ("Could Not Install", "无法安装"),
     "Không cài được ứng dụng.": ("The app could not be installed.", "无法安装应用。"),
@@ -138,31 +110,27 @@ IPA_TEXTS = {
     "Không có ứng dụng nào khớp tìm kiếm hoặc bộ lọc.": ("No app matches the search or the filter.", "没有符合搜索或筛选条件的应用。"),
     "Không dùng lại được dữ liệu cũ: \\(error)": (
         "Không dùng lại được dữ liệu cũ: %@", "The earlier data could not be used: %@", "无法使用之前的数据：%@"),
-    "Không dùng được chứng chỉ Zeus gửi kèm.": ("The certificate Zeus included cannot be used.", "无法使用 Zeus 附带的证书。"),
-    "Không hỏi được Apple (cần mạng).": ("Apple could not be asked (needs a connection).", "无法询问 Apple（需要网络）。"),
-    "Không ký (cần JIT)": ("Not Signed (needs JIT)", "不签名（需要 JIT）"),
+    "Không dùng được chứng chỉ của Zeus.": ("The Zeus certificate cannot be used.", "无法使用 Zeus 的证书。"),
+    "Chưa kiểm tra được. Hãy kết nối mạng rồi thử lại.": ("Not checked yet. Connect to the Internet and try again.", "暂时无法检查。请连接网络后重试。"),
+    "Không dùng chữ ký": ("Not Signed", "不使用签名"),
     "Không mở được Phím tắt.": ("Shortcuts could not be opened.", "无法打开快捷指令。"),
-    "Không thấy ứng dụng trong gói (thiếu Payload/*.app).": (
-        "No app found in the package (Payload/*.app is missing).", "安装包中没有应用（缺少 Payload/*.app）。"),
+    "Không tìm thấy ứng dụng trong tệp IPA này.": ("No app was found in this IPA file.", "此 IPA 文件中没有应用。"),
     "Không đọc được chữ ký.": ("The signature cannot be read.", "无法读取签名。"),
-    "Không đọc được hồ sơ cấp phép của Extension (embedded.mobileprovision). Hãy xem hạn trong Zeus.": (
-        "Extension's provisioning profile (embedded.mobileprovision) cannot be read. See the expiry date in Zeus.",
-        "无法读取 Extension 的描述文件（embedded.mobileprovision）。请在 Zeus 中查看到期时间。"),
+    "Chưa đọc được thời hạn của Extension. Hãy xem thời hạn trong Zeus.": (
+        "Extension's expiry date could not be read. See it in Zeus.", "无法读取 Extension 的有效期。请在 Zeus 中查看。"),
     "Không đọc được tệp chứng chỉ.": ("The certificate file cannot be read.", "无法读取证书文件。"),
-    "Không đọc được tệp. Có thể tệp chưa tải xong từ iCloud hoặc đã bị xoá.": (
-        "The file cannot be read. It may not be downloaded from iCloud yet, or it was deleted.", "无法读取文件。文件可能尚未从 iCloud 下载完成，或已被删除。"),
+    "Không đọc được tệp. Hãy đợi tệp tải xong từ iCloud rồi thử lại.": (
+        "The file could not be read. Wait for it to finish downloading from iCloud, then try again.", "无法读取文件。请等待文件从 iCloud 下载完成后重试。"),
     "Không đủ dung lượng trống: cần khoảng \\(ByteCountFormatter.string(fromByteCount: need, countStyle: .file)).": (
         "Không đủ dung lượng trống: cần khoảng %@.", "Not enough free space: about %@ is needed.", "可用空间不足：大约需要 %@。"),
-    "Kiến trúc": ("Architecture", "架构"),
     "Kiểm tra chữ ký": ("Check Signatures", "检查签名"),
     "Kiểm tra lại": ("Check Again", "重新检查"),
     "Kiểm tra thiết lập": ("Check Setup", "检查设置"),
-    "Kiểm tra và ký lại app cần thiết": ("Check and Sign Apps That Need It", "检查并重新签名需要的应用"),
-    "Kích thước sau khi giải nén bất thường, gói có thể bị hỏng hoặc độc hại.": (
-        "The unpacked size is abnormal: the package may be broken or harmful.", "解压后的大小异常，安装包可能已损坏或有害。"),
-    "Ký không cần JIT": ("Signing without JIT", "无需 JIT 的签名"),
+    "Kiểm tra và ký lại ứng dụng": ("Check and Re-sign Apps", "检查并重新签名应用"),
+    "Tệp IPA có thể đã bị hỏng hoặc không an toàn.": ("The IPA file may be damaged or unsafe.", "IPA 文件可能已损坏或不安全。"),
+    "Ký ứng dụng": ("App Signing", "应用签名"),
     "Ký lại": ("Sign Again", "重新签名"),
-    "Ký thử thành công, iOS chấp nhận chữ ký.": ("The test signing worked and iOS accepts the signature.", "测试签名成功，iOS 接受该签名。"),
+    "Hoạt động bình thường.": ("Working normally.", "运行正常。"),
     "Lần mở trước không thành công": ("The Last Open Failed", "上次打开失败"),
     "Mật khẩu chứng chỉ": ("Certificate Password", "证书密码"),
     "Mật khẩu của tệp .p12, không phải mật khẩu Apple ID.": (
@@ -178,26 +146,18 @@ IPA_TEXTS = {
     "Phím tắt báo lỗi.": ("The shortcut reported an error.", "快捷指令报告了错误。"),
     "Phím tắt báo lỗi: \\($0)": ("Phím tắt báo lỗi: %@", "The shortcut reported an error: %@", "快捷指令报告了错误：%@"),
     "Phím tắt đã bị huỷ, chưa gia hạn gì.": ("The shortcut was cancelled; nothing was renewed.", "快捷指令已取消，未进行任何续期。"),
-    "Quyền": ("Entitlements", "权限"),
     "Quản lý": ("Manage", "管理"),
-    "Sau khi giải nén": ("Unpacked", "解压后"),
+    "Dung lượng khi cài": ("Size When Installed", "安装后大小"),
     "Sắp xếp": ("Sort", "排序"),
-    "Thiếu chứng chỉ": ("No Certificate", "缺少证书"),
-    "Thiếu chứng chỉ để ký": ("No certificate to sign with", "缺少签名证书"),
-    "Thiếu chứng chỉ. Zeus chưa gửi kèm chứng chỉ cho bản Extension này: hãy nhập chứng chỉ trong Cài đặt IPA.": (
-        "No certificate. Zeus did not include one with this Extension build: import the certificate in IPA Settings.",
-        "缺少证书。Zeus 没有为此 Extension 版本附带证书：请在 IPA 设置中导入证书。"),
-    "Thiếu chứng chỉ: nhập chứng chỉ đã ký Extension trong Cài đặt IPA. Chứng chỉ không khớp team: ứng dụng ký bằng nó sẽ không mở được.": (
-        "No certificate: import the certificate that signed Extension in IPA Settings. A certificate of another team: apps signed with it will not open.",
-        "缺少证书：请在 IPA 设置中导入签署 Extension 的证书。证书团队不匹配：用它签名的应用将无法打开。"),
+    "Cần chứng chỉ": ("Certificate Needed", "需要证书"),
+    "Cần thêm chứng chỉ": ("Certificate Needed", "需要添加证书"),
+    "Chưa có chứng chỉ. Hãy nhập chứng chỉ trong Cài đặt IPA.": ("No certificate yet. Import one in IPA Settings.", "还没有证书。请在 IPA 设置中导入。"),
+    "Mọi mục màu xanh: ứng dụng sẵn sàng để cài và mở.": ("All green: apps are ready to install and open.", "全部为绿色：可以安装和打开应用。"),
     "Thử lại các ứng dụng chưa xong": ("Retry the Unfinished Apps", "重试未完成的应用"),
     "Tên": ("Name", "名称"),
-    "Tên hoặc Bundle ID": ("Name or Bundle ID", "名称或 Bundle ID"),
-    "Tên hồ sơ": ("Profile Name", "描述文件名称"),
-    "Tạo lúc": ("Created", "创建时间"),
-    "Tệp chạy của ứng dụng không phải chương trình iOS.": ("The app's executable is not an iOS program.", "应用的可执行文件不是 iOS 程序。"),
-    "Tệp này không phải gói IPA hợp lệ (không phải tệp ZIP).": (
-        "This file is not a valid IPA package (not a ZIP file).", "此文件不是有效的 IPA 安装包（不是 ZIP 文件）。"),
+    "Gia hạn gần nhất": ("Last Renewed", "最近续期"),
+    "Ứng dụng trong tệp này không dành cho iPhone.": ("The app in this file is not made for iPhone.", "此文件中的应用不适用于 iPhone。"),
+    "Tệp này không phải tệp IPA hợp lệ.": ("This is not a valid IPA file.", "此文件不是有效的 IPA 文件。"),
     "Tệp này là \\(package.name) (\\(package.bundleID)), không phải bản của \\(expecting.name) (\\(expecting.bundleID)).": (
         "Tệp này là %@ (%@), không phải bản của %@ (%@).",
         "This file is %@ (%@), not a version of %@ (%@).", "此文件是 %@（%@），而不是 %@（%@）的版本。"),
@@ -209,7 +169,7 @@ IPA_TEXTS = {
     "Đang bận, để sau": ("Busy, Left for Later", "正忙，稍后处理"),
     "Đang có thao tác khác (cài, ký hoặc mở ứng dụng). Hãy thử lại sau.": (
         "Something else is running (installing, signing or opening an app). Try again later.", "正在进行其他操作（安装、签名或打开应用）。请稍后再试。"),
-    "Đang giải nén…": ("Unpacking…", "正在解压…"),
+    "Đang chuẩn bị…": ("Preparing…", "正在准备…"),
     "Đang hoàn tất…": ("Finishing…", "正在完成…"),
     "Đang kiểm tra \\(run.done + 1)/\\(max(run.total, 1))…": (
         "Đang kiểm tra %lld/%lld…", "Checking %lld/%lld…", "正在检查 %lld/%lld…"),
@@ -219,51 +179,42 @@ IPA_TEXTS = {
     "Đang đọc tệp…": ("Reading the file…", "正在读取文件…"),
     "Đã cài \\(app.name)": ("Đã cài %@", "%@ Installed", "已安装 %@"),
     "Đã cài ứng dụng này": ("This App Is Installed", "已安装此应用"),
-    "Đã dùng lại chứng chỉ Zeus gửi kèm Extension.": (
-        "The certificate Zeus included with Extension is in use again.", "已重新使用 Zeus 随 Extension 附带的证书。"),
+    "Đang dùng chứng chỉ của Zeus.": ("Now using the Zeus certificate.", "正在使用 Zeus 的证书。"),
     "Đã gia hạn tới \\(date.formatted(date: .abbreviated, time: .shortened)).": (
         "Đã gia hạn tới %@.", "Renewed until %@.", "已续期至 %@。"),
     "Đã gia hạn.": ("Renewed.", "已续期。"),
     "Đã hết hạn.": ("Expired.", "已到期。"),
     "Đã khoá": ("Locked", "已锁定"),
     "Đã ký": ("Signed", "已签名"),
-    "Đã ký lại và iOS chấp nhận chữ ký.": ("Signed again, and iOS accepts the signature.", "已重新签名，iOS 接受该签名。"),
-    "Đã ký nhưng iOS chưa chấp nhận chữ ký.": ("Signed, but iOS does not accept the signature yet.", "已签名，但 iOS 尚未接受该签名。"),
-    "Đã lưu chứng chỉ. Hãy chạy Kiểm tra thiết lập.": ("Certificate saved. Run Check Setup.", "证书已保存。请运行“检查设置”。"),
+    "Đã ký lại. Ứng dụng sẵn sàng để mở.": ("Signed again. The app is ready to open.", "已重新签名，应用可以打开了。"),
+    "Ký chưa thành công. Hãy thử lại.": ("Signing did not succeed. Try again.", "签名未成功，请重试。"),
+    "Đã lưu chứng chỉ.": ("Certificate saved.", "证书已保存。"),
     "Đã nhập": ("Imported", "已导入"),
-    "Đã nhập.": ("Imported.", "已导入。"),
     "Đổi tên hiển thị": ("Rename", "重命名"),
     "Đừng thoát Extension cho tới khi xong.": ("Don't leave Extension until it is done.", "完成前请不要退出 Extension。"),
     "Ứng dụng": ("App", "应用"),
     "Ứng dụng IPA": ("IPA Apps", "IPA 应用"),
     "Ứng dụng cần iOS \\(v) trở lên.": ("Ứng dụng cần iOS %@ trở lên.", "The app needs iOS %@ or later.", "该应用需要 iOS %@ 或更高版本。"),
-    "Ứng dụng không có bản arm64 nên không chạy được trên iPhone này.": (
-        "The app has no arm64 build, so it cannot run on this iPhone.", "该应用没有 arm64 版本，无法在此 iPhone 上运行。"),
-    "Ứng dụng không dùng chữ ký (32-bit hoặc đặt không ký).": (
-        "The app uses no signature (32-bit, or set not to be signed).", "该应用不使用签名（32 位，或设置为不签名）。"),
+    "Ứng dụng này không hỗ trợ iPhone của bạn.": ("This app does not support your iPhone.", "此应用不支持您的 iPhone。"),
+    "Ứng dụng này không cần ký.": ("This app does not need signing.", "此应用无需签名。"),
     "Ứng dụng trong Extension": ("Apps in Extension", "Extension 中的应用"),
-    "Ứng dụng trong gói thiếu Info.plist.": ("The app in the package has no Info.plist.", "安装包中的应用缺少 Info.plist。"),
-    "Ứng dụng đã bị mã hoá (bản tải từ App Store), không chạy được. Hãy dùng bản IPA bạn tự build.": (
-        "The app is encrypted (an App Store copy) and cannot run. Use an IPA you built yourself.", "该应用已加密（来自 App Store 的版本），无法运行。请使用你自己构建的 IPA。"),
+    "Tệp IPA bị thiếu dữ liệu. Hãy tải lại tệp rồi thử lại.": ("The IPA file is incomplete. Download it again, then retry.", "IPA 文件不完整。请重新下载后再试。"),
+    "Đây là bản tải từ App Store, chỉ mở được khi cài từ App Store.": (
+        "This copy comes from the App Store and only opens when installed from there.", "此版本来自 App Store，只能通过 App Store 安装使用。"),
     "Ứng dụng đã được gỡ": ("The App Was Removed", "应用已被移除"),
-    "Bộ chạy IPA dùng mã nguồn zContainer và LiveContainer, theo giấy phép GNU AGPL-3.0.": (
-        "The IPA runtime uses the source of zContainer and LiveContainer, under the GNU AGPL-3.0 license.",
-        "IPA 运行环境使用 zContainer 和 LiveContainer 的源代码，遵循 GNU AGPL-3.0 许可证。"),
+    "Tính năng Ứng dụng IPA sử dụng zContainer và LiveContainer, theo giấy phép GNU AGPL-3.0.": (
+        "IPA Apps uses zContainer and LiveContainer, under the GNU AGPL-3.0 license.", "“IPA 应用”功能使用 zContainer 和 LiveContainer，遵循 GNU AGPL-3.0 许可证。"),
     "Chi tiết \\(name)": ("Chi tiết %@", "%@ Details", "%@ 详情"),
     "Chạy sau khi Zeus gia hạn. Ứng dụng còn hợp lệ được bỏ qua.": (
         "Run it after Zeus renews. Apps that are still valid are skipped.", "请在 Zeus 续期后运行。仍然有效的应用会被跳过。"),
-    "Chỉ nhập chứng chỉ đã ký Extension (cùng team) khi Zeus không gửi kèm. Mật khẩu chỉ dùng trên máy này.": (
-        "Import only the certificate that signed Extension (same team), when Zeus did not include it. The password stays on this device.",
-        "仅在 Zeus 未附带时，导入签名 Extension 的证书（同一团队）。密码只在本机使用。"),
+    "Dùng chính chứng chỉ đã cài Extension. Chứng chỉ và mật khẩu chỉ lưu trên iPhone này.": (
+        "Use the certificate Extension was installed with. The certificate and its password stay on this iPhone.", "请使用安装 Extension 时的证书。证书和密码仅保存在此 iPhone 上。"),
     "Giấy phép mã nguồn mở": ("Open Source Licenses", "开源许可"),
-    "Ký bằng chứng chỉ đã lưu trong Extension; không đổi hạn của Extension.": (
-        "Signs with the certificate stored in Extension; Extension's expiry stays the same.",
-        "使用 Extension 中保存的证书签名；不会改变 Extension 的到期时间。"),
+    "Ký lại giúp ứng dụng tiếp tục mở được trên iPhone này.": ("Signing again keeps the app opening on this iPhone.", "重新签名可让应用继续在此 iPhone 上打开。"),
     "Mở \\(name)": ("Mở %@", "Open %@", "打开 %@"),
     "Trạng thái": ("Status", "状态"),
     "Zeus làm mới mọi ứng dụng nó quản lý, không chỉ Extension.": (
         "Zeus refreshes every app it manages, not only Extension.", "Zeus 会刷新它管理的所有应用，而不只是 Extension。"),
-    "Không có.": ("None.", "没有。"),
     "Kéo để sắp xếp. Danh sách ứng dụng sẽ theo thứ tự này.": (
         "Drag to arrange. The app list follows this order.", "拖动以排列。应用列表将按此顺序显示。"),
     "Phím tắt “\\(IPARenewal.defaultShortcut)” (tạo trong ứng dụng Phím tắt) chạy tác vụ “Refresh All Apps” của Zeus. Extension đọc lại hạn khi bạn quay lại.": (
@@ -272,4 +223,13 @@ IPA_TEXTS = {
         "快捷指令“%@”（在“快捷指令”应用中创建）会运行 Zeus 的“Refresh All Apps”操作。你返回时 Extension 会重新读取到期时间。"),
     "Thứ tự ứng dụng": ("App Order", "应用顺序"),
     "Tự sắp xếp": ("Custom", "自定义"),
+    # the runtime's own errors (IPARuntime.text)
+    "Không tìm thấy ứng dụng.": ("App not found.", "未找到应用。"),
+    "Không tìm thấy dữ liệu cũ.": ("The earlier data was not found.", "未找到之前的数据。"),
+    "Ứng dụng đang được sử dụng. Hãy thử lại sau giây lát.": ("The app is in use. Try again in a moment.", "应用正在使用中，请稍后重试。"),
+    "Đã huỷ.": ("Cancelled.", "已取消。"),
+    "Không mở được ứng dụng. Hãy thử lại.": ("The app could not be opened. Try again.", "无法打开应用，请重试。"),
+    "Sai mật khẩu hoặc tệp chứng chỉ không hợp lệ.": ("Wrong password, or the certificate file is not valid.", "密码错误，或证书文件无效。"),
+    "Còn hiệu lực tới \\(expires.formatted(date: .abbreviated, time: .omitted)).": ("Còn hiệu lực tới %@.", "Valid until %@.", "有效期至 %@。"),
+    "Tìm ứng dụng": ("Search Apps", "搜索应用"),
 }

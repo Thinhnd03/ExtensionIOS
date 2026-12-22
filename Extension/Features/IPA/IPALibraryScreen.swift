@@ -29,7 +29,7 @@ struct IPALibraryScreen: View {
         Group {
             if !library.runtime.isAvailable {
                 ContentUnavailableView {
-                    Label("Chưa có bộ chạy IPA", systemImage: "square.stack.3d.up.slash")
+                    Label("Chưa hỗ trợ ứng dụng IPA", systemImage: "square.stack.3d.up.slash")
                 } description: {
                     Text(IPARuntime.missing)
                 }
@@ -38,7 +38,7 @@ struct IPALibraryScreen: View {
             }
         }
         .navigationTitle("Ứng dụng IPA")
-        .searchable(text: $library.query, prompt: Text("Tên hoặc Bundle ID"))
+        .searchable(text: $library.query, prompt: Text("Tìm ứng dụng"))
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button {
@@ -140,7 +140,7 @@ struct IPALibraryScreen: View {
                 .accessibilityHidden(true)
             VStack(spacing: Space.s) {
                 Text("Chưa có ứng dụng IPA").font(.title2.bold())
-                Text("Cài ứng dụng bạn tự build hoặc được phép dùng, từ tệp .ipa trong Tệp hoặc iCloud Drive.")
+                Text("Chọn tệp IPA trong Tệp hoặc iCloud Drive để cài ứng dụng đầu tiên.")
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
             }
@@ -169,7 +169,7 @@ struct IPALibraryScreen: View {
                 Text("Tự sắp xếp").tag(IPASort.custom)
             }
             Toggle(isOn: $library.onlyNeedsAction) {
-                Label("Chỉ app cần xử lý", systemImage: "exclamationmark.triangle")
+                Label("Chỉ ứng dụng cần xử lý", systemImage: "exclamationmark.triangle")
             }
             Divider()
             Button {
@@ -177,7 +177,7 @@ struct IPALibraryScreen: View {
                 resignRun = run
                 Task { await run.run(library) }
             } label: {
-                Label("Kiểm tra và ký lại app cần thiết", systemImage: "signature")
+                Label("Kiểm tra và ký lại ứng dụng", systemImage: "signature")
             }
             .disabled(!library.runtime.isAvailable || library.apps.isEmpty)
             Button {

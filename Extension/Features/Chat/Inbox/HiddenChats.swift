@@ -26,20 +26,12 @@ struct HiddenChatsRow: View {
                         .lineLimit(2)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                Text(verbatim: chat.hiddenMore ? "\(chat.hidden.count)+" : "\(chat.hidden.count)")
-                    .font(.caption2.weight(.bold))
-                    .monospacedDigit()
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, Space.xs + Space.xxs)
-                    .frame(minWidth: Size.dot + Space.s, minHeight: Size.dot + Space.s)
-                    .background(Color.gray, in: .capsule)
+                CountBadge(text: chat.hiddenMore ? "\(chat.hidden.count)+" : "\(chat.hidden.count)", color: .gray)
             }
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
-        .listRowInsets(EdgeInsets(top: Space.s + Space.xxs, leading: Space.l, bottom: Space.s + Space.xxs, trailing: Space.l))
-        // a line between conversations, like Messages: from under the name to the edge, not under the picture
-        .alignmentGuide(.listRowSeparatorLeading) { d in d[.leading] + Size.rowAvatar + Space.m }
+        .conversationRowLayout()
         .sensoryFeedback(.error, trigger: refused)
         .accessibilityHint(Text("Cần Face ID hoặc mật khẩu máy để mở"))
     }

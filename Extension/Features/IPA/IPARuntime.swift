@@ -161,7 +161,7 @@ final class IPARuntime {
         guard let bridge else { return InstallResult(error: IPARuntime.missing) }
         return await withCheckedContinuation { c in
             bridge.installIPA(ipa.path, bundleIdentifier: bundleID, replacing: replacing, progress: { progress($0) }) { app, error, warning in
-                c.resume(returning: InstallResult(app: app.flatMap(IPAInstalledApp.init(bridge:)), error: error, warning: warning))
+                c.resume(returning: InstallResult(app: app.flatMap(IPAInstalledApp.init(bridge:)), error: IPARuntime.text(error), warning: warning))
             }
         }
     }
@@ -171,21 +171,21 @@ final class IPARuntime {
     func open(_ id: String) async -> String? {
         guard let bridge else { return IPARuntime.missing }
         return await withCheckedContinuation { c in
-            bridge.openApp(id) { c.resume(returning: $0) }
+            bridge.openApp(id) { c.resume(returning: IPARuntime.text($0)) }
         }
     }
 
     func resign(_ id: String, progress: @escaping @Sendable (Double) -> Void) async -> String? {
         guard let bridge else { return IPARuntime.missing }
         return await withCheckedContinuation { c in
-            bridge.resignApp(id, progress: { progress($0) }) { c.resume(returning: $0) }
+            bridge.resignApp(id, progress: { progress($0) }) { c.resume(returning: IPARuntime.text($0)) }
         }
     }
 
     func uninstall(_ id: String, deleteData: Bool) async -> String? {
         guard let bridge else { return IPARuntime.missing }
         return await withCheckedContinuation { c in
-            bridge.uninstallApp(id, deleteData: deleteData) { c.resume(returning: $0) }
+            bridge.uninstallApp(id, deleteData: deleteData) { c.resume(returning: IPARuntime.text($0)) }
         }
     }
 
@@ -199,7 +199,7 @@ final class IPARuntime {
     /// nil when the app now uses that data folder.
     func attachData(_ folder: String, to id: String) -> String? {
         guard let bridge else { return IPARuntime.missing }
-        return bridge.attachData(folder, to: id)
+        return IPARuntime.text(bridge.attachData(folder, to: id))
     }
 
     // MARK: certificate
@@ -211,7 +211,6 @@ final class IPARuntime {
         var team: String?
         var expires: Date?
         var problem: String?
-        var appGroup = ""
         var teamOfApp: String?
     }
 
@@ -221,7 +220,7 @@ final class IPARuntime {
             has: d["has"] as? Bool ?? false, fromZeus: d["fromZeus"] as? Bool ?? false,
             zeusBundled: d["zeusBundled"] as? Bool ?? false, team: d["team"] as? String,
             expires: d["expires"] as? Date, problem: d["problem"] as? String,
-            appGroup: d["appGroup"] as? String ?? "", teamOfApp: d["teamOfApp"] as? String)
+            teamOfApp: d["teamOfApp"] as? String)
     }
 
     /// Apple's answer about the stored certificate (OCSP): status 0 good, 1 revoked, else `error`.
@@ -238,18 +237,36 @@ final class IPARuntime {
     func checkSigning() async -> String? {
         guard let bridge else { return IPARuntime.missing }
         return await withCheckedContinuation { c in
-            bridge.checkSigning { c.resume(returning: $0) }
+            bridge.checkSigning { c.resume(returning: IPARuntime.text($0)) }
         }
     }
 
     func importCertificate(_ data: Data, password: String) async -> String? {
         guard let bridge else { return IPARuntime.missing }
         return await withCheckedContinuation { c in
-            bridge.importCertificate(data, password: password) { c.resume(returning: $0) }
+            bridge.importCertificate(data, password: password) { c.resume(returning: IPARuntime.text($0)) }
         }
     }
 
     func useZeusCertificate() -> Bool { bridge?.useZeusCertificate() ?? false }
 
-    nonisolated static let missing = String(localized: "Bản Extension này không có bộ chạy IPA. Hãy cài bản IPA đầy đủ (build từ GitHub Actions) qua Zeus.")
+    /// The bridge's own errors are codes ("ext.…"), shown here in the app's language; zContainer's texts pass as they are.
+    nonisolated static func text(_ error: String?) -> String? {
+        switch error {
+        case "ext.missingApp": String(localized: "Không tìm thấy ứng dụng.", bundle: .app)
+        case "ext.missingData": String(localized: "Không tìm thấy dữ liệu cũ.", bundle: .app)
+        case "ext.busy": String(localized: "Ứng dụng đang được sử dụng. Hãy thử lại sau giây lát.", bundle: .app)
+        case "ext.cancelled": String(localized: "Đã huỷ.", bundle: .app)
+        case "ext.notOpened": String(localized: "Không mở được ứng dụng. Hãy thử lại.", bundle: .app)
+        case "ext.notSigned": String(localized: "Ký chưa thành công. Hãy thử lại.", bundle: .app)
+        case "ext.noCertificate": String(localized: "Cần thêm chứng chỉ trong Cài đặt IPA.", bundle: .app)
+        case "ext.badCertificate": String(localized: "Sai mật khẩu hoặc tệp chứng chỉ không hợp lệ.", bundle: .app)
+        case "ext.otherCertificate": String(localized: "Chứng chỉ không khớp với Extension. Hãy nhập đúng chứng chỉ đã dùng để cài Extension.", bundle: .app)
+        default: error
+        }
+    }
+
+    nonisolated static var missing: String {
+        String(localized: "Bản Extension đang dùng chưa hỗ trợ ứng dụng IPA. Hãy cài bản Extension đầy đủ.", bundle: .app)
+    }
 }

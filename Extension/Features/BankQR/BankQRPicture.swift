@@ -13,7 +13,7 @@ struct BankQRPicture {
     /// Drawn at 3 pixels per point: 1080 pixels wide.
     private static let scale: CGFloat = 3
 
-    init?(account: BankAccount, details: TransferDetails, locale: Locale) {
+    init?(account: ReceivingAccount, details: TransferDetails, locale: Locale) {
         guard let code = Self.code(TransferCode.text(account, details)) else { return nil }
         let card = PictureCard(
             code: code, scale: Self.scale, account: account, note: details.note,
@@ -38,7 +38,7 @@ struct BankQRPicture {
     }
 
     /// Only the last one is kept, in the app's temporary folder.
-    private static func write(_ png: Data, account: BankAccount, amount: Int?) -> URL? {
+    private static func write(_ png: Data, account: ReceivingAccount, amount: Int?) -> URL? {
         let files = FileManager.default
         let folder = files.temporaryDirectory.appending(path: "bank-qr", directoryHint: .isDirectory)
         try? files.removeItem(at: folder)
@@ -58,7 +58,7 @@ struct BankQRPicture {
 private struct PictureCard: View {
     let code: UIImage
     let scale: CGFloat
-    let account: BankAccount
+    let account: ReceivingAccount
     let note: String
     let amount: String?
 

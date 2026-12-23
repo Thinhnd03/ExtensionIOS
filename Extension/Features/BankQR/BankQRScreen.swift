@@ -8,7 +8,7 @@ struct BankQRScreen: View {
     /// On the menu by itself (Cài đặt → Menu): a large title and the tab bar stays.
     var asTab = false
     @Environment(\.locale) private var locale
-    @AppStorage(BankAccount.key) private var stored = ""
+    @AppStorage(ReceivingAccount.key) private var stored = ""
     @State private var amount: Int?
     @State private var note = ""
     /// What "Tạo QR" last made.
@@ -23,14 +23,14 @@ struct BankQRScreen: View {
 
     /// What the picture is made from: anything of it changed, another picture.
     private nonisolated struct Source: Equatable, Sendable {
-        var account: BankAccount?
+        var account: ReceivingAccount?
         var details: TransferDetails
         var locale: Locale
     }
 
     private static let top = "code"
 
-    private var account: BankAccount? { BankAccount(stored: stored) }
+    private var account: ReceivingAccount? { ReceivingAccount(stored: stored) }
     private var isEmpty: Bool { (amount ?? 0) == 0 && note.trimmingCharacters(in: .whitespaces).isEmpty }
     private var wanted: TransferDetails {
         TransferDetails(amount: (amount ?? 0) > 0 ? amount : nil, note: TransferCode.note(note))
@@ -73,7 +73,7 @@ struct BankQRScreen: View {
         .errorAlert($error)
     }
 
-    private func form(_ account: BankAccount) -> some View {
+    private func form(_ account: ReceivingAccount) -> some View {
         ScrollViewReader { scroller in
             Form {
                 Section {
@@ -131,7 +131,7 @@ struct BankQRScreen: View {
     }
 
     /// Black on white in dark mode too, or scanners miss it.
-    private func code(_ account: BankAccount) -> some View {
+    private func code(_ account: ReceivingAccount) -> some View {
         ZStack {
             if let picture {
                 Image(uiImage: picture.code)
@@ -158,7 +158,7 @@ struct BankQRScreen: View {
     private static let edge = RoundedRectangle(
         cornerRadius: Radius.inner(Radius.card, padding: Space.row), style: .continuous)
 
-    private func facts(_ account: BankAccount) -> some View {
+    private func facts(_ account: ReceivingAccount) -> some View {
         VStack(spacing: Space.xs) {
             Button { copy(account.number) } label: {
                 HStack(spacing: Space.s) {

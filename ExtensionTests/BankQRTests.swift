@@ -5,7 +5,7 @@ import Testing
 /// Mã QR chuyển khoản: the code must be the one banking apps read. The first example is NAPAS' own; the website's
 /// (src/app/extensions/bank-qr/transfer-qr.ts) gives the same texts for the same transfers.
 struct BankQRTests {
-    private let account = BankAccount(bin: "970403", number: "0011012345678", holder: "NGUYEN VAN A")
+    private let account = ReceivingAccount(bin: "970403", number: "0011012345678", holder: "NGUYEN VAN A")
 
     @Test func accountOnly() {
         #expect(TransferCode.text(account, TransferDetails())
@@ -13,7 +13,7 @@ struct BankQRTests {
     }
 
     @Test func amountAndNote() {
-        let mb = BankAccount(bin: "970422", number: "0011012345678", holder: "")
+        let mb = ReceivingAccount(bin: "970422", number: "0011012345678", holder: "")
         #expect(TransferCode.text(mb, TransferDetails(amount: 180_000, note: "Tien an trua thu Hai than"))
             == "00020101021238570010A00000072701270006970422011300110123456780208QRIBFTTA530370454061800005802VN"
             + "62290825Tien an trua thu Hai than63043A94")
@@ -34,18 +34,18 @@ struct BankQRTests {
     }
 
     @Test func accountNumbers() {
-        #expect(BankAccount.number(from: "0011 0123-45.678") == "0011012345678")
-        #expect(BankAccount.isNumber("123456"))
-        #expect(BankAccount.isNumber("VQRQ0001ABCD"))
-        #expect(!BankAccount.isNumber("12345"))
-        #expect(!BankAccount.isNumber("12345678901234567890"))
-        #expect(!BankAccount.isNumber("12345đ"))
+        #expect(ReceivingAccount.number(from: "0011 0123-45.678") == "0011012345678")
+        #expect(ReceivingAccount.isNumber("123456"))
+        #expect(ReceivingAccount.isNumber("VQRQ0001ABCD"))
+        #expect(!ReceivingAccount.isNumber("12345"))
+        #expect(!ReceivingAccount.isNumber("12345678901234567890"))
+        #expect(!ReceivingAccount.isNumber("12345đ"))
     }
 
     @Test func accountKept() {
-        #expect(BankAccount(stored: account.stored) == account)
-        #expect(BankAccount(stored: "") == nil)
-        #expect(BankAccount(stored: "{\"bin\":\"000000\",\"number\":\"0011012345678\",\"holder\":\"\"}") == nil)
+        #expect(ReceivingAccount(stored: account.stored) == account)
+        #expect(ReceivingAccount(stored: "") == nil)
+        #expect(ReceivingAccount(stored: "{\"bin\":\"000000\",\"number\":\"0011012345678\",\"holder\":\"\"}") == nil)
     }
 
     @Test func banks() {

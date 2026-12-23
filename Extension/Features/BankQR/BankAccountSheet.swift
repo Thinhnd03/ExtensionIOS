@@ -2,16 +2,16 @@ import SwiftUI
 
 /// "Tài khoản nhận tiền": the account the code is for (its bank, its number, the name to show), set once.
 struct BankAccountSheet: View {
-    let account: BankAccount?
+    let account: ReceivingAccount?
     /// The account to keep; nil: taken away.
-    let save: (BankAccount?) -> Void
+    let save: (ReceivingAccount?) -> Void
     @Environment(\.dismiss) private var dismiss
     @FocusState private var typesNumber: Bool
     @State private var bin: String
     @State private var number: String
     @State private var holder: String
 
-    init(account: BankAccount?, save: @escaping (BankAccount?) -> Void) {
+    init(account: ReceivingAccount?, save: @escaping (ReceivingAccount?) -> Void) {
         self.account = account
         self.save = save
         _bin = State(initialValue: account?.bin ?? "")
@@ -41,7 +41,7 @@ struct BankAccountSheet: View {
                     }
                 } footer: {
                     // judged once the field is left, not at its first digit
-                    if !typesNumber, !cleanNumber.isEmpty, !BankAccount.isNumber(cleanNumber) {
+                    if !typesNumber, !cleanNumber.isEmpty, !ReceivingAccount.isNumber(cleanNumber) {
                         Text("Số tài khoản có từ 6 đến 19 chữ số hoặc chữ cái không dấu.").foregroundStyle(.red)
                     } else {
                         Text("Chỉ lưu trên điện thoại này, không gửi đi đâu. Lưu xong, bạn nên tự quét thử một lần.")
@@ -73,18 +73,18 @@ struct BankAccountSheet: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Huỷ", role: .cancel) { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(role: .confirm, action: keep)
-                        .disabled(Bank.of(bin) == nil || !BankAccount.isNumber(cleanNumber))
+                        .disabled(Bank.of(bin) == nil || !ReceivingAccount.isNumber(cleanNumber))
                 }
             }
         }
         .presentationDetents([.large])
     }
 
-    private var cleanNumber: String { BankAccount.number(from: number) }
+    private var cleanNumber: String { ReceivingAccount.number(from: number) }
 
     private func keep() {
         let name = holder.trimmingCharacters(in: .whitespacesAndNewlines)
-        save(BankAccount(bin: bin, number: cleanNumber, holder: name))
+        save(ReceivingAccount(bin: bin, number: cleanNumber, holder: name))
         dismiss()
     }
 }

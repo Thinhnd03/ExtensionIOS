@@ -1,7 +1,7 @@
 import Foundation
 
 /// The account that receives, kept on this phone only (UserDefaults).
-nonisolated struct BankAccount: Codable, Equatable, Sendable {
+nonisolated struct ReceivingAccount: Codable, Equatable, Sendable {
     static let key = "bankqr.account"
 
     /// The bank's number on the interbank network (`Bank.bin`).
@@ -22,10 +22,10 @@ nonisolated struct BankAccount: Codable, Equatable, Sendable {
     }
 }
 
-extension BankAccount {
+extension ReceivingAccount {
     /// From UserDefaults; nil when none is kept, or not one that makes a code.
     nonisolated init?(stored: String) {
-        guard let kept = try? JSONDecoder().decode(BankAccount.self, from: Data(stored.utf8)),
+        guard let kept = try? JSONDecoder().decode(ReceivingAccount.self, from: Data(stored.utf8)),
               kept.bank != nil, Self.isNumber(kept.number)
         else { return nil }
         self = kept
@@ -53,7 +53,7 @@ nonisolated enum TransferCode {
     /// One fast transfer stays under this (VND).
     static let limit = 500_000_000
 
-    static func text(_ account: BankAccount, _ details: TransferDetails) -> String {
+    static func text(_ account: ReceivingAccount, _ details: TransferDetails) -> String {
         let receiver = field("00", account.bin) + field("01", account.number)
         var text = field("00", "01")
         // the same code every time (11), or made for one transfer (12)

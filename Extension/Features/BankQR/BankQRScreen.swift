@@ -7,40 +7,26 @@ import SwiftUI
 struct BankQRScreen: View {
     /// On the menu by itself (Cài đặt → Menu): a large title and the tab bar stays.
     var asTab = false
-    @Environment(\.locale) private var locale
     @AppStorage(ReceivingAccount.key) private var stored = ""
     @State private var amount: Int?
     @State private var note = ""
     /// What "Tạo QR" last made.
     @State private var made = TransferDetails()
-    @State private var picture: BankQRPicture?
-    @State private var settingUp = false
-    @State private var copied = false
-    @State private var saved = false
     @State private var madeCount = 0
-    @State private var savedCount = 0
-    @State private var error: String?
+    @State private var settingUp = false
 
-    /// What the picture is made from: anything of it changed, another picture.
-    private nonisolated struct Source: Equatable, Sendable {
-        var account: ReceivingAccount?
-        var details: TransferDetails
-        var locale: Locale
-    }
-
-    private static let top = "code"
-
-    private var account: ReceivingAccount? { ReceivingAccount(stored: stored) }
-    private var isEmpty: Bool { (amount ?? 0) == 0 && note.trimmingCharacters(in: .whitespaces).isEmpty }
+    private var typedNote: String { note.trimmingCharacters(in: .whitespaces) }
+    private var isEmpty: Bool { (amount ?? 0) == 0 && typedNote.isEmpty }
     private var wanted: TransferDetails {
-        TransferDetails(amount: (amount ?? 0) > 0 ? amount : nil, note: TransferCode.note(note))
+        TransferDetails(amount: amount == 0 ? nil : amount, note: TransferCode.note(note))
     }
     /// What the code on screen holds: nothing typed is the default code.
     private var shown: TransferDetails { isEmpty ? TransferDetails() : made }
-    private var isOld: Bool { wanted != shown }
     private var tooMuch: Bool { (amount ?? 0) >= TransferCode.limit }
+    private var canCreate: Bool { wanted != shown && !tooMuch }
 
     var body: some View {
+        let account = ReceivingAccount(stored: stored)
         Group {
             if let account {
                 form(account)
@@ -62,29 +48,20 @@ struct BankQRScreen: View {
             }
         }
         .sheet(isPresented: $settingUp) {
-            BankAccountSheet(account: account) { stored = $0?.stored ?? "" }
-        }
-        .onChange(of: Source(account: account, details: shown, locale: locale), initial: true) { _, now in
-            picture = now.account.flatMap { BankQRPicture(account: $0, details: now.details, locale: now.locale) }
-            saved = false
+            ReceivingAccountSheet(account: account) { stored = $0?.stored ?? "" }
         }
         .sensoryFeedback(.selection, trigger: madeCount)
-        .sensoryFeedback(.success, trigger: savedCount)
-        .errorAlert($error)
     }
+
+    private static let top = "code"
 
     private func form(_ account: ReceivingAccount) -> some View {
         ScrollViewReader { scroller in
             Form {
                 Section {
-                    VStack(spacing: Space.l) {
-                        code(account)
-                        facts(account)
-                        buttons
-                    }
-                    .frame(maxWidth: .infinity)
-                    .cardInsets()
-                    .id(Self.top)
+                    BankQRCard(account: account, details: shown, isOld: wanted != shown, showsHint: canCreate)
+                        .cardInsets()
+                        .id(Self.top)
                 }
                 Section {
                     AmountField(amount: $amount)
@@ -107,134 +84,45 @@ struct BankQRScreen: View {
                     noteHelp
                 }
                 Section {
-                    VStack(spacing: Space.m) {
-                        Button { create(scroller) } label: {
-                            Text("Tạo QR").frame(maxWidth: .infinity)
-                        }
-                        .buttonStyle(.glassProminent)
-                        .disabled(!isOld || tooMuch)
-                        if !isEmpty {
-                            Button { reset(scroller) } label: {
-                                Text("Về mã mặc định").frame(maxWidth: .infinity)
-                            }
-                            .buttonStyle(.glass)
-                        }
-                    }
-                    .font(.body.weight(.semibold))
-                    .controlSize(.large)
-                    .listRowInsets(EdgeInsets())
-                    .listRowBackground(Color.clear)
+                    buttons(scroller)
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(Color.clear)
                 }
             }
             .scrollDismissesKeyboard(.interactively)
         }
     }
 
-    /// Black on white in dark mode too, or scanners miss it.
-    private func code(_ account: ReceivingAccount) -> some View {
-        ZStack {
-            if let picture {
-                Image(uiImage: picture.code)
-                    .interpolation(.none)
-                    .resizable()
-                    .scaledToFit()
-                    .opacity(isOld ? 0.06 : 1)
-                    .accessibilityLabel(Text("Mã QR chuyển khoản"))
-            }
-            if isOld {
-                Text("Bấm Tạo QR để lấy mã mới")
-                    .font(.headline)
-                    .foregroundStyle(.black)
-                    .multilineTextAlignment(.center)
-            }
-        }
-        .frame(width: Size.qr, height: Size.qr)
-        .padding(Space.s)
-        .background(.white, in: Self.edge)
-        // its edge shown: on the white card of the light theme, the room around the code would look uneven
-        .overlay { Self.edge.strokeBorder(Color(.separator)) }
-    }
-
-    private static let edge = RoundedRectangle(
-        cornerRadius: Radius.inner(Radius.card, padding: Space.row), style: .continuous)
-
-    private func facts(_ account: ReceivingAccount) -> some View {
-        VStack(spacing: Space.xs) {
-            Button { copy(account.number) } label: {
-                HStack(spacing: Space.s) {
-                    Text(verbatim: account.number).font(.title3.bold().monospacedDigit())
-                    Image(systemName: copied ? "checkmark" : "doc.on.doc")
-                        .font(.subheadline)
-                        .foregroundStyle(.tint)
-                        .contentTransition(.symbolEffect(.replace))
-                }
-                .foregroundStyle(Color.primary)
-                .contentShape(.rect)
-            }
-            .buttonStyle(.borderless)
-            .accessibilityHint(Text("Sao chép số tài khoản"))
-            Text(verbatim: account.bank?.name ?? "")
-            if !account.holder.isEmpty { Text(verbatim: account.holder) }
-            if let amount = shown.amount {
-                Text(verbatim: Money.text(amount, locale))
-                    .font(.title3.bold().monospacedDigit())
-                    .foregroundStyle(.tint)
-            } else {
-                Text("Người chuyển tự nhập số tiền").foregroundStyle(.secondary)
-            }
-            if !shown.note.isEmpty { Text(verbatim: shown.note) }
-        }
-        .font(.subheadline)
-        .multilineTextAlignment(.center)
-    }
-
-    /// Side by side, or one under the other where the words do not fit.
-    private var buttons: some View {
-        GlassEffectContainer(spacing: Space.m) {
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: Space.m) { shareButton; saveButton }
-                VStack(spacing: Space.m) { shareButton; saveButton }
-            }
-        }
-        .controlSize(.large)
-        .disabled(isOld)
-    }
-
-    @ViewBuilder private var shareButton: some View {
-        if let file = picture?.file {
-            ShareLink(item: file) {
-                Label("Chia sẻ ảnh", systemImage: "square.and.arrow.up")
-                    .lineLimit(1)
-                    .frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.glassProminent)
-        }
-    }
-
-    private var saveButton: some View {
-        Button(action: save) {
-            Label(saved ? "Đã lưu" : "Lưu ảnh", systemImage: saved ? "checkmark" : "square.and.arrow.down")
-                .lineLimit(1)
-                .frame(maxWidth: .infinity)
-        }
-        .buttonStyle(.glass)
-        .disabled(saved || picture == nil)
-    }
-
     @ViewBuilder private var noteHelp: some View {
-        if wanted.note.isEmpty, !note.trimmingCharacters(in: .whitespaces).isEmpty {
+        if wanted.note.isEmpty, !typedNote.isEmpty {
             Text("Nội dung chỉ dùng được chữ cái không dấu và số.").foregroundStyle(.red)
-        } else if !wanted.note.isEmpty, wanted.note != note.trimmingCharacters(in: .whitespaces) {
+        } else if wanted.note != typedNote {
             Text("Trong mã: \(wanted.note)")
         } else {
             Text("Không bắt buộc. Tối đa \(TransferCode.noteMax) ký tự, tự bỏ dấu.")
         }
     }
 
-    // ---- actions ----
+    private func buttons(_ scroller: ScrollViewProxy) -> some View {
+        VStack(spacing: Space.m) {
+            Button { create(scroller) } label: {
+                Text("Tạo QR").frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.glassProminent)
+            .disabled(!canCreate)
+            if !isEmpty {
+                Button { reset(scroller) } label: {
+                    Text("Về mã mặc định").frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.glass)
+            }
+        }
+        .font(.body.weight(.semibold))
+        .controlSize(.large)
+    }
 
     private func create(_ scroller: ScrollViewProxy) {
-        guard isOld, !tooMuch else { return }
+        guard canCreate else { return }
         made = wanted
         madeCount += 1
         showCode(scroller)
@@ -251,27 +139,5 @@ struct BankQRScreen: View {
     private func showCode(_ scroller: ScrollViewProxy) {
         _ = UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
         withAnimation(.smooth) { scroller.scrollTo(Self.top, anchor: .top) }
-    }
-
-    private func copy(_ number: String) {
-        UIPasteboard.general.string = number
-        withAnimation { copied = true }
-        Task {
-            try? await Task.sleep(for: .seconds(2))
-            withAnimation { copied = false }
-        }
-    }
-
-    private func save() {
-        guard let png = picture?.png else { return }
-        Task {
-            if await PhotoSaver.saveImage(png) {
-                saved = true
-                savedCount += 1
-            } else {
-                error = String(
-                    localized: "Không lưu được vào Ảnh. Hãy cho phép ứng dụng thêm ảnh trong Cài đặt.", bundle: .app)
-            }
-        }
     }
 }

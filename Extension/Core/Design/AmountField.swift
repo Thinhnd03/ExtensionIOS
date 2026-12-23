@@ -1,24 +1,6 @@
 import SwiftUI
 import UIKit
 
-/// Amounts of VND as the app's language writes them ("1.234.000 ₫", "₫1,234,000").
-enum Money {
-    static func text(_ amount: Int, _ locale: Locale) -> String {
-        amount.formatted(.currency(code: "VND").locale(locale))
-    }
-
-    /// Money added ("+1.000.000 ₫") or spent ("−50.000 ₫").
-    static func signed(_ entry: ExpenseEntry, _ locale: Locale) -> String {
-        (entry.kind == .income ? "+" : "\u{2212}") + text(entry.amount, locale)
-    }
-
-    /// The name of this month in the app's language ("Tháng 12", "December"): a new cycle's name.
-    static func monthName(_ date: Date = .now, _ locale: Locale) -> String {
-        let name = date.formatted(.dateTime.month(.wide).locale(locale))
-        return name.prefix(1).uppercased() + name.dropFirst()
-    }
-}
-
 /// A field for an amount of VND: digits only, grouped as they are typed ("1.250.000"), with the currency after it.
 /// Above its number pad, always: 00 / 000 / 0000 after the amount (amounts end in zeros: written faster) and the button
 /// that puts the keyboard away (the pad has no return key). That bar is the field's own (UIKit's input accessory): a

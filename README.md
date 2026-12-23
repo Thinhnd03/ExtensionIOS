@@ -36,8 +36,9 @@ Extension/
     Storage/                 Keychain (refresh token), Cache (SwiftData: mở app là thấy ngay)
     Design/                  Metrics (khoảng cách, kích thước, bề rộng tối đa, bo góc), Components (avatar, ô biểu tượng,
                              nút con mắt, số đếm, bảng màu, màn trống, lề thẻ), HomeButton (Trang chủ của menu riêng), FlowLayout (xuống dòng như chữ), Palette (màu cho tag / danh mục),
-                             Haptics (rung), Appearance (giao diện, ngôn ngữ), ảnh mạng, video, lưu Ảnh
-    Support/                 Bundle (chữ theo ngôn ngữ app, số phiên bản)
+                             Haptics (rung), Appearance (giao diện, ngôn ngữ), AmountField (ô nhập số tiền), ảnh mạng, video,
+                             lưu Ảnh
+    Support/                 Bundle (chữ theo ngôn ngữ app, số phiên bản), Money (số tiền theo ngôn ngữ app)
   Features/                  mỗi tính năng một thư mục
     Auth/                    màn đăng nhập / tạo tài khoản (sheet khi cần), lời mời đăng nhập
     Chat/                    ChatScreen (Chat tách riêng, nút Trang chủ tròn góc dưới phải), ChatStore, ChatModels,
@@ -52,7 +53,7 @@ Extension/
       History/  Report/      Khoản chi; Báo cáo và biểu đồ
       Cycles/                danh sách chu kỳ, một chu kỳ, tạo / dừng chu kỳ
       Categories/            danh mục (mở từ Cài đặt)
-      Components/            ô số tiền, ống heo, nhãn danh mục, thẻ số dư, lịch sử
+      Components/            ống heo, nhãn danh mục, thẻ số dư, lịch sử, Money+Expenses (tiền vào / ra, tên tháng)
       Salary/                tab Mở rộng → Quản lý lương: danh sách năm, một năm (tổng, biểu đồ 12 tháng, các
                              tháng), nhập / sửa / xoá một tháng (lương, gửi về nhà, tiền thuê nhà); số tiền ẩn *** tới
                              khi bấm con mắt và quét Face ID, ẩn lại khi app vào nền hay rời tab. SalaryStore,
@@ -67,11 +68,12 @@ Extension/
                              Rubik). Sau này Cube4/, Cube5/ theo cùng cách.
                              Timer/: bấm giờ giải (SolveClock: giữ 0,5 giây rồi thả để bắt đầu, chạm hoặc Space để dừng; các
                              lượt, xoá từng lượt, trung bình, bỏ lượt nhanh/chậm nhất), như web. RubikCard: thẻ dùng chung.
-    BankQR/                  Mã QR chuyển khoản (không cần tài khoản Extension): BankQRScreen (mã mặc định của tài khoản
-                             đã lưu, số tiền / nội dung, Tạo QR, chia sẻ và lưu ảnh), BankAccountSheet (tài khoản nhận tiền,
-                             chỉ lưu trong UserDefaults của máy; chọn ngân hàng), TransferCode (nội dung mã theo chuẩn
-                             NAPAS, tự tạo, không gọi dịch vụ nào), BankQRPicture (vẽ mã và ảnh PNG), Bank (50 ngân
-                             hàng). Web có bản riêng cùng cách tạo (extensions/bank-qr): đổi một bên thì đổi cả bên kia
+    BankQR/                  Mã QR chuyển khoản (không cần tài khoản Extension): BankQRScreen (số tiền, nội dung, Tạo QR),
+                             BankQRCard (thẻ mã, chia sẻ và lưu ảnh, sao chép số tài khoản), ReceivingAccount (tài khoản
+                             nhận tiền, chỉ lưu trong UserDefaults của máy) và ReceivingAccountSheet, BankPicker (chọn
+                             ngân hàng), Bank (50 ngân hàng), TransferCode (nội dung mã theo chuẩn NAPAS, tự tạo, không
+                             gọi dịch vụ nào), BankQRPicture (vẽ mã và ảnh PNG). Web có bản riêng cùng cách tạo, cùng tên
+                             từng phần (extensions/bank-qr): đổi một bên thì đổi cả bên kia
     Remote/                  Điều khiển máy tính (giao thức v2, mã hoá; mô tả: D:\Tool\ExtensionRemote\PROTOCOL.md):
                              danh sách máy đã lưu, trực tuyến / ngoại tuyến, đổi tên, quên, quét QR một lần để ghép đôi,
                              tự kết nối máy dùng gần nhất (RemoteConnectScreen, RemoteFinder: Bonjour theo id máy,

@@ -60,8 +60,10 @@ struct BankQRTests {
 
     @MainActor @Test func picture() throws {
         let details = TransferDetails(amount: 180_000, note: "Tien an trua")
-        let made = try #require(BankQRPicture(account: account, details: details, locale: Locale(identifier: "vi")))
-        #expect(made.png.starts(with: [0x89, 0x50, 0x4E, 0x47]))
-        #expect(made.file?.lastPathComponent == "qr-0011012345678-180000.png")
+        let code = try #require(BankQRPicture.code(account, details))
+        let file = try #require(BankQRPicture.file(code, account, details, Locale(identifier: "vi")))
+        #expect(file.lastPathComponent == "qr-0011012345678-180000.png")
+        let png = try Data(contentsOf: file)
+        #expect(png.starts(with: [0x89, 0x50, 0x4E, 0x47]))
     }
 }

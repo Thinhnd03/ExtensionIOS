@@ -11,13 +11,14 @@ enum PhotoSaver {
     /// A picture from the network, at full size.
     static func saveImage(from url: URL) async -> Bool {
         guard await allowed(), let loaded = try? await URLSession.shared.data(from: url) else { return false }
-        return await saveImage(loaded.0)
+        let data = loaded.0
+        return await save { PHAssetCreationRequest.forAsset().addResource(with: .photo, data: data, options: nil) }
     }
 
-    /// A picture made by the app (PNG, JPEG...).
-    static func saveImage(_ data: Data) async -> Bool {
+    /// A picture made by the app, in a file.
+    static func saveImage(at file: URL) async -> Bool {
         guard await allowed() else { return false }
-        return await save { PHAssetCreationRequest.forAsset().addResource(with: .photo, data: data, options: nil) }
+        return await save { PHAssetCreationRequest.creationRequestForAssetFromImage(atFileURL: file) }
     }
 
     /// A video file (moved into the library's own storage by Photos).

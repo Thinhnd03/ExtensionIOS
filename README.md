@@ -25,8 +25,6 @@ tìm `CHAT-HIDDEN` trong `Extension/` và `tools/strings.py`, bỏ comment ở t
 ```
 project.yml                  XcodeGen: target, iOS 26, Swift 6 (mặc định MainActor), không ký
 .github/workflows/build.yml  Mac của GitHub (Xcode 27): test trên simulator rồi build IPA arm64 chưa ký
-.github/workflows/retry-build.yml  GitHub không cấp được máy Mac (15 phút không ai nhận): tự chạy lại Build IPA, tối đa
-                             4 lần; build lỗi do code hoặc bấm huỷ thì để nguyên. Chỉ có tác dụng khi nằm trên nhánh main
 Extension/
   App/                       khung app: điểm vào (RootView), AppDelegate (xoay màn hình), AppModel (dùng chung),
                              AppRouter (menu chung / Chat / Chi tiêu, trang mặc định, khoá chức năng), MainTabs

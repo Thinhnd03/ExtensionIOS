@@ -30,19 +30,19 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opens your hidden chats and the features you locked."
+            "value": "Opens the features you locked and shows the hidden amounts."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mở các đoạn chat đã ẩn và các chức năng đã khoá."
+            "value": "Mở các chức năng đã khoá và hiện số tiền đã ẩn."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "打开已隐藏的聊天和已锁定的功能。"
+            "value": "打开已锁定的功能并显示已隐藏的金额。"
           }
         }
       }
@@ -76,19 +76,19 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saves downloaded videos and pictures from messages to Photos."
+            "value": "Saves downloaded videos and QR code pictures to Photos."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lưu video đã tải và ảnh trong tin nhắn vào Ảnh."
+            "value": "Lưu video đã tải và ảnh mã QR vào Ảnh."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "将下载的视频和消息中的图片存储到照片。"
+            "value": "将下载的视频和二维码图片存储到照片。"
           }
         }
       }

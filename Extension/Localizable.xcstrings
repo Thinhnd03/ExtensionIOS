@@ -277,25 +277,25 @@
         }
       }
     },
-    "Admin": {
+    "BVBank (Bản Việt)": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Admin"
+            "value": "BVBank (Bản Việt)"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Admin"
+            "value": "BVBank (Bản Việt)"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "管理员"
+            "value": "BVBank (Bản Việt)"
           }
         }
       }
@@ -572,6 +572,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "图表"
+          }
+        }
+      }
+    },
+    "Bấm Tạo QR để lấy mã mới": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap Create QR to get the new code"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bấm Tạo QR để lấy mã mới"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点击“生成二维码”获取新码"
           }
         }
       }
@@ -967,6 +990,29 @@
         }
       }
     },
+    "Chi tiêu cá nhân và những tiện ích dùng mỗi ngày.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personal spending and the tools you use every day."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chi tiêu cá nhân và những tiện ích dùng mỗi ngày."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "个人支出和每天都会用到的实用工具。"
+          }
+        }
+      }
+    },
     "Chi tiết %@": {
       "extractionState": "manual",
       "localizations": {
@@ -1009,6 +1055,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "分享"
+          }
+        }
+      }
+    },
+    "Chia sẻ ảnh": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share Picture"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chia sẻ ảnh"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分享图片"
           }
         }
       }
@@ -1358,25 +1427,25 @@
         }
       }
     },
-    "Chưa có danh mục nào. Tạo danh mục trong Cài đặt → Danh mục chi tiêu.": {
+    "Chưa có danh mục nào. Mở tab Mở rộng, bấm nút ••• ở góc trên bên phải để tạo.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No categories yet. Create them in Settings → Spending Categories."
+            "value": "No categories yet. Open the More tab and tap ••• at the top right to create one."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chưa có danh mục nào. Tạo danh mục trong Cài đặt → Danh mục chi tiêu."
+            "value": "Chưa có danh mục nào. Mở tab Mở rộng, bấm nút ••• ở góc trên bên phải để tạo."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "还没有类别。请在“设置 → 支出类别”中创建。"
+            "value": "还没有类别。打开“更多”标签页，点按右上角的 ••• 即可创建。"
           }
         }
       }
@@ -1584,6 +1653,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "还没有消息"
+          }
+        }
+      }
+    },
+    "Chưa có tài khoản nhận tiền": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Receiving Account Yet"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa có tài khoản nhận tiền"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还没有收款账户"
           }
         }
       }
@@ -1860,29 +1952,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "未确定。"
-          }
-        }
-      }
-    },
-    "Chưa đăng ký": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Not subscribed"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chưa đăng ký"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "未订阅"
           }
         }
       }
@@ -2186,6 +2255,52 @@
         }
       }
     },
+    "Chỉ hiện dưới mã QR. Khi quét, ứng dụng ngân hàng tự hiện tên thật.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only shown under the QR code. When scanned, the banking app shows the real name itself."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chỉ hiện dưới mã QR. Khi quét, ứng dụng ngân hàng tự hiện tên thật."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅显示在二维码下方。扫码时银行 App 会自动显示真实户名。"
+          }
+        }
+      }
+    },
+    "Chỉ lưu trên điện thoại này, không gửi đi đâu. Lưu xong, bạn nên tự quét thử một lần.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kept on this phone only and sent nowhere. Once saved, scan it once to check."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chỉ lưu trên điện thoại này, không gửi đi đâu. Lưu xong, bạn nên tự quét thử một lần."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅保存在此手机上，不会发送到任何地方。保存后请先扫一次确认。"
+          }
+        }
+      }
+    },
     "Chỉ trưởng nhóm và phó nhóm được gửi tin nhắn trong nhóm này.": {
       "extractionState": "manual",
       "localizations": {
@@ -2320,6 +2435,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "点击公式中的任意一步，立即查看该步之后的魔方。"
+          }
+        }
+      }
+    },
+    "Chọn ngân hàng": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a bank"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn ngân hàng"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择银行"
           }
         }
       }
@@ -2803,6 +2941,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "IPA 设置"
+          }
+        }
+      }
+    },
+    "Cài đặt tài khoản": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account Settings"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cài đặt tài khoản"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "账户设置"
           }
         }
       }
@@ -5314,29 +5475,6 @@
         }
       }
     },
-    "Hộp thư Facebook Page, Telegram, Zalo và những tiện ích dùng mỗi ngày.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "One inbox for Facebook Page, Telegram and Zalo, plus everyday tools."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hộp thư Facebook Page, Telegram, Zalo và những tiện ích dùng mỗi ngày."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Facebook 主页、Telegram、Zalo 收件箱和日常实用工具。"
-          }
-        }
-      }
-    },
     "Hộp thư cần hiện ít nhất một kênh.": {
       "extractionState": "manual",
       "localizations": {
@@ -5379,29 +5517,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "有效"
-          }
-        }
-      }
-    },
-    "Khi bật, bạn không nhận thông báo tin nhắn mới và biểu tượng ứng dụng không hiện số tin chưa đọc.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "When on, you get no new-message notifications and the app icon shows no unread count."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Khi bật, bạn không nhận thông báo tin nhắn mới và biểu tượng ứng dụng không hiện số tin chưa đọc."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "开启后，您不会收到新消息通知，应用图标也不显示未读数。"
           }
         }
       }
@@ -5678,6 +5793,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "可选"
+          }
+        }
+      }
+    },
+    "Không bắt buộc. Tối đa %lld ký tự, tự bỏ dấu.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional. Up to %lld characters; accents are removed."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không bắt buộc. Tối đa %lld ký tự, tự bỏ dấu."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选填。最多 %lld 个字符，声调符号会自动去除。"
           }
         }
       }
@@ -6138,6 +6276,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "未找到之前的数据。"
+          }
+        }
+      }
+    },
+    "Không tìm thấy ngân hàng": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Bank Found"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không tìm thấy ngân hàng"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未找到银行"
           }
         }
       }
@@ -7177,6 +7338,29 @@
         }
       }
     },
+    "Lưu ảnh": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save Picture"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lưu ảnh"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "存储图片"
+          }
+        }
+      }
+    },
     "Lương đã nhận": {
       "extractionState": "manual",
       "localizations": {
@@ -7591,6 +7775,29 @@
         }
       }
     },
+    "Mã QR": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR Code"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mã QR"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "二维码"
+          }
+        }
+      }
+    },
     "Mã QR Zalo": {
       "extractionState": "manual",
       "localizations": {
@@ -7610,6 +7817,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zalo 二维码"
+          }
+        }
+      }
+    },
+    "Mã QR chuyển khoản": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bank Transfer QR"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mã QR chuyển khoản"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "银行转账二维码"
+          }
+        }
+      }
+    },
+    "Mã QR nhận tiền vào tài khoản ngân hàng, điền sẵn được số tiền và nội dung.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A QR code to receive money in your Vietnamese bank account, with the amount and note filled in."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mã QR nhận tiền vào tài khoản ngân hàng, điền sẵn được số tiền và nội dung."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "为您的越南银行账户生成收款二维码，可预先填好金额和附言。"
           }
         }
       }
@@ -7978,6 +8231,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "每个套餐最多连接 %lld 个渠道（主页、Telegram 和 Zalo 账户合计）。"
+          }
+        }
+      }
+    },
+    "Mỗi lần chuyển nhanh phải dưới 500 triệu đồng.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One fast transfer must be under 500 million VND."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mỗi lần chuyển nhanh phải dưới 500 triệu đồng."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每笔快速转账须低于 5 亿越南盾。"
           }
         }
       }
@@ -8511,6 +8787,29 @@
         }
       }
     },
+    "Ngân hàng khác": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other Banks"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ngân hàng khác"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "其他银行"
+          }
+        }
+      }
+    },
     "Ngôn ngữ": {
       "extractionState": "manual",
       "localizations": {
@@ -8530,6 +8829,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "语言"
+          }
+        }
+      }
+    },
+    "Người chuyển tự nhập số tiền": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The sender types the amount"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Người chuyển tự nhập số tiền"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "由付款人输入金额"
           }
         }
       }
@@ -8764,25 +9086,71 @@
         }
       }
     },
-    "Nhập mật khẩu để xác nhận. Mọi dữ liệu Chat và Chi tiêu của tài khoản sẽ bị xoá.": {
+    "Nhập mật khẩu để xác nhận. Mọi dữ liệu của tài khoản sẽ bị xoá.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enter your password to confirm. All Chat and Spending data of the account will be deleted."
+            "value": "Enter your password to confirm. All of the account's data will be deleted."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nhập mật khẩu để xác nhận. Mọi dữ liệu Chat và Chi tiêu của tài khoản sẽ bị xoá."
+            "value": "Nhập mật khẩu để xác nhận. Mọi dữ liệu của tài khoản sẽ bị xoá."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "输入密码以确认。账户的所有聊天和支出数据都将被删除。"
+            "value": "请输入密码确认。该账号的全部数据都将被删除。"
+          }
+        }
+      }
+    },
+    "Nhập số tài khoản": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter the number"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhập số tài khoản"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入账号"
+          }
+        }
+      }
+    },
+    "Nhập tài khoản một lần, mã QR luôn có sẵn mỗi khi bạn mở màn này.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter the account once, and its QR code is ready each time you open this screen."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhập tài khoản một lần, mã QR luôn có sẵn mỗi khi bạn mở màn này."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "账户只需输入一次，之后每次打开都有现成的二维码。"
           }
         }
       }
@@ -8971,6 +9339,29 @@
         }
       }
     },
+    "Nội dung chỉ dùng được chữ cái không dấu và số.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The note can only use letters without accents and digits."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nội dung chỉ dùng được chữ cái không dấu và số."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "附言只能使用不带声调的字母和数字。"
+          }
+        }
+      }
+    },
     "OK": {
       "extractionState": "manual",
       "localizations": {
@@ -9151,6 +9542,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "右"
+          }
+        }
+      }
+    },
+    "Phổ biến": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Most Used"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phổ biến"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "常用"
           }
         }
       }
@@ -9569,6 +9983,29 @@
         }
       }
     },
+    "Sao chép số tài khoản": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy the account number"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép số tài khoản"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拷贝账号"
+          }
+        }
+      }
+    },
     "Sau nước %lld: %@": {
       "extractionState": "manual",
       "localizations": {
@@ -9845,6 +10282,29 @@
         }
       }
     },
+    "Số tài khoản có từ 6 đến 19 chữ số hoặc chữ cái không dấu.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An account number has 6 to 19 digits or letters without accents."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Số tài khoản có từ 6 đến 19 chữ số hoặc chữ cái không dấu."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "账号为 6 到 19 位数字或不带声调的字母。"
+          }
+        }
+      }
+    },
     "Số điện thoại": {
       "extractionState": "manual",
       "localizations": {
@@ -10094,6 +10554,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "账面余额为 %@。你输入的金额将作为新周期的期初金额。"
+          }
+        }
+      }
+    },
+    "Thiết lập tài khoản": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set Up the Account"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thiết lập tài khoản"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置账户"
           }
         }
       }
@@ -10650,29 +11133,6 @@
         }
       }
     },
-    "Tin nhắn Facebook Page, Telegram và Zalo trong một hộp thư.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Facebook Page, Telegram and Zalo messages in one inbox."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tin nhắn Facebook Page, Telegram và Zalo trong một hộp thư."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在一个收件箱中查看 Facebook 主页、Telegram 和 Zalo 消息。"
-          }
-        }
-      }
-    },
     "Tin nhắn Messenger của Page bạn quản lý.": {
       "extractionState": "manual",
       "localizations": {
@@ -11110,6 +11570,29 @@
         }
       }
     },
+    "Trong mã: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In the code: %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trong mã: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "二维码中：%@"
+          }
+        }
+      }
+    },
     "Trung bình:": {
       "extractionState": "manual",
       "localizations": {
@@ -11409,6 +11892,29 @@
         }
       }
     },
+    "Tài khoản nhận tiền": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Receiving Account"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tài khoản nhận tiền"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收款账户"
+          }
+        }
+      }
+    },
     "Tài khoản quản trị: dùng Chat không giới hạn.": {
       "extractionState": "manual",
       "localizations": {
@@ -11497,6 +12003,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "新周期名称"
+          }
+        }
+      }
+    },
+    "Tên chủ tài khoản": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account Holder's Name"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tên chủ tài khoản"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "户名"
           }
         }
       }
@@ -11635,6 +12164,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "搜索"
+          }
+        }
+      }
+    },
+    "Tìm ngân hàng": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search banks"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tìm ngân hàng"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搜索银行"
           }
         }
       }
@@ -11819,6 +12371,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "暂停回复"
+          }
+        }
+      }
+    },
+    "Tạo QR": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create QR"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tạo QR"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "生成二维码"
           }
         }
       }
@@ -12743,6 +13318,52 @@
         }
       }
     },
+    "Ví dụ: Tien an trua": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For example: Lunch money"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ví dụ: Tien an trua"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "例如：Tien an trua"
+          }
+        }
+      }
+    },
+    "Về mã mặc định": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to the Default Code"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Về mã mặc định"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复默认码"
+          }
+        }
+      }
+    },
     "Về trang chủ": {
       "extractionState": "manual",
       "localizations": {
@@ -13433,25 +14054,48 @@
         }
       }
     },
-    "Xoá tài khoản sẽ ngắt mọi kênh, xoá toàn bộ hội thoại, tin nhắn, tag và dữ liệu chi tiêu. Không thể hoàn tác.": {
+    "Xoá tài khoản này": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deleting the account disconnects every channel and deletes all conversations, messages, tags and spending data. This cannot be undone."
+            "value": "Remove This Account"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Xoá tài khoản sẽ ngắt mọi kênh, xoá toàn bộ hội thoại, tin nhắn, tag và dữ liệu chi tiêu. Không thể hoàn tác."
+            "value": "Xoá tài khoản này"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "删除账户将断开所有渠道并删除全部会话、消息、标签和支出数据，且无法撤销。"
+            "value": "删除此账户"
+          }
+        }
+      }
+    },
+    "Xoá tài khoản sẽ xoá toàn bộ dữ liệu của tài khoản, gồm cả dữ liệu chi tiêu. Không thể hoàn tác.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deleting the account deletes all of its data, your spending included. This can't be undone."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xoá tài khoản sẽ xoá toàn bộ dữ liệu của tài khoản, gồm cả dữ liệu chi tiêu. Không thể hoàn tác."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除账号会删除该账号的全部数据，包括支出数据，且无法撤销。"
           }
         }
       }
@@ -17021,48 +17665,48 @@
         }
       }
     },
-    "Đến %@": {
+    "Để dùng Chi tiêu cá nhân.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Until %@"
+            "value": "To use Personal Spending."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Đến %@"
+            "value": "Để dùng Chi tiêu cá nhân."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "至 %@"
+            "value": "以使用个人支出。"
           }
         }
       }
     },
-    "Để dùng Chat và Chi tiêu cá nhân.": {
+    "Để trống thì người chuyển tự nhập.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "To use Chat and Personal Spending."
+            "value": "Left empty, the sender types it."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Để dùng Chat và Chi tiêu cá nhân."
+            "value": "Để trống thì người chuyển tự nhập."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "以使用聊天和个人支出。"
+            "value": "留空则由付款人输入。"
           }
         }
       }

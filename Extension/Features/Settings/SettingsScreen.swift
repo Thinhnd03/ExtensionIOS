@@ -1,13 +1,13 @@
 import SwiftUI
 
-/// The account (or "Đăng nhập"), Chat's settings and Chi tiêu's categories (with an account), the app.
+/// The account (or "Đăng nhập"), the app. (Chi tiêu's own settings are in it: Mở rộng → Thêm.)
 struct SettingsScreen: View {
     @Environment(AppModel.self) private var app
     @Environment(AuthStore.self) private var auth
-    @Environment(ChatStore.self) private var chat
+    // @Environment(ChatStore.self) private var chat // CHAT-HIDDEN
     @Environment(\.openURL) private var openURL
     @State private var confirmSignOut = false
-    @AppStorage(Notifier.offKey) private var alertsOff = false
+    // @AppStorage(Notifier.offKey) private var alertsOff = false // CHAT-HIDDEN
     @AppStorage(StartPage.key) private var startPage = StartPage.tools
 
     var body: some View {
@@ -29,7 +29,7 @@ struct SettingsScreen: View {
                         }
                     }
                 } else {
-                    // no account: the free tools work; Chat and Chi tiêu need one
+                    // no account: the free tools work; Chi tiêu (and Chat) need one
                     Section {
                         Button { app.router.signingIn = true } label: {
                             HStack(spacing: Space.m) {
@@ -39,7 +39,8 @@ struct SettingsScreen: View {
                                     .foregroundStyle(.tint)
                                 VStack(alignment: .leading, spacing: Space.xxs) {
                                     Text("Đăng nhập").font(.title3.weight(.semibold))
-                                    Text("Để dùng Chat và Chi tiêu cá nhân.").font(.subheadline).foregroundStyle(.secondary)
+                                    // CHAT-HIDDEN: "Để dùng Chat và Chi tiêu cá nhân."
+                                    Text("Để dùng Chi tiêu cá nhân.").font(.subheadline).foregroundStyle(.secondary)
                                 }
                             }
                             .padding(.vertical, Space.xs)
@@ -48,39 +49,31 @@ struct SettingsScreen: View {
                     }
                 }
 
-                if auth.user != nil {
-                    Section {
-                        NavigationLink(value: ChatRoute.connections) {
-                            SettingRow(symbol: "link", color: .blue, title: "Kết nối kênh")
-                        }
-                        NavigationLink(value: ChatRoute.tags) {
-                            SettingRow(symbol: "tag.fill", color: .orange, title: "Tag")
-                        }
-                        NavigationLink(value: ChatRoute.plan) {
-                            HStack(spacing: Space.s) {
-                                SettingRow(symbol: "creditcard.fill", color: .green, title: "Gói Chat")
-                                Spacer()
-                                if let user = auth.user { planText(user).foregroundStyle(.secondary) }
-                            }
-                        }
-                        Toggle(isOn: $alertsOff) {
-                            SettingRow(symbol: "bell.slash.fill", color: .red, title: "Tắt thông báo")
-                        }
-                    } header: {
-                        Text("Chat")
-                    } footer: {
-                        Text("Khi bật, bạn không nhận thông báo tin nhắn mới và biểu tượng ứng dụng không hiện số tin chưa đọc.")
-                    }
-
-                    // the only place the categories are made or changed (the expense forms only pick one)
-                    Section("Chi tiêu") {
-                        NavigationLink {
-                            ExpenseCategoriesScreen()
-                        } label: {
-                            SettingRow(symbol: "square.grid.2x2.fill", color: .pink, title: "Danh mục chi tiêu")
-                        }
-                    }
-                }
+                // CHAT-HIDDEN
+                // if auth.user != nil {
+                //     Section {
+                //         NavigationLink(value: ChatRoute.connections) {
+                //             SettingRow(symbol: "link", color: .blue, title: "Kết nối kênh")
+                //         }
+                //         NavigationLink(value: ChatRoute.tags) {
+                //             SettingRow(symbol: "tag.fill", color: .orange, title: "Tag")
+                //         }
+                //         NavigationLink(value: ChatRoute.plan) {
+                //             HStack(spacing: Space.s) {
+                //                 SettingRow(symbol: "creditcard.fill", color: .green, title: "Gói Chat")
+                //                 Spacer()
+                //                 if let user = auth.user { planText(user).foregroundStyle(.secondary) }
+                //             }
+                //         }
+                //         Toggle(isOn: $alertsOff) {
+                //             SettingRow(symbol: "bell.slash.fill", color: .red, title: "Tắt thông báo")
+                //         }
+                //     } header: {
+                //         Text("Chat")
+                //     } footer: {
+                //         Text("Khi bật, bạn không nhận thông báo tin nhắn mới và biểu tượng ứng dụng không hiện số tin chưa đọc.")
+                //     }
+                // }
 
                 Section {
                     NavigationLink {
@@ -106,7 +99,7 @@ struct SettingsScreen: View {
                     // the page the app opens on ("Trang chủ" in Chat and Chi tiêu always goes to Tiện ích)
                     Picker(selection: $startPage) {
                         Text("Tiện ích").tag(StartPage.tools)
-                        Text("Chat").tag(StartPage.chat)
+                        // Text("Chat").tag(StartPage.chat) // CHAT-HIDDEN
                         Text("Chi tiêu cá nhân").tag(StartPage.expenses)
                     } label: {
                         SettingRow(symbol: "house.fill", color: .gray, title: "Trang mặc định")
@@ -141,9 +134,9 @@ struct SettingsScreen: View {
                 }
             }
             .navigationTitle("Cài đặt")
-            // Chat's alerts off: no count on the app's icon either (on again: the unread count comes back)
-            .onChange(of: alertsOff) { app.notifier.setBadge(chat.unreadTotal) }
-            .chatDestinations()
+            // CHAT-HIDDEN: Chat's alerts off: no count on the app's icon either (on again: the unread count comes back)
+            // .onChange(of: alertsOff) { app.notifier.setBadge(chat.unreadTotal) }
+            // .chatDestinations()
             // an alert in the middle of the screen (a confirmation dialog would point at the whole list, at the top)
             .alert("Đăng xuất khỏi thiết bị này?", isPresented: $confirmSignOut) {
                 Button("Đăng xuất", role: .destructive) { Task { await auth.signOut() } }
@@ -152,11 +145,12 @@ struct SettingsScreen: View {
         }
     }
 
-    private func planText(_ user: User) -> Text {
-        if user.admin { return Text("Admin") }
-        if let until = user.chatUntil, until > .now { return Text("Đến \(until.formatted(date: .numeric, time: .omitted))") }
-        return Text("Chưa đăng ký")
-    }
+    // CHAT-HIDDEN
+    // private func planText(_ user: User) -> Text {
+    //     if user.admin { return Text("Admin") }
+    //     if let until = user.chatUntil, until > .now { return Text("Đến \(until.formatted(date: .numeric, time: .omitted))") }
+    //     return Text("Chưa đăng ký")
+    // }
 }
 
 /// A settings row with its colored icon tile.

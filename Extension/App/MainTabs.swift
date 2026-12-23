@@ -5,7 +5,7 @@ import SwiftUI
 struct MainTabs: View {
     @Environment(AppRouter.self) private var router
     @Environment(AuthStore.self) private var auth
-    @Environment(ChatStore.self) private var chat
+    // @Environment(ChatStore.self) private var chat // CHAT-HIDDEN
     @AppStorage(MenuLayout.key) private var stored = MenuLayout.standard
 
     var body: some View {
@@ -16,7 +16,7 @@ struct MainTabs: View {
                 Tab(item.title, systemImage: item.symbol, value: item) {
                     screen(item)
                 }
-                .badge(item == .chat ? chat.unreadTotal : 0)
+                // .badge(item == .chat ? chat.unreadTotal : 0) // CHAT-HIDDEN
             }
         }
         .tabBarMinimizeBehavior(.onScrollDown)
@@ -25,10 +25,12 @@ struct MainTabs: View {
             guard new.opensMenu else { return }
             router.tab = old.opensMenu ? (layout.items.first { !$0.opensMenu } ?? .settings) : old
             let signedIn = auth.phase == .signedIn
-            switch new {
-            case .chat: router.openChat(signedIn: signedIn)
-            default: router.openExpenses(signedIn: signedIn)
-            }
+            // CHAT-HIDDEN
+            // switch new {
+            // case .chat: router.openChat(signedIn: signedIn)
+            // default: router.openExpenses(signedIn: signedIn)
+            // }
+            router.openExpenses(signedIn: signedIn)
         }
         .onChange(of: stored, initial: true) {
             // the tab on screen was taken off the menu: the first one instead
@@ -42,8 +44,9 @@ struct MainTabs: View {
     @ViewBuilder private func screen(_ item: MenuItem) -> some View {
         switch item {
         case .tools: ToolsScreen()
-        case .chat, .expenses: Color.clear // never shown: the item opens its own menu
+        case /* CHAT-HIDDEN: .chat, */ .expenses: Color.clear // never shown: the item opens its own menu
         case .rubik: NavigationStack { RubikScreen() }
+        case .bankQR: NavigationStack { BankQRScreen(asTab: true) }
         case .tiktok: NavigationStack { DownloadScreen(platform: .tiktok, asTab: true) }
         case .facebook: NavigationStack { DownloadScreen(platform: .facebook, asTab: true) }
         case .settings: SettingsScreen()

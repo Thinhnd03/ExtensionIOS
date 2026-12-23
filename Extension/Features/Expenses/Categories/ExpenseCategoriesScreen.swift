@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// The categories of spending, the person's own, used from one cycle to the next (Cài đặt → Danh mục chi tiêu, the
-/// only place they are made or changed): a tap changes one, a swipe deletes one (only when no spending is in it).
+/// The categories of spending, the person's own, used from one cycle to the next (Mở rộng → Thêm → Danh mục chi tiêu,
+/// the only place they are made or changed): a tap changes one, a swipe deletes one (only when no spending is in it).
 struct ExpenseCategoriesScreen: View {
     @Environment(ExpenseStore.self) private var store
     @State private var editing: ExpenseCategory?

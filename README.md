@@ -11,6 +11,10 @@ file `ExtensionIOS.ipa` (ký ad hoc), rồi cài bằng Zeus (hoặc app sideloa
 người cài. Tiện ích → Ứng dụng IPA chạy được app từ tệp `.ipa` ngay trong Extension (bộ chạy zContainer, AGPL-3.0:
 `tools/runtime/README.md`).
 
+**Chat đang ẩn** (từ 23/12/2026): không còn trên Tiện ích, menu, Cài đặt (kênh, tag, gói Chat, thông báo, hình nền, khoá
+chức năng, trang mặc định); app cũng không kết nối và không báo tin nhắn. Code vẫn nằm trong `Features/Chat`. Muốn hiện lại:
+tìm `CHAT-HIDDEN` trong `Extension/` và `tools/strings.py`, bỏ comment ở từng chỗ, rồi chạy `python tools/strings.py`.
+
 - Swift 6, SwiftUI, iOS 26 trở lên, build bằng Xcode 27 (giao diện Liquid Glass của iOS 27). Không WebView, không
   thư viện ngoài.
 - Dự án Xcode sinh từ `project.yml` bằng XcodeGen trên máy Mac của GitHub, nên không commit `.xcodeproj`.
@@ -63,6 +67,11 @@ Extension/
                              Rubik). Sau này Cube4/, Cube5/ theo cùng cách.
                              Timer/: bấm giờ giải (SolveClock: giữ 0,5 giây rồi thả để bắt đầu, chạm hoặc Space để dừng; các
                              lượt, xoá từng lượt, trung bình, bỏ lượt nhanh/chậm nhất), như web. RubikCard: thẻ dùng chung.
+    BankQR/                  Mã QR chuyển khoản (không cần tài khoản Extension): BankQRScreen (mã mặc định của tài khoản
+                             đã lưu, số tiền / nội dung, Tạo QR, chia sẻ và lưu ảnh), BankAccountSheet (tài khoản nhận tiền,
+                             chỉ lưu trong UserDefaults của máy; chọn ngân hàng), TransferCode (nội dung mã theo chuẩn
+                             NAPAS, tự tạo, không gọi dịch vụ nào), BankQRPicture (vẽ mã và ảnh PNG), Bank (50 ngân
+                             hàng). Web có bản riêng cùng cách tạo (extensions/bank-qr): đổi một bên thì đổi cả bên kia
     Remote/                  Điều khiển máy tính (giao thức v2, mã hoá; mô tả: D:\Tool\ExtensionRemote\PROTOCOL.md):
                              danh sách máy đã lưu, trực tuyến / ngoại tuyến, đổi tên, quên, quét QR một lần để ghép đôi,
                              tự kết nối máy dùng gần nhất (RemoteConnectScreen, RemoteFinder: Bonjour theo id máy,
@@ -82,7 +91,8 @@ Extension/
     Settings/                cài đặt, tài khoản, giao diện, menu, khoá chức năng, hình nền
   Localizable.xcstrings      chữ 3 thứ tiếng (sinh bằng tools/strings.py, đừng sửa tay)
   InfoPlist.xcstrings        chữ xin quyền (3 thứ tiếng)
-ExtensionTests/              test (Swift Testing): đọc dữ liệu API, bộ lọc, TikTok, mã QR Zalo, chi tiêu
+ExtensionTests/              test (Swift Testing): đọc dữ liệu API, bộ lọc, TikTok, mã QR Zalo, chi tiêu,
+                             mã QR chuyển khoản
 tools/
   strings.py                 sinh 2 file .xcstrings; dừng lại nếu có chữ trong code chưa có bản dịch
   extract.py                 liệt kê chữ trong code (strings.py dùng)
@@ -102,7 +112,8 @@ python tools/strings.py
 ```
 
 Nếu còn chữ chưa có bản dịch, script liệt kê ra. Thêm câu tiếng Anh và tiếng Trung vào `TEXTS` trong `tools/strings.py`
-(phần IPA, điều khiển máy tính, lương: `strings_ipa.py`, `strings_remote.py`, `strings_salary.py`) rồi chạy lại. Chữ lấy
+(phần IPA, điều khiển máy tính, lương, mã QR chuyển khoản: `strings_ipa.py`, `strings_remote.py`, `strings_salary.py`,
+`strings_bankqr.py`) rồi chạy lại. Chữ lấy
 bằng `String(localized:)` luôn kèm `bundle: .app` để theo ngôn ngữ chọn trong app. Chữ có `\(...)` cần ghi kèm khoá: `%@` cho chữ, `%lld` cho số. Thông báo lỗi `error.<MÃ>` lấy từ chữ
 của web (`ext.i18n.ts`, `chat/chat.i18n.ts`), nên web thêm mã lỗi mới thì chỉ cần chạy lại script.
 

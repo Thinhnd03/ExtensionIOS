@@ -22,29 +22,33 @@ final class AppModel {
         chat = ChatStore(api: api)
         expenses = ExpenseStore(api: api)
         salary = SalaryStore(api: api)
-        notifier.onOpen = { [router] id in router.open(conversation: id) }
-        chat.onIncoming = { [notifier, chat] c, m in
-            notifier.post(c, m, channel: chat.channel(c.channelId)) // not when Chat's alerts are off
-        }
+        // CHAT-HIDDEN: Chat neither connects nor alerts (here, enterForeground, enterBackground)
+        // notifier.onOpen = { [router] id in router.open(conversation: id) }
+        // chat.onIncoming = { [notifier, chat] c, m in
+        //     notifier.post(c, m, channel: chat.channel(c.channelId)) // not when Chat's alerts are off
+        // }
+        notifier.setBadge(0) // CHAT-HIDDEN: the count left on the app's icon by an older version (take this line out)
     }
 
-    /// The account's Chat (once signed in, and each time the app comes back to the foreground).
+    /// The account, and its Chat (once signed in, and each time the app comes back to the foreground).
     func enterForeground() async {
         guard api.hasSignIn, !foregrounding else { return }
         foregrounding = true
         defer { foregrounding = false }
         await auth.start()
-        guard auth.phase == .signedIn else { return }
-        await chat.start()
-        notifier.setBadge(chat.unreadTotal)
+        // CHAT-HIDDEN
+        // guard auth.phase == .signedIn else { return }
+        // await chat.start()
+        // notifier.setBadge(chat.unreadTotal)
     }
 
     private var foregrounding = false
 
     func enterBackground() {
-        chat.pause()
-        notifier.setBadge(chat.unreadTotal)
-        BackgroundRefresh.schedule()
+        // CHAT-HIDDEN
+        // chat.pause()
+        // notifier.setBadge(chat.unreadTotal)
+        // BackgroundRefresh.schedule()
     }
 
     func signedOut() {

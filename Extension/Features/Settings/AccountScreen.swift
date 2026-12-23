@@ -40,7 +40,8 @@ struct AccountScreen: View {
                 Button("Đăng xuất mọi thiết bị") { confirmEverywhere = true }
                 Button("Xoá tài khoản", role: .destructive) { askDelete = true }
             } footer: {
-                Text("Xoá tài khoản sẽ ngắt mọi kênh, xoá toàn bộ hội thoại, tin nhắn, tag và dữ liệu chi tiêu. Không thể hoàn tác.")
+                // CHAT-HIDDEN: "Xoá tài khoản sẽ ngắt mọi kênh, xoá toàn bộ hội thoại, tin nhắn, tag và dữ liệu chi tiêu. …"
+                Text("Xoá tài khoản sẽ xoá toàn bộ dữ liệu của tài khoản, gồm cả dữ liệu chi tiêu. Không thể hoàn tác.")
             }
         }
         .navigationTitle("Tài khoản")
@@ -59,7 +60,8 @@ struct AccountScreen: View {
             }
             Button("Huỷ", role: .cancel) { deletePassword = "" }
         } message: {
-            Text("Nhập mật khẩu để xác nhận. Mọi dữ liệu Chat và Chi tiêu của tài khoản sẽ bị xoá.")
+            // CHAT-HIDDEN: "Nhập mật khẩu để xác nhận. Mọi dữ liệu Chat và Chi tiêu của tài khoản sẽ bị xoá."
+            Text("Nhập mật khẩu để xác nhận. Mọi dữ liệu của tài khoản sẽ bị xoá.")
         }
         .errorAlert($error)
         .sensoryFeedback(.success, trigger: done)

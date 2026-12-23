@@ -15,9 +15,11 @@ struct ExtendedTab: View {
     }
 }
 
-/// Quản lý mở rộng: its tools (Quản lý lương for now).
+/// Quản lý mở rộng: its tools (Quản lý lương for now); "Thêm" at the top right holds Chi tiêu's own settings (its
+/// categories).
 private struct ExtendedScreen: View {
     @Environment(SalaryStore.self) private var store
+    @State private var showsCategories = false
 
     var body: some View {
         List {
@@ -30,6 +32,16 @@ private struct ExtendedScreen: View {
         }
         .navigationTitle("Quản lý mở rộng")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Menu {
+                    Button("Danh mục chi tiêu", systemImage: "square.grid.2x2") { showsCategories = true }
+                } label: {
+                    Label("Thêm", systemImage: "ellipsis")
+                }
+            }
+        }
+        .navigationDestination(isPresented: $showsCategories) { ExpenseCategoriesScreen() }
         // back from the salary screens: their amounts hidden again
         .onAppear { store.hideAmounts() }
     }

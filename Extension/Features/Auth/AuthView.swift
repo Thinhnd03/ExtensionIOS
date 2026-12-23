@@ -112,7 +112,8 @@ struct AuthView: View {
                 .accessibilityHidden(true)
             Text("Extension")
                 .font(.largeTitle.bold())
-            Text("Hộp thư Facebook Page, Telegram, Zalo và những tiện ích dùng mỗi ngày.")
+            // CHAT-HIDDEN: "Hộp thư Facebook Page, Telegram, Zalo và những tiện ích dùng mỗi ngày."
+            Text("Chi tiêu cá nhân và những tiện ích dùng mỗi ngày.")
                 .font(.subheadline)
                 .foregroundStyle(.white.opacity(0.85))
                 .multilineTextAlignment(.center)

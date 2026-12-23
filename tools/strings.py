@@ -383,8 +383,9 @@ TEXTS = {
         "This period ends today and nothing more can be added to it.", "此周期今天结束，之后不能再添加记录。"),
     "Chưa có chu kỳ nào": ("No Periods Yet", "还没有周期"),
     "Chưa có danh mục nào": ("No Categories Yet", "还没有类别"),
-    "Chưa có danh mục nào. Tạo danh mục trong Cài đặt → Danh mục chi tiêu.": (
-        "No categories yet. Create them in Settings → Spending Categories.", "还没有类别。请在“设置 → 支出类别”中创建。"),
+    "Chưa có danh mục nào. Mở tab Mở rộng, bấm nút ••• ở góc trên bên phải để tạo.": (
+        "No categories yet. Open the More tab and tap ••• at the top right to create one.",
+        "还没有类别。打开“更多”标签页，点按右上角的 ••• 即可创建。"),
     "Danh mục chi tiêu": ("Spending Categories", "支出类别"),
     "Chưa có giao dịch nào.": ("No transactions yet.", "还没有交易。"),
     "Chưa có khoản chi nào.": ("No spending yet.", "还没有支出。"),
@@ -474,6 +475,15 @@ TEXTS = {
         "Sign in to record your spending by period, saved to your account.", "登录后即可按周期记录支出，并保存到你的账户。"),
     "Tin nhắn Facebook Page, Telegram và Zalo trong một hộp thư.": (
         "Facebook Page, Telegram and Zalo messages in one inbox.", "在一个收件箱中查看 Facebook 主页、Telegram 和 Zalo 消息。"),
+    # in place of texts that name Chat while it is hidden (CHAT-HIDDEN in the Swift code; its texts stay in this list)
+    "Để dùng Chi tiêu cá nhân.": ("To use Personal Spending.", "以使用个人支出。"),
+    "Chi tiêu cá nhân và những tiện ích dùng mỗi ngày.": (
+        "Personal spending and the tools you use every day.", "个人支出和每天都会用到的实用工具。"),
+    "Xoá tài khoản sẽ xoá toàn bộ dữ liệu của tài khoản, gồm cả dữ liệu chi tiêu. Không thể hoàn tác.": (
+        "Deleting the account deletes all of its data, your spending included. This can't be undone.",
+        "删除账号会删除该账号的全部数据，包括支出数据，且无法撤销。"),
+    "Nhập mật khẩu để xác nhận. Mọi dữ liệu của tài khoản sẽ bị xoá.": (
+        "Enter your password to confirm. All of the account's data will be deleted.", "请输入密码确认。该账号的全部数据都将被删除。"),
     "Để dùng Chat và Chi tiêu cá nhân.": ("To use Chat and Personal Spending.", "以使用聊天和个人支出。"),
     "Khi bật, bạn không nhận thông báo tin nhắn mới và biểu tượng ứng dụng không hiện số tin chưa đọc.": (
         "When on, you get no new-message notifications and the app icon shows no unread count.", "开启后，您不会收到新消息通知，应用图标也不显示未读数。"),
@@ -597,10 +607,12 @@ APP_ERRORS = {
         "连接已过期（主页失去权限，或 Telegram / Zalo 账户已退出此设备）。请在“连接渠道”中重新连接。"),
 }
 
+from strings_bankqr import BANKQR_TEXTS
 from strings_ipa import IPA_TEXTS
 from strings_remote import REMOTE_TEXTS
 from strings_salary import SALARY_TEXTS
 
+TEXTS.update(BANKQR_TEXTS)
 TEXTS.update(IPA_TEXTS)
 TEXTS.update(REMOTE_TEXTS)
 TEXTS.update(SALARY_TEXTS)
@@ -613,13 +625,16 @@ INFO_PLIST = {
         "Tìm và điều khiển máy tính chạy Extension Remote trong cùng mạng Wi-Fi.",
         "Finds and controls computers running Extension Remote on the same Wi-Fi.",
         "查找并控制同一 Wi-Fi 中运行 Extension Remote 的电脑。"),
+    # CHAT-HIDDEN: "Mở các đoạn chat đã ẩn và các chức năng đã khoá.", "Opens your hidden chats and the features you
+    # locked.", "打开已隐藏的聊天和已锁定的功能。"
     "NSFaceIDUsageDescription": (
-        "Mở các đoạn chat đã ẩn và các chức năng đã khoá.", "Opens your hidden chats and the features you locked.",
-        "打开已隐藏的聊天和已锁定的功能。"),
+        "Mở các chức năng đã khoá và hiện số tiền đã ẩn.", "Opens the features you locked and shows the hidden amounts.",
+        "打开已锁定的功能并显示已隐藏的金额。"),
+    # CHAT-HIDDEN: "Lưu video đã tải và ảnh trong tin nhắn vào Ảnh.", "Saves downloaded videos and pictures from messages
+    # to Photos.", "将下载的视频和消息中的图片存储到照片。"
     "NSPhotoLibraryAddUsageDescription": (
-        "Lưu video đã tải và ảnh trong tin nhắn vào Ảnh.",
-        "Saves downloaded videos and pictures from messages to Photos.",
-        "将下载的视频和消息中的图片存储到照片。"),
+        "Lưu video đã tải và ảnh mã QR vào Ảnh.", "Saves downloaded videos and QR code pictures to Photos.",
+        "将下载的视频和二维码图片存储到照片。"),
 }
 
 

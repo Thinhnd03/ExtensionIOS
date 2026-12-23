@@ -3,10 +3,11 @@ import SwiftUI
 /// What the tab bar can show: the app's sections and each tool on its own (Cài đặt → Menu). Settings is always
 /// there, last, so the menu can always be changed back.
 nonisolated enum MenuItem: String, CaseIterable, Identifiable, Hashable, Sendable {
-    case chat
+    // case chat // CHAT-HIDDEN (a menu saved with it: MenuLayout skips what it does not know)
     case tools
     case expenses
     case rubik
+    case bankQR
     case tiktok
     case facebook
     case settings
@@ -15,10 +16,11 @@ nonisolated enum MenuItem: String, CaseIterable, Identifiable, Hashable, Sendabl
 
     var symbol: String {
         switch self {
-        case .chat: "bubble.left.and.bubble.right.fill"
+        // case .chat: "bubble.left.and.bubble.right.fill" // CHAT-HIDDEN
         case .tools: "square.grid.2x2.fill"
         case .expenses: "chart.pie.fill"
         case .rubik: "square.grid.3x3.fill"
+        case .bankQR: "qrcode"
         case .tiktok: "arrow.down.to.line"
         case .facebook: "arrow.down.circle"
         case .settings: "gearshape.fill"
@@ -28,10 +30,11 @@ nonisolated enum MenuItem: String, CaseIterable, Identifiable, Hashable, Sendabl
     /// The tile color in the menu settings (like Settings' icons).
     var color: Color {
         switch self {
-        case .chat: .green
+        // case .chat: .green // CHAT-HIDDEN
         case .tools: .blue
         case .expenses: .orange
         case .rubik: .purple
+        case .bankQR: .cyan
         case .tiktok: .pink
         case .facebook: .blue
         case .settings: .gray
@@ -42,16 +45,17 @@ nonisolated enum MenuItem: String, CaseIterable, Identifiable, Hashable, Sendabl
     var isTool: Bool { self != .tools && self != .settings }
 
     /// Opens a menu of its own (Chat, Chi tiêu) instead of a tab of this one.
-    var opensMenu: Bool { self == .chat || self == .expenses }
+    var opensMenu: Bool { /* CHAT-HIDDEN: self == .chat || */ self == .expenses }
 }
 
 extension MenuItem {
     var title: LocalizedStringKey {
         switch self {
-        case .chat: "Chat"
+        // case .chat: "Chat" // CHAT-HIDDEN
         case .tools: "Tiện ích"
         case .expenses: "Chi tiêu"
         case .rubik: "Rubik"
+        case .bankQR: "Mã QR"
         case .tiktok: "TikTok"
         case .facebook: "Facebook"
         case .settings: "Cài đặt"

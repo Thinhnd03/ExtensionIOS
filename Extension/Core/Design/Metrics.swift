@@ -60,6 +60,8 @@ nonisolated enum Size {
     static let appIconLarge: CGFloat = 72
     /// The app in the middle of the install sheet (installing, installed).
     static let appIconHero: CGFloat = 96
+    /// A bank transfer's QR code on its page.
+    static let qr: CGFloat = 240
     /// A short progress bar at the end of a row (signing an app).
     static let rowProgress: CGFloat = 76
 }

@@ -55,9 +55,9 @@
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Tìm và điều khiển máy tính chạy Extension Remote trong cùng mạng Wi-Fi.</string>
 	<key>NSFaceIDUsageDescription</key>
-	<string>Mở các đoạn chat đã ẩn và các chức năng đã khoá.</string>
+	<string>Mở các chức năng đã khoá và hiện số tiền đã ẩn.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>Lưu video đã tải và ảnh trong tin nhắn vào Ảnh.</string>
+	<string>Lưu video đã tải và ảnh mã QR vào Ảnh.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

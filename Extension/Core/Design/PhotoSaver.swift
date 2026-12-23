@@ -11,7 +11,12 @@ enum PhotoSaver {
     /// A picture from the network, at full size.
     static func saveImage(from url: URL) async -> Bool {
         guard await allowed(), let loaded = try? await URLSession.shared.data(from: url) else { return false }
-        let data = loaded.0
+        return await saveImage(loaded.0)
+    }
+
+    /// A picture made by the app (PNG, JPEG...).
+    static func saveImage(_ data: Data) async -> Bool {
+        guard await allowed() else { return false }
         return await save { PHAssetCreationRequest.forAsset().addResource(with: .photo, data: data, options: nil) }
     }
 

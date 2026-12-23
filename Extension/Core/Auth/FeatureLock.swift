@@ -5,6 +5,9 @@ import SwiftUI
 nonisolated enum LockedFeature: String, CaseIterable, Identifiable, Sendable {
     case chat, expenses
 
+    /// The ones with a switch in Cài đặt → Khoá chức năng.
+    static let allCases: [LockedFeature] = [/* CHAT-HIDDEN: .chat, */ .expenses]
+
     var id: String { rawValue }
     /// Its switch in UserDefaults (true: locked).
     var key: String { "lock." + rawValue }

@@ -45,7 +45,7 @@ struct CategoryPicker: View {
 
     var body: some View {
         if store.categories.isEmpty {
-            Text("Chưa có danh mục nào. Tạo danh mục trong Cài đặt → Danh mục chi tiêu.")
+            Text("Chưa có danh mục nào. Mở tab Mở rộng, bấm nút ••• ở góc trên bên phải để tạo.")
                 .foregroundStyle(.secondary)
         } else {
             BalancedRows(items: store.categories) { c in

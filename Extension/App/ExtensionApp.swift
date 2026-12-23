@@ -22,7 +22,8 @@ struct ExtensionApp: App {
                 .environment(app.router)
         }
         .backgroundTask(.appRefresh(BackgroundRefresh.id)) {
-            await BackgroundRefresh.run()
+            // CHAT-HIDDEN: a refresh asked for by an older version still ends here, and does nothing
+            // await BackgroundRefresh.run()
         }
     }
 }
@@ -63,7 +64,7 @@ struct RootView: View {
                 router.signingIn = false
                 Task {
                     await app.enterForeground()
-                    await app.notifier.askPermission()
+                    // await app.notifier.askPermission() // CHAT-HIDDEN: the alerts are Chat's
                 }
             }
         }
@@ -81,11 +82,11 @@ struct RootView: View {
             }
         }
         .onOpenURL { url in
-            // vtkext://open?conversation=<id> (and Facebook's answer, read by the connection screen itself)
-            let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
-            if url.host() == "open", let id = items.first(where: { $0.name == "conversation" })?.value {
-                router.open(conversation: id)
-            }
+            // CHAT-HIDDEN: vtkext://open?conversation=<id> (and Facebook's answer, read by the connection screen itself)
+            // let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+            // if url.host() == "open", let id = items.first(where: { $0.name == "conversation" })?.value {
+            //     router.open(conversation: id)
+            // }
             // vtkext://ipa-renew?result=…: Shortcuts answering "Gia hạn toàn bộ"
             if url.host() == "ipa-renew" {
                 Task { await IPARenewal.shared.handleCallback(url) }

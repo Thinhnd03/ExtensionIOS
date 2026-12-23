@@ -9,7 +9,7 @@ nonisolated enum AppMode: Hashable, Sendable {
 
 /// The page the app opens on (Cài đặt → Trang mặc định). "Trang chủ" in Chat and Chi tiêu always goes to Tiện ích.
 nonisolated enum StartPage: String, CaseIterable, Identifiable, Sendable {
-    case tools, chat, expenses
+    case tools, /* CHAT-HIDDEN: chat, */ expenses
 
     static let key = "app.startPage"
     var id: String { rawValue }
@@ -36,7 +36,7 @@ final class AppRouter {
         started = true
         switch StartPage.current {
         case .tools: goTools()
-        case .chat: if signedIn { mode = .chat } else { goTools() }
+        // case .chat: if signedIn { mode = .chat } else { goTools() } // CHAT-HIDDEN
         case .expenses:
             if signedIn {
                 expensesTab = .entry
@@ -47,10 +47,11 @@ final class AppRouter {
         }
     }
 
-    /// Chat's own menu (locked: after Face ID / the passcode).
-    func openChat(signedIn: Bool) {
-        enter(.chat, signedIn: signedIn)
-    }
+    // CHAT-HIDDEN
+    // /// Chat's own menu (locked: after Face ID / the passcode).
+    // func openChat(signedIn: Bool) {
+    //     enter(.chat, signedIn: signedIn)
+    // }
 
     /// Chi tiêu's own menu, on "Ghi chi" (locked: after Face ID / the passcode).
     func openExpenses(signedIn: Bool) {
@@ -92,12 +93,13 @@ final class AppRouter {
         tab = layout.shows(.tools) ? .tools : (layout.items.first { !$0.opensMenu } ?? .settings)
     }
 
-    /// A tapped alert: Chat, on that conversation (locked: its lock asks Face ID first).
-    func open(conversation id: String) {
-        if mode != .chat { show(.chat) }
-        if case .conversation(id)? = chatPath.last { return }
-        chatPath = [.conversation(id)]
-    }
+    // CHAT-HIDDEN
+    // /// A tapped alert: Chat, on that conversation (locked: its lock asks Face ID first).
+    // func open(conversation id: String) {
+    //     if mode != .chat { show(.chat) }
+    //     if case .conversation(id)? = chatPath.last { return }
+    //     chatPath = [.conversation(id)]
+    // }
 
     /// Signed out: nothing of the account stays open.
     func signedOut() {

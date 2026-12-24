@@ -64,10 +64,31 @@ struct RemoteTests {
         #expect(pairing?.name == "Máy An")
         #expect(pairing?.port == 47821)
         #expect(pairing?.hosts == ["192.168.1.5", "10.0.0.2"])
+        #expect(pairing?.relay == nil)
+        let relay = String(repeating: "0c", count: 16)
+        #expect(RemotePairing(qr: link + "&r=\(relay)")?.relay == relay)
         // the old app's code, another version, a broken secret
         #expect(RemotePairing(qr: "vtkremote://192.168.1.5:47820?code=123456&name=PC") == nil)
         #expect(RemotePairing(qr: link.replacingOccurrences(of: "v=2", with: "v=3")) == nil)
         #expect(RemotePairing(qr: link.replacingOccurrences(of: secret, with: "zz")) == nil)
+    }
+
+    @Test func reachesThePCAtTheRelay() throws {
+        let (pc, key) = (String(repeating: "ab", count: 16), String(repeating: "0c", count: 16))
+        #expect(RemoteRelay(pc: pc, key: key) != nil)
+        // a PC with an older app, a broken key
+        #expect(RemoteRelay(pc: pc, key: nil) == nil)
+        #expect(RemoteRelay(pc: pc, key: "0c") == nil)
+        #expect(RemoteRelay(pc: pc, key: String(repeating: "zz", count: 16)) == nil)
+        // how much was received, then the bytes (the PC's side: `from_phone` in src/net/relay.rs)
+        #expect(RemoteRelay.message(received: 258, Data([7, 8])) == Data([0, 0, 0, 0, 0, 0, 1, 2, 7, 8]))
+        #expect(RemoteRelay.message(received: 0, Data()).count == 8)
+
+        let old = #"{"name": "PC", "width": 1920, "height": 1080, "port": 47820, "addresses": []}"#
+        #expect(try JSONDecoder().decode(RemoteWelcome.self, from: Data(old.utf8)).relay == nil)
+        // a PC saved before there was a relay
+        let saved = #"{"id": "\#(pc)", "name": "PC", "hosts": ["192.168.1.5"], "port": 47820, "key": "00"}"#
+        #expect(try JSONDecoder().decode(SavedPC.self, from: Data(saved.utf8)).relay == nil)
     }
 
     @Test func knowsTailscalesAddresses() {

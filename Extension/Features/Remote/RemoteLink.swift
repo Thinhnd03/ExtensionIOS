@@ -4,10 +4,10 @@ import Foundation
 
 /// One connection to the PC, on a queue of its own (PROTOCOL.md, "Handshake"):
 ///
-/// - every address of the PC is tried at once (its last addresses and its Bonjour name; its Tailscale address a moment
-///   later, so on the same network the direct way gets in): the first the PC answers goes on and the others are
-///   cancelled before they say who they are, so an old address never makes the phone wait and the PC never sees this
-///   phone twice (it would let the newest in and drop the first: "replaced");
+/// - every address of the PC is tried at once (its last addresses and its Bonjour name), and a moment later the ways
+///   from another network (the relay, its Tailscale address), so on the same network the direct way gets in: the first
+///   the PC answers goes on and the others are cancelled before they say who they are, so an old address never makes the
+///   phone wait and the PC never sees this phone twice (it would let the newest in and drop the first: "replaced");
 /// - each try says hello, checks it reached the right PC (its id), derives the keys and waits for WELCOME;
 /// - live: the phone's mouse and keys are sealed and sent, the PC's messages opened; the screen (H.264) is decoded
 ///   straight into the picture's renderer; the rest goes to the session (`Event`);
@@ -28,11 +28,17 @@ nonisolated final class RemoteLink: @unchecked Sendable {
         let near: [NWEndpoint]
         /// Its Tailscale address: from any network.
         let away: [NWEndpoint]
+        /// The relay: from any network too (nil: a PC whose app is older).
+        let relay: RemoteRelay?
     }
 
     enum Failure: Equatable, Sendable {
         /// No address answered in time (the PC off, asleep, or on another network).
         case unreachable
+        /// The relay says so: the PC is off, asleep, without Internet, or its app is not running.
+        case offline
+        /// The relay cannot take the call now.
+        case relayBusy
         /// iOS does not let the app reach the local network (Settings → Extension → Local Network).
         case localNetworkDenied
         case refused(RemoteProtocol.Status)
@@ -41,8 +47,8 @@ nonisolated final class RemoteLink: @unchecked Sendable {
     }
 
     enum Event: Sendable {
-        /// In; `host`: the address that worked (kept first for next time).
-        case welcome(RemoteWelcome, host: String?)
+        /// In; `host`: the address that worked (kept first for next time); `direct`: on the PC's own network.
+        case welcome(RemoteWelcome, host: String?, direct: Bool)
         case failed(Failure)
         case cursor(x: Double, y: Double, visible: Bool)
         /// The cursor's picture: its size and hot spot in the PC's pixels, RGBA rows (straight alpha).
@@ -58,7 +64,11 @@ nonisolated final class RemoteLink: @unchecked Sendable {
     private static let awayTimeout: TimeInterval = 6
     /// The direct ways go first by this much.
     private static let headStart: TimeInterval = 0.4
+    /// Through the relay the PC opens its side only when called.
+    private static let relayTimeout: TimeInterval = 8
     private static let silence: TimeInterval = 4
+    /// A phone network may stop for a few seconds.
+    private static let relaySilence: TimeInterval = 8
     /// No picture shown for this long: a fresh stream is asked for (at most this often).
     private static let pictureTimeout: TimeInterval = 3
 
@@ -72,6 +82,8 @@ nonisolated final class RemoteLink: @unchecked Sendable {
     /// What the tries ran into (for the failure reported when none got in).
     private var denied = false
     private var rejected = false
+    /// What the relay said when it closed.
+    private var relaySaid: Failure?
     private var timer: DispatchSourceTimer?
     private var heardAt = Date()
     private var keyAskedAt = Date.distantPast
@@ -95,26 +107,31 @@ nonisolated final class RemoteLink: @unchecked Sendable {
 
     func start() {
         queue.async { [self] in
-            for endpoint in plan.near { add(endpoint, away: false).connection.start(queue: queue) }
-            let away = plan.away.map { add($0, away: true) }
+            for endpoint in plan.near {
+                add(NWConnection(to: endpoint, using: Self.parameters(away: false))).connection.start(queue: queue)
+            }
+            let relay = plan.relay.map { add($0.connection(timeout: Self.relayTimeout), relay: true) }
+            let later = plan.away.map { add(NWConnection(to: $0, using: Self.parameters(away: true))) }
+                + [relay].compactMap { $0 }
             if attempts.isEmpty { return fail(.unreachable) }
-            if !away.isEmpty {
+            if !later.isEmpty {
                 queue.asyncAfter(deadline: .now() + Self.headStart) { [weak self] in
                     guard let self, self.live == nil, !self.ended else { return }
-                    for attempt in away { attempt.connection.start(queue: self.queue) }
+                    for attempt in later { attempt.connection.start(queue: self.queue) }
                 }
             }
-            queue.asyncAfter(deadline: .now() + (away.isEmpty ? Self.attemptTimeout : Self.awayTimeout)) {
-                [weak self] in
+            let timeout = relay != nil ? Self.relayTimeout
+                : later.isEmpty ? Self.attemptTimeout : Self.awayTimeout
+            queue.asyncAfter(deadline: .now() + timeout) { [weak self] in
                 guard let self, self.live == nil, !self.ended else { return }
                 self.fail(self.failure)
             }
         }
     }
 
-    /// A try at *endpoint*, not started yet.
-    private func add(_ endpoint: NWEndpoint, away: Bool) -> Attempt {
-        let attempt = Attempt(NWConnection(to: endpoint, using: Self.parameters(away: away)))
+    /// A try, not started yet.
+    private func add(_ connection: NWConnection, relay: Bool = false) -> Attempt {
+        let attempt = Attempt(connection, relay: relay)
         attempt.connection.stateUpdateHandler = { [weak self, weak attempt] state in
             guard let self, let attempt else { return }
             self.changed(attempt, state)
@@ -128,7 +145,7 @@ nonisolated final class RemoteLink: @unchecked Sendable {
         queue.async { [self] in
             guard let live, !ended, let sealed = try? live.outbound?.seal(RemoteProtocol.message(kind, payload))
             else { return }
-            live.connection.send(content: RemoteProtocol.record(sealed), completion: .idempotent)
+            write(RemoteProtocol.record(sealed), to: live)
         }
     }
 
@@ -138,9 +155,13 @@ nonisolated final class RemoteLink: @unchecked Sendable {
             guard !ended else { return }
             ended = true
             if sayBye, let live, let sealed = try? live.outbound?.seal(RemoteProtocol.message(RemoteProtocol.bye)) {
-                live.connection.send(
-                    content: RemoteProtocol.record(sealed),
-                    completion: .contentProcessed { [weak self] _ in self?.teardown() })
+                let done = NWConnection.SendCompletion.contentProcessed { [weak self] _ in self?.teardown() }
+                if live.relay {
+                    live.pending.append(RemoteProtocol.record(sealed))
+                    flush(live, done)
+                } else {
+                    live.connection.send(content: RemoteProtocol.record(sealed), completion: done)
+                }
                 // the BYE gets a moment, not more
                 queue.asyncAfter(deadline: .now() + 0.5) { [weak self] in self?.teardown() }
             } else {
@@ -149,10 +170,52 @@ nonisolated final class RemoteLink: @unchecked Sendable {
         }
     }
 
+    // ---- sending ----
+
+    private func write(_ bytes: Data, to attempt: Attempt) {
+        guard attempt.relay else {
+            return attempt.connection.send(content: bytes, completion: .idempotent)
+        }
+        attempt.pending.append(bytes)
+        guard !attempt.flushing else { return }
+        // at once when nothing left lately, else with what comes meanwhile
+        attempt.flushing = true
+        let wait = RemoteRelay.sendEvery - Date().timeIntervalSince(attempt.flushedAt)
+        guard wait > 0 else { return flush(attempt) }
+        queue.asyncAfter(deadline: .now() + wait) { [weak self, weak attempt] in
+            guard let self, let attempt, attempt.flushing else { return }
+            self.flush(attempt)
+        }
+    }
+
+    private func flush(_ attempt: Attempt, _ completion: NWConnection.SendCompletion = .idempotent) {
+        let message = RemoteRelay.message(received: attempt.received, attempt.pending)
+        attempt.pending = Data()
+        attempt.flushing = false
+        attempt.flushedAt = Date()
+        attempt.told = attempt.received
+        attempt.connection.send(
+            content: message, contentContext: RemoteRelay.context(), isComplete: true, completion: completion)
+    }
+
+    /// The PC learns how much arrived, soon, whether or not there is something to send it.
+    private func tellReceived(_ attempt: Attempt) {
+        guard !attempt.telling else { return }
+        attempt.telling = true
+        queue.asyncAfter(deadline: .now() + RemoteRelay.answerWithin) { [weak self, weak attempt] in
+            guard let self, let attempt, !self.ended, attempt.connection.state != .cancelled else { return }
+            attempt.telling = false
+            if attempt.told != attempt.received { self.flush(attempt) }
+        }
+    }
+
     // ---- the tries ----
 
     private var failure: Failure {
-        rejected ? .rejected : denied ? .localNetworkDenied : .unreachable
+        if rejected { return .rejected }
+        // the relay needs no permission: its word counts, and it is tried again
+        if plan.relay != nil { return relaySaid ?? .unreachable }
+        return denied ? .localNetworkDenied : .unreachable
     }
 
     private func changed(_ attempt: Attempt, _ state: NWConnection.State) {
@@ -161,14 +224,25 @@ nonisolated final class RemoteLink: @unchecked Sendable {
         case .ready where attempt.stage == .hello && !attempt.started:
             attempt.started = true
             let hello = RemoteProtocol.clientHello(mode: plan.mode, device: plan.device, nonce: attempt.nonce)
-            attempt.connection.send(content: RemoteProtocol.record(hello), completion: .idempotent)
-            receive(attempt)
+            write(RemoteProtocol.record(hello), to: attempt)
+            if attempt.relay { receiveFromRelay(attempt) } else { receive(attempt) }
         case .waiting:
             // Network keeps trying by itself (the Wi-Fi may come back); only the reason is noted
             if attempt.connection.currentPath?.unsatisfiedReason == .localNetworkDenied { denied = true }
             if attempt === live { lose() }
         case .failed:
-            if attempt === live { lose() } else { drop(attempt) }
+            if attempt.relay, attempt.started {
+                // the relay closed: why, and the PC's last words, may still be on their way to `receiveFromRelay`
+                queue.asyncAfter(deadline: .now() + 1) { [weak self, weak attempt] in
+                    guard let self, let attempt, !self.ended, self.attempts.contains(where: { $0 === attempt })
+                    else { return }
+                    self.closed(attempt)
+                }
+            } else if attempt === live {
+                lose()
+            } else {
+                drop(attempt)
+            }
         default:
             break
         }
@@ -191,6 +265,40 @@ nonisolated final class RemoteLink: @unchecked Sendable {
         }
     }
 
+    /// The same bytes, in the relay's messages.
+    private func receiveFromRelay(_ attempt: Attempt) {
+        attempt.connection.receiveMessage { [weak self, weak attempt] data, context, _, error in
+            guard let self, let attempt, !self.ended else { return }
+            if let code = RemoteRelay.closing(context) {
+                switch code {
+                case .privateCode(RemoteRelay.offline): self.relayRefused(.offline)
+                case .privateCode(RemoteRelay.busy): self.relayRefused(.relayBusy)
+                default: break
+                }
+                return self.closed(attempt)
+            }
+            if let data, !data.isEmpty {
+                attempt.received += UInt64(data.count)
+                attempt.buffer.append(contentsOf: data)
+                self.process(attempt)
+            }
+            guard !self.ended, attempt.connection.state != .cancelled else { return }
+            if error != nil || data == nil { return self.closed(attempt) }
+            self.tellReceived(attempt)
+            self.receiveFromRelay(attempt)
+        }
+    }
+
+    /// Not through the relay: if the PC is not on this network either (it would have answered by then), the wait is
+    /// over.
+    private func relayRefused(_ failure: Failure) {
+        relaySaid = failure
+        queue.asyncAfter(deadline: .now() + 2) { [weak self] in
+            guard let self, !self.ended, self.attempts.allSatisfy({ $0.stage == .hello }) else { return }
+            self.fail(self.failure)
+        }
+    }
+
     /// Every whole record received.
     private func process(_ attempt: Attempt) {
         while !ended, attempt.connection.state != .cancelled {
@@ -205,9 +313,9 @@ nonisolated final class RemoteLink: @unchecked Sendable {
 
     private func serverHello(_ record: Data, _ attempt: Attempt) {
         guard let hello = RemoteServerHello(record) else { return drop(attempt) }
-        guard hello.status == .ok else { return fail(.refused(hello.status)) }
-        // an address that is now another PC's: not this one
+        // an address that is now another PC's: not this one, whatever it answers
         guard hello.pc == plan.pc else { return drop(attempt) }
+        guard hello.status == .ok else { return fail(.refused(hello.status)) }
         // another address got this far first: only one try ever logs in, so the PC never replaces this phone with
         // itself
         guard live == nil, !attempts.contains(where: { $0 !== attempt && $0.stage != .hello }) else {
@@ -222,7 +330,7 @@ nonisolated final class RemoteLink: @unchecked Sendable {
         guard let sealed = try? attempt.outbound?.seal(RemoteProtocol.message(RemoteProtocol.hello, body)) else {
             return drop(attempt)
         }
-        attempt.connection.send(content: RemoteProtocol.record(sealed), completion: .idempotent)
+        write(RemoteProtocol.record(sealed), to: attempt)
     }
 
     private func welcome(_ record: Data, _ attempt: Attempt) {
@@ -241,7 +349,8 @@ nonisolated final class RemoteLink: @unchecked Sendable {
         heardAt = Date()
         video.shownAt = Date()
         startTimer()
-        onEvent(.welcome(welcome, host: Self.host(of: attempt.connection)))
+        let host = attempt.relay ? nil : Self.host(of: attempt.connection)
+        onEvent(.welcome(welcome, host: host, direct: !attempt.relay && host.map(Tailscale.owns) != true))
     }
 
     private func message(_ record: Data, _ attempt: Attempt) {
@@ -292,7 +401,8 @@ nonisolated final class RemoteLink: @unchecked Sendable {
         timer.setEventHandler { [weak self] in
             guard let self, !self.ended else { return }
             let now = Date()
-            if now.timeIntervalSince(self.heardAt) > Self.silence { return self.lose() }
+            let silence = self.live?.relay == true ? Self.relaySilence : Self.silence
+            if now.timeIntervalSince(self.heardAt) > silence { return self.lose() }
             self.send(RemoteProtocol.ping)
             if now.timeIntervalSince(self.video.shownAt) > Self.pictureTimeout,
                now.timeIntervalSince(self.keyAskedAt) > Self.pictureTimeout {
@@ -358,6 +468,7 @@ private nonisolated final class Attempt: @unchecked Sendable {
     enum Stage { case hello, welcome, live }
 
     let connection: NWConnection
+    let relay: Bool
     let nonce = remoteRandom(RemoteProtocol.nonceLength)
     var stage = Stage.hello
     var started = false
@@ -365,9 +476,17 @@ private nonisolated final class Attempt: @unchecked Sendable {
     var inbound: RemoteCipher?
     var buffer: [UInt8] = []
     private var head = 0
+    // through the relay: what waits to leave together, and how much came (and was told to the PC)
+    var pending = Data()
+    var flushing = false
+    var flushedAt = Date.distantPast
+    var received: UInt64 = 0
+    var told: UInt64 = 0
+    var telling = false
 
-    init(_ connection: NWConnection) {
+    init(_ connection: NWConnection, relay: Bool) {
         self.connection = connection
+        self.relay = relay
     }
 
     /// The next whole record, if received (a record bigger than the protocol allows ends the connection).

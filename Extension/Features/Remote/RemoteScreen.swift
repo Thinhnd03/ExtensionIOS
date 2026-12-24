@@ -193,9 +193,11 @@ struct RemoteScreen: View {
                     Text(waitingText)
                 }
                 .font(.subheadline.weight(.semibold))
-                if session.needsTailscale {
-                    Text("Nếu đang khác mạng, hãy bật Tailscale trên iPhone.")
+                if let hint = session.hint {
+                    Text(hintText(hint))
                         .font(.footnote)
+                        .multilineTextAlignment(.center)
+                        .frame(maxWidth: Width.message)
                 }
             }
             .foregroundStyle(.white)
@@ -229,6 +231,17 @@ struct RemoteScreen: View {
             .padding(Space.xl)
             .frame(maxWidth: Width.message)
             .glassEffect(.regular, in: .rect(cornerRadius: Radius.card))
+        }
+    }
+
+    private func hintText(_ hint: RemoteSession.Hint) -> String {
+        switch hint {
+        case .offline:
+            String(localized: "Không thấy máy tính. Hãy kiểm tra máy tính đang bật, có mạng và đang mở Extension Remote.", bundle: .app)
+        case .relayBusy:
+            String(localized: "Kết nối qua Internet đang tạm quá tải, hãy thử lại sau. Cùng Wi-Fi với máy tính vẫn dùng được.", bundle: .app)
+        case .onlyNear:
+            String(localized: "Đang khác mạng? Hãy cập nhật Extension Remote trên máy tính rồi kết nối một lần khi cùng Wi-Fi.", bundle: .app)
         }
     }
 

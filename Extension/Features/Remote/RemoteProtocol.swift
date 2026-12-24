@@ -134,15 +134,18 @@ nonisolated struct RemoteWelcome: Decodable, Sendable {
     let addresses: [String]
     /// Hex, only after pairing.
     let key: String?
+    /// The PC's key at the relay (hex); nil from an older app on the PC.
+    let relay: String?
 }
 
-/// What the PC's QR code holds: `vtkremote://pair?v=2&id=<pc>&s=<secret>&n=<name>&p=<port>&a=<ip>,<ip>`.
+/// What the PC's QR code holds: `vtkremote://pair?v=2&id=<pc>&s=<secret>&r=<relay>&n=<name>&p=<port>&a=<ip>,<ip>`.
 nonisolated struct RemotePairing: Sendable, Equatable {
     let pc: String
     let secret: Data
     let name: String
     let port: UInt16
     let hosts: [String]
+    let relay: String?
 
     init?(qr text: String) {
         guard let parts = URLComponents(string: text.trimmingCharacters(in: .whitespacesAndNewlines)),
@@ -159,6 +162,7 @@ nonisolated struct RemotePairing: Sendable, Equatable {
         name = value("n") ?? "Windows"
         port = value("p").flatMap { UInt16($0) } ?? RemoteProtocol.port
         hosts = (value("a") ?? "").split(separator: ",").map(String.init).filter { !$0.isEmpty }
+        relay = value("r")
     }
 }
 

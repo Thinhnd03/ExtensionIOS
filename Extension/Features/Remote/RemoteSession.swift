@@ -14,7 +14,8 @@ import UIKit
 /// - it stops for good only when the user leaves, the PC disconnects the phone or forgets it, or another connection
 ///   takes over (never pushed back to the QR code by a drop).
 ///
-/// From another network it goes the same way, through Tailscale when it is on (`RemoteTailscale`).
+/// From another network it goes the same way, through the relay (`RemoteRelay`); back on a Wi-Fi, the direct way is
+/// looked for again.
 ///
 /// Pairing (a QR code just scanned) saves the PC once WELCOME brings this phone's key; from then on it is a saved PC.
 @Observable
@@ -40,6 +41,15 @@ final class RemoteSession: Identifiable {
         case localNetworkDenied
     }
 
+    /// Why the PC is not found, when there is something to say (and do).
+    enum Hint {
+        /// The PC is off, asleep, without Internet, or its app is not running.
+        case offline
+        case relayBusy
+        /// The PC has not told its key at the relay yet: on another network there is no way to it.
+        case onlyNear
+    }
+
     private static let backoff: [Duration] = [.milliseconds(500), .seconds(1), .seconds(2), .seconds(3)]
 
     let id = UUID()
@@ -56,8 +66,7 @@ final class RemoteSession: Identifiable {
     private(set) var cursorShape: CursorShape?
     /// The PC's screen locked: black, its own keyboard and mouse off, the phone still in control.
     private(set) var locked = false
-    /// Not found, and Tailscale, which could reach it from another network, is off on this iPhone.
-    private(set) var needsTailscale = false
+    private(set) var hint: Hint?
     /// The picture: the link decodes the screen straight into it.
     let layer = AVSampleBufferDisplayLayer()
 
@@ -70,6 +79,11 @@ final class RemoteSession: Identifiable {
     @ObservationIgnored private var linkID = UUID()
     @ObservationIgnored private var retry: Task<Void, Never>?
     @ObservationIgnored private var failures = 0
+    /// Closed in a row by the PC before it let this phone in.
+    @ObservationIgnored private var rejections = 0
+    @ObservationIgnored private var onWiFi = false
+    /// The live connection goes over the PC's own network.
+    @ObservationIgnored private var direct = false
     @ObservationIgnored private var everLive = false
     @ObservationIgnored private var background = false
     @ObservationIgnored private var monitor: NWPathMonitor?
@@ -135,8 +149,8 @@ final class RemoteSession: Identifiable {
     private func watch() {
         let monitor = NWPathMonitor()
         monitor.pathUpdateHandler = { [weak self] path in
-            guard path.status == .satisfied else { return }
-            MainActor.assumeIsolated { self?.networkBack() }
+            let (online, wifi) = (path.status == .satisfied, path.usesInterfaceType(.wifi))
+            MainActor.assumeIsolated { self?.networkChanged(online: online, wifi: wifi) }
         }
         monitor.start(queue: .main)
         self.monitor = monitor
@@ -175,10 +189,19 @@ final class RemoteSession: Identifiable {
         }
     }
 
-    /// A network is back (or another one, or Tailscale turned on): a waiting retry goes at once.
-    private func networkBack() {
-        guard retry != nil else { return }
-        connect()
+    /// A network is back (or another one): a waiting retry goes at once. On a Wi-Fi again while the PC is reached the
+    /// long way round (over 4G/5G): connected afresh, the direct way first (not while the PC's screen is locked: it would
+    /// unlock).
+    private func networkChanged(online: Bool, wifi: Bool) {
+        let joined = wifi && !onWiFi
+        onWiFi = wifi
+        guard online else { return }
+        if retry != nil {
+            connect()
+        } else if joined, phase == .live, !direct, !locked {
+            phase = .reconnecting
+            connect()
+        }
     }
 
     // ---- connecting ----
@@ -205,13 +228,15 @@ final class RemoteSession: Identifiable {
             return RemoteLink.Plan(
                 pc: pc, mode: .paired, secret: key, device: device, name: UIDevice.current.name,
                 near: near(hosts: saved.hosts, port: saved.port, name: saved.name),
-                away: away(hosts: saved.hosts, port: saved.port))
+                away: away(hosts: saved.hosts, port: saved.port),
+                relay: RemoteRelay(pc: pcID, key: saved.relay))
         }
         if let pairing {
             return RemoteLink.Plan(
                 pc: pc, mode: .pairing, secret: pairing.secret, device: device, name: UIDevice.current.name,
                 near: near(hosts: pairing.hosts, port: pairing.port, name: pairing.name),
-                away: away(hosts: pairing.hosts, port: pairing.port))
+                away: away(hosts: pairing.hosts, port: pairing.port),
+                relay: RemoteRelay(pc: pcID, key: pairing.relay))
         }
         return nil
     }
@@ -236,7 +261,6 @@ final class RemoteSession: Identifiable {
     /// The next try after a while (shorter at first).
     private func scheduleRetry() {
         phase = everLive ? .reconnecting : .searching
-        needsTailscale = saved?.worksAway == true && !Tailscale.isOn
         let delay = Self.backoff[min(failures, Self.backoff.count - 1)]
         failures += 1
         retry = Task { [weak self] in
@@ -250,14 +274,26 @@ final class RemoteSession: Identifiable {
         guard id == linkID else { return }
         if case .stopped = phase { return }
         switch event {
-        case .welcome(let welcome, let host):
+        case .welcome(let welcome, let host, let direct):
+            self.direct = direct
             welcomed(welcome, host: host)
         case .failed(let failure):
             link = nil
+            rejections = failure == .rejected ? rejections + 1 : 0
             switch failure {
-            case .unreachable: scheduleRetry()
+            case .offline: hint = .offline
+            case .relayBusy: hint = .relayBusy
+            case .unreachable where saved != nil && saved?.relay == nil: hint = .onlyNear
+            default: hint = nil
+            }
+            switch failure {
+            case .unreachable, .offline, .relayBusy: scheduleRetry()
             case .localNetworkDenied: end(.localNetworkDenied)
             case .refused(.unsupported): end(.unsupported)
+            // a paired PC that closes early lost its network (when it does not know this phone it says so: refused);
+            // again and again, it has another key for this phone: scanned again, and nothing is lost here meanwhile
+            case .rejected where saved != nil && rejections < 3: scheduleRetry()
+            case .rejected where saved != nil: end(.forgotten)
             case .refused, .rejected: forgotten()
             }
         case .lost:
@@ -300,7 +336,7 @@ final class RemoteSession: Identifiable {
             guard let key = welcome.key else { return forgotten() }
             let pc = SavedPC(
                 id: pairing.pc, name: welcome.name, customName: nil, hosts: hosts, port: welcome.port, key: key,
-                lastConnected: .now)
+                relay: welcome.relay, lastConnected: .now)
             RemoteStore.save(pc)
             saved = pc
             self.pairing = nil
@@ -310,13 +346,15 @@ final class RemoteSession: Identifiable {
                 pc.name = welcome.name
                 if !hosts.isEmpty { pc.hosts = hosts }
                 pc.port = welcome.port
+                pc.relay = welcome.relay ?? pc.relay
                 pc.lastConnected = .now
             }
             saved = RemoteStore.pc(pcID) ?? saved
         }
         failures = 0
         everLive = true
-        needsTailscale = false
+        rejections = 0
+        hint = nil
         phase = .live
     }
 

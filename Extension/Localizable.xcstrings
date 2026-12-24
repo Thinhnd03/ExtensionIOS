@@ -1864,29 +1864,6 @@
         }
       }
     },
-    "Chưa sẵn sàng": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Not ready"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chưa sẵn sàng"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "未就绪"
-          }
-        }
-      }
-    },
     "Chưa xác nhận được gia hạn: hạn của Extension chưa đổi. Hãy mở Zeus → Library → Refresh All rồi quay lại đây.": {
       "extractionState": "manual",
       "localizations": {
@@ -2830,29 +2807,6 @@
         }
       }
     },
-    "Cài Tailscale trên máy tính và trên iPhone này.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Install Tailscale on the computer and on this iPhone."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cài Tailscale trên máy tính và trên iPhone này."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在电脑和这部 iPhone 上安装 Tailscale。"
-          }
-        }
-      }
-    },
     "Cài lúc": {
       "extractionState": "manual",
       "localizations": {
@@ -3286,29 +3240,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "科技"
-          }
-        }
-      }
-    },
-    "Cùng mạng với máy tính là tự kết nối, không cần quét lại mã QR.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "On the same network as the computer, it connects by itself: no need to scan the QR code again."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cùng mạng với máy tính là tự kết nối, không cần quét lại mã QR."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "与电脑在同一网络时会自动连接，无需再次扫描二维码。"
           }
         }
       }
@@ -4068,29 +3999,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "邮箱"
-          }
-        }
-      }
-    },
-    "Extension chưa được phép dùng mạng cục bộ nên không thấy máy tính.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Extension isn't allowed on the local network, so it can't see computers."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Extension chưa được phép dùng mạng cục bộ nên không thấy máy tính."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Extension 未获准使用本地网络，因此看不到电脑。"
           }
         }
       }
@@ -5130,6 +5038,29 @@
         }
       }
     },
+    "Hãy cho phép Extension dùng mạng cục bộ: khi cùng Wi-Fi, iPhone nối thẳng với máy tính và hình mượt hơn.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow Extension to use the local network: on the same Wi-Fi the iPhone connects directly and the picture is smoother."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hãy cho phép Extension dùng mạng cục bộ: khi cùng Wi-Fi, iPhone nối thẳng với máy tính và hình mượt hơn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请允许 Extension 使用本地网络：在同一 Wi-Fi 下 iPhone 可直接连接电脑，画面更流畅。"
+          }
+        }
+      }
+    },
     "Hình khối Rubik": {
       "extractionState": "manual",
       "localizations": {
@@ -5517,29 +5448,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "有效"
-          }
-        }
-      }
-    },
-    "Khi iPhone dùng 4G/5G hoặc Wi-Fi khác với máy tính.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "When the iPhone is on 4G/5G, or on another Wi-Fi than the computer."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Khi iPhone dùng 4G/5G hoặc Wi-Fi khác với máy tính."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "当 iPhone 使用 4G/5G，或与电脑不在同一 Wi-Fi 时。"
           }
         }
       }
@@ -6230,6 +6138,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "无法打开应用，请重试。"
+          }
+        }
+      }
+    },
+    "Không thấy máy tính. Hãy kiểm tra máy tính đang bật, có mạng và đang mở Extension Remote.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Computer not found. Check that it is on, online and running Extension Remote."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thấy máy tính. Hãy kiểm tra máy tính đang bật, có mạng và đang mở Extension Remote."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "找不到电脑。请确认电脑已开机、已联网并已打开 Extension Remote。"
           }
         }
       }
@@ -7062,48 +6993,25 @@
         }
       }
     },
-    "Kết nối một lần khi iPhone và máy tính cùng Wi-Fi.": {
+    "Kết nối qua Internet đang tạm quá tải, hãy thử lại sau. Cùng Wi-Fi với máy tính vẫn dùng được.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Connect once while the iPhone and the computer are on the same Wi-Fi."
+            "value": "Connecting over the Internet is too busy right now, try again later. On the computer's Wi-Fi it still works."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kết nối một lần khi iPhone và máy tính cùng Wi-Fi."
+            "value": "Kết nối qua Internet đang tạm quá tải, hãy thử lại sau. Cùng Wi-Fi với máy tính vẫn dùng được."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在 iPhone 和电脑处于同一 Wi-Fi 时连接一次。"
-          }
-        }
-      }
-    },
-    "Kết nối qua Tailscale": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Connects through Tailscale"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kết nối qua Tailscale"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "通过 Tailscale 连接"
+            "value": "通过互联网连接目前过于繁忙，请稍后再试。与电脑在同一 Wi-Fi 时仍可使用。"
           }
         }
       }
@@ -8419,29 +8327,6 @@
         }
       }
     },
-    "Mở Tailscale trên App Store": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open Tailscale in the App Store"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mở Tailscale trên App Store"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在 App Store 中打开 Tailscale"
-          }
-        }
-      }
-    },
     "Mở Telegram trên máy đang đăng nhập tài khoản này để xem mã (tin từ Telegram).": {
       "extractionState": "manual",
       "localizations": {
@@ -9293,29 +9178,6 @@
         }
       }
     },
-    "Nếu đang khác mạng, hãy bật Tailscale trên iPhone.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "On another network? Turn on Tailscale on the iPhone."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nếu đang khác mạng, hãy bật Tailscale trên iPhone."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "如果不在同一网络，请在 iPhone 上开启 Tailscale。"
-          }
-        }
-      }
-    },
     "Nội dung": {
       "extractionState": "manual",
       "localizations": {
@@ -10071,29 +9933,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "排序"
-          }
-        }
-      }
-    },
-    "Sẵn sàng": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ready"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sẵn sàng"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已就绪"
           }
         }
       }
@@ -13019,29 +12858,6 @@
         }
       }
     },
-    "Từ đó điều khiển được ở bất cứ đâu, cả khi dùng 4G/5G. Máy tính phải đang bật và không ở chế độ ngủ.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "After that it works from anywhere, on 4G/5G too. The computer must be on and not asleep."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Từ đó điều khiển được ở bất cứ đâu, cả khi dùng 4G/5G. Máy tính phải đang bật và không ở chế độ ngủ."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "之后在任何地方都能控制，使用 4G/5G 也可以。电脑必须开机，且不能处于睡眠状态。"
-          }
-        }
-      }
-    },
     "Tự chọn": {
       "extractionState": "manual",
       "localizations": {
@@ -15802,29 +15618,6 @@
         }
       }
     },
-    "iPhone này": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This iPhone"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPhone này"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "这部 iPhone"
-          }
-        }
-      }
-    },
     "không đổi": {
       "extractionState": "manual",
       "localizations": {
@@ -15913,29 +15706,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "正忙，稍后处理"
-          }
-        }
-      }
-    },
-    "Đang bật": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "On"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Đang bật"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已开启"
           }
         }
       }
@@ -16166,6 +15936,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在完成…"
+          }
+        }
+      }
+    },
+    "Đang khác mạng? Hãy cập nhật Extension Remote trên máy tính rồi kết nối một lần khi cùng Wi-Fi.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On another network? Update Extension Remote on the computer, then connect once on the same Wi-Fi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang khác mạng? Hãy cập nhật Extension Remote trên máy tính rồi kết nối một lần khi cùng Wi-Fi."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不在同一网络？请更新电脑上的 Extension Remote，然后在同一 Wi-Fi 下连接一次。"
           }
         }
       }
@@ -16492,29 +16285,6 @@
         }
       }
     },
-    "Đang tắt": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Off"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Đang tắt"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已关闭"
-          }
-        }
-      }
-    },
     "Đang điều khiển": {
       "extractionState": "manual",
       "localizations": {
@@ -16580,29 +16350,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "交通"
-          }
-        }
-      }
-    },
-    "Điều khiển khi khác mạng": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Control from Another Network"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Điều khiển khi khác mạng"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在其他网络下控制"
           }
         }
       }
@@ -17504,29 +17251,6 @@
         }
       }
     },
-    "Đăng nhập cùng một tài khoản Tailscale trên cả hai.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sign in to the same Tailscale account on both."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Đăng nhập cùng một tài khoản Tailscale trên cả hai."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "两台设备登录同一个 Tailscale 账号。"
-          }
-        }
-      }
-    },
     "Đăng nhập để ghi chi tiêu theo chu kỳ, lưu theo tài khoản.": {
       "extractionState": "manual",
       "localizations": {
@@ -17707,6 +17431,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "留空则由付款人输入。"
+          }
+        }
+      }
+    },
+    "Để điều khiển khi khác mạng: cập nhật Extension Remote trên máy tính rồi kết nối một lần khi cùng Wi-Fi.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To use it from another network: update Extension Remote on the computer, then connect once on the same Wi-Fi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Để điều khiển khi khác mạng: cập nhật Extension Remote trên máy tính rồi kết nối một lần khi cùng Wi-Fi."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要在其他网络下控制：请更新电脑上的 Extension Remote，然后在同一 Wi-Fi 下连接一次。"
           }
         }
       }
@@ -18236,6 +17983,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "留下"
+          }
+        }
+      }
+    },
+    "Ở đâu có mạng cũng kết nối được, cả khi dùng 4G/5G. Máy tính phải đang bật, không ở chế độ ngủ và đang mở Extension Remote.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It connects from anywhere with Internet, on 4G/5G too. The computer must be on, not asleep, and running Extension Remote."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ở đâu có mạng cũng kết nối được, cả khi dùng 4G/5G. Máy tính phải đang bật, không ở chế độ ngủ và đang mở Extension Remote."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在任何有网络的地方都能连接，使用 4G/5G 也可以。电脑必须开机、不处于睡眠状态，并已打开 Extension Remote。"
           }
         }
       }

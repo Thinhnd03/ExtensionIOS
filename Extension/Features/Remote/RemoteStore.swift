@@ -14,6 +14,8 @@ nonisolated struct SavedPC: Codable, Hashable, Identifiable, Sendable {
     var port: UInt16
     /// This phone's key for it (hex).
     var key: String
+    /// Its key at the relay (hex), to reach it from any network; nil until the PC has told it.
+    var relay: String?
     var lastConnected: Date?
 
     var displayName: String { customName ?? name }

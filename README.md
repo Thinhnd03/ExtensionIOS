@@ -80,8 +80,9 @@ Extension/
                              RemoteQRScanner), máy đã lưu + id của điện thoại trong Keychain (RemoteStore), bắt tay và mã
                              hoá (RemoteProtocol, RemoteCrypto), kết nối: thử mọi địa chỉ cùng lúc, ping mỗi giây
                              (RemoteLink), tự kết nối lại khi rớt mạng / khoá máy / về nền (RemoteSession),
-                             từ mạng khác (4G/5G) thì qua Tailscale: RemoteTailscale (nhận ra địa chỉ, đang bật hay
-                             không), RemoteAwaySheet (các bước, máy nào sẵn sàng),
+                             từ mạng khác (4G/5G) thì qua điểm trung chuyển trên Internet, không cần cài gì thêm
+                             (RemoteRelay; máy chủ: D:\Tool\ExtensionRemote\relay); máy tính có bật Tailscale thì cũng
+                             thử địa chỉ đó (RemoteTailscale),
                              giải mã H.264 (RemoteVideo), màn ngang có chuột / zoom / nút trái phải / cuộn / bàn phím / khoá màn hình
                              máy tính (RemoteScreen, RemoteSurface). App phía Windows (Rust): D:\Tool\ExtensionRemote
     IPA/                     Ứng dụng IPA: cài, mở, cập nhật, ký lại, gỡ ứng dụng từ tệp .ipa, chạy bằng bộ chạy

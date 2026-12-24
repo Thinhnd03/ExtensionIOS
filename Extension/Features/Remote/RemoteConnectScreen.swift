@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Tiện ích → Điều khiển máy tính: the saved PCs (online or not, when last used; rename, forget), the QR code to add
-/// one, "connect to the last one by itself", and how to control a PC from another network (`RemoteAwaySheet`).
+/// one, and "connect to the last one by itself". It is the same on the PC's network and on any other.
 ///
 /// Opening it connects to the most recently used PC in the background (no full-screen wait): its control screen
 /// (`RemoteScreen`) comes up once it is in. A PC is tapped to connect to it (the one connected stays connected);
@@ -9,7 +9,6 @@ import SwiftUI
 struct RemoteConnectScreen: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
-    @Environment(\.scenePhase) private var scenePhase
     @AppStorage(RemoteStore.autoConnectKey) private var autoConnect = true
     @State private var finder = RemoteFinder()
     @State private var saved = RemoteStore.all()
@@ -20,8 +19,6 @@ struct RemoteConnectScreen: View {
     /// Connected by itself once per visit (not again after the user left a PC's screen).
     @State private var autoTried = false
     @State private var scanning = false
-    @State private var showsAway = false
-    @State private var tailscaleOn = Tailscale.isOn
     @State private var renaming: SavedPC? = nil
     @State private var newName = ""
     @State private var message: String? = nil
@@ -32,7 +29,7 @@ struct RemoteConnectScreen: View {
         List {
             if finder.denied || session?.phase == .stopped(.localNetworkDenied) {
                 Section {
-                    Label("Extension chưa được phép dùng mạng cục bộ nên không thấy máy tính.",
+                    Label("Hãy cho phép Extension dùng mạng cục bộ: khi cùng Wi-Fi, iPhone nối thẳng với máy tính và hình mượt hơn.",
                           systemImage: "exclamationmark.triangle.fill")
                         .foregroundStyle(.orange)
                     Button("Mở Cài đặt") {
@@ -47,7 +44,11 @@ struct RemoteConnectScreen: View {
                 } header: {
                     Text("Máy tính đã lưu")
                 } footer: {
-                    Text("Cùng mạng với máy tính là tự kết nối, không cần quét lại mã QR.")
+                    if saved.contains(where: { $0.relay == nil }) {
+                        Text("Để điều khiển khi khác mạng: cập nhật Extension Remote trên máy tính rồi kết nối một lần khi cùng Wi-Fi.")
+                    } else {
+                        Text("Ở đâu có mạng cũng kết nối được, cả khi dùng 4G/5G. Máy tính phải đang bật, không ở chế độ ngủ và đang mở Extension Remote.")
+                    }
                 }
                 Section {
                     Toggle("Tự kết nối máy tính dùng gần nhất", isOn: $autoConnect)
@@ -63,16 +64,6 @@ struct RemoteConnectScreen: View {
                 }
             } footer: {
                 Text("Mở Extension Remote trên máy tính Windows rồi quét mã QR trên cửa sổ của nó. Chỉ cần quét một lần.")
-            }
-
-            Section {
-                Button {
-                    showsAway = true
-                } label: {
-                    Label("Điều khiển khi khác mạng", systemImage: "globe")
-                }
-            } footer: {
-                Text("Khi iPhone dùng 4G/5G hoặc Wi-Fi khác với máy tính.")
             }
         }
         .navigationTitle("Điều khiển máy tính")
@@ -95,9 +86,6 @@ struct RemoteConnectScreen: View {
             saved = RemoteStore.all()
             if phase == .live, shown == nil, let session { shown = session }
         }
-        .onChange(of: scenePhase) { _, phase in
-            if phase == .active { tailscaleOn = Tailscale.isOn }
-        }
         .alert("Đổi tên máy tính", isPresented: Binding(get: { renaming != nil }, set: { if !$0 { renaming = nil } })) {
             TextField("Tên", text: $newName)
             Button("Lưu") { rename() }
@@ -113,7 +101,6 @@ struct RemoteConnectScreen: View {
                 begin(RemoteSession(pairing: pairing), show: true)
             }
         }
-        .sheet(isPresented: $showsAway) { RemoteAwaySheet(saved: saved) }
         .fullScreenCover(item: $shown, onDismiss: {
             saved = RemoteStore.all()
             if leaving { dismiss() }
@@ -161,16 +148,15 @@ struct RemoteConnectScreen: View {
     private func detail(_ pc: SavedPC) -> String {
         var parts: [String] = []
         if let session, session.pcID == pc.id {
-            parts.append(Self.text(session.phase))
+            let looking = session.phase == .searching || session.phase == .reconnecting
+            parts.append(looking && session.hint == .offline ? String(localized: "Ngoại tuyến", bundle: .app) : Self.text(session.phase))
         } else if let online = finder.isOnline(pc.id) {
             if online {
                 parts.append(String(localized: "Trực tuyến", bundle: .app))
-            } else if pc.worksAway, tailscaleOn {
-                // not on this network: Tailscale reaches it (whether the PC is on shows once it is tapped)
-                parts.append(String(localized: "Kết nối qua Tailscale", bundle: .app))
-            } else {
+            } else if pc.relay == nil {
                 parts.append(String(localized: "Ngoại tuyến", bundle: .app))
             }
+            // else on another network, or off: tapping it tells
         }
         if let date = pc.lastConnected {
             parts.append(date.formatted(date: .abbreviated, time: .shortened))

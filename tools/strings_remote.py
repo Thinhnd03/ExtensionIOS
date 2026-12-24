@@ -20,12 +20,10 @@ REMOTE_TEXTS = {
     "Điện thoại làm màn hình, chuột và bàn phím cho máy tính Windows.": (
         "Your phone as the screen, mouse and keyboard of a Windows computer.", "用手机作为 Windows 电脑的屏幕、鼠标和键盘。"),
     "Đang kết nối tới \\(session.name)…": ("Đang kết nối tới %@…", "Connecting to %@…", "正在连接 %@…"),
-    "Extension chưa được phép dùng mạng cục bộ nên không thấy máy tính.": (
-        "Extension isn't allowed on the local network, so it can't see computers.", "Extension 未获准使用本地网络，因此看不到电脑。"),
+    "Hãy cho phép Extension dùng mạng cục bộ: khi cùng Wi-Fi, iPhone nối thẳng với máy tính và hình mượt hơn.": (
+        "Allow Extension to use the local network: on the same Wi-Fi the iPhone connects directly and the picture is smoother.",
+        "请允许 Extension 使用本地网络：在同一 Wi-Fi 下 iPhone 可直接连接电脑，画面更流畅。"),
     "Mở Cài đặt": ("Open Settings", "打开设置"),
-    "Cùng mạng với máy tính là tự kết nối, không cần quét lại mã QR.": (
-        "On the same network as the computer, it connects by itself: no need to scan the QR code again.",
-        "与电脑在同一网络时会自动连接，无需再次扫描二维码。"),
     "Tự kết nối máy tính dùng gần nhất": ("Connect to the last computer automatically", "自动连接最近使用的电脑"),
     "Quét mã QR để thêm máy tính": ("Scan a QR code to add a computer", "扫描二维码添加电脑"),
     "Mở Extension Remote trên máy tính Windows rồi quét mã QR trên cửa sổ của nó. Chỉ cần quét một lần.": (
@@ -60,26 +58,20 @@ REMOTE_TEXTS = {
     "Extension chưa được phép dùng mạng cục bộ: Cài đặt → Extension → bật Mạng cục bộ.": (
         "Extension isn't allowed on the local network: Settings → Extension → turn on Local Network.",
         "Extension 未获准使用本地网络：设置 → Extension → 打开“本地网络”。"),
-    # Điều khiển khi khác mạng
-    "Điều khiển khi khác mạng": ("Control from Another Network", "在其他网络下控制"),
-    "Khi iPhone dùng 4G/5G hoặc Wi-Fi khác với máy tính.": (
-        "When the iPhone is on 4G/5G, or on another Wi-Fi than the computer.", "当 iPhone 使用 4G/5G，或与电脑不在同一 Wi-Fi 时。"),
-    "Cài Tailscale trên máy tính và trên iPhone này.": (
-        "Install Tailscale on the computer and on this iPhone.", "在电脑和这部 iPhone 上安装 Tailscale。"),
-    "Đăng nhập cùng một tài khoản Tailscale trên cả hai.": (
-        "Sign in to the same Tailscale account on both.", "两台设备登录同一个 Tailscale 账号。"),
-    "Kết nối một lần khi iPhone và máy tính cùng Wi-Fi.": (
-        "Connect once while the iPhone and the computer are on the same Wi-Fi.", "在 iPhone 和电脑处于同一 Wi-Fi 时连接一次。"),
-    "Từ đó điều khiển được ở bất cứ đâu, cả khi dùng 4G/5G. Máy tính phải đang bật và không ở chế độ ngủ.": (
-        "After that it works from anywhere, on 4G/5G too. The computer must be on and not asleep.",
-        "之后在任何地方都能控制，使用 4G/5G 也可以。电脑必须开机，且不能处于睡眠状态。"),
-    "iPhone này": ("This iPhone", "这部 iPhone"),
-    "Đang bật": ("On", "已开启"),
-    "Đang tắt": ("Off", "已关闭"),
-    "Mở Tailscale trên App Store": ("Open Tailscale in the App Store", "在 App Store 中打开 Tailscale"),
-    "Sẵn sàng": ("Ready", "已就绪"),
-    "Chưa sẵn sàng": ("Not ready", "未就绪"),
-    "Kết nối qua Tailscale": ("Connects through Tailscale", "通过 Tailscale 连接"),
-    "Nếu đang khác mạng, hãy bật Tailscale trên iPhone.": (
-        "On another network? Turn on Tailscale on the iPhone.", "如果不在同一网络，请在 iPhone 上开启 Tailscale。"),
+    # từ mạng khác
+    "Ở đâu có mạng cũng kết nối được, cả khi dùng 4G/5G. Máy tính phải đang bật, không ở chế độ ngủ và đang mở Extension Remote.": (
+        "It connects from anywhere with Internet, on 4G/5G too. The computer must be on, not asleep, and running Extension Remote.",
+        "在任何有网络的地方都能连接，使用 4G/5G 也可以。电脑必须开机、不处于睡眠状态，并已打开 Extension Remote。"),
+    "Để điều khiển khi khác mạng: cập nhật Extension Remote trên máy tính rồi kết nối một lần khi cùng Wi-Fi.": (
+        "To use it from another network: update Extension Remote on the computer, then connect once on the same Wi-Fi.",
+        "要在其他网络下控制：请更新电脑上的 Extension Remote，然后在同一 Wi-Fi 下连接一次。"),
+    "Đang khác mạng? Hãy cập nhật Extension Remote trên máy tính rồi kết nối một lần khi cùng Wi-Fi.": (
+        "On another network? Update Extension Remote on the computer, then connect once on the same Wi-Fi.",
+        "不在同一网络？请更新电脑上的 Extension Remote，然后在同一 Wi-Fi 下连接一次。"),
+    "Không thấy máy tính. Hãy kiểm tra máy tính đang bật, có mạng và đang mở Extension Remote.": (
+        "Computer not found. Check that it is on, online and running Extension Remote.",
+        "找不到电脑。请确认电脑已开机、已联网并已打开 Extension Remote。"),
+    "Kết nối qua Internet đang tạm quá tải, hãy thử lại sau. Cùng Wi-Fi với máy tính vẫn dùng được.": (
+        "Connecting over the Internet is too busy right now, try again later. On the computer's Wi-Fi it still works.",
+        "通过互联网连接目前过于繁忙，请稍后再试。与电脑在同一 Wi-Fi 时仍可使用。"),
 }
